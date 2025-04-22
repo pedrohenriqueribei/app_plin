@@ -12,7 +12,10 @@ class CriancaController extends Controller
      */
     public function index()
     {
-        //
+        //buscar do banco
+        $criancas = Crianca::all();
+
+        return view('crianca.index', ['criancas' => $criancas]);
     }
 
     /**
@@ -21,6 +24,7 @@ class CriancaController extends Controller
     public function create()
     {
         //
+        return view('crianca.create');
     }
 
     /**
@@ -28,7 +32,12 @@ class CriancaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        //validação
+        $request->validate($this->regras(), $this->feedbacks());
+
+        Crianca::create($request->all());
+
+        return redirect()->route('crianca.index');
     }
 
     /**
@@ -37,6 +46,7 @@ class CriancaController extends Controller
     public function show(Crianca $crianca)
     {
         //
+        return view('crianca.show', ['crianca' => $crianca]);
     }
 
     /**
@@ -61,5 +71,24 @@ class CriancaController extends Controller
     public function destroy(Crianca $crianca)
     {
         //
+    }
+
+    //validação
+    public function regras() {
+        return [
+            'nome' => 'required|min:10|max:250',
+            'data_nasc' => 'required|date|before:today',
+            'sexo' => 'required',
+            'pne' => 'required'
+        ];
+    }
+
+    //mensagem de validação
+    public function feedbacks() {
+        return [
+            'required' => 'Este campo é obrigatório',
+            'min' => 'Informe o nome completo',
+            'max' => 'Até 250 caracteres são permitidos'
+        ];
     }
 }

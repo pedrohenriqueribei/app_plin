@@ -12,10 +12,10 @@
 <body class="bg-sky-50">
     @include('layouts._menus.topo')
 
-    <div class="container mx-auto bg-slate-100 mt-1">
+    
         <!--Conteúdo centralizado com largura máxima responsiva. -->
         
         @yield('conteudo')
-    </div>
+    
 </body>
 </html>

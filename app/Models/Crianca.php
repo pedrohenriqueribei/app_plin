@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -20,6 +21,11 @@ class Crianca extends Model
         'pne',
         'medicamentos'
     ];
+
+    public function getIdade()
+    {
+        return Carbon::parse($this->data_nasc)->age;
+    }
 
     /**
      * Uma criança precisa ter

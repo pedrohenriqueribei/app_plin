@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -23,6 +24,11 @@ class Mae extends Model
         'lider',
         'membro_at'
     ];
+
+    public function getIdade()
+    {
+        return Carbon::parse($this->data_nasc)->age;
+    }
 
     /**
      * - Filhos()
