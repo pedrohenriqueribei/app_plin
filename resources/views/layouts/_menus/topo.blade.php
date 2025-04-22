@@ -18,10 +18,10 @@
             <a href="{{ route('crianca.index') }}" class="text-xl hover:text-cyan-500 duration-500">CRIANÇAS</a>
         </li>
         <li class="mx-4 my-6 md:my-0">
-            <a href="#" class="text-xl hover:text-cyan-500 duration-500">MÃES</a>
+            <a href="{{ route('mae.index') }}" class="text-xl hover:text-cyan-500 duration-500">MÃES</a>
         </li>
         <li class="mx-4 my-6 md:my-0">
-            <a href="#" class="text-xl hover:text-cyan-500 duration-500">PAIS</a>
+            <a href="{{ route('pai.index') }}" class="text-xl hover:text-cyan-500 duration-500">PAIS</a>
         </li>
         <li class="mx-4 my-6 md:my-0">
             <a href="#" class="text-xl hover:text-cyan-500 duration-500">CONTATO</a>

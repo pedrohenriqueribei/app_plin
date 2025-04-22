@@ -9,8 +9,9 @@
 
     <div class="mb-4 text-right">
         <a href="{{ route('crianca.create') }}"
-        class="inline-block px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700">
-            + Nova Criança
+        class="inline-block px-4 py-2 bg-yellow-300 text-white text-sm font-medium rounded-md hover:bg-red-500 duration-200">
+        <ion-icon name="add-circle-outline"></ion-icon>
+            Nova Criança
         </a>
     </div>
 

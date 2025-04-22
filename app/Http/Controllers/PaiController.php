@@ -12,7 +12,10 @@ class PaiController extends Controller
      */
     public function index()
     {
-        //
+        //buscar pais do banco
+        $pais = Pai::all();
+
+        return view('pai.index', ['pais' => $pais]);
     }
 
     /**

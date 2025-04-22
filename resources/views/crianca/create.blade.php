@@ -4,7 +4,7 @@
 
 @section('conteudo')
 
-<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md">
+<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mb-2">
     <h2 class="text-2xl font-semibold mb-4 text-center">Cadastrar Criança</h2>
 
     <form action="{{ route('crianca.store') }}" method="POST">
