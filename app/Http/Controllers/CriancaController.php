@@ -101,7 +101,16 @@ class CriancaController extends Controller
      */
     public function destroy(Crianca $crianca)
     {
-        //
+        // Verifica se há uma foto associada e remove do storage
+        if ($crianca->foto && Storage::disk('public')->exists($crianca->foto)) {
+            Storage::disk('public')->delete($crianca->foto);
+        }
+
+        // Exclui a criança do banco de dados
+        $crianca->delete();
+
+        // Redireciona com uma mensagem de sucesso
+        return redirect()->route('crianca.index')->with('success', 'Criança removida com sucesso!');
     }
 
     //validação
