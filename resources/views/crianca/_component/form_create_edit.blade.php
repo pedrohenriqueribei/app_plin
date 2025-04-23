@@ -10,6 +10,11 @@
     <!-- Foto -->
     <div class="mb-4">
         <label for="foto" class="block text-sm font-medium text-gray-700">Foto</label>
+
+        @if(isset($crianca) && $crianca->foto)
+            <img src="{{ asset('storage/' . $crianca->foto) }}" alt="Foto da criança atual" class="w-32 h-32 object-cover rounded-md mt-2">
+        @endif
+        
         <input type="file" name="foto" id="foto" accept="image/*" value="{{ old('foto') }}"
                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
         <span class="text-yellow-600">{{ $errors->has('foto') ? $errors->first('foto') : '' }}</span> 
@@ -28,9 +33,14 @@
         <label for="sexo" class="block text-sm font-medium text-gray-700">Sexo</label>
         <select name="sexo" id="sexo" 
                 class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            
+            @php
+                $sexoSelecionado = old('sexo', $crianca->sexo ?? '');
+            @endphp
+
             <option value="">Selecione</option>
-            <option value="F" {{ ($clianca->sexo ?? old('sexo')) == 'F' ? 'selected' : '' }}>Feminino</option>
-            <option value="M" {{ ($clianca->sexo ?? old('sexo')) == 'M' ? 'selected' : '' }}>Masculino</option>
+            <option value="F" {{ $sexoSelecionado == 'F' ? 'selected' : '' }}>Feminino</option>
+            <option value="M" {{ $sexoSelecionado == 'M' ? 'selected' : '' }}>Masculino</option>
         </select>
         <span class="text-yellow-600 decoration-solid">{{ $errors->has('sexo') ? $errors->first('sexo') : '' }}</span>
     </div>
@@ -49,19 +59,14 @@
     <!-- Alergias -->
     <div class="md:col-span-2">
         <label for="alergias" class="block text-sm font-medium text-gray-700">Alergias</label>
-        <textarea name="alergias" id="alergias" rows="2"
-                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            {{ $crianca->alergias ?? old('alergias') }}
-        </textarea>
+        <textarea name="alergias" id="alergias" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">{{ $crianca->alergias ?? old('alergias') }}</textarea>
     </div>
 
     <!-- Restrição Alimentar -->
     <div class="md:col-span-2">
         <label for="restricao_alimentar" class="block text-sm font-medium text-gray-700">Restrição Alimentar</label>
         <textarea name="restricao_alimentar" id="restricao_alimentar" rows="2"
-                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            {{ $crianca->restricao_alimentar ?? old('restricao_alimentar') }}
-        </textarea>
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">{{ $crianca->restricao_alimentar ?? old('restricao_alimentar') }}</textarea>
     </div>
 
     <!-- PNE -->
@@ -81,8 +86,6 @@
     <div class="md:col-span-2">
         <label for="medicamentos" class="block text-sm font-medium text-gray-700">Medicamentos</label>
         <textarea name="medicamentos" id="medicamentos" rows="2"
-                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            {{ $crianca->medicamentos ?? old('medicamentos') }}
-        </textarea>
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">{{ $crianca->medicamentos ?? old('medicamentos') }}</textarea>
     </div>
 </div>

@@ -21,6 +21,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //Define o timezone da conexão MySQL como São Paulo
-    	DB::statement("SET time_zone = '-03:00'");
+    	//DB::statement("SET time_zone = '-03:00'");
     }
 }

@@ -34,20 +34,20 @@ class CriancaController extends Controller
     public function store(Request $request)
     {
         // Validação
-    $request->validate($this->regras(), $this->feedbacks());
+        $request->validate($this->regras(false), $this->feedbacks());
 
-    // Pega todos os dados do formulário
-    $dados = $request->all();
+        // Pega todos os dados do formulário
+        $dados = $request->all();
 
-    // Verifica e armazena a foto
-    if ($request->hasFile('foto')) {
-        $path = $request->file('foto')->store('fotos_criancas', 'public');
-        $dados['foto'] = $path; // adiciona ao array
-    }
+        // Verifica e armazena a foto
+        if ($request->hasFile('foto')) {
+            $path = $request->file('foto')->store('fotos_criancas', 'public');
+            $dados['foto'] = $path; // adiciona ao array
+        }
 
-    Crianca::create($dados); // agora inclui todos os dados, inclusive a foto
+        Crianca::create($dados); // agora inclui todos os dados, inclusive a foto
 
-    return redirect()->route('crianca.index');
+        return redirect()->route('crianca.index');
     }
 
     /**
@@ -64,7 +64,7 @@ class CriancaController extends Controller
      */
     public function edit(Crianca $crianca)
     {
-        //
+        return view('crianca.edit', ['crianca' => $crianca]);
     }
 
     /**
@@ -72,7 +72,28 @@ class CriancaController extends Controller
      */
     public function update(Request $request, Crianca $crianca)
     {
-        //
+        // Validação
+        $request->validate($this->regras(true), $this->feedbacks());
+
+        // Pega todos os dados do formulário
+        $dados = $request->all();
+
+        // Verifica e armazena a nova foto (se enviada)
+        if ($request->hasFile('foto')) {
+            // Deleta a foto antiga, se existir
+            if ($crianca->foto && \Storage::disk('public')->exists($crianca->foto)) {
+                \Storage::disk('public')->delete($crianca->foto);
+            }
+
+            // Armazena a nova foto
+            $path = $request->file('foto')->store('fotos_criancas', 'public');
+            $dados['foto'] = $path;
+        }
+
+        // Atualiza os dados da criança
+        $crianca->update($dados);
+
+        return redirect()->route('crianca.show', ['crianca' => $crianca]);
     }
 
     /**
@@ -84,12 +105,12 @@ class CriancaController extends Controller
     }
 
     //validação
-    public function regras() {
+    public function regras($isUpdate = false) {
         
-        //calculo dinâmico da idade de até 11 anos
+        // calculo da data para máximo de 11 anos
         $dataLimite = Carbon::now()->subYears(12)->format('Y-m-d'); 
 
-        return [
+        $regras = [
             'nome' => 'required|string|min:10|max:250',
             'data_nasc' => 'required|date|after:' . $dataLimite . '|before:today',
             'sexo' => 'required|in:M,F',
@@ -98,8 +119,16 @@ class CriancaController extends Controller
             'restricao_alimentar' => 'nullable|string|max:500',
             'pne' => 'required|boolean',
             'medicamentos' => 'nullable|string|max:500',
-            'foto' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
+
+        // na criação, a foto é obrigatória
+        if (!$isUpdate) {
+            $regras['foto'] = 'required|image|mimes:jpeg,png,jpg,gif|max:2048';
+        } else {
+            $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
+        }
+
+        return $regras;
     }
 
     //mensagem de validação
