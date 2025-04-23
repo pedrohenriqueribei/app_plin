@@ -7,16 +7,23 @@
 <div class="max-w-3xl mx-auto mt-8 bg-white p-6 rounded shadow">
     <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastro de Nova Mãe</h2>
 
-    <form action="{{ route('mae.store') }}" method="POST">
+    <form action="{{ route('mae.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
             <!-- Nome -->
-            <div>
+            <div class="mb-8">
                 <label for="nome" class="block font-medium text-sm text-gray-700">Nome</label>
                 <input type="text" name="nome" id="nome" value="{{ old('nome') }}" class="form-input w-full mt-1" >
                 <span class="text-yellow-600 text-1xl">{{ $errors->has('nome') ? $errors->first('nome') : '' }}</span>
+            </div>
+
+            <!-- Foto -->
+            <div class="mb-4">
+                <label for="foto" class="block text-sm font-medium text-gray-700">Foto</label>
+                <input type="file" name="foto" id="foto" accept="image/*"
+                       class="mt-1 block w-full text-sm text-gray-700 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500">
             </div>
 
             <!-- CPF -->

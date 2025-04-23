@@ -11,6 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
+        //IGREJAS
+        Schema::create('igrejas', function (Blueprint $table) {
+            $table->id();
+            $table->string('nome', 255);
+            $table->string('razao_social', 255);
+            $table->string('telefone', 15);
+            $table->string('cnpj', 18);
+            $table->boolean('ativo')->default(true);
+            $table->string('logo')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
+        });
+
+        //PROFESSORES
         Schema::create('professores', function (Blueprint $table) {
             $table->id();
             $table->string('nome', 255);
@@ -28,6 +42,7 @@ return new class extends Migration
             $table->foreignId('igreja_id')->nullable()->constrained('igrejas');
         });
 
+        //COORDENADORES
         Schema::create('coordenadores', function (Blueprint $table) {
             $table->id();
             $table->string('nome', 255);
@@ -45,6 +60,7 @@ return new class extends Migration
             $table->foreignId('igreja_id')->nullable()->constrained('igrejas');
         });
 
+        //PASTORES
         Schema::create('pastores', function (Blueprint $table) {
             $table->id();
             $table->string('nome', 255);
@@ -62,17 +78,6 @@ return new class extends Migration
             $table->foreignId('igreja_id')->nullable()->constrained('igrejas');
         });
 
-        Schema::create('igrejas', function (Blueprint $table) {
-            $table->id();
-            $table->string('nome', 255);
-            $table->string('razao_social', 255);
-            $table->string('telefone', 15);
-            $table->string('cnpj', 18);
-            $table->boolean('ativo')->default(true);
-            $table->string('logo')->nullable();
-            $table->timestamps();
-            $table->softDeletes();
-        });
 
     }
 

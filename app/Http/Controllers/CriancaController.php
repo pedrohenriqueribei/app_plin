@@ -35,6 +35,11 @@ class CriancaController extends Controller
         //validação
         $request->validate($this->regras(), $this->feedbacks());
 
+        if ($request->hasFile('foto')) {
+            $path = $request->file('foto')->store('fotos_criancas', 'public');
+            $dados['foto'] = $path;
+        }
+
         Crianca::create($request->all());
 
         return redirect()->route('crianca.index');

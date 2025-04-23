@@ -19,7 +19,8 @@ class Crianca extends Model
         'alergias',
         'restricao_alimentar',
         'pne',
-        'medicamentos'
+        'medicamentos',
+        'foto'
     ];
 
     public function getIdade()
