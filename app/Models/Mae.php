@@ -22,7 +22,8 @@ class Mae extends Model
         'batizada',
         'obreira',
         'lider',
-        'membro_at'
+        'membro_at',
+        'foto'
     ];
 
     public function getIdade()

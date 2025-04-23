@@ -22,7 +22,8 @@ class Pai extends Model
         'batizado',
         'obreiro',
         'lider',
-        'membro_at'
+        'membro_at',
+        'foto'
     ];
 
     public function getIdade()

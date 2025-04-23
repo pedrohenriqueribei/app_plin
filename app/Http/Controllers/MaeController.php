@@ -35,7 +35,16 @@ class MaeController extends Controller
         //validação
         $request->validate($this->regras(), $this->feedbacks());
 
-        Mae::create($request->all());
+        // Pega todos os dados do formulário
+        $dados = $request->all();
+
+        // Verifica e armazena a foto
+        if ($request->hasFile('foto')) {
+            $path = $request->file('foto')->store('fotos_maes', 'public');
+            $dados['foto'] = $path; // adiciona ao array
+        }
+
+        Mae::create($dados);
 
         return redirect()->route('mae.index');
     }
@@ -45,7 +54,7 @@ class MaeController extends Controller
      */
     public function show(Mae $mae)
     {
-        //
+        return view('mae.show', ['mae' => $mae]);
     }
 
     /**
