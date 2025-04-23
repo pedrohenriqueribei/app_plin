@@ -1,17 +1,38 @@
 @extends('layouts.simples')
 
-@section('titulo', 'Mãe')
+@section('titulo', 'Detalhes da Mãe')
 
 @section('conteudo')
 
-<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md">
-    
-    <h1 class="text-2xl font-bold mb-4 text-center">{{ $mae->nome }}</h1>
+<div class="max-w-3xl mx-auto mt-8 bg-white p-6 rounded shadow">
+    <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Detalhes da Mãe</h2>
 
-    @if($mae->foto)
-        <img src="{{ asset('storage/' . $mae->foto) }}" alt="Foto da mãe" class="w-32 h-32 object-cover rounded-md">
-    @endif
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Foto -->
+        @if($mae->foto)
+            <div class="mb-4 md:col-span-2 text-center">
+                <img src="{{ asset('storage/' . $mae->foto) }}" alt="Foto da Mãe" class="w-40 h-40 object-cover rounded-full mx-auto shadow">
+            </div>
+        @endif
+
+        <div><strong>Nome:</strong> {{ $mae->nome }}</div>
+        <div><strong>CPF:</strong> {{ $mae->cpf }}</div>
+        <div><strong>Telefone:</strong> {{ $mae->telefone }}</div>
+        <div><strong>Email:</strong> {{ $mae->email }}</div>
+        <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($mae->data_nasc)->format('d/m/Y') }}</div>
+        <div><strong>Estado Civil:</strong> {{ ucfirst($mae->estado_civil) }}</div>
+        <div><strong>É Membro?</strong> {{ $mae->membro ? 'Sim' : 'Não' }}</div>
+        <div><strong>Batizada?</strong> {{ $mae->batizada ? 'Sim' : 'Não' }}</div>
+        <div><strong>Obreira?</strong> {{ $mae->obreira ? 'Sim' : 'Não' }}</div>
+        <div><strong>Líder?</strong> {{ $mae->lider ? 'Sim' : 'Não' }}</div>
+        <div><strong>Membro desde:</strong> {{ $mae->membro_at ? \Carbon\Carbon::parse($mae->membro_at)->format('d/m/Y') : 'Não informado' }}</div>
+    </div>
+
+    <div class="mt-6 flex justify-center  gap-4">
+        <a href="{{ route('mae.edit', $mae) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
+        <a href="{{ route('mae.index') }}" class="bg-gray-300 text-gray-800 font-medium px-4 py-2 rounded hover:bg-gray-400 duration-200">Voltar</a>
+    </div>
 </div>
-
 
 @endsection
