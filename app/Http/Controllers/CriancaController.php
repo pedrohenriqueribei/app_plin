@@ -82,8 +82,8 @@ class CriancaController extends Controller
         // Verifica e armazena a nova foto (se enviada)
         if ($request->hasFile('foto')) {
             // Deleta a foto antiga, se existir
-            if ($crianca->foto && \Storage::disk('public')->exists($crianca->foto)) {
-                \Storage::disk('public')->delete($crianca->foto);
+            if ($crianca->foto && Storage::disk('public')->exists($crianca->foto)) {
+                Storage::disk('public')->delete($crianca->foto);
             }
 
             // Armazena a nova foto

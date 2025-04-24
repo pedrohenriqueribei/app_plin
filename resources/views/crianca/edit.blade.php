@@ -1,6 +1,8 @@
 @extends('layouts.simples')
 
-@section('titulo', 'Atualizar Criança')
+@section('titulo')
+    Atualizar Criança: {{ $crianca->nome }}
+@endsection
 
 @section('conteudo')
 

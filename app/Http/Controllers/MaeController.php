@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Mae;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class MaeController extends Controller
 {
@@ -33,7 +35,7 @@ class MaeController extends Controller
     public function store(Request $request)
     {
         //validação
-        $request->validate($this->regras(), $this->feedbacks());
+        $request->validate($this->regras(false), $this->feedbacks());
 
         // Pega todos os dados do formulário
         $dados = $request->all();
@@ -63,6 +65,7 @@ class MaeController extends Controller
     public function edit(Mae $mae)
     {
         //
+        return view('mae.edit', ['mae' => $mae]);
     }
 
     /**
@@ -70,7 +73,28 @@ class MaeController extends Controller
      */
     public function update(Request $request, Mae $mae)
     {
-        //
+        // Validação
+        $request->validate($this->regras(true, $mae), $this->feedbacks());
+
+        // Pega todos os dados do formulário
+        $dados = $request->except('cpf');
+
+        // Verifica e atualiza a foto, se houver uma nova
+        if ($request->hasFile('foto')) {
+            // Remove a foto antiga, se existir
+            if ($mae->foto && Storage::disk('public')->exists($mae->foto)) {
+                Storage::disk('public')->delete($mae->foto);
+            }
+
+            // Armazena a nova foto
+            $path = $request->file('foto')->store('fotos_maes', 'public');
+            $dados['foto'] = $path;
+        }
+
+        // Atualiza os dados
+        $mae->update($dados);
+
+        return redirect()->route('mae.show', ['mae' => $mae])->with('sucess', 'Cadastro atualizado com sucesso!!');
     }
 
     /**
@@ -82,10 +106,9 @@ class MaeController extends Controller
     }
 
     //validação
-    public function regras() {
-        return [
+    public function regras($isUpdate = false, $mae = null) {
+        $regras = [
             'nome' => ['required', 'string', 'min:3', 'max:100'],
-            'cpf' => ['required', 'string', 'size:14', 'unique:maes,cpf'], // Considerando máscara 999.999.999-99
             'telefone' => ['required', 'string', 'regex:/^\(\d{2}\)\s\d{5}-\d{4}$/'],
             'email' => ['nullable', 'email', 'max:100'],
             'data_nasc' => ['required', 'date', 'before:today'],
@@ -96,6 +119,17 @@ class MaeController extends Controller
             'lider' => ['nullable', 'boolean'],
             'membro_at' => ['nullable', 'date', 'after_or_equal:data_nasc', 'before_or_equal:today']
         ];
+
+        // na criação, a foto é obrigatória
+        if (!$isUpdate) {
+            $regras['cpf'] = 'required|string|size:14|unique:maes,cpf'; // Considerando máscara 999.999.999-99
+            $regras['foto'] = 'required|image|mimes:jpeg,png,jpg,gif|max:2048';
+        } else {
+            $regras['cpf'] = ['nullable', 'string', 'size:14', Rule::unique('maes', 'cpf')->ignore($mae->id)]; // Ignora o próprio CPF na validação de unicidade
+            $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
+        }
+
+        return $regras;
     }
 
     //mensagens
@@ -119,7 +153,11 @@ class MaeController extends Controller
             'membro_at.date' => 'Informe uma data válida.',
             'membro_at.after_or_equal' => 'A data de entrada como membro deve ser posterior à data de nascimento.',
             'membro_at.before_or_equal' => 'A data de entrada como membro não pode ser futura.',
-            'membro_at.required_if' => 'Informe a data de entrada como membro.' 
+            'membro_at.required_if' => 'Informe a data de entrada como membro.',
+            'foto.image' => 'O arquivo deve ser uma imagem.',
+            'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
+            'foto.max' => 'A imagem deve ter no máximo 2MB.',
+            'foto.required' => 'Foto é necessária para identificação' 
         ];
     }
 }
