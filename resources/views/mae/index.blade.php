@@ -3,6 +3,13 @@
 @section('titulo', 'Mães Cadastradas')
 
 @section('conteudo')
+
+@if(session()->has('success'))
+    <div class="bg-green-100 text-green-800 border border-green-400 p-4 rounded-md">
+        {{ session('success') }}
+    </div>
+@endif
+
 <div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md">
 
     <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Mães Cadastradas</h1>
@@ -19,6 +26,7 @@
     <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
         <thead>
             <tr class="bg-gray-100 text-left">
+                <th class="py-2 px-4 border-b"></th>
                 <th class="py-2 px-4 border-b">Nome</th>
                 <th class="py-2 px-4 border-b">Data de Nascimento</th>
                 <th class="py-2 px-4 border-b">Telefone</th>
@@ -32,6 +40,13 @@
         <tbody>
             @forelse ($maes as $mae)
                 <tr>
+                    <td class="py-2 px-4 border-b">
+                        @if($mae->foto)
+                            <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                <img src="{{ asset('storage/' . $mae->foto) }}" alt="Foto da Mãe" class="w-full h-full object-cover">
+                            </div>
+                        @endif
+                    </td>
                     <td class="py-2 px-4 border-b">{{ $mae->nome }}</td>
                     <td class="py-2 px-4 border-b">{{ \Carbon\Carbon::parse($mae->data_nasc)->format('d/m/Y') }}</td>
                     <td class="py-2 px-4 border-b">{{ $mae->telefone }}</td>

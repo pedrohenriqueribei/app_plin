@@ -102,7 +102,16 @@ class MaeController extends Controller
      */
     public function destroy(Mae $mae)
     {
-        //
+        // Verifica se há uma foto associada e remove do storage
+        if ($mae->foto && Storage::disk('public')->exists($mae->foto)) {
+            Storage::disk('public')->delete($mae->foto);
+        }
+
+        // Exclui a criança do banco de dados
+        $mae->delete();
+
+        // Redireciona com uma mensagem de sucesso
+        return redirect()->route('mae.index')->with('success', 'Criança removida com sucesso!');
     }
 
     //validação

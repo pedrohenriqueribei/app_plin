@@ -50,14 +50,14 @@
     <!-- Estado Civil -->
     <div>
         <label for="estado_civil" class="block font-medium text-sm text-gray-700">Estado Civil</label>
-        <select name="estado_civil" id="estado_civil" value="{{ old('estado_civil') }}" class="form-select  mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <select name="estado_civil" id="estado_civil" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
             <option value="" disabled>Selecione</option>
-
-            <option value="solteira" {{ old('estado_civil', $mae->estado_civil) == 'solteira' ? 'selected' : '' }}>Solteira</option>
-            <option value="casada" {{ old('estado_civil', $mae->estado_civil) == 'casada' ? 'selected' : '' }}>Casada</option>
-            <option value="divorciada" {{ old('estado_civil', $mae->estado_civil) == 'divorciada' ? 'selected' : '' }}>Divorciada</option>
-            <option value="viuva" {{ old('estado_civil', $mae->estado_civil) == 'viuva' ? 'selected' : '' }}>Viúva</option>
-            <option value="uniao_estavel" {{ old('estado_civil', $mae->estado_civil) == 'uniao_estavel' ? 'selected' : '' }}>União Estável</option>
+    
+            <option value="solteira" {{ old('estado_civil', isset($mae) ? $mae->estado_civil : '') == 'solteira' ? 'selected' : '' }}>Solteira</option>
+            <option value="casada" {{ old('estado_civil', isset($mae) ? $mae->estado_civil : '') == 'casada' ? 'selected' : '' }}>Casada</option>
+            <option value="divorciada" {{ old('estado_civil', isset($mae) ? $mae->estado_civil : '') == 'divorciada' ? 'selected' : '' }}>Divorciada</option>
+            <option value="viuva" {{ old('estado_civil', isset($mae) ? $mae->estado_civil : '') == 'viuva' ? 'selected' : '' }}>Viúva</option>
+            <option value="uniao_estavel" {{ old('estado_civil', isset($mae) ? $mae->estado_civil : '') == 'uniao_estavel' ? 'selected' : '' }}>União Estável</option>
         </select>
         <span class="text-yellow-600">{{ $errors->has('estado_civil') ? $errors->first('estado_civil') : '' }}</span>
     </div>
@@ -66,10 +66,10 @@
     <div>
         <label class="block font-medium text-sm text-gray-700">É Membro?</label>
         <select name="membro" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="0" {{ old('membro', $mae->membro) == '0' ? 'selected' : '' }}>
+            <option value="0" {{ old('membro', isset($mae) ? $mae->membro : '') == '0' ? 'selected' : '' }}>
                 Não, sou visitante nesta igreja
             </option>
-            <option value="1" {{ old('membro', $mae->membro) == '1' ? 'selected' : '' }}>
+            <option value="1" {{ old('membro', isset($mae) ? $mae->membro : '') == '1' ? 'selected' : '' }}>
                 Sim, sou membro nesta igreja
             </option>
         </select>
@@ -80,10 +80,10 @@
     <div>
         <label class="block font-medium text-sm text-gray-700">Batizada?</label>
         <select name="batizada" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="1" {{ old('batizada', $mae->batizada) == '1' ? 'selected' : '' }}>
+            <option value="1" {{ old('batizada', isset($mae) ? $mae->batizada : '') == '1' ? 'selected' : '' }}>
                 Sim, sou batizada nas águas
             </option>
-            <option value="0" {{ old('batizada', $mae->batizada) == '0' ? 'selected' : '' }}>
+            <option value="0" {{ old('batizada', isset($mae) ? $mae->batizada : '') == '0' ? 'selected' : '' }}>
                 Não sou batizada nas águas
             </option>
         </select>
@@ -94,8 +94,8 @@
     <div>
         <label class="block font-medium text-sm text-gray-700">É Obreira?</label>
         <select name="obreira" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="0" {{ old('obreira', $mae->obreira) == '0' ? 'selected' : '' }}>Não</option>
-            <option value="1" {{ old('obreira', $mae->obreira) == '1' ? 'selected' : '' }}>Sim</option>
+            <option value="0" {{ old('obreira', isset($mae) ? $mae->obreira : '') == '0' ? 'selected' : '' }}>Não</option>
+            <option value="1" {{ old('obreira', isset($mae) ? $mae->obreira : '') == '1' ? 'selected' : '' }}>Sim</option>
         </select>
         <span class="text-yellow-600">{{ $errors->has('obreira') ? $errors->first('obreira') : '' }}</span>
     </div>
@@ -104,8 +104,8 @@
     <div>
         <label class="block font-medium text-sm text-gray-700">É Líder?</label>
         <select name="lider" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="0" {{ old('lider', $mae->lider) == '0' ? 'selected' : '' }}>Não</option>
-            <option value="1" {{ old('lider', $mae->lider) == '1' ? 'selected' : '' }} >Sim</option>
+            <option value="0" {{ old('lider', isset($mae) ? $mae->lider : null) == '0' ? 'selected' : '' }}>Não</option>
+            <option value="1" {{ old('lider', isset($mae) ? $mae->lider : null) == '1' ? 'selected' : '' }}>Sim</option>
         </select>
         <span class="text-yellow-600">{{ $errors->has('lider') ? $errors->first('lider') : '' }}</span>
     </div>
@@ -113,7 +113,10 @@
     <!-- Membro Desde -->
     <div class="">
         <label for="membro_at" class="block font-medium text-sm text-gray-700">Membro desde</label>
-        <input type="date" name="membro_at" id="membro_at" value="{{ old('membro_at') ?? $mae->membro_at }}" class="form-input mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" placeholder="Ex: 2020">
+        <input type="date" name="membro_at" id="membro_at" 
+            value="{{ old('membro_at', isset($mae) && $mae->membro_at ? \Carbon\Carbon::parse($mae->membro_at)->format('Y-m-d') : '') }}" 
+            class="form-input mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" 
+            placeholder="Ex: 2020">
         <span class="text-yellow-600">{{ $errors->has('membro_at') ? $errors->first('membro_at') : '' }}</span>
     </div>
 </div>
