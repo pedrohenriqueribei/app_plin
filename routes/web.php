@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CriancaController;
+use App\Http\Controllers\EnderecoController;
 use App\Http\Controllers\MaeController;
 use App\Http\Controllers\PaiController;
 use App\Http\Controllers\ProfileController;
@@ -24,5 +25,6 @@ Route::middleware('auth')->group(function () {
 Route::resource('crianca', CriancaController::class);
 Route::resource('mae', MaeController::class);
 Route::resource('pai', PaiController::class);
+Route::resource('endereco', EnderecoController::class);
 
 require __DIR__.'/auth.php';

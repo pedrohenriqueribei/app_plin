@@ -19,4 +19,9 @@ class Endereco extends Model
         'estado',
         'pais'
     ];
+
+    //relacionamento
+    public function mae() {
+        return $this->belongsTo(Mae::class);
+    }
 }

@@ -35,6 +35,25 @@
         <div><strong>Membro desde:</strong> {{ $mae->membro_at ? \Carbon\Carbon::parse($mae->membro_at)->format('d/m/Y') : 'Não informado' }}</div>
     </div>
 
+    <br>
+    <hr>
+
+    @if($mae->endereco)
+    <div class="mt-8">
+        <h3 class="text-xl font-semibold mb-4">Endereço</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><strong>CEP:</strong> {{ $mae->endereco->cep }}</div>
+            <div><strong>Logradouro:</strong> {{ $mae->endereco->logradouro }}</div>
+            <div><strong>Número:</strong> {{ $mae->endereco->numero }}</div>
+            <div><strong>Complemento:</strong> {{ $mae->endereco->complemento }}</div>
+            <div><strong>Bairro:</strong> {{ $mae->endereco->bairro }}</div>
+            <div><strong>Cidade:</strong> {{ $mae->endereco->cidade }}</div>
+            <div><strong>Estado:</strong> {{ $mae->endereco->estado }}</div>
+            <div><strong>País:</strong> {{ $mae->endereco->pais }}</div>
+        </div>
+    </div>
+    @endif
+
     <div class="mt-6 flex justify-center  gap-4">
         <a href="{{ route('mae.edit', $mae) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
         <a href="{{ route('mae.index') }}" class="bg-gray-300 text-gray-800 font-medium px-4 py-2 rounded hover:bg-gray-400 duration-200">Voltar</a>

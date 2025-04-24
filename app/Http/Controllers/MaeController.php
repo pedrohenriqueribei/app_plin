@@ -46,7 +46,12 @@ class MaeController extends Controller
             $dados['foto'] = $path; // adiciona ao array
         }
 
-        Mae::create($dados);
+        $mae = Mae::create($dados);
+
+        // Se houver dados de endereço no request, cria o endereço vinculado
+        if ($request->has('endereco')) {
+            $mae->endereco()->create($request->input('endereco'));
+        }
 
         return redirect()->route('mae.index');
     }
@@ -76,26 +81,43 @@ class MaeController extends Controller
         // Validação
         $request->validate($this->regras(true, $mae), $this->feedbacks());
 
-        // Pega todos os dados do formulário
-        $dados = $request->except('cpf');
+        // Todos os dados do formulário
+        $dados = $request->all();
 
-        // Verifica e atualiza a foto, se houver uma nova
+        // Atualiza a foto, se for enviada uma nova
         if ($request->hasFile('foto')) {
-            // Remove a foto antiga, se existir
-            if ($mae->foto && Storage::disk('public')->exists($mae->foto)) {
-                Storage::disk('public')->delete($mae->foto);
-            }
-
-            // Armazena a nova foto
             $path = $request->file('foto')->store('fotos_maes', 'public');
             $dados['foto'] = $path;
         }
 
-        // Atualiza os dados
-        $mae->update($dados);
+        // Atualiza os dados da mãe
+        $mae->update([
+            'nome' => $dados['nome'],
+            //'cpf' => $dados['cpf'],  não atualiza CPF
+            'telefone' => $dados['telefone'],
+            'email' => $dados['email'],
+            'data_nasc' => $dados['data_nasc'],
+            'estado_civil' => $dados['estado_civil'],
+            'membro' => $dados['membro'],
+            'batizada' => $dados['batizada'],
+            'obreira' => $dados['obreira'],
+            'lider' => $dados['lider'],
+            'membro_at' => $dados['membro_at'],
+            'foto' => $dados['foto'] ?? $mae->foto,
+        ]);
 
-        return redirect()->route('mae.show', ['mae' => $mae])->with('sucess', 'Cadastro atualizado com sucesso!!');
+        // Atualiza ou cria o endereço relacionado
+        if ($request->has('endereco')) {
+            if ($mae->endereco) {
+                $mae->endereco()->update($dados['endereco']);
+            } else {
+                $mae->endereco()->create($dados['endereco']);
+            }
+        }
+
+        return redirect()->route('mae.index')->with('success', 'Dados atualizados com sucesso!');
     }
+
 
     /**
      * Remove the specified resource from storage.

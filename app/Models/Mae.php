@@ -26,6 +26,10 @@ class Mae extends Model
         'foto'
     ];
 
+    public function endereco() {
+        return $this->hasOne(Endereco::class);
+    }
+
     public function getIdade()
     {
         return Carbon::parse($this->data_nasc)->age;

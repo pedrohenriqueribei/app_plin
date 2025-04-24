@@ -20,7 +20,9 @@ class EnderecoController extends Controller
      */
     public function create()
     {
-        //
+        //direcionar para o formulario de criação
+
+        return view('endereco.create');
     }
 
     /**

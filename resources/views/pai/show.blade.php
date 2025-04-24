@@ -36,7 +36,7 @@
     </div>
 
     <div class="mt-6 flex justify-center  gap-4">
-        <a href="{{ route('pai.edit', $pai) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
+        <a href="{{ route('pai.edit', ['pai' => $pai]) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
         <a href="{{ route('pai.index') }}" class="bg-gray-300 text-gray-800 font-medium px-4 py-2 rounded hover:bg-gray-400 duration-200">Voltar</a>
     </div>
 </div>
