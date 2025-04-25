@@ -24,4 +24,9 @@ class Endereco extends Model
     public function mae() {
         return $this->belongsTo(Mae::class);
     }
+
+    //relacionamento
+    public function pai() {
+        return $this->belongsTo(Pai::class);
+    }
 }

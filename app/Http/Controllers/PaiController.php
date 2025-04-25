@@ -41,11 +41,16 @@ class PaiController extends Controller
 
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
-            $path = $request->file('foto')->store('fotos_maes', 'public');
+            $path = $request->file('foto')->store('fotos_pais', 'public');
             $dados['foto'] = $path; // adiciona ao array
         }
 
-        Pai::create($dados);
+        $pai = Pai::create($dados);
+
+        //Se houver dados de endereço no request para cadastrar
+        if($request->has('endereco')) {
+            $pai->endereco()->create($request->input('endereco'));
+        }
 
         return redirect()->route('pai.index');
     }
@@ -67,7 +72,7 @@ class PaiController extends Controller
         //direcionar para view de edição
         return view('pai.edit', ['pai' => $pai]);
     }
-
+    
     /**
      * Update the specified resource in storage.
      */
@@ -87,15 +92,38 @@ class PaiController extends Controller
             }
 
             // Armazena a nova foto
-            $path = $request->file('foto')->store('fotos_maes', 'public');
+            $path = $request->file('foto')->store('fotos_pais', 'public');
             $dados['foto'] = $path;
         }
 
         // Atualiza os dados
-        $pai->update($dados);
+        $pai->update([
+            'nome' => $dados['nome'],
+            //'cpf' => $dados['cpf'],  não atualiza CPF
+            'telefone' => $dados['telefone'],
+            'email' => $dados['email'],
+            'data_nasc' => $dados['data_nasc'],
+            'estado_civil' => $dados['estado_civil'],
+            'membro' => $dados['membro'],
+            'batizado' => $dados['batizado'],
+            'obreiro' => $dados['obreiro'],
+            'lider' => $dados['lider'],
+            'membro_at' => $dados['membro_at'],
+            'foto' => $dados['foto'] ?? $pai->foto,
+        ]);
+
+        //atualiza ou cria o endereço relacionado com pai
+        if($request->has('endereco')) {
+            if($pai->endereco) {
+                $pai->endereco()->update($dados['endereco']);
+            } else {
+                $pai->endereco()->create($dados['endereco']);
+            }
+        }
 
         return redirect()->route('pai.show', ['pai' => $pai])->with('sucess', 'Cadastro atualizado com sucesso!!');
     }
+        
 
     /**
      * Remove the specified resource from storage.
@@ -127,7 +155,16 @@ class PaiController extends Controller
             'batizado' => ['nullable', 'boolean'],
             'obreiro' => ['nullable', 'boolean'],
             'lider' => ['nullable', 'boolean'],
-            'membro_at' => ['nullable', 'date', 'after_or_equal:data_nasc', 'before_or_equal:today']
+            'membro_at' => ['nullable', 'date', 'after_or_equal:data_nasc', 'before_or_equal:today'],
+            
+            'endereco.cep' => 'required|size:10',
+            'endereco.logradouro' => 'required|string|max:255',
+            'endereco.numero' => 'required|string|max:10',
+            'endereco.bairro' => 'required|string|max:100',
+            'endereco.cidade' => 'required|string|max:100',
+            'endereco.estado' => 'required|string|size:2',
+            'endereco.pais' => 'required|string|max:100',
+            'endereco.complemento' => 'nullable|string|max:255',
         ];
 
         // na criação, a foto é obrigatória
@@ -167,7 +204,28 @@ class PaiController extends Controller
             'foto.image' => 'O arquivo deve ser uma imagem.',
             'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
             'foto.max' => 'A imagem deve ter no máximo 2MB.',
-            'foto.required' => 'Foto é necessária para identificação' 
+            'foto.required' => 'Foto é necessária para identificação' ,
+
+            'endereco.cep.required' => 'O CEP é obrigatório.',
+            'endereco.cep.size' => 'O CEP deve ter exatamente 10 caracteres.',
+
+            'endereco.logradouro.required' => 'O logradouro é obrigatório.',
+            'endereco.logradouro.max' => 'O logradouro não pode ter mais que 255 caracteres.',
+
+            'endereco.numero.required' => 'O número do endereço é obrigatório.',
+            'endereco.numero.max' => 'O número não pode ter mais que 10 caracteres.',
+
+            'endereco.bairro.required' => 'O bairro é obrigatório.',
+            'endereco.bairro.max' => 'O bairro não pode ter mais que 100 caracteres.',
+
+            'endereco.cidade.required' => 'A cidade é obrigatória.',
+            'endereco.cidade.max' => 'A cidade não pode ter mais que 100 caracteres.',
+
+            'endereco.estado.required' => 'O estado é obrigatório.',
+            'endereco.estado.size' => 'O estado deve ter exatamente 2 caracteres (ex: DF).',
+
+            'endereco.pais.required' => 'O país é obrigatório.',
+            'endereco.pais.max' => 'O país não pode ter mais que 100 caracteres.',
         ];
     }
 }

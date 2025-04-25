@@ -148,7 +148,16 @@ class MaeController extends Controller
             'batizada' => ['nullable', 'boolean'],
             'obreira' => ['nullable', 'boolean'],
             'lider' => ['nullable', 'boolean'],
-            'membro_at' => ['nullable', 'date', 'after_or_equal:data_nasc', 'before_or_equal:today']
+            'membro_at' => ['nullable', 'date', 'after_or_equal:data_nasc', 'before_or_equal:today'],
+
+            'endereco.cep' => 'required|size:10',
+            'endereco.logradouro' => 'required|string|max:255',
+            'endereco.numero' => 'required|string|max:10',
+            'endereco.bairro' => 'required|string|max:100',
+            'endereco.cidade' => 'required|string|max:100',
+            'endereco.estado' => 'required|string|size:2',
+            'endereco.pais' => 'required|string|max:100',
+            'endereco.complemento' => 'nullable|string|max:255',
         ];
 
         // na criação, a foto é obrigatória
@@ -171,24 +180,50 @@ class MaeController extends Controller
             'max' => 'Até :max caracteres são permitidos.',
             'email.email' => 'Informe um e-mail válido.',
             'email.unique' => 'Este e-mail já está em uso.',
+            
             'cpf.size' => 'O CPF deve conter 14 caracteres (com pontuação).',
             'cpf.unique' => 'Este CPF já está cadastrado.',
+            
             'telefone.regex' => 'O formato do telefone deve ser (99) 99999-9999.',
             'data_nasc.date' => 'Data de nascimento inválida.',
             'data_nasc.before' => 'A data de nascimento deve ser anterior a hoje.',
+            
             'estado_civil.in' => 'Selecione um estado civil válido.',
             'membro.boolean' => 'Valor inválido para campo "Membro".',
             'batizada.boolean' => 'Valor inválido para campo "Batizada".',
             'obreira.boolean' => 'Valor inválido para campo "Obreira".',
             'lider.boolean' => 'Valor inválido para campo "Líder".',
+            
             'membro_at.date' => 'Informe uma data válida.',
             'membro_at.after_or_equal' => 'A data de entrada como membro deve ser posterior à data de nascimento.',
             'membro_at.before_or_equal' => 'A data de entrada como membro não pode ser futura.',
             'membro_at.required_if' => 'Informe a data de entrada como membro.',
+            
             'foto.image' => 'O arquivo deve ser uma imagem.',
             'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
             'foto.max' => 'A imagem deve ter no máximo 2MB.',
-            'foto.required' => 'Foto é necessária para identificação' 
+            'foto.required' => 'Foto é necessária para identificação' ,
+
+            'endereco.cep.required' => 'O CEP é obrigatório.',
+            'endereco.cep.size' => 'O CEP deve ter exatamente 10 caracteres.',
+
+            'endereco.logradouro.required' => 'O logradouro é obrigatório.',
+            'endereco.logradouro.max' => 'O logradouro não pode ter mais que 255 caracteres.',
+
+            'endereco.numero.required' => 'O número do endereço é obrigatório.',
+            'endereco.numero.max' => 'O número não pode ter mais que 10 caracteres.',
+
+            'endereco.bairro.required' => 'O bairro é obrigatório.',
+            'endereco.bairro.max' => 'O bairro não pode ter mais que 100 caracteres.',
+
+            'endereco.cidade.required' => 'A cidade é obrigatória.',
+            'endereco.cidade.max' => 'A cidade não pode ter mais que 100 caracteres.',
+
+            'endereco.estado.required' => 'O estado é obrigatório.',
+            'endereco.estado.size' => 'O estado deve ter exatamente 2 caracteres (ex: DF).',
+
+            'endereco.pais.required' => 'O país é obrigatório.',
+            'endereco.pais.max' => 'O país não pode ter mais que 100 caracteres.',
         ];
     }
 }
