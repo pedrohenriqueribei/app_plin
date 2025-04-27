@@ -5,6 +5,7 @@ use App\Http\Controllers\CriancaController;
 use App\Http\Controllers\EnderecoController;
 use App\Http\Controllers\MaeController;
 use App\Http\Controllers\PaiController;
+use App\Http\Controllers\PastorController;
 use App\Http\Controllers\ProfessorController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -29,5 +30,6 @@ Route::resource('mae', MaeController::class);
 Route::resource('pai', PaiController::class);
 Route::resource('professor', ProfessorController::class);
 Route::resource('coordenador', CoordenadorController::class);
+Route::resource('pastor', PastorController::class);
 
 require __DIR__.'/auth.php';

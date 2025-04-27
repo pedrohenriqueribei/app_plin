@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Pastor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class PastorController extends Controller
 {
@@ -13,6 +15,9 @@ class PastorController extends Controller
     public function index()
     {
         //
+        $pastores = Pastor::all();
+
+        return view('pastor.index', ['pastores' => $pastores]);
     }
 
     /**
@@ -21,6 +26,7 @@ class PastorController extends Controller
     public function create()
     {
         //
+        return view('pastor.create');
     }
 
     /**
@@ -28,7 +34,23 @@ class PastorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        //validação
+        $request->validate($this->regras(), $this->feedbacks());
+
+        //pega os dados do request
+        $dados = $request->all();
+
+        //Verifica e armazena a foto
+        if($request->hasFile('foto')) {
+            $path = $request->file('foto')->store('fotos_pastores', 'public');
+            $dados['foto'] = $path;
+        }
+
+        //salva pastor
+        Pastor::create($dados);
+
+        //redireciona
+        return redirect()->route('pastor.index');
     }
 
     /**
@@ -37,6 +59,7 @@ class PastorController extends Controller
     public function show(Pastor $pastor)
     {
         //
+        return view('pastor.show', ['pastor' => $pastor]);
     }
 
     /**
@@ -45,6 +68,7 @@ class PastorController extends Controller
     public function edit(Pastor $pastor)
     {
         //
+        return view('pastor.edit', ['pastor' => $pastor]);
     }
 
     /**
@@ -52,7 +76,29 @@ class PastorController extends Controller
      */
     public function update(Request $request, Pastor $pastor)
     {
-        //
+        //validação
+        $request->validate($this->regras($pastor), $this->feedbacks());
+
+        // Pega todos os dados do formulário
+        $dados = $request->except('cpf');
+
+        // Verifica e armazena a nova foto (se enviada)
+        if ($request->hasFile('foto')) {
+            // Deleta a foto antiga, se existir
+            if ($pastor->foto && Storage::disk('public')->exists($pastor->foto)) {
+                Storage::disk('public')->delete($pastor->foto);
+            }
+
+            // Armazena a nova foto
+            $path = $request->file('foto')->store('fotos_pastores', 'public');
+            $dados['foto'] = $path;
+        }
+
+        //atualiza
+        $pastor->update($dados);
+
+        //redireciona
+        return redirect()->route('pastor.show', ['pastor' => $pastor]);
     }
 
     /**
@@ -60,6 +106,86 @@ class PastorController extends Controller
      */
     public function destroy(Pastor $pastor)
     {
-        //
+        //verifica se existe uma foto associada e remove do storage
+        if($pastor->foto && Storage::disk('public')->exists($pastor)) {
+            Storage::disk('public')->delete($pastor->foto);
+        }
+
+        //excluir o pastor
+        $pastor->delete();
+
+        //redirecionar
+        return redirect()->route('pastor.index')->with('sucess', 'Pastor removido com sucesso');
+    }
+
+    //regras de validação
+    public function regras($pastor = null)
+    {
+        $regras = [
+            'nome'         => 'required|string|max:255',
+            'foto'         => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'cpf'          => ['required', 'string', 'size:14', Rule::unique('pastores', 'cpf')],
+            'telefone'     => 'required|string|max:15',
+            'email'        => ['required', 'email', 'max:255', Rule::unique('pastores', 'email')],
+            'dt_nasc'      => 'required|date|before:today',
+            'estado_civil' => 'required|in:solteiro,casado,divorciado,viuvo,uniao_estavel',
+            'dt_entrada'   => 'required|date',
+            'dt_saida'     => 'nullable|date|after_or_equal:dt_entrada',
+        ];
+
+        if (isset($pastor)) {
+            $regras['cpf'] = [
+                'required', 'string', 'size:14',
+                Rule::unique('pastores', 'cpf')->ignore($pastor->id)
+            ];
+
+            $regras['email'] = [
+                'required', 'email', 'max:255',
+                Rule::unique('pastores', 'email')->ignore($pastor->id)
+            ];
+        }
+
+        return $regras;
+    }
+
+
+    public function feedbacks()
+    {
+        return [
+            'nome.required'          => 'O nome é obrigatório.',
+            'nome.string'            => 'O nome deve ser um texto válido.',
+            'nome.max'               => 'O nome não pode ter mais de 255 caracteres.',
+
+            'foto.image'             => 'A foto deve ser uma imagem válida (jpeg, png, jpg, gif).',
+            'foto.mimes'             => 'A foto deve ser do tipo: jpeg, png, jpg ou gif.',
+            'foto.max'               => 'A foto não pode ter mais de 2MB.',
+
+            'cpf.required'           => 'O CPF é obrigatório.',
+            'cpf.string'             => 'O CPF deve ser um texto.',
+            'cpf.size'               => 'O CPF deve ter exatamente 14 caracteres.',
+            'cpf.unique'             => 'Este CPF já está cadastrado.',
+
+            'telefone.required'      => 'O telefone é obrigatório',
+            'telefone.string'        => 'O telefone deve ser um texto válido.',
+            'telefone.max'           => 'O telefone não pode ter mais de 20 caracteres.',
+
+            'email.required'         => 'O email é obrigatório.',
+            'email.email'            => 'Informe um email válido.',
+            'email.max'              => 'O email não pode ter mais de 255 caracteres.',
+            'email.unique'           => 'Este email já está cadastrado.',
+
+            'dt_nasc.required'     => 'A data de nascimento é obrigatória.',
+            'dt_nasc.date'         => 'Informe uma data de nascimento válida.',
+            'dt_nasc.before'       => 'A data de nascimento deve ser anterior a hoje.',
+
+            'estado_civil.required'  => 'O estado civil é obrigatório.',
+            'estado_civil.in'        => 'Selecione um estado civil válido.',
+
+            'dt_entrada.required'    => 'A data de entrada é obrigatória.',
+            'dt_entrada.date'        => 'Informe uma data de entrada válida.',
+
+            'dt_saida.date'          => 'Informe uma data de saída válida.',
+            'dt_saida.after_or_equal'=> 'A data de saída não pode ser anterior à data de entrada.',
+        ];
     }
 }
