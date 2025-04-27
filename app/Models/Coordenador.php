@@ -14,11 +14,12 @@ class Coordenador extends Model
         'nome',
         'cpf',
         'email',
-        'data_nasc',
+        'dt_nasc',
         'estado_civil',
         'telefone',
         'dt_entrada',
-        'dt_saida'
+        'dt_saida',
+        'foto'
     ];
 
     //relacionamentos

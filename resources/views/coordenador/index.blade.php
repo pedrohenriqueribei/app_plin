@@ -31,9 +31,7 @@
                 <th class="py-2 px-4 border-b">Data de Nascimento</th>
                 <th class="py-2 px-4 border-b">Telefone</th>
                 <th class="py-2 px-4 border-b">Estado Civil</th>
-                <th class="py-2 px-4 border-b">Membro</th>
-                <th class="py-2 px-4 border-b">Líder</th>
-                <th class="py-2 px-4 border-b">Obreiro</th>
+                
                 <th class="py-2 px-4 border-b">Ações</th>
             </tr>
         </thead>

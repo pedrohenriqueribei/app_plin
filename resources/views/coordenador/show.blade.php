@@ -1,0 +1,65 @@
+@extends('layouts.simples')
+
+@section('titulo', 'Detalhes do coordenador')
+
+@section('conteudo')
+
+@if(session()->has('success'))
+    <div class="bg-green-100 text-green-800 border border-green-400 p-4 rounded-md">
+        {{ session('success') }}
+    </div>
+@endif
+
+<div class="max-w-3xl mx-auto mt-8 bg-white p-6 rounded shadow">
+    <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Detalhes do coordenador</h2>
+
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <div class="mt-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- Foto -->
+                @if($coordenador->foto)
+                    <div class="mb-4 md:col-span-2 text-center">
+                        <img src="{{ asset('storage/' . $coordenador->foto) }}" alt="Foto do coordenador" class="w-40 h-40 object-cover rounded-full mx-auto shadow">
+                    </div>
+                @endif
+
+                <h3 class="text-xl font-semibold mb-4 text-center">Dados Pessoais</h3><br>
+
+                <div><strong>Nome:</strong> {{ $coordenador->nome }}</div>
+                <div><strong>CPF:</strong> {{ $coordenador->cpf }}</div>
+                <div><strong>Telefone:</strong> {{ $coordenador->telefone }}</div>
+                <div><strong>Email:</strong> {{ $coordenador->email }}</div>
+                <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($coordenador->data_nasc)->format('d/m/Y') }}</div>
+                <div><strong>Estado Civil:</strong> {{ ucfirst($coordenador->estado_civil) }}</div>
+            </div>
+        </div>
+    </fieldset>
+
+    <br><br>
+    @if($coordenador->endereco)
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <div class="mt-8">
+            <h3 class="text-xl font-semibold mb-4">Endereço</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div><strong>CEP:</strong> {{ $coordenador->endereco->cep }}</div>
+                <div><strong>Logradouro:</strong> {{ $coordenador->endereco->logradouro }}</div>
+                <div><strong>Número:</strong> {{ $coordenador->endereco->numero }}</div>
+                <div><strong>Complemento:</strong> {{ $coordenador->endereco->complemento }}</div>
+                <div><strong>Bairro:</strong> {{ $coordenador->endereco->bairro }}</div>
+                <div><strong>Cidade:</strong> {{ $coordenador->endereco->cidade }}</div>
+                <div><strong>Estado:</strong> {{ $coordenador->endereco->estado }}</div>
+                <div><strong>País:</strong> {{ $coordenador->endereco->coordenadors }}</div>
+            </div>
+        </div>
+    </fieldset>
+    @endif
+
+    <div class="mt-6 flex justify-center  gap-4">
+        <a href="{{ route('coordenador.edit', ['coordenador' => $coordenador->id]) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
+        <a href="{{ route('coordenador.index') }}" class="bg-gray-300 text-gray-800 font-medium px-4 py-2 rounded hover:bg-gray-400 duration-200">Voltar</a>
+    </div>
+</div>
+
+@endsection
