@@ -54,13 +54,26 @@
         <select name="estado_civil" id="estado_civil" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
             <option value="" disabled>Selecione</option>
     
-            <option value="solteiro" {{ old('estado_civil', isset($pastor) ? $pastor->estado_civil : '') == 'solteiro' ? 'selected' : '' }}>Solteiro</option>
-            <option value="casado" {{ old('estado_civil', isset($pastor) ? $pastor->estado_civil : '') == 'casado' ? 'selected' : '' }}>Casado</option>
-            <option value="divorciado" {{ old('estado_civil', isset($pastor) ? $pastor->estado_civil : '') == 'divorciado' ? 'selected' : '' }}>Divorciado</option>
-            <option value="viuvo" {{ old('estado_civil', isset($pastor) ? $pastor->estado_civil : '') == 'viuvo' ? 'selected' : '' }}>Viúvo</option>
-            <option value="uniao_estavel" {{ old('estado_civil', isset($pastor) ? $pastor->estado_civil : '') == 'uniao_estavel' ? 'selected' : '' }}>União Estável</option>
+            @foreach(App\Enums\EstadoCivil::cases() as $estado_civil)
+                <option value="{{ $estado_civil->value }}" {{ old('estado_civil', $pastor->estado_civil ?? '') == $estado_civil->value ? 'selected' : '' }}>
+                    {{ $estado_civil->label() }}
+                </option>
+            @endforeach
         </select>
         <span class="text-yellow-600">{{ $errors->has('estado_civil') ? $errors->first('estado_civil') : '' }}</span>
+    </div>
+
+    <div>
+        <label for="sexo" class="block font-medium text-sm text-gray-700">Sexo</label>
+        <select name="sexo" id="sexo" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <option value="" disabled>Selecione</option>
+
+            @foreach(App\Enums\Sexo::cases() as $sexo)
+                <option value="{{ $sexo->value }}" {{ old('sexo', $pastor->sexo ?? '') == $sexo->value ? 'selected' : '' }}>
+                    {{ $sexo->label() }}
+                </option>
+            @endforeach
+        </select>
     </div>
     
     <fieldset class="col-span-full p-4 border border-gray-300 rounded-md shadow-sm">

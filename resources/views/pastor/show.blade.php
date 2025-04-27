@@ -32,8 +32,8 @@
                 <div><strong>Telefone:</strong> {{ $pastor->telefone }}</div>
                 <div><strong>Email:</strong> {{ $pastor->email }}</div>
                 <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($pastor->data_nasc)->format('d/m/Y') }}</div>
-                <div><strong>Estado Civil:</strong> {{ ucfirst($pastor->estado_civil) }}</div>
-                
+                <div><strong>Estado Civil:</strong> {{ $pastor->estado_civil_enum }}</div>
+                <div><strong>Sexo: </strong>{{ $pastor->sexo_enum }}</div>
                 <div><strong>Membro desde:</strong> {{ $pastor->membro_at ? \Carbon\Carbon::parse($pastor->membro_at)->format('d/m/Y') : 'Não informado' }}</div>
             </div>
         </div>

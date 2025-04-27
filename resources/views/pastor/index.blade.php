@@ -31,6 +31,7 @@
                 <th class="py-2 px-4 border-b">Data de Nascimento</th>
                 <th class="py-2 px-4 border-b">Telefone</th>
                 <th class="py-2 px-4 border-b">Estado Civil</th>
+                <th class="py-2 px-4 border-b">Sexo</th>
                 <th class="py-2 px-4 border-b">Ações</th>
             </tr>
         </thead>
@@ -47,8 +48,8 @@
                     <td class="py-2 px-4 border-b">{{ $pastor->nome }}</td>
                     <td class="py-2 px-4 border-b">{{ \Carbon\Carbon::parse($pastor->data_nasc)->format('d/m/Y') }}</td>
                     <td class="py-2 px-4 border-b">{{ $pastor->telefone }}</td>
-                    <td class="py-2 px-4 border-b">{{ $pastor->estado_civil }}</td>
-                    
+                    <td class="py-2 px-4 border-b">{{ $pastor->estado_civil_enum }}</td>
+                    <td class="py-2 px-4 border-b">{{ $pastor->sexo_enum }}</td>                    
                     
                     <td class="py-2 px-4 border-b">
                         <a href="{{ route('pastor.show', $pastor->id) }}" class="text-blue-600 hover:underline">Ver</a>
