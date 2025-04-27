@@ -3,6 +3,7 @@
 use App\Http\Controllers\CoordenadorController;
 use App\Http\Controllers\CriancaController;
 use App\Http\Controllers\EnderecoController;
+use App\Http\Controllers\IgrejaController;
 use App\Http\Controllers\MaeController;
 use App\Http\Controllers\PaiController;
 use App\Http\Controllers\PastorController;
@@ -31,5 +32,6 @@ Route::resource('pai', PaiController::class);
 Route::resource('professor', ProfessorController::class);
 Route::resource('coordenador', CoordenadorController::class);
 Route::resource('pastor', PastorController::class);
+Route::resource('igreja', IgrejaController::class);
 
 require __DIR__.'/auth.php';

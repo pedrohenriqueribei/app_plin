@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\EstadoCivil;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -33,6 +34,11 @@ class Mae extends Model
     public function getIdade()
     {
         return Carbon::parse($this->data_nasc)->age;
+    }
+
+    //enum estado civil
+    public function getEstadoCivilEnumAttribute() {
+        return EstadoCivil::from($this->attributes['estado_civil'])->label();
     }
 
     /**

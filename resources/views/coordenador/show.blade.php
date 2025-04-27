@@ -32,7 +32,7 @@
                 <div><strong>Telefone:</strong> {{ $coordenador->telefone }}</div>
                 <div><strong>Email:</strong> {{ $coordenador->email }}</div>
                 <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($coordenador->data_nasc)->format('d/m/Y') }}</div>
-                <div><strong>Estado Civil:</strong> {{ ucfirst($coordenador->estado_civil) }}</div>
+                <div><strong>Estado Civil:</strong> {{ $coordenador->estado_civil_enum }}</div>
             </div>
         </div>
     </fieldset>

@@ -32,7 +32,7 @@
                 <div><strong>Telefone:</strong> {{ $professor->telefone }}</div>
                 <div><strong>Email:</strong> {{ $professor->email }}</div>
                 <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($professor->data_nasc)->format('d/m/Y') }}</div>
-                <div><strong>Estado Civil:</strong> {{ ucfirst($professor->estado_civil) }}</div>
+                <div><strong>Estado Civil:</strong> {{ $professor->estado_civil_enum }}</div>
                 <div><strong>É Membro?</strong> {{ $professor->membro ? 'Sim' : 'Não' }}</div>
                 <div><strong>Batizado?</strong> {{ $professor->batizado ? 'Sim' : 'Não' }}</div>
                 <div><strong>Obreiro?</strong> {{ $professor->obreira ? 'Sim' : 'Não' }}</div>

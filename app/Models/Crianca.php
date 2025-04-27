@@ -2,12 +2,23 @@
 
 namespace App\Models;
 
+use App\Enums\Sexo;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Crianca extends Model
 {
+    /**
+     * Uma criança precisa ter
+     * - Pai()
+     * - Mãe()
+     * - E/ou ResponsavelLegal()
+     * - Idade()
+     * - Classe()
+     * - foto
+     * - medidas()
+     */
     //guardar registro
     use SoftDeletes;
     
@@ -28,15 +39,8 @@ class Crianca extends Model
         return Carbon::parse($this->data_nasc)->age;
     }
 
-    /**
-     * Uma criança precisa ter
-     * - Pai()
-     * - Mãe()
-     * - E/ou ResponsavelLegal()
-     * - Idade()
-     * - Classe()
-     * - foto
-     * - medidas()
-     */
-
+    //Enum Sexo
+    public function getSexoEnumAttribute(){
+        return Sexo::from($this->attributes['sexo'])->label();
+    }
 }

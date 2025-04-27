@@ -29,4 +29,8 @@ class Endereco extends Model
     public function pai() {
         return $this->belongsTo(Pai::class);
     }
+
+    public function igreja() {
+        return $this->belongsTo(Igreja::class);
+    }
 }

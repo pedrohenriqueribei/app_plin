@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\EstadoCivil;
 use App\Models\Mae;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 
 class MaeController extends Controller
 {
@@ -143,7 +145,7 @@ class MaeController extends Controller
             'telefone' => ['required', 'string', 'regex:/^\(\d{2}\)\s\d{5}-\d{4}$/'],
             'email' => ['nullable', 'email', 'max:100'],
             'data_nasc' => ['required', 'date', 'before:today'],
-            'estado_civil' => ['required', 'in:solteira,casada,divorciada,viuva,uniao_estavel'],
+            'estado_civil' => ['required', new Enum(EstadoCivil::class)],
             'membro' => ['required', 'boolean'],
             'batizada' => ['nullable', 'boolean'],
             'obreira' => ['nullable', 'boolean'],
@@ -188,7 +190,9 @@ class MaeController extends Controller
             'data_nasc.date' => 'Data de nascimento inválida.',
             'data_nasc.before' => 'A data de nascimento deve ser anterior a hoje.',
             
-            'estado_civil.in' => 'Selecione um estado civil válido.',
+            'estado_civil.required' => 'O campo Estado Civil é obrigatório.',
+            'estado_civil.enum'     => 'O Estado Civil selecionado é inválido.',
+
             'membro.boolean' => 'Valor inválido para campo "Membro".',
             'batizada.boolean' => 'Valor inválido para campo "Batizada".',
             'obreira.boolean' => 'Valor inválido para campo "Obreira".',

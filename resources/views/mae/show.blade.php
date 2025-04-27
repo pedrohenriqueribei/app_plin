@@ -27,7 +27,7 @@
         <div><strong>Telefone:</strong> {{ $mae->telefone }}</div>
         <div><strong>Email:</strong> {{ $mae->email }}</div>
         <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($mae->data_nasc)->format('d/m/Y') }}</div>
-        <div><strong>Estado Civil:</strong> {{ ucfirst($mae->estado_civil) }}</div>
+        <div><strong>Estado Civil:</strong> {{ $mae->estado_civil_enum }}</div>
         <div><strong>É Membro?</strong> {{ $mae->membro ? 'Sim' : 'Não' }}</div>
         <div><strong>Batizada?</strong> {{ $mae->batizada ? 'Sim' : 'Não' }}</div>
         <div><strong>Obreira?</strong> {{ $mae->obreira ? 'Sim' : 'Não' }}</div>

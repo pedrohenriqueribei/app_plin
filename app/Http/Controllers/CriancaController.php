@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Sexo;
 use App\Models\Crianca;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\Enum;
 
 class CriancaController extends Controller
 {
@@ -123,7 +125,7 @@ class CriancaController extends Controller
         $regras = [
             'nome' => 'required|string|min:10|max:250',
             'data_nasc' => 'required|date|after:' . $dataLimite . '|before:today',
-            'sexo' => 'required|in:M,F',
+            'sexo' => ['required', new Enum(Sexo::class)],
             'membro' => 'nullable|boolean',
             'alergias' => 'nullable|string|max:500',
             'restricao_alimentar' => 'nullable|string|max:500',
@@ -147,12 +149,17 @@ class CriancaController extends Controller
             'required' => 'Este campo é obrigatório.',
             'min' => 'Informe o nome completo.',
             'max' => 'Até :max caracteres são permitidos.',
+            
             'data_nasc.after' => 'A criança deve ter no máximo 11 anos.',
             'data_nasc.before' => 'A data de nascimento deve ser anterior à data atual.',
+            
             'foto.image' => 'O arquivo deve ser uma imagem.',
             'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
             'foto.max' => 'A imagem deve ter no máximo 2MB.',
-            'foto.required' => 'Foto é necessária para identificação'
+            'foto.required' => 'Foto é necessária para identificação',
+
+            'sexo.required' => 'O campo sexo é obrigatório.',
+            'sexo.enum'     => 'O sexo selecionado é inválido.',
         ];
     }
 }

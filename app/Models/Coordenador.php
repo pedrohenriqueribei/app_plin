@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\EstadoCivil;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -27,4 +28,10 @@ class Coordenador extends Model
     ];
 
     //relacionamentos
+
+    //enums
+    //enum
+    public function getEstadoCivilEnumAttribute() {
+        return EstadoCivil::from($this->attributes['estado_civil'])->label();
+    }
 }

@@ -50,7 +50,7 @@
                     <td class="py-2 px-4 border-b">{{ $pai->nome }}</td>
                     <td class="py-2 px-4 border-b">{{ \Carbon\Carbon::parse($pai->data_nasc)->format('d/m/Y') }}</td>
                     <td class="py-2 px-4 border-b">{{ $pai->telefone }}</td>
-                    <td class="py-2 px-4 border-b">{{ $pai->estado_civil }}</td>
+                    <td class="py-2 px-4 border-b">{{ $pai->estado_civil_enum }}</td>
                     <td class="py-2 px-4 border-b">{{ $pai->membro ? 'Sim' : 'Não' }}</td>
                     <td class="py-2 px-4 border-b">{{ $pai->lider ? 'Sim' : 'Não' }}</td>
                     <td class="py-2 px-4 border-b">{{ $pai->obreira ? 'Sim' : 'Não' }} </td>

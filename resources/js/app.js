@@ -12,5 +12,6 @@ import Inputmask from "inputmask";
 
 Inputmask({"mask": "999.999.999-99"}).mask(document.querySelectorAll("#cpf"));
 Inputmask("(99) 99999-9999").mask("#telefone");
-Inputmask({"mask": "00.000.000/0000-00"}).mask(document.querySelectorAll("#cnpj"));
+Inputmask("(99) 9999-9999").mask("#telefone_fixo");
+Inputmask({"mask": "99.999.999/9999-99"}).mask(document.querySelectorAll("#cnpj"));
 Inputmask({"mask": "99.999-999"}).mask(document.querySelectorAll("#cep"));

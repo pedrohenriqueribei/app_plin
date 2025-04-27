@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\EstadoCivil;
 use App\Models\Pai;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 
 class PaiController extends Controller
 {
@@ -150,7 +152,7 @@ class PaiController extends Controller
             'telefone' => ['required', 'string', 'regex:/^\(\d{2}\)\s\d{5}-\d{4}$/'],
             'email' => ['nullable', 'email', 'max:100'],
             'data_nasc' => ['required', 'date', 'before:today'],
-            'estado_civil' => ['required', 'in:solteiro,casado,divorciado,viuvo,uniao_estavel'],
+            'estado_civil' => ['required', new Enum(EstadoCivil::class)],
             'membro' => ['required', 'boolean'],
             'batizado' => ['nullable', 'boolean'],
             'obreiro' => ['nullable', 'boolean'],
@@ -197,10 +199,15 @@ class PaiController extends Controller
             'batizado.boolean' => 'Valor inválido para campo "batizado".',
             'obreiro.boolean' => 'Valor inválido para campo "obreiro".',
             'lider.boolean' => 'Valor inválido para campo "Líder".',
+
+            'estado_civil.required' => 'O campo Estado Civil é obrigatório.',
+            'estado_civil.enum'     => 'O Estado Civil selecionado é inválido.',
+
             'membro_at.date' => 'Informe uma data válida.',
             'membro_at.after_or_equal' => 'A data de entrada como membro deve ser posterior à data de nascimento.',
             'membro_at.before_or_equal' => 'A data de entrada como membro não pode ser futura.',
             'membro_at.required_if' => 'Informe a data de entrada como membro.',
+
             'foto.image' => 'O arquivo deve ser uma imagem.',
             'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
             'foto.max' => 'A imagem deve ter no máximo 2MB.',

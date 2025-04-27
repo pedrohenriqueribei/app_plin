@@ -35,12 +35,16 @@
                 class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
             
             @php
+                use App\Enums\Sexo;
                 $sexoSelecionado = old('sexo', $crianca->sexo ?? '');
             @endphp
 
             <option value="">Selecione</option>
-            <option value="F" {{ $sexoSelecionado == 'F' ? 'selected' : '' }}>Feminino</option>
-            <option value="M" {{ $sexoSelecionado == 'M' ? 'selected' : '' }}>Masculino</option>
+            @foreach (Sexo::cases() as $sexo)
+                <option value="{{ $sexo->value }}" {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>
+                    {{ $sexo->label() }}
+                </option>
+            @endforeach
         </select>
         <span class="text-yellow-600 decoration-solid">{{ $errors->has('sexo') ? $errors->first('sexo') : '' }}</span>
     </div>

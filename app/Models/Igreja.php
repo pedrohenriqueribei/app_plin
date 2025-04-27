@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\TipoIgreja;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Igreja extends Model
+{
+    //softdeletes
+    use SoftDeletes;
+
+    protected $fillable = [
+        'nome',
+        'telefone',
+        'cnpj',
+        'razao_social',
+        'tipo',
+        'ativo',
+        'logo'
+    ];
+
+    //endereço
+    public function endereco(){
+        return $this->hasOne(Endereco::class);
+    }
+
+    public function getTipoFormatadoAttribute(){
+        return TipoIgreja::from($this->attributes['tipo'])->label();
+    }
+
+}

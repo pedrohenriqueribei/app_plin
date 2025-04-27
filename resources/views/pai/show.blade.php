@@ -32,7 +32,7 @@
                 <div><strong>Telefone:</strong> {{ $pai->telefone }}</div>
                 <div><strong>Email:</strong> {{ $pai->email }}</div>
                 <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($pai->data_nasc)->format('d/m/Y') }}</div>
-                <div><strong>Estado Civil:</strong> {{ ucfirst($pai->estado_civil) }}</div>
+                <div><strong>Estado Civil:</strong> {{ $pai->estado_civil_enum }}</div>
                 <div><strong>É Membro?</strong> {{ $pai->membro ? 'Sim' : 'Não' }}</div>
                 <div><strong>Batizado?</strong> {{ $pai->batizado ? 'Sim' : 'Não' }}</div>
                 <div><strong>Obreiro?</strong> {{ $pai->obreira ? 'Sim' : 'Não' }}</div>

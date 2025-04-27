@@ -48,7 +48,7 @@
                     <td class="py-2 px-4 border-b">{{ $coordenador->nome }}</td>
                     <td class="py-2 px-4 border-b">{{ \Carbon\Carbon::parse($coordenador->data_nasc)->format('d/m/Y') }}</td>
                     <td class="py-2 px-4 border-b">{{ $coordenador->telefone }}</td>
-                    <td class="py-2 px-4 border-b">{{ $coordenador->estado_civil }}</td>
+                    <td class="py-2 px-4 border-b">{{ $coordenador->estado_civil_enum }}</td>
                     
                     
                     <td class="py-2 px-4 border-b">

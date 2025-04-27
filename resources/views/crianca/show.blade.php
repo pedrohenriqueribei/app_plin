@@ -41,7 +41,7 @@
         <!-- Sexo -->
         <div>
             <strong>Sexo:</strong>
-            <p>{{ $crianca->sexo === 'M' ? 'Masculino' : 'Feminino' }}</p>
+            <p>{{ $crianca->sexo_enum }}</p>
         </div>
 
         <!-- Membro -->
