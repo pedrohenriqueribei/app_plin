@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Crianca;
+use App\Models\Mae;
+use App\Models\Pai;
+use Illuminate\Http\Request;
+
+class VincularFilhosController extends Controller
+{
+    //objetivo mostrar todas as crianças e seus pais
+    public function index(){
+        $criancas = Crianca::all();
+        return view('vincularFilhos.index', ['criancas' => $criancas]);
+    }
+
+    //objetivo enviar para o formulário com as mães
+    public function showVincularForm(Crianca $crianca) {
+        //envia todas as mães
+        $maes = Mae::orderBy('nome')->get();
+
+        //envia todas as pais
+        $pais = Pai::orderBy('nome')->get();
+
+        return view('vincularFilhos.vincularPais', ['crianca' => $crianca, 'maes' => $maes, 'pais' => $pais]);
+    }
+
+    //salvar o vinculo
+    public function update(Request $request, Crianca $crianca) {
+        
+        //validação
+        $request->validate([
+            'mae_id' => 'nullable|exists:maes,id',
+            'pai_id' => 'nullable|exists:pais,id'
+        ]);
+
+        //vinculação
+        $crianca->mae_id = $request->mae_id;
+        $crianca->pai_id = $request->pai_id;
+
+        $crianca->save();
+
+        return redirect()->route('vincularFilhos.index')->with('success', 'Pais vinculados com sucesso!');
+    }
+}

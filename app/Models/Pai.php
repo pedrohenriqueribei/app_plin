@@ -27,6 +27,11 @@ class Pai extends Model
         'foto'
     ];
 
+    //filhos(as)
+    public function criancas() {
+        return $this->hasMany(Crianca::class);
+    }
+
     //relacionamento com endereço
     public function endereco(){
         return $this->hasOne(Endereco::class);

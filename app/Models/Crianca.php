@@ -34,6 +34,16 @@ class Crianca extends Model
         'foto'
     ];
 
+    //mãe da criança
+    public function mae(){
+        return $this->belongsTo(Mae::class, 'mae_id');
+    }
+
+    //pai da criança
+    public function pai() {
+        return $this->belongsTo(Pai::class, 'pai_id');
+    }
+
     public function getIdade()
     {
         return Carbon::parse($this->data_nasc)->age;

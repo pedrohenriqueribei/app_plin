@@ -27,6 +27,11 @@ class Mae extends Model
         'foto'
     ];
 
+    //filhos(as)
+    public function filhos() {
+        return $this->hasMany(Crianca::class);
+    }
+
     public function endereco() {
         return $this->hasOne(Endereco::class);
     }
@@ -41,9 +46,5 @@ class Mae extends Model
         return EstadoCivil::from($this->attributes['estado_civil'])->label();
     }
 
-    /**
-     * - Filhos()
-     * - Enderecos()
-     * - login
-     */
+    
 }

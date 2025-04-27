@@ -9,6 +9,7 @@ use App\Http\Controllers\PaiController;
 use App\Http\Controllers\PastorController;
 use App\Http\Controllers\ProfessorController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\VincularFilhosController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -33,5 +34,9 @@ Route::resource('professor', ProfessorController::class);
 Route::resource('coordenador', CoordenadorController::class);
 Route::resource('pastor', PastorController::class);
 Route::resource('igreja', IgrejaController::class);
+
+Route::get('vincularFilhos', [VincularFilhosController::class, 'index'])->name('vincularFilhos.index');
+Route::get('vincularFilhos/{crianca}', [VincularFilhosController::class, 'showVincularForm'])->name('vincularFilhos.showVincularForm');
+Route::patch('vincularFilhos/{crianca}', [VincularFilhosController::class, 'update'])->name('vincularFilhos.update');
 
 require __DIR__.'/auth.php';

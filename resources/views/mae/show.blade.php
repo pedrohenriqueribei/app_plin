@@ -36,8 +36,57 @@
     </div>
 
     <br>
-    <hr>
+    
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <div class="mt-8">
+            <h3 class="text-xl font-semibold mb-4">Filhos(as)</h3>
+            @if($mae->filhos)
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                        <thead>
+                            <tr class="bg-gray-100 text-left">
+                                <th class="py-2 px-4 border-b"></th>
+                                <th class="py-2 px-4 border-b">Nome</th>
+                                <th class="py-2 px-4 border-b">Sexo</th>
+                                <th class="py-2 px-4 border-b">Idade</th>
+                                <th class="py-2 px-4 border-b">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($filhos as $filho)
+                                <tr class="hover:bg-gray-100">
+                                    <td class="py-2 px-4 border-b">
+                                        @if($filho->foto)
+                                            <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                                <img src="{{ asset('storage/' . $filho->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
+                                            </div>
+                                        @endif
+                                    </td>
+                                    <td class="py-2 px-4 border-b">{{ $filho->nome }}</td>
+                    
+                                    <td class="py-2 px-4 border-b">{{ $filho->sexo_enum }}</td>
+                                    <td class="py-2 px-4 border-b">{{ $filho->getIdade() }} anos</td>
+                                    <td class="py-2 px-4 border-b">
+                                        
+                                        <a href="{{ route('crianca.show', $filho->id) }}" class="text-blue-600 hover:underline">Ver</a>
+                                        <a href="{{ route('crianca.edit', $filho->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                                        
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma criança cadastrada.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+        </div>
+    </fieldset>
 
+    <br>
+    
     @if($mae->endereco)
     <div class="mt-8">
         <h3 class="text-xl font-semibold mb-4">Endereço</h3>

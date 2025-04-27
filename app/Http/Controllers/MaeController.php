@@ -63,7 +63,10 @@ class MaeController extends Controller
      */
     public function show(Mae $mae)
     {
-        return view('mae.show', ['mae' => $mae]);
+        //buscar os filhos 
+        $filhos = $mae->filhos;
+
+        return view('mae.show', ['mae' => $mae, 'filhos' => $filhos]);
     }
 
     /**
