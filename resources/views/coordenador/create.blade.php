@@ -1,6 +1,6 @@
 @extends('layouts.simples')
 
-@section('titulo', 'Cadastrar professor')
+@section('titulo', 'Cadastrar Coordenador')
 
 @section('conteudo')
 
