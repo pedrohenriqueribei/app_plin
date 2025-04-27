@@ -24,10 +24,10 @@
             <a href="{{ route('pai.index') }}" class="text-xl hover:text-cyan-500 duration-500">PAIS</a>
         </li>
         <li class="mx-4 my-6 md:my-0">
-            <a href="#" class="text-xl hover:text-cyan-500 duration-500">CONTATO</a>
+            <a href="{{ route('professor.index') }}" class="text-xl hover:text-cyan-500 duration-500">PROFESSOR</a>
         </li>
         <li class="mx-4 my-6 md:my-0">
-            <a href="#" class="text-xl hover:text-cyan-500 duration-500">BLOG</a>
+            <a href="{{ route('coordenador.index') }}" class="text-xl hover:text-cyan-500 duration-500">COORDENADOR</a>
         </li>
 
         <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">

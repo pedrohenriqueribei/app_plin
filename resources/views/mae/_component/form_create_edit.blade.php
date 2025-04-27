@@ -15,7 +15,7 @@
             <img src="{{ asset('storage/' . $mae->foto) }}" alt="Foto da Mãe atual" class="w-32 h-32 object-cover rounded-md mt-2">
         @endif
 
-        <input type="file" name="foto" id="foto" accept="image/*" 
+        <input type="file" name="foto" id="foto" accept="image/*"  value="{{ old('foto') }}"
                class="mt-1 block w-full text-sm text-gray-700 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500">
         <span class="text-yellow-600">{{ $errors->has('foto') ? $errors->first('foto') : '' }}</span>
     </div>
@@ -23,7 +23,7 @@
     <!-- CPF -->
     <div>
         <label for="cpf" class="block font-medium text-sm text-gray-700">CPF</label>
-        <input type="text" name="cpf" id="cpf" value="{{ $mae->cpf ?? old('cpf') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($mae) ? 'bg-gray-200' : ''}}" {{ isset($mae) ? 'disabled' : '' }}>
+        <input type="text" name="cpf" id="cpf" value="{{ $mae->cpf ?? old('cpf') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($mae) ? 'bg-gray-200' : ''}}" {{ isset($mae) ? 'readonly' : '' }}>
         <span class="text-yellow-600">{{ $errors->has('cpf') ? $errors->first('cpf') : '' }}</span>
     </div>
 
