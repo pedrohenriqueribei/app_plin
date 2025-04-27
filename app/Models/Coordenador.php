@@ -3,9 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Coordenador extends Model
 {
+    //usar softdeletes
+    use SoftDeletes;
+    
     //definir nome da tabela de coordenadores
     protected $table = 'coordenadores';
 
