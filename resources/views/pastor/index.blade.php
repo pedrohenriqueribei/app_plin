@@ -37,7 +37,7 @@
         </thead>
         <tbody>
             @forelse ($pastores as $pastor)
-                <tr>
+                <tr class="hover:bg-gray-100">
                     <td class="py-2 px-4 border-b">
                         @if($pastor->foto)
                             <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">

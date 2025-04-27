@@ -36,7 +36,7 @@
         </thead>
         <tbody>
             @forelse ($professores as $professor)
-                <tr>
+                <tr class="hover:bg-gray-100">
                     <td class="py-2 px-4 border-b">
                         @if($professor->foto)
                             <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">

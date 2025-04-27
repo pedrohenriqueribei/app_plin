@@ -39,7 +39,7 @@
         </thead>
         <tbody>
             @forelse ($pais as $pai)
-                <tr>
+                <tr class="hover:bg-gray-100">
                     <td class="py-2 px-4 border-b">
                         @if($pai->foto)
                             <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
