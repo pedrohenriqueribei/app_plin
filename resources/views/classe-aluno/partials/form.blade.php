@@ -1,0 +1,61 @@
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+    
+    <div class="mb-3">
+        <label for="nome" class="block font-medium text-sm text-gray-700">Nome</label>
+        <input type="text" name="nome" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" value="{{ old('nome', isset($classeAluno) ? $classeAluno->nome : '') }}">
+        @error('nome') <small class="text-red-500">{{ $message }}</small> @enderror
+    </div>
+
+    <!-- Foto -->
+    <div class="mb-4">
+        <label for="foto" class="block text-sm font-medium text-gray-700">Foto</label>
+
+        @if(isset($classeAluno) && $classeAluno->foto)
+            <img src="{{ asset('storage/' . $classeAluno->foto) }}" alt="Foto do classe de Aluno atual" class="w-32 h-32 object-cover rounded-md mt-2">
+        @endif
+
+        <input type="file" name="foto" id="foto" accept="image/*"  value="{{ old('foto') }}"
+               class="mt-1 block w-full text-sm text-gray-700 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500">
+        <span class="text-yellow-600">{{ $errors->has('foto') ? $errors->first('foto') : '' }}</span>
+    </div>
+    
+    <div class="mb-3">
+        <label for="descricao" class="block font-medium text-sm text-gray-700">Descrição</label>
+        <input type="text" name="descricao" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" value="{{ old('descricao', isset($classeAluno) ? $classeAluno->descricao : '') }}">
+        @error('descricao') <small class="text-red-500">{{ $message }}</small> @enderror
+    </div>
+    
+    <div class="mb-3">
+        <label for="idade_min" class="block font-medium text-sm text-gray-700">Idade Mínima</label>
+        <input type="number" name="idade_min" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" value="{{ old('idade_min', isset($classeAluno) ? $classeAluno->idade_min : '') }}">
+        @error('idade_min') <small class="text-red-500">{{ $message }}</small> @enderror
+    </div>
+    
+    <div class="mb-3">
+        <label for="idade_max" class="block font-medium text-sm text-gray-700">Idade Máxima</label>
+        <input type="number" name="idade_max" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" value="{{ old('idade_max', isset($classeAluno) ? $classeAluno->idade_max : '') }}">
+        @error('idade_max') <small class="text-red-500">{{ $message }}</small> @enderror
+    </div>
+    
+    <div class="mb-3">
+        <label for="capacidade_min" class="block font-medium text-sm text-gray-700">Capacidade Mínima</label>
+        <input type="number" name="capacidade_min" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" value="{{ old('capacidade_min', isset($classeAluno) ? $classeAluno->capacidade_min : '') }}">
+        @error('capacidade_min') <small class="text-red-500">{{ $message }}</small> @enderror
+    </div>
+    
+    <div class="mb-3">
+        <label for="capacidade_max" class="block font-medium text-sm text-gray-700">Capacidade Máxima</label>
+        <input type="number" name="capacidade_max" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" value="{{ old('capacidade_max', isset($classeAluno) ? $classeAluno->capacidade_max : '') }}">
+        @error('capacidade_max') <small class="text-red-500">{{ $message }}</small> @enderror
+    </div>
+    
+    <div class="mb-3">
+        <label for="igreja_id" class="block font-medium text-sm text-gray-700">Igreja</label>
+        <input type="text" name="igreja_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" value="{{ old('igreja_id', isset($classeAluno) ? $classeAluno->igreja_id : '') }}">
+        @error('igreja_id') <small class="text-red-500">{{ $message }}</small> @enderror
+    </div>
+</div>
+
+

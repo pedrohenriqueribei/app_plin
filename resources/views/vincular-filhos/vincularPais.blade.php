@@ -14,7 +14,7 @@
 
     <h1 class="text-2xl font-bold mb-4 text-center">Vincular {{ $crianca->nome }} </h1>
 
-    <form action="{{ route('vincularFilhos.update', $crianca->id) }}" method="POST" class="space-y-6">
+    <form action="{{ route('vincular-filhos.update', $crianca->id) }}" method="POST" class="space-y-6">
         @csrf
         @method('PATCH')
         <!-- Campo para selecionar a mãe -->

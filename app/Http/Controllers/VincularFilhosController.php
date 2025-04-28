@@ -7,12 +7,12 @@ use App\Models\Mae;
 use App\Models\Pai;
 use Illuminate\Http\Request;
 
-class VincularFilhosController extends Controller
+class vincularFilhosController extends Controller
 {
     //objetivo mostrar todas as crianças e seus pais
     public function index(){
         $criancas = Crianca::all();
-        return view('vincularFilhos.index', ['criancas' => $criancas]);
+        return view('vincular-filhos.index', ['criancas' => $criancas]);
     }
 
     //objetivo enviar para o formulário com as mães
@@ -23,7 +23,7 @@ class VincularFilhosController extends Controller
         //envia todas as pais
         $pais = Pai::orderBy('nome')->get();
 
-        return view('vincularFilhos.vincularPais', ['crianca' => $crianca, 'maes' => $maes, 'pais' => $pais]);
+        return view('vincular-filhos.vincularPais', ['crianca' => $crianca, 'maes' => $maes, 'pais' => $pais]);
     }
 
     //salvar o vinculo
@@ -41,6 +41,6 @@ class VincularFilhosController extends Controller
 
         $crianca->save();
 
-        return redirect()->route('vincularFilhos.index')->with('success', 'Pais vinculados com sucesso!');
+        return redirect()->route('vincular-filhos.index')->with('success', 'Pais vinculados com sucesso!');
     }
 }

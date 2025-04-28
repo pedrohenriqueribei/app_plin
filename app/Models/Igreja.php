@@ -30,4 +30,10 @@ class Igreja extends Model
         return TipoIgreja::from($this->attributes['tipo'])->label();
     }
 
+    //turmas
+    public function classeAlunos()
+    {
+        return $this->hasMany(ClasseAluno::class);
+    }
+
 }
