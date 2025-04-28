@@ -144,7 +144,7 @@
                     </table>
                 </div>
             @else
-                Não tem mãe cadastrada.
+                Não tem pai cadastrado.
             @endif
         </div>
     </fieldset>
