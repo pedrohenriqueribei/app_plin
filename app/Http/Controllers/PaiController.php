@@ -62,8 +62,11 @@ class PaiController extends Controller
      */
     public function show(Pai $pai)
     {
+        //buscar os filhos 
+        $filhos = $pai->filhos;
+
         //direcionar para a view de visualização
-        return view('pai.show', ['pai' => $pai]);
+        return view('pai.show', ['pai' => $pai, 'filhos' => $filhos]);
     }
 
     /**

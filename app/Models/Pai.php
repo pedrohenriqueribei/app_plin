@@ -28,7 +28,7 @@ class Pai extends Model
     ];
 
     //filhos(as)
-    public function criancas() {
+    public function filhos() {
         return $this->hasMany(Crianca::class);
     }
 
