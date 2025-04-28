@@ -172,8 +172,18 @@
 
         <div>
             <label for="estado" class="block font-medium text-sm text-gray-700">Estado</label>
-            <input type="text" name="endereco[estado]" id="estado" value="{{ old('endereco.estado', $pai->endereco->estado ?? '') }}"
-                class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <select name="endereco[estado]" id="estado"
+                class="w-full p-2 border rounded-md form-select mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="">Selecione um estado</option>
+
+                @foreach(\App\Enums\EstadoUf::cases() as $estado)
+                    <option value="{{ $estado->value }}"
+                        {{ old('endereco.estado', $pai->endereco->estado ?? '') == $estado->value ? 'selected' : '' }}>
+                        {{ $estado->label() }}
+                    </option>
+                @endforeach
+            </select>
+
             <span class="text-yellow-600">{{ $errors->has('endereco.estado') ? $errors->first('endereco.estado') : '' }}</span>
         </div>
 

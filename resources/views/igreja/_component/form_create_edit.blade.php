@@ -1,7 +1,7 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
     <!-- Nome -->
-    <div class="mb-8">
+    <div class="mb-8 md:col-span-2">
         <label for="nome" class="block font-medium text-sm text-gray-700">Nome</label>
         <input type="text" name="nome" id="nome" value="{{ $igreja->nome ?? old('nome') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
         <span class="text-yellow-600 text-1xl">{{ $errors->has('nome') ? $errors->first('nome') : '' }}</span>
@@ -67,72 +67,82 @@
         </select>
         <span class="text-yellow-600">{{ $errors->has('ativo') ? $errors->first('ativo') : '' }}</span>
     </div>
-
-    <!-- ENDEREÇO -->
-
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Endereço</legend>
-    
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-                <label for="cep" class="block font-medium text-sm text-gray-700">CEP</label>
-                <input type="text" name="endereco[cep]" id="cep" value="{{ old('endereco.cep', $igreja->endereco->cep ?? '') }}"
-                    class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 
-                    focus:border-indigo-500">
-                    
-                <span class="text-yellow-600">{{ $errors->has('endereco.cep') ? $errors->first('endereco.cep') : '' }}</span>
-            </div>
-
-            <div>
-                <label for="logradouro" class="block font-medium text-sm text-gray-700">Logradouro</label>
-                <input type="text" name="endereco[logradouro]" id="logradouro" value="{{ old('endereco.logradouro', $igreja->endereco->logradouro ?? '') }}"
-                    class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"/>
-                <span class="text-yellow-600">{{ $errors->has('endereco.logradouro') ? $errors->first('endereco.logradouro') : '' }}</span>
-            </div>
-    
-            <div>
-                <label for="numero" class="block font-medium text-sm text-gray-700">Número</label>
-                <input type="text" name="endereco[numero]" id="numero" value="{{ old('endereco.numero', $igreja->endereco->numero ?? '') }}"
-                    class="ww-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                <span class="text-yellow-600">{{ $errors->has('endereco.numero') ? $errors->first('endereco.numero') : '' }}</span>
-            </div>
-    
-            <div>
-                <label for="complemento" class="block font-medium text-sm text-gray-700">Complemento</label>
-                <input type="text" name="endereco[complemento]" id="complemento" value="{{ old('endereco.complemento', $igreja->endereco->complemento ?? '') }}"
-                    class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                <span class="text-yellow-600">{{ $errors->has('endereco.complemento') ? $errors->first('endereco.complemento') : '' }}</span>
-            </div>
-    
-            <div>
-                <label for="bairro" class="block font-medium text-sm text-gray-700">Bairro</label>
-                <input type="text" name="endereco[bairro]" id="bairro" value="{{ old('endereco.bairro', $igreja->endereco->bairro ?? '') }}"
-                    class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                <span class="text-yellow-600">{{ $errors->has('endereco.bairro') ? $errors->first('endereco.bairro') : '' }}</span>
-            </div>
-    
-            <div>
-                <label for="cidade" class="block font-medium text-sm text-gray-700">Cidade</label>
-                <input type="text" name="endereco[cidade]" id="cidade" value="{{ old('endereco.cidade', $igreja->endereco->cidade ?? '') }}"
-                    class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                <span class="text-yellow-600">{{ $errors->has('endereco.cidade') ? $errors->first('endereco.cidade') : '' }}</span>
-            </div>
-    
-            <div>
-                <label for="estado" class="block font-medium text-sm text-gray-700">Estado</label>
-                <input type="text" name="endereco[estado]" id="estado" value="{{ old('endereco.estado', $igreja->endereco->estado ?? '') }}"
-                    class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                <span class="text-yellow-600">{{ $errors->has('endereco.estado') ? $errors->first('endereco.estado') : '' }}</span>
-            </div>
-    
-            <div>
-                <label for="pais" class="block font-medium text-sm text-gray-700">País</label>
-                <input type="text" name="endereco[pais]" id="pais" value="{{ old('endereco.pais', $igreja->endereco->pais ?? 'Brasil') }}"
-                    class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                <span class="text-yellow-600">{{ $errors->has('endereco.pais') ? $errors->first('endereco->pais') : '' }}</span>
-            </div>
-    
-            
-        </div>
-    </fieldset>
 </div>
+
+<!-- ENDEREÇO -->
+
+<fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+    <legend class="text-lg font-semibold mb-2">Endereço</legend>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <label for="cep" class="block font-medium text-sm text-gray-700">CEP</label>
+            <input type="text" name="endereco[cep]" id="cep" value="{{ old('endereco.cep', $igreja->endereco->cep ?? '') }}"
+                class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 
+                focus:border-indigo-500">
+                
+            <span class="text-yellow-600">{{ $errors->has('endereco.cep') ? $errors->first('endereco.cep') : '' }}</span>
+        </div>
+
+        <div>
+            <label for="logradouro" class="block font-medium text-sm text-gray-700">Logradouro</label>
+            <input type="text" name="endereco[logradouro]" id="logradouro" value="{{ old('endereco.logradouro', $igreja->endereco->logradouro ?? '') }}"
+                class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"/>
+            <span class="text-yellow-600">{{ $errors->has('endereco.logradouro') ? $errors->first('endereco.logradouro') : '' }}</span>
+        </div>
+
+        <div>
+            <label for="numero" class="block font-medium text-sm text-gray-700">Número</label>
+            <input type="text" name="endereco[numero]" id="numero" value="{{ old('endereco.numero', $igreja->endereco->numero ?? '') }}"
+                class="ww-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <span class="text-yellow-600">{{ $errors->has('endereco.numero') ? $errors->first('endereco.numero') : '' }}</span>
+        </div>
+
+        <div>
+            <label for="complemento" class="block font-medium text-sm text-gray-700">Complemento</label>
+            <input type="text" name="endereco[complemento]" id="complemento" value="{{ old('endereco.complemento', $igreja->endereco->complemento ?? '') }}"
+                class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <span class="text-yellow-600">{{ $errors->has('endereco.complemento') ? $errors->first('endereco.complemento') : '' }}</span>
+        </div>
+
+        <div>
+            <label for="bairro" class="block font-medium text-sm text-gray-700">Bairro</label>
+            <input type="text" name="endereco[bairro]" id="bairro" value="{{ old('endereco.bairro', $igreja->endereco->bairro ?? '') }}"
+                class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <span class="text-yellow-600">{{ $errors->has('endereco.bairro') ? $errors->first('endereco.bairro') : '' }}</span>
+        </div>
+
+        <div>
+            <label for="cidade" class="block font-medium text-sm text-gray-700">Cidade</label>
+            <input type="text" name="endereco[cidade]" id="cidade" value="{{ old('endereco.cidade', $igreja->endereco->cidade ?? '') }}"
+                class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <span class="text-yellow-600">{{ $errors->has('endereco.cidade') ? $errors->first('endereco.cidade') : '' }}</span>
+        </div>
+
+        <div>
+            <label for="estado" class="block font-medium text-sm text-gray-700">Estado</label>
+            <select name="endereco[estado]" id="estado"
+                class="w-full p-2 border rounded-md form-select mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="">Selecione um estado</option>
+
+                @foreach(\App\Enums\EstadoUf::cases() as $estado)
+                    <option value="{{ $estado->value }}"
+                        {{ old('endereco.estado', $igreja->endereco->estado ?? '') == $estado->value ? 'selected' : '' }}>
+                        {{ $estado->label() }}
+                    </option>
+                @endforeach
+            </select>
+
+            <span class="text-yellow-600">{{ $errors->has('endereco.estado') ? $errors->first('endereco.estado') : '' }}</span>
+        </div>
+
+        <div>
+            <label for="pais" class="block font-medium text-sm text-gray-700">País</label>
+            <input type="text" name="endereco[pais]" id="pais" value="{{ old('endereco.pais', $igreja->endereco->pais ?? 'Brasil') }}"
+                class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <span class="text-yellow-600">{{ $errors->has('endereco.pais') ? $errors->first('endereco->pais') : '' }}</span>
+        </div>
+
+        
+    </div>
+</fieldset>
