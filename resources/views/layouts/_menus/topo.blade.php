@@ -15,19 +15,19 @@
         md:pl-0 pl-7 md:opacity-100 opacity-0 top-[-400px] transition-all ease-in duration-500">
 
         <li class="mx-4 my-6 md:my-0">
-            <a href="{{ route('crianca.index') }}" class="text-xl hover:text-cyan-500 duration-500">CRIANÇAS</a>
+            <a href="{{ route('admin.crianca.index') }}" class="text-xl hover:text-cyan-500 duration-500">CRIANÇAS</a>
         </li>
         <li class="mx-4 my-6 md:my-0">
             <a href="{{ route('mae.index') }}" class="text-xl hover:text-cyan-500 duration-500">MÃES</a>
         </li>
         <li class="mx-4 my-6 md:my-0">
-            <a href="{{ route('pai.index') }}" class="text-xl hover:text-cyan-500 duration-500">PAIS</a>
+            <a href="{{ route('admin.pai.index') }}" class="text-xl hover:text-cyan-500 duration-500">PAIS</a>
         </li>
         <li class="mx-4 my-6 md:my-0">
-            <a href="{{ route('professor.index') }}" class="text-xl hover:text-cyan-500 duration-500">PROFESSOR</a>
+            <a href="{{ route('admin.professor.index') }}" class="text-xl hover:text-cyan-500 duration-500">PROFESSOR</a>
         </li>
         <li class="mx-4 my-6 md:my-0">
-            <a href="{{ route('coordenador.index') }}" class="text-xl hover:text-cyan-500 duration-500">COORDENADOR</a>
+            <a href="{{ route('admin.coordenador.index') }}" class="text-xl hover:text-cyan-500 duration-500">COORDENADOR</a>
         </li>
 
         <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">

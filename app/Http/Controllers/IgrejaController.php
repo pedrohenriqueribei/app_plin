@@ -27,7 +27,7 @@ class IgrejaController extends Controller
     public function create()
     {
         //
-        return view('igreja.create');
+        return view('admin.igreja.create');
     }
 
     /**
@@ -64,7 +64,7 @@ class IgrejaController extends Controller
     public function show(Igreja $igreja)
     {
         //
-        return view('igreja.show', ['igreja' => $igreja]);
+        return view('admin.igreja.show', ['igreja' => $igreja]);
     }
 
     /**
@@ -73,7 +73,7 @@ class IgrejaController extends Controller
     public function edit(Igreja $igreja)
     {
         //
-        return view('igreja.edit', ['igreja' => $igreja]);
+        return view('admin.igreja.edit', ['igreja' => $igreja]);
     }
 
     /**

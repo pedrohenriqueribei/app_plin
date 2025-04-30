@@ -4,13 +4,17 @@ namespace App\Models;
 
 use App\Enums\EstadoCivil;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Hash;
 
-class Mae extends Model
+class Mae extends Authenticatable
 {
     //guardar registro
     use SoftDeletes;
+    //serve para login/senha/reset de senha
+    use Notifiable;
 
     protected $fillable = [
         'nome',
@@ -24,7 +28,12 @@ class Mae extends Model
         'obreira',
         'lider',
         'membro_at',
-        'foto'
+        'foto',
+        'password'
+    ];
+
+    protected $hidden = [
+        'password', 'remember_token',
     ];
 
     //filhos(as)
@@ -46,5 +55,17 @@ class Mae extends Model
         return EstadoCivil::from($this->attributes['estado_civil'])->label();
     }
 
+    //criptografar a senha
+    /**
+     * Set the user's password.
+     *
+     * @param  string  $value
+     * @return void
+     */
+    /*public function setPasswordAttribute($value)
+    {
+        $this->attributes['password'] = Hash::make($value);
+    }
+    */
     
 }

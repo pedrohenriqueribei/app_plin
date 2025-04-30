@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\EstadoCivil;
 use App\Models\Mae;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
@@ -41,6 +42,9 @@ class MaeController extends Controller
 
         // Pega todos os dados do formulário
         $dados = $request->all();
+
+        //criptografar a senha
+        $dados['password'] = Hash::make($request->password);
 
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
@@ -88,6 +92,11 @@ class MaeController extends Controller
 
         // Todos os dados do formulário
         $dados = $request->all();
+
+        //criptografar a senha
+        if($request->filled('password')) {
+            $mae->password = Hash::make($request->password);
+        }
 
         // Atualiza a foto, se for enviada uma nova
         if ($request->hasFile('foto')) {
@@ -163,6 +172,8 @@ class MaeController extends Controller
             'endereco.estado' => 'required|string|size:2',
             'endereco.pais' => 'required|string|max:100',
             'endereco.complemento' => 'nullable|string|max:255',
+
+            'password' => 'required|string|min:8|confirmed', // 'confirmed' exige um campo 'password_confirmation'
         ];
 
         // na criação, a foto é obrigatória
@@ -210,6 +221,9 @@ class MaeController extends Controller
             'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
             'foto.max' => 'A imagem deve ter no máximo 2MB.',
             'foto.required' => 'Foto é necessária para identificação' ,
+
+            'password.required' => 'A senha é obrigatório',
+            'password.min' => 'A senha deve ter no mínimo 8 caracteres',
 
             'endereco.cep.required' => 'O CEP é obrigatório.',
             'endereco.cep.size' => 'O CEP deve ter exatamente 10 caracteres.',

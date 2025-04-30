@@ -58,7 +58,7 @@
     @endif
 
     <div class="mt-6 flex justify-center  gap-4">
-        <a href="{{ route('igreja.edit', ['igreja' => $igreja->id]) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
+        <a href="{{ route('admin.igreja.edit', ['igreja' => $igreja->id]) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
         <a href="{{ route('igreja.index') }}" class="bg-gray-300 text-gray-800 font-medium px-4 py-2 rounded hover:bg-gray-400 duration-200">Voltar</a>
     </div>
 </div>

@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Mae;
+
 return [
 
     /*
@@ -40,6 +42,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'mae' => [
+            'driver' => 'session',
+            'provider' => 'maes',
+        ],
     ],
 
     /*
@@ -65,10 +71,10 @@ return [
             'model' => env('AUTH_MODEL', App\Models\User::class),
         ],
 
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        'maes' => [
+            'driver' => 'eloquent',
+            'model' => Mae::class,
+        ],
     ],
 
     /*

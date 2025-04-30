@@ -24,7 +24,12 @@ class Pai extends Model
         'obreiro',
         'lider',
         'membro_at',
-        'foto'
+        'foto',
+        'password'
+    ];
+
+    protected $hidden = [
+        'password', 'remember_token',
     ];
 
     //filhos(as)

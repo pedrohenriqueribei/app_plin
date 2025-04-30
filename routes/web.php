@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\MaeLoginController;
 use App\Http\Controllers\CoordenadorController;
 use App\Http\Controllers\CriancaController;
 use App\Http\Controllers\IgrejaController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\ProfessorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VincularFilhosController;
 use App\Http\Controllers\ClasseAlunoController;
+use App\Http\Controllers\MaeDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -26,19 +28,42 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-//rotas principais
-Route::resource('crianca', CriancaController::class);
-Route::resource('mae', MaeController::class);
-Route::resource('pai', PaiController::class);
-Route::resource('professor', ProfessorController::class);
-Route::resource('coordenador', CoordenadorController::class);
-Route::resource('pastor', PastorController::class);
-Route::resource('igreja', IgrejaController::class);
+//rotas administrativas
+Route::prefix('admin')->name('admin.')->group(function(){
+    Route::resource('crianca', CriancaController::class);
 
-Route::get('vincular-filhos', [VincularFilhosController::class, 'index'])->name('vincular-filhos.index');
-Route::get('vincular-filhos/{crianca}', [VincularFilhosController::class, 'showVincularForm'])->name('vincular-filhos.showVincularForm');
-Route::patch('vincular-filhos/{crianca}', [VincularFilhosController::class, 'update'])->name('vincular-filhos.update');
+    Route::resource('pai', PaiController::class);
+    Route::resource('professor', ProfessorController::class);
+    Route::resource('coordenador', CoordenadorController::class);
+    Route::resource('pastor', PastorController::class);
+    Route::resource('igreja', IgrejaController::class);
 
-Route::resource('classe-aluno', ClasseAlunoController::class);
+    Route::get('vincular-filhos', [VincularFilhosController::class, 'index'])->name('vincular-filhos.index');
+    Route::get('vincular-filhos/{crianca}', [VincularFilhosController::class, 'showVincularForm'])->name('vincular-filhos.showVincularForm');
+    Route::patch('vincular-filhos/{crianca}', [VincularFilhosController::class, 'update'])->name('vincular-filhos.update');
+    
+    Route::resource('classe-aluno', ClasseAlunoController::class);
+})->middleware('auth');
+
+
 
 require __DIR__.'/auth.php';
+
+//rotas para login de mãe
+Route::prefix('mae')->name('mae.')->group(function() {
+
+    //teste
+    Route::get('teste', function() {
+        return 'Rota de teste para mãe funcionando!';
+    })->name('teste');
+
+    Route::get('login', [MaeLoginController::class, 'showLoginForm'])->name('login');
+    Route::post('login', [MaeLoginController::class, 'login'])->name('login.submit');
+    Route::post('logout', [MaeLoginController::class, 'logout'])->name('logout');
+
+    //Route::middleware('auth.mae')->group(function(){
+    //    Route::get('index', [MaeDashboardController::class, 'index'])->name('mae.index');
+    //});
+});
+
+Route::resource('mae', MaeController::class);
