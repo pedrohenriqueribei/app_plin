@@ -20,7 +20,7 @@ class MaeController extends Controller
         //buscar todas as mães
         $maes = Mae::all();
 
-        return view('mae.index', ['maes' => $maes]);
+        return view('admin.mae.index', ['maes' => $maes]);
     }
 
     /**
@@ -29,7 +29,7 @@ class MaeController extends Controller
     public function create()
     {
         //
-        return view('mae.create');
+        return view('admin.mae.create');
     }
 
     /**
@@ -59,7 +59,7 @@ class MaeController extends Controller
             $mae->endereco()->create($request->input('endereco'));
         }
 
-        return redirect()->route('mae.index');
+        return redirect()->route('admin.mae.index');
     }
 
     /**
@@ -70,7 +70,7 @@ class MaeController extends Controller
         //buscar os filhos 
         $filhos = $mae->filhos;
 
-        return view('mae.show', ['mae' => $mae, 'filhos' => $filhos]);
+        return view('admin.mae.show', ['mae' => $mae, 'filhos' => $filhos]);
     }
 
     /**
@@ -79,7 +79,7 @@ class MaeController extends Controller
     public function edit(Mae $mae)
     {
         //
-        return view('mae.edit', ['mae' => $mae]);
+        return view('admin.mae.edit', ['mae' => $mae]);
     }
 
     /**
@@ -129,7 +129,7 @@ class MaeController extends Controller
             }
         }
 
-        return redirect()->route('mae.index')->with('success', 'Dados atualizados com sucesso!');
+        return redirect()->route('admin.mae.index')->with('success', 'Dados atualizados com sucesso!');
     }
 
 
@@ -143,11 +143,11 @@ class MaeController extends Controller
             Storage::disk('public')->delete($mae->foto);
         }
 
-        // Exclui a criança do banco de dados
+        // Exclui a mãe do banco de dados
         $mae->delete();
 
         // Redireciona com uma mensagem de sucesso
-        return redirect()->route('mae.index')->with('success', 'Criança removida com sucesso!');
+        return redirect()->route('admin.mae.index')->with('success', 'Mãe removida com sucesso!');
     }
 
     //validação
@@ -183,6 +183,7 @@ class MaeController extends Controller
         } else {
             $regras['cpf'] = ['nullable', 'string', 'size:14', Rule::unique('maes', 'cpf')->ignore($mae->id)]; // Ignora o próprio CPF na validação de unicidade
             $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
+            $regras['password'] = ['nullable', 'string', 'confirmed'];
         }
 
         return $regras;

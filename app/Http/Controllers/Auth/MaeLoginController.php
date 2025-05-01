@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\MaeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class MaeLoginController extends Controller
 {
@@ -46,5 +48,20 @@ class MaeLoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/perfil/mae/login');
+    }
+
+    //mãe fazer cadastro
+    public function registroDeMae() : View {
+        return view('perfil.mae.registrar');
+    }
+
+    //registrar
+    public function store(Request $request){
+
+        $maeController = new MaeController();
+
+        $maeController->store($request);
+
+        return redirect()->route('perfil.mae.login');
     }
 }

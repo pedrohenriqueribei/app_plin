@@ -81,6 +81,8 @@
                         </tbody>
                     </table>
                 </div>
+
+                
             @else
                 Nenhum(a) filho(a) cadastrado(a)
             @endif
@@ -106,8 +108,13 @@
     @endif
 
     <div class="mt-6 flex justify-center  gap-4">
-        <a href="{{ route('mae.edit', $mae) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
-        <a href="{{ route('mae.index') }}" class="bg-gray-300 text-gray-800 font-medium px-4 py-2 rounded hover:bg-gray-400 duration-200">Voltar</a>
+        <a href="{{ route('perfil.mae.edit', $mae) }}" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-yellow-400">Editar</a>
+
+        <form action="{{ route('perfil.mae.destroy', $mae->id) }}" method="POST" class="inline content-center">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="ml-2 text-red-600 hover:bg-red-600 hover:text-white" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir minha conta</button>
+        </form>
     </div>
 </div>
 

@@ -44,7 +44,7 @@ Route::middleware('auth')->group(function () {
 //rotas administrativas
 Route::prefix('admin')->name('admin.')->group(function(){
     Route::resource('crianca', CriancaController::class);
-
+    Route::resource('mae', MaeController::class);
     Route::resource('pai', PaiController::class);
     Route::resource('professor', ProfessorController::class);
     Route::resource('coordenador', CoordenadorController::class);
@@ -73,14 +73,17 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
     Route::get('login', [MaeLoginController::class, 'showLoginForm'])->name('login');
     Route::post('login', [MaeLoginController::class, 'login'])->name('login.submit');
     Route::get('logout', [MaeLoginController::class, 'logout'])->name('logout');
+    Route::get('registrar', [MaeLoginController::class, 'registroDeMae'])->name('registrar');
+    Route::post('registrar', [MaeLoginController::class, 'store'])->name('store');
     
     //Route::get('index/{mae}', [PerfilMaeController::class, 'index'])->name('index')->middleware('auth:mae');
     
     Route::middleware('auth:mae')->group(function(){
-        Route::get('index/{mae}', [PerfilMaeController::class, 'index'])->name('index');
+        Route::get('show/{mae}', [PerfilMaeController::class, 'show'])->name('show');
+        Route::get('edit/{mae}', [PerfilMaeController::class, 'edit'])->name('edit');
+        Route::put('update/{mae}', [PerfilMaeController::class, 'update'])->name('update');
+        Route::delete('destroy/{mae}', [PerfilMaeController::class, 'destroy'])->name('destroy');
     });
 });
 
 require __DIR__.'/auth.php';
-
-Route::resource('mae', MaeController::class);

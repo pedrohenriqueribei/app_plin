@@ -10,7 +10,7 @@
 
     <!-- CADASTRAR NOVA MÃE -->
     <div class="mb-4 text-right">
-        <a href="{{ route('registrar') }}"
+        <a href="{{ route('perfil.mae.registrar') }}"
         class="inline-block px-4 py-2 botao_alegre">
         <ion-icon name="add-circle-outline"></ion-icon>
             Registrar
