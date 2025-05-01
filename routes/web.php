@@ -12,6 +12,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VincularFilhosController;
 use App\Http\Controllers\ClasseAlunoController;
 use App\Http\Controllers\MaeDashboardController;
+use App\Http\Controllers\PerfilMaeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -47,10 +48,10 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
 
 
-require __DIR__.'/auth.php';
+
 
 //rotas para login de mãe
-Route::prefix('mae')->name('mae.')->group(function() {
+Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
 
     //teste
     Route::get('teste', function() {
@@ -59,11 +60,15 @@ Route::prefix('mae')->name('mae.')->group(function() {
 
     Route::get('login', [MaeLoginController::class, 'showLoginForm'])->name('login');
     Route::post('login', [MaeLoginController::class, 'login'])->name('login.submit');
-    Route::post('logout', [MaeLoginController::class, 'logout'])->name('logout');
-
-    //Route::middleware('auth.mae')->group(function(){
-    //    Route::get('index', [MaeDashboardController::class, 'index'])->name('mae.index');
-    //});
+    Route::get('logout', [MaeLoginController::class, 'logout'])->name('logout');
+    
+    //Route::get('index/{mae}', [PerfilMaeController::class, 'index'])->name('index')->middleware('auth:mae');
+    
+    Route::middleware('auth:mae')->group(function(){
+        Route::get('index/{mae}', [PerfilMaeController::class, 'index'])->name('index');
+    });
 });
+
+require __DIR__.'/auth.php';
 
 Route::resource('mae', MaeController::class);

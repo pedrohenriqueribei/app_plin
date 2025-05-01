@@ -19,7 +19,7 @@
 
     
 
-    <form method="POST" action="{{ route('mae.login.submit') }}">
+    <form method="POST" action="{{ route('perfil.mae.login.submit') }}">
         @csrf
         <!-- Email -->
         <div class="mb-8">

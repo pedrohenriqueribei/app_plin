@@ -25,7 +25,11 @@ class MaeLoginController extends Controller
         $credenciais = $request->only('email', 'password');
 
         if(Auth::guard('mae')->attempt($credenciais)) {
-            return redirect()->intended('/profile/mae/');
+            $request->session()->regenerate();
+            $mae = Auth::guard('mae')->user(); // Obtém a mãe autenticada
+            
+
+            return redirect()->route('perfil.mae.index', ['mae' => $mae->id ]);
         }
 
         return back()->withErrors([
@@ -34,9 +38,13 @@ class MaeLoginController extends Controller
     }
 
     //fazer logout
-    public function logout() {
+    public function logout(Request $request) {
         Auth::guard('mae')->logout();
+        
+        $request->session()->invalidate();
 
-        return redirect('/mae/login');
+        $request->session()->regenerateToken();
+
+        return redirect('/perfil/mae/login');
     }
 }
