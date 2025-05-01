@@ -12,22 +12,24 @@
         <div class="container mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <button class="w-full bg-yellow-400 text-white text-center rounded-lg p-6 md:p-10 hover:bg-yellow-500 hover:scale-105 transition duration-300">
-                        Mãe
-                    </button>
+                    <a href="{{ route('perfil.mae.login') }}">
+                        <button class="w-full bg-yellow-400 text-white text-center rounded-lg p-6 md:p-10 hover:bg-yellow-500 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">
+                            Mãe
+                        </button>
+                    </a>
                 </div>
                 <div>
-                    <button class="w-full bg-blue-500 text-white text-center rounded-lg p-6 md:p-10 hover:bg-blue-600 hover:scale-105 transition duration-300">
+                    <button class="w-full bg-blue-500 text-white text-center rounded-lg p-6 md:p-10 hover:bg-blue-600 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">
                         Pai
                     </button>
                 </div>
                 <div>
-                    <button class="w-full bg-red-500 text-white text-center rounded-lg p-6 md:p-10 hover:bg-red-600 hover:scale-105 transition duration-300">
+                    <button class="w-full bg-red-500 text-white text-center rounded-lg p-6 md:p-10 hover:bg-red-600 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">
                         Professores
                     </button>
                 </div>
                 <div>
-                    <button class="w-full bg-green-600 text-white text-center rounded-lg p-6 md:p-10 hover:bg-green-700 hover:scale-105 transition duration-300">
+                    <button class="w-full bg-green-600 text-white text-center rounded-lg p-6 md:p-10 hover:bg-green-700 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">
                         Coordenadores
                     </button>
                 </div>

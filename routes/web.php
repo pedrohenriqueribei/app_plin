@@ -11,12 +11,13 @@ use App\Http\Controllers\ProfessorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VincularFilhosController;
 use App\Http\Controllers\ClasseAlunoController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaeDashboardController;
 use App\Http\Controllers\PerfilMaeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('home');
 });
 
 Route::get('registrar', function(){
@@ -26,6 +27,8 @@ Route::get('registrar', function(){
 Route::get('tipoLogin', function(){
     return view('tipoLogin');
 })->name('tipoLogin');
+
+Route::get('home', [HomeController::class, 'home'])->name('home');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
