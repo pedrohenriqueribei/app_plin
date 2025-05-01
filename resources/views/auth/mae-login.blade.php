@@ -10,7 +10,7 @@
 
     <!-- CADASTRAR NOVA MÃE -->
     <div class="mb-4 text-right">
-        <a href="#"
+        <a href="{{ route('registrar') }}"
         class="inline-block px-4 py-2 botao_alegre">
         <ion-icon name="add-circle-outline"></ion-icon>
             Registrar
@@ -19,7 +19,7 @@
 
     
 
-    <form method="POST" action="{{ route('perfil.mae.login.submit') }}">
+    <form method="POST" action="{{ route('perfil.mae.login.submit') }}" class="m-4">
         @csrf
         <!-- Email -->
         <div class="mb-8">

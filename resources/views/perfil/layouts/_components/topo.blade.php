@@ -22,9 +22,23 @@
         
         @guest
         <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
-            Registrar
+            <a href="{{ route('tipoLogin') }}">
+                Login
+            </a>
+        
+        </button>
+        <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
+            <a href="{{ route('registrar') }}">
+                Registrar
+            </a>
+        
         </button>
         @endguest
+        @auth('mae')
+            <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
+                <a href="{{ route('perfil.mae.logout') }}">Logout</a>
+            </button>
+        @endauth
     </ul>
 </nav>
 

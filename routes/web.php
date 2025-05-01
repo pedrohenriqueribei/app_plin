@@ -19,16 +19,25 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('registrar', function(){
+    return view('registrar');
+})->name('registrar');
+
+Route::get('tipoLogin', function(){
+    return view('tipoLogin');
+})->name('tipoLogin');
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+/*
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
-
+*/
 //rotas administrativas
 Route::prefix('admin')->name('admin.')->group(function(){
     Route::resource('crianca', CriancaController::class);
@@ -44,7 +53,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
     Route::patch('vincular-filhos/{crianca}', [VincularFilhosController::class, 'update'])->name('vincular-filhos.update');
     
     Route::resource('classe-aluno', ClasseAlunoController::class);
-})->middleware('auth');
+})->middleware('auth:admin');
 
 
 
