@@ -7,6 +7,7 @@ use App\Models\Mae;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\CssSelector\XPath\Extension\FunctionExtension;
 
 class PerfilMaeController extends Controller
 {
@@ -65,10 +66,12 @@ class PerfilMaeController extends Controller
         }
     }
 
+    //envia para o formulário para a mãe cadastrar seu filho(a)
     public function proleCreate() : View {
-        return view('perfil.mae.create-filho');
+        return view('perfil.mae.prole_create');
     }
 
+    //salva o cadastro do filho a a partir da rota de mãe
     public function proleStore(Request $request) {
         //busca a mãe logada
         $mae = Mae::find(auth()->guard('mae')->user()->id);
@@ -86,15 +89,46 @@ class PerfilMaeController extends Controller
         $crianca->mae_id = $mae->id;
         $crianca->save();
 
-        redirect()->route('perfil.mae.show', ['mae' => $mae->id])->with('success', $crianca->sexo == 'M' ? "Querida mãe $mae->nome, o seu filho $crianca->nome foi cadastrado com sucesso!" : "Querida mãe $mae->nome, a sua filha $crianca->nome foi cadastrada com sucesso!");
+        return redirect()->route('perfil.mae.show', ['mae' => $mae->id])->with('success', $crianca->sexo == 'M' ? "Querida mãe $mae->nome, o seu filho $crianca->nome foi cadastrado com sucesso!" : "Querida mãe $mae->nome, a sua filha $crianca->nome foi cadastrada com sucesso!");
 
         /**
-         * 1. vincular criança a mãe 
-         * 2. redirecionar corretamente para o perfil da mãe
+         * 1. vincular criança a mãe OK
+         * 2. redirecionar corretamente para o perfil da mãe OK
          * 3. botão com nome da pessoa logada
          * 4. editar filhos
          * 5. criança tem que ter nome unico
          */
+    }
+
+    //exibi a criança(filho)
+    public function proleShow(Crianca $crianca) {
+        return view('perfil.mae.prole_show', ['crianca' => $crianca]);
+    }
+
+    //direcionar para a view de edição de criança
+    public function proleEdit(Crianca $crianca) : View {
+        return view('perfil.mae.prole_edit', ['crianca' => $crianca]);
+    }
+
+    //atualizar cadastro de filho a partir das rotas de mãe
+    public function proleUpdate(Request $request, Crianca $crianca) {
+        //busca a mãe logada
+        $mae = Mae::find(auth()->guard('mae')->user()->id);
+        
+        //usar a controle já existente para salvar a criança
+        $filhoCtrl = new CriancaController();
+        
+        //salva a criança
+        $filhoCtrl->update($request, $crianca);
+
+        //faz a vinculação e salva
+        $crianca->mae_id = $mae->id;
+        $crianca->save();
+
+        return redirect()->route('perfil.mae.show', ['mae' => $mae->id])->with('success', 
+            $crianca->sexo == 'M' ? "Querida mãe $mae->nome, o seu filho $crianca->nome foi atualizado com sucesso!" : 
+            "Querida mãe $mae->nome, a sua filha $crianca->nome foi atualizada com sucesso!");
+
     }
 
     //validação para a vinculação da prole

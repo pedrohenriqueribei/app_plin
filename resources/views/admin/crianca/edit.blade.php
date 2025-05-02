@@ -14,7 +14,7 @@
         @method('PUT')
 
         @component('crianca._component.form_create_edit', ['crianca' => $crianca])
-         @endcomponent
+        @endcomponent
 
         <div class="mt-6 text-center">
             <button type="submit"

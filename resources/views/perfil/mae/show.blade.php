@@ -90,8 +90,8 @@
                                     <td class="py-2 px-4 border-b">{{ $filho->getIdade() }} anos</td>
                                     <td class="py-2 px-4 border-b">
                                         
-                                        <a href="{{ route('admin.crianca.show', $filho->id) }}" class="text-blue-600 hover:underline">Ver</a>
-                                        <a href="{{ route('admin.crianca.edit', $filho->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                                        <a href="{{ route('perfil.mae.prole.show', ['crianca' => $filho->id]) }}" class="text-blue-600 hover:underline">Ver</a>
+                                        <a href="{{ route('perfil.mae.prole.edit', ['crianca' => $filho->id]) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
                                         
                                     </td>
                                 </tr>
