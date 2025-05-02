@@ -116,7 +116,7 @@
             <a href="{{  route('perfil.mae.prole.create') }}" class="botao_alegre p-1">Cadastrar filho(a)</a>
         </div>
         <div class="mt-8">
-            <h4 class="text-xl font-semibold mb-4">Definir a Prole</h4>
+            <h4 class="text-xl font-semibold mb-4">Vincular filhos</h4>
         </div>
     
         <form action="{{ route('perfil.mae.prole') }}" method="post" class="flex items-center">

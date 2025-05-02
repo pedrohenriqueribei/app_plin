@@ -7,6 +7,7 @@ use App\Models\Crianca;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
 class CriancaController extends Controller
@@ -123,7 +124,7 @@ class CriancaController extends Controller
         $dataLimite = Carbon::now()->subYears(12)->format('Y-m-d'); 
 
         $regras = [
-            'nome' => 'required|string|min:10|max:250',
+            'nome' => ['required', 'string', 'min:10' , 'max:250', 'regex:/^(\p{L}+\s?){2,}$/u', Rule::unique('criancas' , 'nome')],
             'data_nasc' => 'required|date|after:' . $dataLimite . '|before:today',
             'sexo' => ['required', new Enum(Sexo::class)],
             'membro' => 'nullable|boolean',
@@ -147,6 +148,8 @@ class CriancaController extends Controller
     public function feedbacks() {
         return [
             'required' => 'Este campo é obrigatório.',
+            'nome.regex' => 'Não coloque abreviações. Informe o nome completo da Criança',
+            'nome.unique' => 'Já existe uma criança cadastrada com este nome',
             'min' => 'Informe o nome completo.',
             'max' => 'Até :max caracteres são permitidos.',
             
