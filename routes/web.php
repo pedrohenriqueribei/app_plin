@@ -76,6 +76,7 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
     Route::get('registrar', [MaeLoginController::class, 'registroDeMae'])->name('registrar');
     Route::post('registrar', [MaeLoginController::class, 'store'])->name('store');
     
+    
     //Route::get('index/{mae}', [PerfilMaeController::class, 'index'])->name('index')->middleware('auth:mae');
     
     Route::middleware('auth:mae')->group(function(){
@@ -83,6 +84,9 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
         Route::get('edit/{mae}', [PerfilMaeController::class, 'edit'])->name('edit');
         Route::put('update/{mae}', [PerfilMaeController::class, 'update'])->name('update');
         Route::delete('destroy/{mae}', [PerfilMaeController::class, 'destroy'])->name('destroy');
+        Route::patch('prole', [PerfilMaeController::class, 'prole'])->name('prole');
+        Route::get('prole/create', [PerfilMaeController::class, 'proleCreate'])->name('prole.create');
+        Route::post('prole/store', [PerfilMaeController::class, 'proleStore'])->name('prole.store');
     });
 });
 

@@ -50,7 +50,7 @@ class CriancaController extends Controller
 
         Crianca::create($dados); // agora inclui todos os dados, inclusive a foto
 
-        return redirect()->route('crianca.index');
+        return redirect()->route('admin.crianca.index');
     }
 
     /**

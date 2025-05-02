@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Crianca;
 use App\Models\Mae;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -41,5 +42,62 @@ class PerfilMaeController extends Controller
 
         // Redireciona com uma mensagem de sucesso
         return redirect()->route('home')->with('success', 'Mãe removida com sucesso!');
+    }
+
+    //vincular filhos
+    public function prole(Request $request) {
+        $mae = Mae::where('id', $request->input('mae_id'))->first();
+        //validar
+        $request->validate($this->regras(), $this->mensagens());
+
+        $crianca = Crianca::where('nome', $request->input('nome'))->first();
+
+        if(is_null($crianca)){ //verifica
+            return redirect()->route('perfil.mae.show', ['mae' => $mae])->with('adv', 'Não foi encontrada nenhuma criança cadastrada com este nome.');
+        }
+        elseif(isset($crianca->mae)){
+            return redirect()->route('perfil.mae.show', ['mae' => $mae])->with('error', 'A criança informada já possui mãe cadastrada.');
+        }
+        else {
+            $crianca->mae_id = $mae->id;
+            $crianca->save();
+            return redirect()->route('perfil.mae.show', ['mae' => $mae])->with('info', "$crianca->nome vinculado com sucesso!!");
+        }
+    }
+
+    public function proleCreate() : View {
+        return view('perfil.mae.create-filho');
+    }
+
+    public function proleStore(Request $request) {
+        $filhoCtrl = new CriancaController();
+
+        $filhoCtrl->store($request);
+
+        redirect()->route('perfil.mae.show', ['mae' => auth()->guard('mae')->user()->id])->with('success', 'Filho cadastrado com sucesso!');
+
+        /**
+         * 1. vincular criança a mãe 
+         * 2. redirecionar corretamente para o perfil da mãe
+         * 3. botão com nome da pessoa logada
+         * 4. editar filhos
+         */
+    }
+
+    //validação para a vinculação da prole
+    public function regras (){
+        return [
+            'nome' => 'required|string|min:10|max:250',
+        ];
+    }
+
+    //mensagens de validação
+    public function mensagens() {
+        return [
+            'required' => 'Informar o nome da criança é necessário para vincular',
+            'string'   => 'Informe um nome válido',
+            'min'      => 'O nome precisa ter mais que 15 caracteres',
+            'max'      => 'O nome precisa ter menos que 250 caracteres',
+        ];
     }
 }

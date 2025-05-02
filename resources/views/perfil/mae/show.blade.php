@@ -4,9 +4,31 @@
 
 @section('conteudo')
 
+<!--MENSAGEM DE SUCESSO -->
 @if(session()->has('success'))
     <div class="bg-green-100 text-green-800 border border-green-400 p-4 rounded-md">
         {{ session('success') }}
+    </div>
+@endif
+
+<!-- MENSAGEM DE ERRO -->
+@if(session()->has('error') || $errors->has('nome'))
+    <div class="bg-red-100 text-red-800 border border-red-400 p-4 rounded-md">
+        {{ session('error') ?? $errors->first('nome') }}
+    </div>
+@endif
+
+<!-- MENSAGEM DE ADVERTENCIA -->
+@if(session()->has('adv'))
+    <div class="bg-yellow-100 text-yellow-800 border border-yellow-400 p-4 rounded-md">
+        {{ session('adv') }}
+    </div>
+@endif
+
+<!-- MENSAGEM DE INFORMAÇÃO -->
+@if(session()->has('info'))
+    <div class="bg-blue-100 text-blue-800 border border-blue-400 p-4 rounded-md">
+        {{ session('info') }}
     </div>
 @endif
 
@@ -82,13 +104,42 @@
                     </table>
                 </div>
 
-                
             @else
                 Nenhum(a) filho(a) cadastrado(a)
             @endif
         </div>
     </fieldset>
 
+    <br>
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <div class="text-right">
+            <a href="{{  route('perfil.mae.prole.create') }}" class="botao_alegre p-1">Cadastrar filho(a)</a>
+        </div>
+        <div class="mt-8">
+            <h4 class="text-xl font-semibold mb-4">Definir a Prole</h4>
+        </div>
+    
+        <form action="{{ route('perfil.mae.prole') }}" method="post" class="flex items-center">
+            @csrf
+            @method('PATCH')
+            <div class="mb-0 mr-4 flex-grow">
+                <label for="nome" class="block text-sm font-medium text-gray-700">Nome Completo da Criança</label>
+                <input type="text" name="nome" id="nome" value="{{ $crianca->nome ?? old('nome') }}"
+                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"/>
+                <span class="text-yellow-600">{{ $errors->has('nome') ? $errors->first('nome') : '' }}</span>
+            </div>
+    
+            <input type="hidden" name="mae_id" value="{{ $mae->id }}">
+            
+            <div class="mt-7 md:mt-0 md:pt-5">
+                <button type="submit"
+                        class="px-4 py-2 rounded-md bg-green-400 text-white font-bold hover:bg-green-600 duration-700">
+                    Buscar
+                </button>
+            </div>
+        </form>
+    </fieldset>
+    
     <br>
     
     @if($mae->endereco)
