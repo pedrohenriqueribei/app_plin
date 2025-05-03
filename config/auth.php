@@ -78,7 +78,7 @@ return [
 
         'maes' => [
             'driver' => 'eloquent',
-            'model' => Mae::class,
+            'model' => env('AUTH_MODEL', Mae::class),
         ],
         'pais' => [
             'driver' => 'eloquent',

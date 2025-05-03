@@ -4,7 +4,7 @@
 
 @section('conteudo')
 
-<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-24">
+<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-24 mb-3">
 
     <h1 class="text-2xl font-bold mb-4 text-center">Escolha um perfil para se registrar</h1>
 
@@ -19,9 +19,11 @@
                     </a>
                 </div>
                 <div>
-                    <button class="w-full bg-blue-500 text-white text-center rounded-lg p-6 md:p-10 hover:bg-blue-600 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">
-                        Pai
-                    </button>
+                    <a href="{{ route('perfil.pai.registrar') }}">
+                        <button class="w-full bg-blue-500 text-white text-center rounded-lg p-6 md:p-10 hover:bg-blue-600 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">
+                            Pai
+                        </button>
+                    </a>
                 </div>
                 <div>
                     <button class="w-full bg-red-500 text-white text-center rounded-lg p-6 md:p-10 hover:bg-red-600 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">

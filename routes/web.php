@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\MaeLoginController;
+use App\Http\Controllers\Auth\PaiLoginController;
 use App\Http\Controllers\CoordenadorController;
 use App\Http\Controllers\CriancaController;
 use App\Http\Controllers\IgrejaController;
@@ -70,11 +71,6 @@ Route::prefix('admin')->name('admin.')->group(function(){
 //rotas para login de mãe
 Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
 
-    //teste
-    Route::get('teste', function() {
-        return 'Rota de teste para mãe funcionando!';
-    })->name('teste');
-
     Route::get('login', [MaeLoginController::class, 'showLoginForm'])->name('login');
     Route::post('login', [MaeLoginController::class, 'login'])->name('login.submit');
     Route::get('logout', [MaeLoginController::class, 'logout'])->name('logout');
@@ -96,6 +92,16 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
         Route::put('prole/update{crianca}', [PerfilMaeController::class, 'proleUpdate'])->name('prole.update');
         Route::get('prole/show/{crianca}', [PerfilMaeController::class, 'proleShow'])->name('prole.show');
     });
+});
+
+//rotas para login de pai
+Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
+    Route::get('registrar', [PaiLoginController::class, 'registroDePai'])->name('registrar');
+    Route::post('registrar', [PaiLoginController::class, 'store'])->name('store');
+
+    Route::get('login', [PaiLoginController::class, 'showLoginForm'])->name('login');
+    Route::post('login', [PaiLoginController::class, 'login'])->name('login.submit');
+    Route::get('logout', [PaiLoginController::class, 'logout'])->name('logout');
 });
 
 require __DIR__.'/auth.php';
