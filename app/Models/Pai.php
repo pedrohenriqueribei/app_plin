@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Facades\Hash;
 
 class Pai extends Authenticatable
 {
@@ -54,4 +55,15 @@ class Pai extends Authenticatable
     public function getEstadoCivilEnumAttribute() {
         return EstadoCivil::from($this->attributes['estado_civil'])->label();
     }
+
+    /**
+     * Set the user's password.
+     *
+     * @param  string  $value
+     * @return void
+     public function setPasswordAttribute($value)
+     {
+        $this->attributes['password'] = Hash::make($value);
+    }
+    */
 }

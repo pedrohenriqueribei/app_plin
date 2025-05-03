@@ -19,7 +19,7 @@ class PaiController extends Controller
         //buscar pais do banco
         $pais = Pai::all();
 
-        return view('pai.index', ['pais' => $pais]);
+        return view('admin.pai.index', ['pais' => $pais]);
     }
 
     /**
@@ -27,7 +27,7 @@ class PaiController extends Controller
      */
     public function create()
     {
-        return view('pai.create');
+        return view('admin.pai.create');
     }
 
     /**
@@ -54,7 +54,7 @@ class PaiController extends Controller
             $pai->endereco()->create($request->input('endereco'));
         }
 
-        return redirect()->route('pai.index');
+        return redirect()->route('admin.pai.index');
     }
 
     /**
@@ -66,7 +66,7 @@ class PaiController extends Controller
         $filhos = $pai->filhos;
 
         //direcionar para a view de visualização
-        return view('pai.show', ['pai' => $pai, 'filhos' => $filhos]);
+        return view('admin.pai.show', ['pai' => $pai, 'filhos' => $filhos]);
     }
 
     /**
@@ -75,7 +75,7 @@ class PaiController extends Controller
     public function edit(Pai $pai)
     {
         //direcionar para view de edição
-        return view('pai.edit', ['pai' => $pai]);
+        return view('admin.pai.edit', ['pai' => $pai]);
     }
     
     /**
@@ -126,7 +126,7 @@ class PaiController extends Controller
             }
         }
 
-        return redirect()->route('pai.show', ['pai' => $pai])->with('sucess', 'Cadastro atualizado com sucesso!!');
+        return redirect()->route('admin.pai.show', ['pai' => $pai])->with('sucess', 'Cadastro atualizado com sucesso!!');
     }
         
 
@@ -144,7 +144,7 @@ class PaiController extends Controller
         $pai->delete();
 
         // Redireciona com uma mensagem de sucesso
-        return redirect()->route('pai.index')->with('success', 'Criança removida com sucesso!');
+        return redirect()->route('admin.pai.index')->with('success', 'Criança removida com sucesso!');
     }
 
 
@@ -176,9 +176,11 @@ class PaiController extends Controller
         if (!$isUpdate) {
             $regras['cpf'] = 'required|string|size:14|unique:maes,cpf'; // Considerando máscara 999.999.999-99
             $regras['foto'] = 'required|image|mimes:jpeg,png,jpg,gif|max:2048';
+            $regras['password'] = 'required|string|min:8|confirmed'; // 'confirmed' exige um campo 'password_confirmation'
         } else {
             $regras['cpf'] = ['nullable', 'string', 'size:14', Rule::unique('maes', 'cpf')->ignore($pai->id)]; // Ignora o próprio CPF na validação de unicidade
             $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
+            $regras['password'] = ['nullable', 'string', 'min:8', 'confirmed'];
         }
 
         return $regras;
@@ -215,6 +217,10 @@ class PaiController extends Controller
             'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
             'foto.max' => 'A imagem deve ter no máximo 2MB.',
             'foto.required' => 'Foto é necessária para identificação' ,
+
+            'password.required' => 'A senha é obrigatório',
+            'password.min' => 'A senha deve ter no mínimo 8 caracteres',
+            'password.confirmed' => 'As senhas devem ser iguais',
 
             'endereco.cep.required' => 'O CEP é obrigatório.',
             'endereco.cep.size' => 'O CEP deve ter exatamente 10 caracteres.',

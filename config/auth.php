@@ -80,10 +80,11 @@ return [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', Mae::class),
         ],
+
         'pais' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', Pai::class),
-        ]
+        ],
     ],
 
     /*

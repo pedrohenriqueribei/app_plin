@@ -15,6 +15,7 @@ use App\Http\Controllers\ClasseAlunoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaeDashboardController;
 use App\Http\Controllers\PerfilMaeController;
+use App\Http\Controllers\PerfilPaiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -102,6 +103,22 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
     Route::get('login', [PaiLoginController::class, 'showLoginForm'])->name('login');
     Route::post('login', [PaiLoginController::class, 'login'])->name('login.submit');
     Route::get('logout', [PaiLoginController::class, 'logout'])->name('logout');
+
+    Route::middleware('auth:pai')->group(function(){
+        //rotas de pai
+        Route::get('show/{pai}', [PerfilPaiController::class, 'show'])->name('show');
+        Route::get('edit/{mae}', [PerfilPaiController::class, 'edit'])->name('edit');
+        Route::put('update/{mae}', [PerfilPaiController::class, 'update'])->name('update');
+        Route::delete('destroy/{mae}', [PerfilPaiController::class, 'destroy'])->name('destroy');
+        
+        //rotas de filhos
+        Route::patch('prole', [PerfilMaeController::class, 'prole'])->name('prole');
+        Route::get('prole/create', [PerfilMaeController::class, 'proleCreate'])->name('prole.create');
+        Route::post('prole/store', [PerfilMaeController::class, 'proleStore'])->name('prole.store');
+        Route::get('prole/edit/{crianca}', [PerfilMaeController::class, 'proleEdit'])->name('prole.edit');
+        Route::put('prole/update{crianca}', [PerfilMaeController::class, 'proleUpdate'])->name('prole.update');
+        Route::get('prole/show/{crianca}', [PerfilMaeController::class, 'proleShow'])->name('prole.show');
+    });
 });
 
 require __DIR__.'/auth.php';

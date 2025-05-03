@@ -20,7 +20,7 @@
     
     <div class="min-h-screen flex items-center justify-center bg-white">
         <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 m-4 w-full max-w-md">
-            <!--<form method="POST" action="{{ route('perfil.pai.login.submit') }}" class="m-4">-->
+            <form method="POST" action="{{ route('perfil.pai.login.submit') }}" class="m-4">
                 @csrf
                 <!-- Email -->
                 <div class="mb-8">
@@ -52,7 +52,7 @@
                         Entrar
                     </button>
                 </div>
-            <!--</form>-->
+            </form>
         </div>
     </div>
 </div>

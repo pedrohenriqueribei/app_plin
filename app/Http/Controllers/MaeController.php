@@ -173,17 +173,18 @@ class MaeController extends Controller
             'endereco.pais' => 'required|string|max:100',
             'endereco.complemento' => 'nullable|string|max:255',
 
-            'password' => 'required|string|min:8|confirmed', // 'confirmed' exige um campo 'password_confirmation'
+            
         ];
 
         // na criação, a foto é obrigatória
         if (!$isUpdate) {
             $regras['cpf'] = 'required|string|size:14|unique:maes,cpf'; // Considerando máscara 999.999.999-99
             $regras['foto'] = 'required|image|mimes:jpeg,png,jpg,gif|max:2048';
+            $regras['password'] = 'required|string|min:8|confirmed'; // 'confirmed' exige um campo 'password_confirmation'
         } else {
             $regras['cpf'] = ['nullable', 'string', 'size:14', Rule::unique('maes', 'cpf')->ignore($mae->id)]; // Ignora o próprio CPF na validação de unicidade
             $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
-            $regras['password'] = ['nullable', 'string', 'confirmed'];
+            $regras['password'] = ['nullable', 'string', 'min:8', 'confirmed'];
         }
 
         return $regras;
@@ -193,7 +194,7 @@ class MaeController extends Controller
     public function feedbacks() {
         return [
             'required' => 'Este campo é obrigatório.',
-            'min' => 'Valor mínimo não atingido.',
+            'min' => 'Valor mínimo de :min não atingido.',
             'max' => 'Até :max caracteres são permitidos.',
             'email.email' => 'Informe um e-mail válido.',
             'email.unique' => 'Este e-mail já está em uso.',
@@ -225,6 +226,7 @@ class MaeController extends Controller
 
             'password.required' => 'A senha é obrigatório',
             'password.min' => 'A senha deve ter no mínimo 8 caracteres',
+            'password.confirmed' => 'As senhas devem ser iguais',
 
             'endereco.cep.required' => 'O CEP é obrigatório.',
             'endereco.cep.size' => 'O CEP deve ter exatamente 10 caracteres.',
