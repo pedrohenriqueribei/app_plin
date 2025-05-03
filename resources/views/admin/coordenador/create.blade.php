@@ -4,7 +4,7 @@
 
 @section('conteudo')
 
-<div class="max-w-3xl mx-auto mt-8 bg-white p-6 rounded shadow">
+<div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
     <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastro de Novo Coordenador</h2>
 
     <form action="{{ route('coordenador.store') }}" method="POST" enctype="multipart/form-data" class="">

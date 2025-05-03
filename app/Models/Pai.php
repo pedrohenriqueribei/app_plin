@@ -4,13 +4,16 @@ namespace App\Models;
 
 use App\Enums\EstadoCivil;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Pai extends Model
+class Pai extends Authenticatable
 {
     //guardar registro
     use SoftDeletes;
+    //serve para login/senha/reset de senha
+    use Notifiable;
     
     protected $fillable = [
         'nome',

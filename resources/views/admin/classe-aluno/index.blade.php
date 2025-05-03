@@ -9,7 +9,7 @@
         {{ session('success') }}
     </div>
 @endif
-<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md">
+<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-24">
 
     <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Classes de Alunos</h1>
 

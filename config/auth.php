@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Mae;
+use App\Models\Pai;
 
 return [
 
@@ -46,6 +47,10 @@ return [
             'driver' => 'session',
             'provider' => 'maes',
         ],
+        'pai' => [
+            'driver' => 'session',
+            'provider' => 'pais',
+        ],
     ],
 
     /*
@@ -75,6 +80,10 @@ return [
             'driver' => 'eloquent',
             'model' => Mae::class,
         ],
+        'pais' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_MODEL', Pai::class),
+        ]
     ],
 
     /*

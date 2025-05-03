@@ -1,4 +1,4 @@
-<nav class="p-5 bg-gray-200 shadow md:flex md:items-center md:justify-between mb-1">
+<nav class="p-5 bg-gray-200 shadow md:flex md:items-center md:justify-between mb-1 fixed top-0 w-full z-50">
 
     <div class="flex justify-between items-center">
         <span class="text-2xl font-[Poppins] cursor-pointer">

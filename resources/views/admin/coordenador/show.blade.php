@@ -10,7 +10,7 @@
     </div>
 @endif
 
-<div class="max-w-3xl mx-auto mt-8 bg-white p-6 rounded shadow">
+<div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
     <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Detalhes do coordenador</h2>
 
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
