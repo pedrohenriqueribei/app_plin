@@ -7,11 +7,11 @@
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
     <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Atualizar cadastro de pastor</h2>
 
-    <form action="{{ route('pastor.update' , ['pastor' => $pastor]) }}" method="POST" enctype="multipart/form-data" class="">
+    <form action="{{ route('admin.pastor.update' , ['pastor' => $pastor]) }}" method="POST" enctype="multipart/form-data" class="">
         @csrf
         @method('PUT')
 
-        @component('pastor._component.form_create_edit',  ['pastor' => $pastor])
+        @component('admin.pastor._component.form_create_edit',  ['pastor' => $pastor])
         
         @endcomponent
 

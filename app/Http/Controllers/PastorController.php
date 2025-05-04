@@ -17,7 +17,7 @@ class PastorController extends Controller
         //
         $pastores = Pastor::all();
 
-        return view('pastor.index', ['pastores' => $pastores]);
+        return view('admin.pastor.index', ['pastores' => $pastores]);
     }
 
     /**
@@ -26,7 +26,7 @@ class PastorController extends Controller
     public function create()
     {
         //
-        return view('pastor.create');
+        return view('admin.pastor.index');
     }
 
     /**
@@ -50,7 +50,7 @@ class PastorController extends Controller
         Pastor::create($dados);
 
         //redireciona
-        return redirect()->route('pastor.index');
+        return redirect()->route('admin.pastor.index');
     }
 
     /**
@@ -59,7 +59,7 @@ class PastorController extends Controller
     public function show(Pastor $pastor)
     {
         //
-        return view('pastor.show', ['pastor' => $pastor]);
+        return view('admin.pastor.show', ['pastor' => $pastor]);
     }
 
     /**
@@ -68,7 +68,7 @@ class PastorController extends Controller
     public function edit(Pastor $pastor)
     {
         //
-        return view('pastor.edit', ['pastor' => $pastor]);
+        return view('admin.pastor.edit', ['pastor' => $pastor]);
     }
 
     /**
@@ -98,7 +98,7 @@ class PastorController extends Controller
         $pastor->update($dados);
 
         //redireciona
-        return redirect()->route('pastor.show', ['pastor' => $pastor]);
+        return redirect()->route('admin.pastor.show', ['pastor' => $pastor]);
     }
 
     /**
@@ -115,7 +115,7 @@ class PastorController extends Controller
         $pastor->delete();
 
         //redirecionar
-        return redirect()->route('pastor.index')->with('sucess', 'Pastor removido com sucesso');
+        return redirect()->route('admin.pastor.index')->with('sucess', 'Pastor removido com sucesso');
     }
 
     //regras de validação

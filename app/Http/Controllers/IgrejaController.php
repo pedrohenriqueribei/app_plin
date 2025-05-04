@@ -18,7 +18,7 @@ class IgrejaController extends Controller
         //
         $igrejas = Igreja::all();
 
-        return view('igreja.index', ['igrejas' => $igrejas]);
+        return view('admin.igreja.index', ['igrejas' => $igrejas]);
     }
 
     /**
@@ -55,7 +55,7 @@ class IgrejaController extends Controller
             $igreja->endereco()->create($request->input('endereco'));
         }
 
-        return redirect()->route('igreja.index');
+        return redirect()->route('admin.igreja.index');
     }
 
     /**
@@ -119,7 +119,7 @@ class IgrejaController extends Controller
             }
         }
 
-        return redirect()->route('igreja.index');
+        return redirect()->route('admin.igreja.index');
     }
 
     /**
@@ -136,7 +136,7 @@ class IgrejaController extends Controller
         $igreja->delete();
 
         // Redireciona com uma mensagem de sucesso
-        return redirect()->route('igreja.index')->with('success', 'Igreja removida com sucesso!');
+        return redirect()->route('admin.igreja.index')->with('success', 'Igreja removida com sucesso!');
     }
 
     /**

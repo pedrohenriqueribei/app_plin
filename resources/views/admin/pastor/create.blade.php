@@ -7,10 +7,10 @@
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
     <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastro de Novo pastor</h2>
 
-    <form action="{{ route('pastor.store') }}" method="POST" enctype="multipart/form-data" class="">
+    <form action="{{ route('admin.pastor.store') }}" method="POST" enctype="multipart/form-data" class="">
         @csrf
 
-        @component('pastor._component.form_create_edit')
+        @component('admin.pastor._component.form_create_edit')
         
         @endcomponent
 
