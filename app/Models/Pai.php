@@ -61,9 +61,9 @@ class Pai extends Authenticatable
      *
      * @param  string  $value
      * @return void
-     public function setPasswordAttribute($value)
-     {
+    */
+    public function setPasswordAttribute($value)
+    {
         $this->attributes['password'] = Hash::make($value);
     }
-    */
 }

@@ -45,7 +45,7 @@
     <div>
         <label for="data_nasc" class="block font-medium text-sm text-gray-700">Data de Nascimento</label>
         <input type="date" name="data_nasc" id="data_nasc"  value="{{ $pai->data_nasc ?? old('data_nasc') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600">{{ $errors->has('data_nasc') ? $errors->first('cpf') : '' }}</span>
+        <span class="text-yellow-600">{{ $errors->has('data_nasc') ? $errors->first('data_nasc') : '' }}</span>
     </div>
 
     <!-- Estado Civil -->

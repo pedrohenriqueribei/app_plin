@@ -41,18 +41,18 @@ class MaeController extends Controller
         $request->validate($this->regras(false), $this->feedbacks());
 
         // Pega todos os dados do formulário
-        $dados = $request->all();
+        $mae = new Mae($request->except('password'));
 
         //criptografar a senha
-        $dados['password'] = Hash::make($request->password);
+        $mae['password'] = Hash::make($request->password);
 
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
             $path = $request->file('foto')->store('fotos_maes', 'public');
-            $dados['foto'] = $path; // adiciona ao array
+            $mae['foto'] = $path; // adiciona ao array
         }
 
-        $mae = Mae::create($dados);
+        $mae->save() ;
 
         // Se houver dados de endereço no request, cria o endereço vinculado
         if ($request->has('endereco')) {
@@ -205,6 +205,7 @@ class MaeController extends Controller
             'telefone.regex' => 'O formato do telefone deve ser (99) 99999-9999.',
             'data_nasc.date' => 'Data de nascimento inválida.',
             'data_nasc.before' => 'A data de nascimento deve ser anterior a hoje.',
+            'data_nasc.required' => 'A data de Nascimento é necessária',
             
             'estado_civil.required' => 'O campo Estado Civil é obrigatório.',
             'estado_civil.enum'     => 'O Estado Civil selecionado é inválido.',

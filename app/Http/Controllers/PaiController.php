@@ -39,15 +39,15 @@ class PaiController extends Controller
         $request->validate($this->regras(false), $this->feedbacks());
 
         // Pega todos os dados do formulário
-        $dados = $request->all();
+        $pai = new Pai($request->all());
 
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
             $path = $request->file('foto')->store('fotos_pais', 'public');
-            $dados['foto'] = $path; // adiciona ao array
+            $pai['foto'] = $path; // adiciona ao array
         }
 
-        $pai = Pai::create($dados);
+        $pai->save();
 
         //Se houver dados de endereço no request para cadastrar
         if($request->has('endereco')) {
@@ -197,6 +197,7 @@ class PaiController extends Controller
             'cpf.size' => 'O CPF deve conter 14 caracteres (com pontuação).',
             'cpf.unique' => 'Este CPF já está cadastrado.',
             'telefone.regex' => 'O formato do telefone deve ser (99) 99999-9999.',
+            'data_nasc.required' => 'A data de Nascimento é necessária',
             'data_nasc.date' => 'Data de nascimento inválida.',
             'data_nasc.before' => 'A data de nascimento deve ser anterior a hoje.',
             'estado_civil.in' => 'Selecione um estado civil válido.',
