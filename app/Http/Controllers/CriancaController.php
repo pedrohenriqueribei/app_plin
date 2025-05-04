@@ -80,7 +80,7 @@ class CriancaController extends Controller
         $request->validate($this->regras(true), $this->feedbacks());
 
         // Pega todos os dados do formulário
-        $dados = $request->all();
+        $dados = $request->except('nome');
 
         // Verifica e armazena a nova foto (se enviada)
         if ($request->hasFile('foto')) {
@@ -124,7 +124,7 @@ class CriancaController extends Controller
         $dataLimite = Carbon::now()->subYears(12)->format('Y-m-d'); 
 
         $regras = [
-            'nome' => ['required', 'string', 'min:10' , 'max:250', 'regex:/^(\p{L}+\s?){2,}$/u', Rule::unique('criancas' , 'nome')],
+            
             'data_nasc' => 'required|date|after:' . $dataLimite . '|before:today',
             'sexo' => ['required', new Enum(Sexo::class)],
             'membro' => 'nullable|boolean',
@@ -136,8 +136,10 @@ class CriancaController extends Controller
 
         // na criação, a foto é obrigatória
         if (!$isUpdate) {
+            $regras['nome'] = ['required', 'string', 'min:10' , 'max:250', 'regex:/^(\p{L}+\s?){2,}$/u', Rule::unique('criancas' , 'nome')];
             $regras['foto'] = 'required|image|mimes:jpeg,png,jpg,gif|max:2048';
         } else {
+            $regras['nome'] = 'nullable';
             $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
         }
 

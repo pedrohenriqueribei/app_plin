@@ -92,6 +92,37 @@ class PerfilPaiController extends Controller
         }
     }
 
+    //exibir dados da criança
+    public function proleShow(Crianca $crianca) : View {
+        return view('perfil.pai.prole_show', ['crianca' => $crianca]);
+    }
+
+    //edita dados do filho
+    public function proleEdit(Crianca $crianca) {
+        return view('perfil.pai.prole_edit', ['crianca' => $crianca]);
+    }
+
+    //atualizar cadastro de filho a partir das rotas de mãe
+    public function proleUpdate(Request $request, Crianca $crianca) {
+        //busca a mãe logada
+        $pai = Pai::find(auth()->guard('pai')->user()->id);
+        
+        //usar a controle já existente para salvar a criança
+        $filhoCtrl = new CriancaController();
+        
+        //salva a criança
+        $filhoCtrl->update($request, $crianca);
+
+        //faz a vinculação e salva
+        $crianca->pai_id = $pai->id;
+        $crianca->save();
+
+        return redirect()->route('perfil.pai.show', ['pai' => $pai->id])->with('success', 
+            $crianca->sexo == 'M' ? "Prezado pai $pai->nome, o seu filho $crianca->nome foi atualizado com sucesso!" : 
+            "Prezado pai $pai->nome, a sua filha $crianca->nome foi atualizada com sucesso!");
+
+    }
+
     //validação para a vinculação da prole
     public function regras (){
         return [
