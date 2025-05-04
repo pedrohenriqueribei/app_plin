@@ -11,6 +11,7 @@
         </span>
     </div>
 
+    @auth('user_admin')
     <ul class="md:flex md:items-center z-[-1] md:z-auto md:static absolute bg-gray-200 w-full left-0 md:w-auto md:py-0 py-4 
         md:pl-0 pl-7 md:opacity-100 opacity-0 top-[-400px] transition-all ease-in duration-500">
 
@@ -29,11 +30,21 @@
         <li class="mx-4 my-6 md:my-0">
             <a href="{{ route('admin.coordenador.index') }}" class="text-xl hover:text-cyan-500 duration-500">COORDENADOR</a>
         </li>
-
-        <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
-            Cadastrar
-        </button>
     </ul>
+
+    
+    <div>
+        @if(auth()->guard('user_admin')->user()->foto)
+        <div class="w-10 h-10 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+            <img src="{{ asset('storage/' . auth()->guard('user_admin')->user()->foto) }}" alt="Foto do admin" class="w-full h-full object-cover">
+        </div>
+        @endif
+        <strong>{{ auth()->guard('user_admin')->user()->primeiroNome }}</strong>
+    </div>
+    <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
+        <a href="{{ route('perfil.mae.logout') }}">Logout</a>
+    </button>
+    @endauth
 </nav>
 
 <script>

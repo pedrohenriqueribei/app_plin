@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\MaeLoginController;
 use App\Http\Controllers\Auth\PaiLoginController;
+use App\Http\Controllers\Auth\UserAdminLoginController;
 use App\Http\Controllers\CoordenadorController;
 use App\Http\Controllers\CriancaController;
 use App\Http\Controllers\IgrejaController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaeDashboardController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
+use App\Http\Controllers\UserAdminController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -50,21 +52,32 @@ Route::middleware('auth')->group(function () {
 */
 //rotas administrativas
 Route::prefix('admin')->name('admin.')->group(function(){
-    Route::resource('crianca', CriancaController::class);
-    Route::resource('mae', MaeController::class);
-    Route::resource('pai', PaiController::class);
-    Route::resource('professor', ProfessorController::class);
-    Route::resource('coordenador', CoordenadorController::class);
-    Route::resource('pastor', PastorController::class);
-    Route::resource('igreja', IgrejaController::class);
-
-    Route::get('vincular-filhos', [VincularFilhosController::class, 'index'])->name('vincular-filhos.index');
-    Route::get('vincular-filhos/{crianca}', [VincularFilhosController::class, 'showVincularForm'])->name('vincular-filhos.showVincularForm');
-    Route::patch('vincular-filhos/{crianca}', [VincularFilhosController::class, 'update'])->name('vincular-filhos.update');
+    Route::get('registrar',[UserAdminLoginController::class, 'registrarUserAdmin'])->name('registrar');
+    Route::post('store',[UserAdminLoginController::class, 'store'])->name('store');
+    Route::get('login', [UserAdminLoginController::class, 'showLoginForm'])->name('login');
+    Route::post('login', [UserAdminLoginController::class, 'autenticar'])->name('login.submit');
+    Route::get('logout', [UserAdminLoginController::class, 'logout'])->name('logout');
     
-    Route::resource('classe-aluno', ClasseAlunoController::class);
-})->middleware('auth:admin');
+    Route::middleware('auth:user_admin')->group(function(){
+        Route::get('show/{user_admin}', [UserAdminController::class, 'show'])->name('show');
+        Route::get('edit/{user_admin}', [UserAdminController::class, 'edit'])->name('edit');
+        Route::delete('destroy/{user_admin}', [UserAdminController::class, 'destroy'])->name('destroy');
 
+        Route::resource('crianca', CriancaController::class);
+        Route::resource('mae', MaeController::class);
+        Route::resource('pai', PaiController::class);
+        Route::resource('professor', ProfessorController::class);
+        Route::resource('coordenador', CoordenadorController::class);
+        Route::resource('pastor', PastorController::class);
+        Route::resource('igreja', IgrejaController::class);
+
+        Route::get('vincular-filhos', [VincularFilhosController::class, 'index'])->name('vincular-filhos.index');
+        Route::get('vincular-filhos/{crianca}', [VincularFilhosController::class, 'showVincularForm'])->name('vincular-filhos.showVincularForm');
+        Route::patch('vincular-filhos/{crianca}', [VincularFilhosController::class, 'update'])->name('vincular-filhos.update');
+        
+        Route::resource('classe-aluno', ClasseAlunoController::class);
+    });
+});
 
 
 

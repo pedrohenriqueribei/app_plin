@@ -20,7 +20,7 @@ class CriancaController extends Controller
         //buscar do banco
         $criancas = Crianca::all();
 
-        return view('crianca.index', ['criancas' => $criancas]);
+        return view('admin.crianca.index', ['criancas' => $criancas]);
     }
 
     /**
@@ -29,7 +29,7 @@ class CriancaController extends Controller
     public function create()
     {
         //
-        return view('crianca.create');
+        return view('admin.crianca.create');
     }
 
     /**
@@ -60,7 +60,7 @@ class CriancaController extends Controller
     public function show(Crianca $crianca)
     {
         //
-        return view('crianca.show', ['crianca' => $crianca]);
+        return view('admin.crianca.show', ['crianca' => $crianca]);
     }
 
     /**
@@ -68,7 +68,7 @@ class CriancaController extends Controller
      */
     public function edit(Crianca $crianca)
     {
-        return view('crianca.edit', ['crianca' => $crianca]);
+        return view('admin.crianca.edit', ['crianca' => $crianca]);
     }
 
     /**
@@ -97,7 +97,7 @@ class CriancaController extends Controller
         // Atualiza os dados da criança
         $crianca->update($dados);
 
-        return redirect()->route('admin.crianca.show', ['crianca' => $crianca]);
+        return redirect()->route('admin.admin.crianca.show', ['crianca' => $crianca]);
     }
 
     /**
@@ -114,7 +114,7 @@ class CriancaController extends Controller
         $crianca->delete();
 
         // Redireciona com uma mensagem de sucesso
-        return redirect()->route('crianca.index')->with('success', 'Criança removida com sucesso!');
+        return redirect()->route('admin.crianca.index')->with('success', 'Criança removida com sucesso!');
     }
 
     //validação

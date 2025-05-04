@@ -46,8 +46,8 @@
                         <td class="py-2 px-4 border-b">{{ $crianca->pai->nome ?? 'Sem pai cadastrado'}} </td>
                         <td class="py-2 px-4 border-b">
                             <a href="{{ route('vincular-filhos.showVincularForm', $crianca->id) }}" class="text-green-600 hover:underline">Vincular</a>
-                            <a href="{{ route('crianca.show', $crianca->id) }}" class="text-blue-600 hover:underline">Ver</a>
-                            <a href="{{ route('crianca.edit', $crianca->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                            <a href="{{ route('admin.crianca.show', $crianca->id) }}" class="text-blue-600 hover:underline">Ver</a>
+                            <a href="{{ route('admin.crianca.edit', $crianca->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
                             
                         </td>
                     </tr>

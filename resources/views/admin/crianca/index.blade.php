@@ -15,7 +15,7 @@
     <h1 class="text-2xl font-bold mb-4 text-center">Crianças Cadastradas</h1>
 
     <div class="mb-4 text-right">
-        <a href="{{ route('crianca.create') }}"
+        <a href="{{ route('admin.crianca.create') }}"
         class="inline-block px-4 py-2 botao_alegre">
         <ion-icon name="add-circle-outline"></ion-icon>
             Nova Criança
@@ -56,9 +56,9 @@
                     <td class="py-2 px-4 border-b">{{ $crianca->alergias ?? 'Nenhuma' }}</td>
                     <td class="py-2 px-4 border-b">{{ $crianca->pne ? 'Sim' : 'Não' }}</td>
                     <td class="py-2 px-4 border-b">
-                        <a href="{{ route('crianca.show', $crianca->id) }}" class="text-blue-600 hover:underline">Ver</a>
-                        <a href="{{ route('crianca.edit', $crianca->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
-                        <form action="{{ route('crianca.destroy', $crianca->id) }}" method="POST" class="inline">
+                        <a href="{{ route('admin.crianca.show', $crianca->id) }}" class="text-blue-600 hover:underline">Ver</a>
+                        <a href="{{ route('admin.crianca.edit', $crianca->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                        <form action="{{ route('admin.crianca.destroy', $crianca->id) }}" method="POST" class="inline">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="ml-2 text-red-600 hover:underline" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>

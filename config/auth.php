@@ -1,9 +1,5 @@
 <?php
 
-use App\Models\Mae;
-use App\Models\Pai;
-use App\Models\Professor;
-
 return [
 
     /*
@@ -56,6 +52,10 @@ return [
             'driver' => 'session',
             'provider' =>'professores',
         ],
+        'user_admin' => [
+            'driver' => 'session',
+            'provider' => 'user_admins',
+        ],
     ],
 
     /*
@@ -78,24 +78,27 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\User::class),
+            'model' =>  App\Models\User::class,
         ],
 
         'maes' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', Mae::class),
+            'model' => App\Models\Mae::class,
         ],
 
         'pais' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', Pai::class),
+            'model' => App\Models\Pai::class,
         ],
         'professores' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', Professor::class),
+            'model' => App\Models\Professor::class,
+        ],
+        'user_admins' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\UserAdmin::class,
         ],
     ],
-
     /*
     |--------------------------------------------------------------------------
     | Resetting Passwords

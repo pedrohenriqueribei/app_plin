@@ -14,12 +14,12 @@
     
     <h1 class="text-2xl font-bold mb-4 text-center">{{ $crianca->nome }}</h1>
 
-    @component('crianca._component.grid_show', ['crianca' => $crianca])
+    @component('admin.crianca._component.grid_show', ['crianca' => $crianca])
     @endcomponent
     
     <div class="mt-6 flex gap-4">
-        <a href="{{ route('crianca.edit', $crianca) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
-        <a href="{{ route('crianca.index') }}" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Voltar</a>
+        <a href="{{ route('admin.crianca.edit', $crianca) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
+        <a href="{{ route('admin.crianca.index') }}" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Voltar</a>
     </div>
 
 </div>
