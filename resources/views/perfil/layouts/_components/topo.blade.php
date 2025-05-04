@@ -37,9 +37,11 @@
         
         @auth('mae')
             @if(auth()->guard('mae')->user()->foto)
+            <a href="{{ route('perfil.mae.show',['mae' => auth()->guard('mae')->user()->id ]) }}">
                 <div class="w-10 h-10 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
                     <img src="{{ asset('storage/' . auth()->guard('mae')->user()->foto) }}" alt="Foto da Mãe" class="w-full h-full object-cover">
                 </div>
+            </a>
             @endif
             <strong>{{ auth()->guard('mae')->user()->nome }}</strong>
             <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
@@ -51,9 +53,11 @@
 
         @auth('pai')
             @if(auth()->guard('pai')->user()->foto)
-                <div class="w-10 h-10 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                    <img src="{{ asset('storage/' . auth()->guard('pai')->user()->foto) }}" alt="Foto do pai" class="w-full h-full object-cover">
-                </div>
+                <a href="{{ route('perfil.pai.show',['pai' => auth()->guard('pai')->user()->id ]) }}">
+                    <div class="w-10 h-10 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                        <img src="{{ asset('storage/' . auth()->guard('pai')->user()->foto) }}" alt="Foto do pai" class="w-full h-full object-cover">
+                    </div>
+                </a>
             @endif
             <strong>{{ auth()->guard('pai')->user()->nome }}</strong>
             <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">

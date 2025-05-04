@@ -86,7 +86,8 @@
                             <td class="py-2 px-4 border-b">{{ $crianca->mae->nome }}</td>
                             
                             <td class="py-2 px-4 border-b">
-                                @if(!auth()->guard('mae')->check() && !auth('pai'))
+                                
+                                @if(auth('user_admin') && (!auth('mae') || !auth('pai')))
                                     <a href="{{ route('admin.mae.show', ['mae' => $crianca->mae->id]) }}" class="text-blue-600 hover:underline">Ver</a>
                                     <a href="{{ route('admin.mae.edit', ['mae' => $crianca->mae->id]) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
                                 @endif
