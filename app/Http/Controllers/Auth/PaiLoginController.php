@@ -60,6 +60,6 @@ class PaiLoginController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect('/perfil/pai/login');
+        return redirect()->route('home');
     }
 }

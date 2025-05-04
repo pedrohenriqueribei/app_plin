@@ -38,7 +38,7 @@
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <div class="mt-8">
             <h3 class="text-xl font-semibold mb-4">Filhos(as)</h3>
-            @if($pai->filhos)
+            @if($pai->filhos())
                 <div class="overflow-x-auto">
                     <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
                         <thead>
@@ -74,7 +74,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma criança cadastrada.</td>
+                                    <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma filho cadastrado.</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -90,16 +90,14 @@
     <br>
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <div class="text-right">
-            <!--
                 <a href="{{  route('perfil.pai.prole.create') }}" class="botao_alegre p-1">Cadastrar filho(a)</a>
-                -->
             </div>
         <div class="mt-8">
             <h4 class="text-xl font-semibold mb-4">Vincular filhos</h4>
         </div>
-    <!--
+    
         <form action="{{ route('perfil.pai.prole') }}" method="post" class="flex items-center">
-        -->
+        
             @csrf
             @method('PATCH')
             <div class="mb-0 mr-4 flex-grow">
@@ -109,7 +107,7 @@
                 <span class="text-yellow-600">{{ $errors->has('nome') ? $errors->first('nome') : '' }}</span>
             </div>
     
-            <input type="hidden" name="mae_id" value="{{ $pai->id }}">
+            <input type="hidden" name="pai_id" value="{{ $pai->id }}">
             
             <div class="mt-7 md:mt-0 md:pt-5">
                 <button type="submit"
@@ -139,9 +137,9 @@
     @endif
 
     <div class="mt-6 flex justify-center  gap-4">
-        <a href="{{ route('perfil.pai.edit', $pai) }}" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-yellow-400">Editar</a>
+        <a href="{{ route('perfil.pai.edit', ['pai' => $pai]) }}" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-yellow-400">Editar</a>
 
-        <form action="{{ route('perfil.pai.destroy', $pai->id) }}" method="POST" class="inline content-center">
+        <form action="{{ route('perfil.pai.destroy', ['pai' => $pai->id]) }}" method="POST" class="inline content-center">
             @csrf
             @method('DELETE')
             <button type="submit" class="ml-2 text-red-600 hover:bg-red-600 hover:text-white" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir minha conta</button>

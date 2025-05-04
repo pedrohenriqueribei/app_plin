@@ -2,15 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Crianca;
 use App\Models\Pai;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 
 class PerfilPaiController extends Controller
 {
     //após logar
     public function show(Pai $pai){
-        return view('perfil.pai.show', ['pai' => $pai, 'filhos' => $pai->filhos()]);
+        return view('perfil.pai.show', ['pai' => $pai, 'filhos' => $pai->filhos]);
     }
 
     //formulário para atualizar pai
@@ -28,7 +30,7 @@ class PerfilPaiController extends Controller
         return redirect()->route('perfil.pai.show',['pai' => $pai])->with('success', 'Dados atualizados com sucesso!!');
     }
 
-    //deltar conta
+    //deletar conta
     public function destroy(Pai $pai) {
         //verifica se há foto associada e remove do storage
         if ($pai->foto && Storage::disk('public')->exists($pai->foto)) {
@@ -40,5 +42,70 @@ class PerfilPaiController extends Controller
 
         //redireciona
         return redirect()->route('home')->with('success', 'Conta de Pai removido com sucesso!!');
+    }
+
+    //envia para o formulário para a pai cadastrar seu filho(a)
+    public function proleCreate() : View {
+        return view('perfil.pai.prole_create');
+    }
+
+    //salvar o cadastro de filho a partir da rota do pai
+    public function proleStore(Request $request){
+        //buscar pai logado
+        $pai = Pai::find(auth()->guard('pai')->user()->id);
+
+        //usar controller existente
+        $filhoCtrl = new CriancaController();
+
+        //salvar a criança
+        $filhoCtrl->store($request);
+
+        //busar a criança que foi salva agora
+        $crianca = Crianca::where('nome', $request->input('nome'))->first();
+
+        //fazer a vinculação com pai
+        $crianca->pai_id = $pai->id;
+        $crianca->save();
+
+        return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('success', $crianca->sexo == 'M' ? "Prezado pai $pai->nome, o seu filho $crianca->nome foi cadastrado com sucesso!" : "Prezado pai $pai->nome, a sua filha $crianca->nome foi cadastrada com sucesso!");
+    }
+
+    //vincular filhos
+    public function prole(Request $request) {
+        $pai = Pai::where('id', $request->input('pai_id'))->first();
+        
+        //validar
+        $request->validate($this->regras(), $this->mensagens());
+
+        $crianca = Crianca::where('nome', $request->input('nome'))->first();
+
+        if(is_null($crianca)){ //verifica
+            return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('adv', 'Não foi encontrada nenhuma criança cadastrada com este nome.');
+        }
+        elseif(isset($crianca->pai)){
+            return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('error', 'A criança informada já possui mãe cadastrada.');
+        }
+        else {
+            $crianca->pai_id = $pai->id;
+            $crianca->save();
+            return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('info', $crianca->sexo == 'M' ? "O seu filho $crianca->nome foi vinculado com sucesso!!" : "A sua filha $crianca->nome foi vinculada com sucesso!!!");
+        }
+    }
+
+    //validação para a vinculação da prole
+    public function regras (){
+        return [
+            'nome' => 'required|string|min:10|max:250',
+        ];
+    }
+
+    //mensagens de validação
+    public function mensagens() {
+        return [
+            'required' => 'Informar o nome da criança é necessário para vincular',
+            'string'   => 'Informe um nome válido',
+            'min'      => 'O nome precisa ter mais que 15 caracteres',
+            'max'      => 'O nome precisa ter menos que 250 caracteres',
+        ];
     }
 }

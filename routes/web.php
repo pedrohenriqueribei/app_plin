@@ -104,20 +104,20 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
     Route::post('login', [PaiLoginController::class, 'login'])->name('login.submit');
     Route::get('logout', [PaiLoginController::class, 'logout'])->name('logout');
 
-    Route::middleware('auth:pai')->group(function(){
+    Route::middleware('auth:pai')->controller(PerfilPaiController::class)->group(function(){
         //rotas de pai
-        Route::get('show/{pai}', [PerfilPaiController::class, 'show'])->name('show');
-        Route::get('edit/{mae}', [PerfilPaiController::class, 'edit'])->name('edit');
-        Route::put('update/{mae}', [PerfilPaiController::class, 'update'])->name('update');
-        Route::delete('destroy/{mae}', [PerfilPaiController::class, 'destroy'])->name('destroy');
+        Route::get('show/{pai}', 'show')->name('show');
+        Route::get('edit/{pai}', 'edit')->name('edit');
+        Route::put('update/{pai}', 'update')->name('update');
+        Route::delete('destroy/{pai}', 'destroy')->name('destroy');
         
         //rotas de filhos
-        Route::patch('prole', [PerfilMaeController::class, 'prole'])->name('prole');
-        Route::get('prole/create', [PerfilMaeController::class, 'proleCreate'])->name('prole.create');
-        Route::post('prole/store', [PerfilMaeController::class, 'proleStore'])->name('prole.store');
-        Route::get('prole/edit/{crianca}', [PerfilMaeController::class, 'proleEdit'])->name('prole.edit');
-        Route::put('prole/update{crianca}', [PerfilMaeController::class, 'proleUpdate'])->name('prole.update');
-        Route::get('prole/show/{crianca}', [PerfilMaeController::class, 'proleShow'])->name('prole.show');
+        Route::patch('prole', 'prole')->name('prole');
+        Route::get('prole/create', 'proleCreate')->name('prole.create');
+        Route::post('prole/store', 'proleStore')->name('prole.store');
+        Route::get('prole/edit/{crianca}', 'proleEdit')->name('prole.edit');
+        Route::put('prole/update{crianca}', 'proleUpdate')->name('prole.update');
+        Route::get('prole/show/{crianca}', 'proleShow')->name('prole.show');
     });
 });
 
