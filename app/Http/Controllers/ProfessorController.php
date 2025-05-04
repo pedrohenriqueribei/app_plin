@@ -19,7 +19,7 @@ class ProfessorController extends Controller
         $professores = Professor::all();
 
         //redireciona para
-        return view('professor.index', ['professores' => $professores]);
+        return view('admin.professor.index', ['professores' => $professores]);
     }
 
     /**
@@ -28,7 +28,7 @@ class ProfessorController extends Controller
     public function create()
     {
         //direciona para a view
-        return view('professor.create');
+        return view('admin.professor.create');
     }
 
     /**
@@ -50,7 +50,7 @@ class ProfessorController extends Controller
 
         Professor::create($dados);
 
-        return redirect()->route('professor.index');
+        return redirect()->route('admin.professor.index');
     }
 
     /**
@@ -59,7 +59,7 @@ class ProfessorController extends Controller
     public function show(Professor $professor)
     {
         //direicona para a view
-        return view('professor.show', ['professor' => $professor]);
+        return view('admin.professor.show', ['professor' => $professor]);
     }
 
     /**
@@ -68,7 +68,7 @@ class ProfessorController extends Controller
     public function edit(Professor $professor)
     {
         //
-        return view('professor.edit', ['professor' => $professor]);
+        return view('admin.professor.edit', ['professor' => $professor]);
     }
 
     /**
@@ -98,7 +98,7 @@ class ProfessorController extends Controller
         $professor->update($dados);
 
         //redireciona
-        return redirect()->route('professor.show', ['professor' => $professor]);
+        return redirect()->route('admin.professor.show', ['professor' => $professor]);
     }
 
     /**
@@ -115,7 +115,7 @@ class ProfessorController extends Controller
         $professor->delete();
 
         //redirecionar
-        return redirect()->route('professor.index')->with('sucess', 'Professor removido com sucesso');
+        return redirect()->route('admin.professor.index')->with('sucess', 'Professor removido com sucesso');
     }
 
     //regras de validação

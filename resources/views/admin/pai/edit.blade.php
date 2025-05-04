@@ -9,7 +9,7 @@
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
     <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Atualizar Pai:  {{ $pai->nome }}</h2>
 
-    <form action="{{ route('pai.update', ['pai' => $pai]) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.pai.update', ['pai' => $pai]) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 

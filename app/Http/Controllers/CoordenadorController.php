@@ -18,7 +18,7 @@ class CoordenadorController extends Controller
         $coordenadores = Coordenador::all();
 
         //direcionar para view index
-        return view('coordenador.index', ['coordenadores' => $coordenadores]);
+        return view('admin.coordenador.index', ['coordenadores' => $coordenadores]);
     }
 
     /**
@@ -27,7 +27,7 @@ class CoordenadorController extends Controller
     public function create()
     {
         //redireciona
-        return view('coordenador.create');
+        return view('admin.coordenador.create');
     }
 
     /**
@@ -49,7 +49,7 @@ class CoordenadorController extends Controller
 
         Coordenador::create($dados);
 
-        return redirect()->route('coordenador.index');
+        return redirect()->route('admin.coordenador.index');
     }
 
     /**
@@ -58,7 +58,7 @@ class CoordenadorController extends Controller
     public function show (Coordenador $coordenador)
     {
         //redirecionar
-        return view('coordenador.show', ['coordenador' => $coordenador]);
+        return view('admin.coordenador.show', ['coordenador' => $coordenador]);
     }
 
     /**
@@ -67,7 +67,7 @@ class CoordenadorController extends Controller
     public function edit(Coordenador $coordenador)
     {
         //redirecionar para a view
-        return view('coordenador.edit', ['coordenador' => $coordenador]);
+        return view('admin.coordenador.edit', ['coordenador' => $coordenador]);
     }
 
     /**
@@ -97,7 +97,7 @@ class CoordenadorController extends Controller
         $coordenador->update($dados);
 
         //redireciona
-        return redirect()->route('coordenador.index', ['coordenador' => $coordenador]);
+        return redirect()->route('admin.coordenador.index', ['coordenador' => $coordenador]);
     }
 
     /**
@@ -114,7 +114,7 @@ class CoordenadorController extends Controller
         $coordenador->delete();
 
         //redireciona
-        return redirect()->route('coordenador.index')->with('sucess', 'Coordenador removido com sucesso');
+        return redirect()->route('admin.coordenador.index')->with('sucess', 'Coordenador removido com sucesso');
     }
 
     //regras de validação

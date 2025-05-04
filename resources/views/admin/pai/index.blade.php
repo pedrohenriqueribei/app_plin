@@ -15,7 +15,7 @@
     <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Pais Cadastrados</h1>
 
     <div class="mb-4 text-right">
-        <a href="{{ route('pai.create') }}"
+        <a href="{{ route('admin.pai.create') }}"
         class="inline-block px-4 py-2 bg-yellow-300 text-white text-sm font-medium rounded-md hover:bg-red-500 duration-200">
         <ion-icon name="add-circle-outline"></ion-icon>
             Cadastrar Pai
@@ -56,9 +56,9 @@
                     <td class="py-2 px-4 border-b">{{ $pai->obreira ? 'Sim' : 'Não' }} </td>
                     
                     <td class="py-2 px-4 border-b">
-                        <a href="{{ route('pai.show', $pai->id) }}" class="text-blue-600 hover:underline">Ver</a>
-                        <a href="{{ route('pai.edit', $pai->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
-                        <form action="{{ route('pai.destroy', $pai->id) }}" method="POST" class="inline">
+                        <a href="{{ route('admin.pai.show', $pai->id) }}" class="text-blue-600 hover:underline">Ver</a>
+                        <a href="{{ route('admin.pai.edit', $pai->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                        <form action="{{ route('admin.pai.destroy', $pai->id) }}" method="POST" class="inline">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="ml-2 text-red-600 hover:underline" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>
