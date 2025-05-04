@@ -2,6 +2,7 @@
 
 use App\Models\Mae;
 use App\Models\Pai;
+use App\Models\Professor;
 
 return [
 
@@ -51,6 +52,10 @@ return [
             'driver' => 'session',
             'provider' => 'pais',
         ],
+        'professor' => [
+            'driver' => 'session',
+            'provider' =>'professores',
+        ],
     ],
 
     /*
@@ -84,6 +89,10 @@ return [
         'pais' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', Pai::class),
+        ],
+        'professores' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_MODEL', Professor::class),
         ],
     ],
 

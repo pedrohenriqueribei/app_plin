@@ -3,13 +3,20 @@
 namespace App\Models;
 
 use App\Enums\EstadoCivil;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
 
-class Professor extends Model
+class Professor extends Authenticatable
 {
     //softdeletes
     use SoftDeletes;
+
+    //serve para login/senha/reset de senha
+    use Notifiable;
     
     protected $table = 'professores';
 
@@ -23,12 +30,34 @@ class Professor extends Model
         'telefone',
         'dt_entrada',
         'dt_saida',
-        'foto'
+        'foto',
+        'password',
 
+    ];
+
+    protected $hidden = [
+        'password', 'remember_token',
     ];
 
     //enum
     public function getEstadoCivilEnumAttribute() {
         return EstadoCivil::from($this->attributes['estado_civil'])->label();
+    }
+
+    //idade do professor
+    public function getIdade()
+    {
+        return Carbon::parse($this->data_nasc)->age;
+    }
+
+    /**
+     * Set the user's password.
+     *
+     * @param  string  $value
+     * @return void
+    */
+    public function setPasswordAttribute($value)
+    {
+        $this->attributes['password'] = Hash::make($value);
     }
 }
