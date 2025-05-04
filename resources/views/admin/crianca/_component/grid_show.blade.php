@@ -85,12 +85,12 @@
                             </td>
                             <td class="py-2 px-4 border-b">{{ $crianca->mae->nome }}</td>
                             
-                            @if(!auth()->guard('mae')->check())
                             <td class="py-2 px-4 border-b">
-                                <a href="{{ route('admin.mae.show', ['mae' => $crianca->mae->id]) }}" class="text-blue-600 hover:underline">Ver</a>
-                                <a href="{{ route('admin.mae.edit', ['mae' => $crianca->mae->id]) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                                @if(!auth()->guard('mae')->check() && !auth('pai'))
+                                    <a href="{{ route('admin.mae.show', ['mae' => $crianca->mae->id]) }}" class="text-blue-600 hover:underline">Ver</a>
+                                    <a href="{{ route('admin.mae.edit', ['mae' => $crianca->mae->id]) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                                @endif
                             </td>
-                            @endif
                         </tr>
                     </tbody>
                 </table>
@@ -122,8 +122,10 @@
                             </td>
                             <td class="py-2 px-4 border-b">{{ $crianca->pai->nome }}</td>
                             <td class="py-2 px-4 border-b">
-                                <a href="{{ route('pai.show', $crianca->pai->id) }}" class="text-blue-600 hover:underline">Ver</a>
-                                <a href="{{ route('pai.edit', $crianca->pai->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                                @if(!auth('pai') && !auth('mae'))
+                                <a href="{{ route('admin.pai.show', $crianca->pai->id) }}" class="text-blue-600 hover:underline">Ver</a>
+                                <a href="{{ route('admin.pai.edit', $crianca->pai->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                                @endif
                             </td>
                         </tr>
                     </tbody>

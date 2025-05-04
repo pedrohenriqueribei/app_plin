@@ -90,7 +90,7 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
         Route::get('prole/create', [PerfilMaeController::class, 'proleCreate'])->name('prole.create');
         Route::post('prole/store', [PerfilMaeController::class, 'proleStore'])->name('prole.store');
         Route::get('prole/edit/{crianca}', [PerfilMaeController::class, 'proleEdit'])->name('prole.edit');
-        Route::put('prole/update{crianca}', [PerfilMaeController::class, 'proleUpdate'])->name('prole.update');
+        Route::put('prole/update/{crianca}', [PerfilMaeController::class, 'proleUpdate'])->name('prole.update');
         Route::get('prole/show/{crianca}', [PerfilMaeController::class, 'proleShow'])->name('prole.show');
     });
 });
@@ -116,7 +116,7 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
         Route::get('prole/create', 'proleCreate')->name('prole.create');
         Route::post('prole/store', 'proleStore')->name('prole.store');
         Route::get('prole/edit/{crianca}', 'proleEdit')->name('prole.edit');
-        Route::put('prole/update{crianca}', 'proleUpdate')->name('prole.update');
+        Route::put('prole/update/{crianca}', 'proleUpdate')->name('prole.update');
         Route::get('prole/show/{crianca}', 'proleShow')->name('prole.show');
     });
 });
