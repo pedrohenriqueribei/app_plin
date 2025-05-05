@@ -9,7 +9,7 @@
 @component('msg_feedback_session')
 @endcomponent
 
-<div class="mx-auto bg-grey-400 mt-28">
+<div class="mx-auto bg-grey-400 mt-24">
     <!--Screen-->
     <div class="min-h-screen flex flex-col">
         
