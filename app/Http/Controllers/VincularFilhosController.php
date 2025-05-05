@@ -11,7 +11,10 @@ class vincularFilhosController extends Controller
 {
     //objetivo mostrar todas as crianças e seus pais
     public function index(){
-        $criancas = Crianca::all();
+        $criancas = Crianca::whereNull('mae_id')
+                            ->orWhereNull('pai_id')
+                            ->get();
+                            
         return view('admin.vincular-filhos.index', ['criancas' => $criancas]);
     }
 
