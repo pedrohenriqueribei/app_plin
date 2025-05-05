@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Coordenador;
+
 return [
 
     /*
@@ -52,6 +54,10 @@ return [
             'driver' => 'session',
             'provider' =>'professores',
         ],
+        'coordenador' => [
+            'driver' => 'session',
+            'provider' => 'coordenadores',
+        ],
         'user_admin' => [
             'driver' => 'session',
             'provider' => 'user_admins',
@@ -93,6 +99,10 @@ return [
         'professores' => [
             'driver' => 'eloquent',
             'model' => App\Models\Professor::class,
+        ],
+        'coordenadores' => [
+            'driver' => 'eloquent',
+            'model' => Coordenador::class,
         ],
         'user_admins' => [
             'driver' => 'eloquent',

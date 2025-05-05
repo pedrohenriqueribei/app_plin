@@ -3,13 +3,18 @@
 namespace App\Models;
 
 use App\Enums\EstadoCivil;
-use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
 
-class Coordenador extends Model
+class Coordenador extends Authenticatable
 {
     //usar softdeletes
     use SoftDeletes;
+    //serve para login/senha/reset de senha
+    use Notifiable;
     
     //definir nome da tabela de coordenadores
     protected $table = 'coordenadores';
@@ -25,7 +30,12 @@ class Coordenador extends Model
         'dt_entrada',
         'dt_saida',
         'foto',
+        'password', 
         'igreja_id'
+    ];
+
+    protected $hidden = [
+        'password', 'remember_token',
     ];
 
     //relacionamentos
@@ -50,5 +60,17 @@ class Coordenador extends Model
         $nomes = explode(' ', trim($this->attributes['nome']));
         $quantidadeNomes = count($nomes);
         return $quantidadeNomes > 1 ? $nomes[$quantidadeNomes - 1] : null;
+    }
+
+    //idade do coordenador
+    public function getIdade()
+    {
+        return Carbon::parse($this->data_nasc)->age;
+    }
+
+    //criptografar a senha
+    public function setPasswordAttribute($value)
+    {
+        $this->attributes['password'] = Hash::make($value);
     }
 }

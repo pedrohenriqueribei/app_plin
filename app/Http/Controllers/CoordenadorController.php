@@ -129,7 +129,7 @@ class CoordenadorController extends Controller
     {
         $regras = [
             'nome'         => 'required|string|max:255',
-            'foto'         => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'foto'         => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'cpf'          => ['required', 'string', 'size:14', Rule::unique('coordenadores', 'cpf')],
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('coordenadores', 'email')],
@@ -137,6 +137,8 @@ class CoordenadorController extends Controller
             'estado_civil' => 'required|in:solteiro,casado,divorciado,viuvo,uniao_estavel',
             'dt_entrada'   => 'required|date',
             'dt_saida'     => 'nullable|date|after_or_equal:dt_entrada',
+            'igreja_id'    => 'required|exists:igrejas,id',
+            'password'     => 'required|string|min:8|confirmed', // 'confirmed' exige um campo 'password_confirmation'
         ];
 
         if (isset($coordenador)) {
@@ -149,6 +151,8 @@ class CoordenadorController extends Controller
                 'required', 'email', 'max:255',
                 Rule::unique('coordenadores', 'email')->ignore($coordenador->id)
             ];
+
+            $regras['password'] = 'nullable|string|min:8|confirmed'; // 'confirmed' exige um campo 'password_confirmation'
         }
 
         return $regras;
@@ -165,6 +169,7 @@ class CoordenadorController extends Controller
             'foto.image'             => 'A foto deve ser uma imagem válida (jpeg, png, jpg, gif).',
             'foto.mimes'             => 'A foto deve ser do tipo: jpeg, png, jpg ou gif.',
             'foto.max'               => 'A foto não pode ter mais de 2MB.',
+            'foto.required'          => 'Inclua uma foto',
 
             'cpf.required'           => 'O CPF é obrigatório.',
             'cpf.string'             => 'O CPF deve ser um texto.',
@@ -192,6 +197,9 @@ class CoordenadorController extends Controller
 
             'dt_saida.date'          => 'Informe uma data de saída válida.',
             'dt_saida.after_or_equal'=> 'A data de saída não pode ser anterior à data de entrada.',
+
+            'igreja_id.exists'       => 'A Igreja selecionada é inválida.',
+            'igreja_id.required'     => 'É necessário informar uma igreja',
         ];
     }
 }

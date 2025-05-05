@@ -122,6 +122,8 @@
     </div>
 
     <br>
+
+    <!-- Senha -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Definir senha</legend>
     

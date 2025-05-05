@@ -118,5 +118,33 @@
         </div>
     </fieldset>
     
+    <br>
+    <!-- Senha -->
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Definir senha</legend>
     
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <!-- SENHA -->
+            <div>
+                <label for="password" class="block font-medium text-sm text-gray-700">Senha</label>
+                <input type="password" name="password" id="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                autocomplete="new-password">
+
+                @error('password')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <!-- CONFIRMAÇÃO DE SENHA-->
+            <div>
+                <label for="password_confirmation" class="block font-medium text-sm text-gray-700">Confirmar Senha</label>
+                <input type="password" name="password_confirmation" id="password_confirmation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                autocomplete="new-password">
+
+                @error('password_confirmation')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+        </div>
+    </fieldset>
 </div>

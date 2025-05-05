@@ -137,4 +137,8 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
     });
 });
 
+Route::prefix('perfil/coordenador')->name('perfil.coordenador.')->group(function() {
+    Route::get('registrar');
+});
+
 require __DIR__.'/auth.php';
