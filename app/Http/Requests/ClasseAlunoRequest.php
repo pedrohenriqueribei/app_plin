@@ -33,7 +33,7 @@ class ClasseAlunoRequest extends FormRequest
             'capacidade_min' => 'nullable|integer|min:0',
             'capacidade_max' => 'nullable|integer|min:0|gte:capacidade_min',
             
-            'igreja_id' => 'nullable|exists:igrejas,id',
+            'igreja_id' => 'required|exists:igrejas,id',
         ];
     }
     /**
@@ -70,6 +70,7 @@ class ClasseAlunoRequest extends FormRequest
             'capacidade_max.gte' => 'A Capacidade Máxima deve ser maior ou igual à Capacidade Mínima.',
 
             'igreja_id.exists' => 'A Igreja selecionada é inválida.',
+            'igreja_id.required' => 'É necessário informar uma igreja',
         ];
     }
 }

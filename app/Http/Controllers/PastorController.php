@@ -139,6 +139,7 @@ class PastorController extends Controller
             'estado_civil' => 'required|in:solteiro,casado,divorciado,viuvo,uniao_estavel',
             'dt_entrada'   => 'required|date',
             'dt_saida'     => 'nullable|date|after_or_equal:dt_entrada',
+            'igreja_id'    => 'required|exists:igrejas,id',
         ];
 
         if (isset($pastor)) {
@@ -194,6 +195,9 @@ class PastorController extends Controller
 
             'dt_saida.date'          => 'Informe uma data de saída válida.',
             'dt_saida.after_or_equal'=> 'A data de saída não pode ser anterior à data de entrada.',
+
+            'igreja_id.exists'       => 'A Igreja selecionada é inválida.',
+            'igreja_id.required'     => 'É necessário informar uma igreja',
         ];
     }
 }
