@@ -92,7 +92,7 @@
                                     <thead>
                                         <tr class="bg-gray-100 text-left">
                                             <th class="py-2 px-4 border-b"></th>
-                                            <th class="py-2 px-4 border-b">Pastor</th>
+                                            <th class="py-2 px-4 border-b">Coordenador</th>
                                         </tr>
                                     </thead>
                                     <tbody>
