@@ -44,7 +44,8 @@
                             <div><strong>Batizado?</strong> {{ $professor->batizado ? 'Sim' : 'Não' }}</div>
                             <div><strong>Obreiro?</strong> {{ $professor->obreira ? 'Sim' : 'Não' }}</div>
                             <div><strong>Líder?</strong> {{ $professor->lider ? 'Sim' : 'Não' }}</div>
-                            <div><strong>Membro desde:</strong> {{ $professor->membro_at ? \Carbon\Carbon::parse($professor->membro_at)->format('d/m/Y') : 'Não informado' }}</div>
+                            <div><strong>Data de entrada:</strong> {{ $professor->dt_entrada ? \Carbon\Carbon::parse($professor->dt_entrada)->format('d/m/Y') : 'Não informado' }}</div>
+                            <div><strong>Data de saída:</strong> {{ $professor->dt_saida ? \Carbon\Carbon::parse($professor->dt_saida)->format('d/m/Y') : 'Não informado' }}</div>
                         </div>
                     </div>
                 </fieldset>

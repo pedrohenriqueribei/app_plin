@@ -16,7 +16,11 @@ class CoordenadorController extends Controller
     public function index()
     {
         //selecionar todos coordenadores do banco
-        $coordenadores = Coordenador::all();
+        $coordenadores = Coordenador::join('igrejas', 'coordenadores.igreja_id', '=', 'igrejas.id')
+            ->orderBy('igrejas.nome')
+            ->orderBy('coordenadores.nome')
+            ->select('coordenadores.*') // Seleciona todas as colunas da tabela de pastores
+            ->get();
 
         //direcionar para view index
         return view('admin.coordenador.index', ['coordenadores' => $coordenadores]);
