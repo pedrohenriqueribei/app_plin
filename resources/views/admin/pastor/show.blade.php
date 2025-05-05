@@ -41,7 +41,8 @@
                             <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($pastor->data_nasc)->format('d/m/Y') }}</div>
                             <div><strong>Estado Civil:</strong> {{ $pastor->estado_civil_enum }}</div>
                             <div><strong>Sexo: </strong>{{ $pastor->sexo_enum }}</div>
-                            <div><strong>Membro desde:</strong> {{ $pastor->membro_at ? \Carbon\Carbon::parse($pastor->membro_at)->format('d/m/Y') : 'Não informado' }}</div>
+                            <div><strong>Igreja</strong> {{ $pastor->igreja->nome ?? '' }} </div>
+                            <div><strong>Ativo desde:</strong> {{ $pastor->dt_entrada ? \Carbon\Carbon::parse($pastor->dt_entrada)->format('d/m/Y') : 'Não informado' }}</div>
                         </div>
                     </div>
                 </fieldset>

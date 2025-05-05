@@ -22,7 +22,7 @@
                 <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Pastores</h1>
 
                 <div class="mb-4 text-right">
-                    <a href="{{ route('admin.pastor.index') }}"
+                    <a href="{{ route('admin.pastor.create') }}"
                     class="inline-block px-4 py-2 bg-yellow-300 text-white text-sm font-medium rounded-md hover:bg-red-500 duration-200">
                     <ion-icon name="add-circle-outline"></ion-icon>
                         Cadastrar Pastor
@@ -35,10 +35,7 @@
                             <tr class="bg-gray-100 text-left">
                                 <th class="py-2 px-4 border-b"></th>
                                 <th class="py-2 px-4 border-b">Nome</th>
-                                <th class="py-2 px-4 border-b">Data de Nascimento</th>
-                                <th class="py-2 px-4 border-b">Telefone</th>
-                                <th class="py-2 px-4 border-b">Estado Civil</th>
-                                <th class="py-2 px-4 border-b">Sexo</th>
+                                <th class="py-2 px-4 border-b">Igreja</th>
                                 <th class="py-2 px-4 border-b">Ações</th>
                             </tr>
                         </thead>
@@ -53,10 +50,7 @@
                                         @endif
                                     </td>
                                     <td class="py-2 px-4 border-b">{{ $pastor->nome }}</td>
-                                    <td class="py-2 px-4 border-b">{{ \Carbon\Carbon::parse($pastor->data_nasc)->format('d/m/Y') }}</td>
-                                    <td class="py-2 px-4 border-b">{{ $pastor->telefone }}</td>
-                                    <td class="py-2 px-4 border-b">{{ $pastor->estado_civil_enum }}</td>
-                                    <td class="py-2 px-4 border-b">{{ $pastor->sexo_enum }}</td>                    
+                                    <td class="py-2 px-4 border-b">{{ $pastor->igreja->nome }}</td>      
                                     
                                     <td class="py-2 px-4 border-b">
                                         <a href="{{ route('admin.pastor.show', $pastor->id) }}" class="text-blue-600 hover:underline">Ver</a>

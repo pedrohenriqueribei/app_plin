@@ -24,7 +24,7 @@
                     @csrf
                     @method('PUT')
 
-                    @component('admin.pastor._component.form_create_edit',  ['pastor' => $pastor])
+                    @component('admin.pastor._component.form_create_edit',  ['pastor' => $pastor, 'igrejas' => $igrejas])
                     
                     @endcomponent
 

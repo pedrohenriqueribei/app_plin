@@ -63,6 +63,7 @@
         <span class="text-yellow-600">{{ $errors->has('estado_civil') ? $errors->first('estado_civil') : '' }}</span>
     </div>
 
+    <!-- Sexo-->
     <div>
         <label for="sexo" class="block font-medium text-sm text-gray-700">Sexo</label>
         <select name="sexo" id="sexo" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
@@ -75,7 +76,26 @@
             @endforeach
         </select>
     </div>
+
+    <!-- Igreja -->
+     <div>
+        <label for="igreja_id" class="block font-medium text-sm text-gray-700">Igreja</label>
+        <select name="igreja_id" id="igreja_id" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <option value="">Selecione uma Igreja</option> 
+            
+            @foreach ($igrejas as $igreja)
+                <option value="{{ $igreja->id }}" {{ old('igreja_id', isset($pastor) ? $pastor->igreja_id : '') == $igreja->id ? 'selected' : '' }}>
+                    {{ $igreja->nome }} 
+                </option>
+            @endforeach
+        </select>
     
+        @error('igreja_id')
+            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+     </div>
+    
+    <!-- Período no ministério -->
     <fieldset class="col-span-full p-4 border border-gray-300 rounded-md shadow-sm">
         <legend class="text-lg font-semibold text-gray-700 mb-4">Período no Ministério</legend>
     

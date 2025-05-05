@@ -24,14 +24,21 @@ class Pastor extends Model
         'dt_entrada',
         'dt_saida',
         'foto',
-        'sexo'
+        'sexo',
+        'igreja_id',
     ];
+
+    //relacionamento com igreja
+    public function igreja(){
+        return $this->belongsTo(Igreja::class);
+    }
     
-    //enum
+    //enum Estado Civil
     public function getEstadoCivilEnumAttribute() {
         return EstadoCivil::from($this->attributes['estado_civil'])->label();
     }
 
+    //enum Sexo
     public function getSexoEnumAttribute() {
         $sexo = $this->attributes['sexo'] ?? null;
 
@@ -42,12 +49,14 @@ class Pastor extends Model
         return Sexo::from($sexo)->label();
     }
 
+    //primeiro nome
     public function getPrimeiroNomeAttribute(): ?string
     {
         $nomes = explode(' ', trim($this->attributes['nome']));
         return $nomes[0] ?? null;
     }
 
+    //último nome
     public function getUltimoNomeAttribute(): ?string
     {
         $nomes = explode(' ', trim($this->attributes['nome']));

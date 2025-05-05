@@ -21,6 +21,11 @@ class Igreja extends Model
         'logo'
     ];
 
+    //relacionamento com pastores
+    public function pastores() {
+        $this->hasMany(Pastor::class);
+    }
+
     //endereço
     public function endereco(){
         return $this->hasOne(Endereco::class);

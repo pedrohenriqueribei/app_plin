@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Igreja;
 use App\Models\Pastor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -15,7 +16,10 @@ class PastorController extends Controller
     public function index()
     {
         //
-        $pastores = Pastor::all();
+        $pastores = Pastor::join('igrejas', 'pastores.igreja_id', '=', 'igrejas.id')
+            ->orderBy('igrejas.nome')
+            ->select('pastores.*') // Seleciona todas as colunas da tabela de pastores
+            ->get();
 
         return view('admin.pastor.index', ['pastores' => $pastores]);
     }
@@ -25,8 +29,10 @@ class PastorController extends Controller
      */
     public function create()
     {
-        //
-        return view('admin.pastor.index');
+        //igrejas
+        $igrejas = Igreja::all();
+
+        return view('admin.pastor.create', ['igrejas' => $igrejas]);
     }
 
     /**
@@ -58,8 +64,10 @@ class PastorController extends Controller
      */
     public function show(Pastor $pastor)
     {
-        //
-        return view('admin.pastor.show', ['pastor' => $pastor]);
+        //igrejas
+        $igrejas = Igreja::all();
+
+        return view('admin.pastor.show', ['pastor' => $pastor, 'igrejas' => $igrejas]);
     }
 
     /**
@@ -67,8 +75,8 @@ class PastorController extends Controller
      */
     public function edit(Pastor $pastor)
     {
-        //
-        return view('admin.pastor.edit', ['pastor' => $pastor]);
+        $igrejas = Igreja::all(); // Busca todas as igrejas do banco de dados
+        return view('admin.pastor.edit', ['pastor' => $pastor, 'igrejas' => $igrejas]);
     }
 
     /**
