@@ -52,6 +52,7 @@
                                         @endif
                                     </td>
                                     <td class="py-2 px-4 border-b">{{ $classe->nome }}</td>
+                                    <td class="py-2 px-4 border-b">{{ $classe->igreja->nome ?? '' }}</td>
                                     <td class="py-2 px-4 border-b">{{ $classe->idade_min }}</td>
                                     <td class="py-2 px-4 border-b">{{ $classe->idade_max }}</td>
                                     <td class="py-2 px-4 border-b">

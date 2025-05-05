@@ -53,8 +53,19 @@
     
     <div class="mb-3">
         <label for="igreja_id" class="block font-medium text-sm text-gray-700">Igreja</label>
-        <input type="text" name="igreja_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" value="{{ old('igreja_id', isset($classeAluno) ? $classeAluno->igreja_id : '') }}">
-        @error('igreja_id') <small class="text-red-500">{{ $message }}</small> @enderror
+        <select name="igreja_id" id="igreja_id" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <option value="">Selecione uma Igreja</option> 
+            
+            @foreach ($igrejas as $igreja)
+                <option value="{{ $igreja->id }}" {{ old('igreja_id', isset($classeAluno) ? $classeAluno->igreja_id : '') == $igreja->id ? 'selected' : '' }}>
+                    {{ $igreja->nome }} 
+                </option>
+            @endforeach
+        </select>
+    
+        @error('igreja_id')
+            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+        @enderror
     </div>
 </div>
 

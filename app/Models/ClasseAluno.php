@@ -17,7 +17,8 @@ class ClasseAluno extends Model
         'idade_max',
         'capacidade_min',
         'capacidade_max',
-        'foto'
+        'foto',
+        'igreja_id',
 
     ];
 

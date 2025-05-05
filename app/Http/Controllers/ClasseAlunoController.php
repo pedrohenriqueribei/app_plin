@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ClasseAlunoRequest;
 use App\Models\ClasseAluno;
+use App\Models\Igreja;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use PhpParser\Node\Expr\FuncCall;
@@ -25,7 +26,9 @@ class ClasseAlunoController extends Controller
      */
     public function create()
     {
-        return view('admin.classe-aluno.create', ['classeAluno' => new ClasseAluno()]);
+        $igrejas = Igreja::all(); // Busca todas as igrejas do banco de dados
+
+        return view('admin.classe-aluno.create', ['classeAluno' => new ClasseAluno(), 'igrejas' => $igrejas]);
     }
 
     /**
@@ -52,7 +55,7 @@ class ClasseAlunoController extends Controller
     public function show(ClasseAluno $classeAluno)
     {
         //
-        return view('admin.classe-aluno.show', compact('classeAluno'));
+        return view('admin.classe-aluno.show', compact('classeAluno', ));
     }
 
     /**
@@ -60,8 +63,9 @@ class ClasseAlunoController extends Controller
      */
     public function edit(ClasseAluno $classeAluno)
     {
-        //
-        return view('admin.classe-aluno.edit', compact('classeAluno'));
+        $igrejas = Igreja::all(); // Busca todas as igrejas do banco de dados
+
+        return view('admin.classe-aluno.edit', ['classeAluno' => $classeAluno, 'igrejas' => $igrejas]);
     }
 
     /**
