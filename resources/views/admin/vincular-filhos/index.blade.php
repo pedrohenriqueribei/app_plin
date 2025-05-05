@@ -6,18 +6,13 @@
 
 <div class="mx-auto bg-grey-400 mt-28">
     
-    
     <!--Screen-->
     <div class="min-h-screen flex flex-col">
-        
         
         <div class="flex flex-1">
             @component('admin._component._menu.barra_lateral')
             @endcomponent
-            
-            
-            
-            
+        
             <!--Main-->
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
                 @component('msg_feedback_session')

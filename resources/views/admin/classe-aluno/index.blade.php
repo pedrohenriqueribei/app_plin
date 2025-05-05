@@ -35,6 +35,7 @@
                             <tr>
                                 <th class="py-2 px-4 border-b"></th>
                                 <th class="py-2 px-4 border-b">Nome</th>
+                                <th class="py-2 px-4 border-b">Igreja</th>
                                 <th class="py-2 px-4 border-b">Idade Mínima</th>
                                 <th class="py-2 px-4 border-b">Idade Máxima</th>
                                 <th class="py-2 px-4 border-b">Ações</th>

@@ -13,13 +13,9 @@
     <!--Screen-->
     <div class="min-h-screen flex flex-col">
         
-
         <div class="flex flex-1">
             @component('admin._component._menu.barra_lateral')
             @endcomponent
-        
-    
-
 
             <!--Main-->
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
