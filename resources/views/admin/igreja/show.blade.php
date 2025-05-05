@@ -45,7 +45,44 @@
                     </div>
                 </fieldset>
 
-                <br><br>
+                <br>
+                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold mb-4">Pastores</h3>
+                        @if($igreja->pastores)
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                                    <thead>
+                                        <tr class="bg-gray-100 text-left">
+                                            <th class="py-2 px-4 border-b"></th>
+                                            <th class="py-2 px-4 border-b">Pastor</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($igreja->pastores as $pastor)
+                                            <tr class="hover:bg-gray-100">
+                                                <td class="py-2 px-4 border-b">
+                                                    @if($pastor->foto)
+                                                        <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                                            <img src="{{ asset('storage/' . $pastor->foto) }}" alt="Foto do pastor" class="w-full h-full object-cover">
+                                                        </div>
+                                                    @endif
+                                                </td>
+                                                <td class="py-2 px-4 border-b">{{ $pastor->nome }}</td>
+                                            </tr>
+                                            @empty
+                                            <tr>
+                                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhum pastor cadastrado.</td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        @endif
+                    </div>
+                </fieldset>
+
+                <br>
                 @if($igreja->endereco)
                 <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
                     <div class="mt-8">

@@ -24,7 +24,7 @@
                     @csrf
                     @method('PUT')
 
-                    @component('pai._component.form_create_edit', ['pai' => $pai])
+                    @component('admin.pai._component.form_create_edit', ['pai' => $pai])
                     
                     @endcomponent
 

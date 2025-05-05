@@ -35,9 +35,8 @@
                         <tr class="bg-gray-100 text-left">
                             <th class="py-2 px-4 border-b"></th>
                             <th class="py-2 px-4 border-b">Nome</th>
-                            <th class="py-2 px-4 border-b">Data de Nascimento</th>
                             <th class="py-2 px-4 border-b">Telefone</th>
-                            <th class="py-2 px-4 border-b">Estado Civil</th>
+                            <th class="py-2 px-4 border-b">Igreja</th>
                             
                             <th class="py-2 px-4 border-b">Ações</th>
                         </tr>
@@ -53,9 +52,9 @@
                                     @endif
                                 </td>
                                 <td class="py-2 px-4 border-b">{{ $coordenador->nome }}</td>
-                                <td class="py-2 px-4 border-b">{{ \Carbon\Carbon::parse($coordenador->data_nasc)->format('d/m/Y') }}</td>
+        
                                 <td class="py-2 px-4 border-b">{{ $coordenador->telefone }}</td>
-                                <td class="py-2 px-4 border-b">{{ $coordenador->estado_civil_enum }}</td>
+                                <td class="py-2 px-4 border-b">{{ $coordenador->igreja->nome }}</td>
                                 
                                 
                                 <td class="py-2 px-4 border-b">

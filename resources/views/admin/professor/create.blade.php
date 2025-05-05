@@ -20,10 +20,10 @@
                 @endcomponent
                 <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastro de Novo professor</h2>
 
-                <form action="{{ route('professor.store') }}" method="POST" enctype="multipart/form-data" class="">
+                <form action="{{ route('admin.professor.store') }}" method="POST" enctype="multipart/form-data" class="">
                     @csrf
 
-                    @component('professor._component.form_create_edit')
+                    @component('admin.professor._component.form_create_edit')
                     
                     @endcomponent
 

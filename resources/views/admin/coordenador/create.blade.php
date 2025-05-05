@@ -20,10 +20,10 @@
                 @endcomponent
                 <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastro de Novo Coordenador</h2>
 
-                <form action="{{ route('coordenador.store') }}" method="POST" enctype="multipart/form-data" class="">
+                <form action="{{ route('admin.coordenador.store') }}" method="POST" enctype="multipart/form-data" class="">
                     @csrf
 
-                    @component('coordenador._component.form_create_edit')
+                    @component('admin.coordenador._component.form_create_edit', ['igrejas' => $igrejas])
                     
                     @endcomponent
 

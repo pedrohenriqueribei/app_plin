@@ -20,10 +20,10 @@
                 @endcomponent
                 <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastro de Nova Mãe</h2>
 
-                <form action="{{ route('mae.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.mae.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
-                    @component('mae._component.form_create_edit')
+                    @component('admin.mae._component.form_create_edit')
                     
                     @endcomponent
 

@@ -20,10 +20,10 @@
                 @endcomponent
                 <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastro de Novo Pai</h2>
 
-                <form action="{{ route('pai.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.pai.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
-                    @component('pai._component.form_create_edit')
+                    @component('admin.pai._component.form_create_edit')
                     
                     @endcomponent
 

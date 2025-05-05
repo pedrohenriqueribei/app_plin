@@ -40,6 +40,7 @@
                             <div><strong>Email:</strong> {{ $coordenador->email }}</div>
                             <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($coordenador->data_nasc)->format('d/m/Y') }}</div>
                             <div><strong>Estado Civil:</strong> {{ $coordenador->estado_civil_enum }}</div>
+                            <div><strong>Igreja: </strong> {{ $coordenador->igreja->nome ?? '' }} </div>
                         </div>
                     </div>
                 </fieldset>

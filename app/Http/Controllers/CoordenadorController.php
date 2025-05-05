@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Coordenador;
+use App\Models\Igreja;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -26,8 +27,11 @@ class CoordenadorController extends Controller
      */
     public function create()
     {
+        //lista de igrejas
+        $igrejas = Igreja::orderBy('nome')->get();
+
         //redireciona
-        return view('admin.coordenador.create');
+        return view('admin.coordenador.create', ['igrejas' => $igrejas]);
     }
 
     /**
@@ -49,7 +53,7 @@ class CoordenadorController extends Controller
 
         Coordenador::create($dados);
 
-        return redirect()->route('admin.coordenador.index');
+        return redirect()->route('admin.coordenador.index')->with('success', "Coordenador de ensino ".$dados['nome']." cadastrado(a) com sucesso!!");
     }
 
     /**
@@ -66,8 +70,11 @@ class CoordenadorController extends Controller
      */
     public function edit(Coordenador $coordenador)
     {
+        //lista de igrejas
+        $igrejas = Igreja::orderBy('nome')->get();
+
         //redirecionar para a view
-        return view('admin.coordenador.edit', ['coordenador' => $coordenador]);
+        return view('admin.coordenador.edit', ['coordenador' => $coordenador, 'igrejas' => $igrejas]);
     }
 
     /**
@@ -97,7 +104,7 @@ class CoordenadorController extends Controller
         $coordenador->update($dados);
 
         //redireciona
-        return redirect()->route('admin.coordenador.index', ['coordenador' => $coordenador]);
+        return redirect()->route('admin.coordenador.index', ['coordenador' => $coordenador])->with('success', "Coordenador de ensino ".$coordenador->nome." atualizado(a) com sucesso!!");;
     }
 
     /**

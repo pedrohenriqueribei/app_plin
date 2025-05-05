@@ -24,17 +24,21 @@ class Coordenador extends Model
         'telefone',
         'dt_entrada',
         'dt_saida',
-        'foto'
+        'foto',
+        'igreja_id'
     ];
 
     //relacionamentos
+    public function igreja() {
+        return $this->belongsTo(Igreja::class);
+    }
 
-    //enums
-    //enum
+    //enum estado civil
     public function getEstadoCivilEnumAttribute() {
         return EstadoCivil::from($this->attributes['estado_civil'])->label();
     }
 
+    //primeiro nome
     public function getPrimeiroNomeAttribute(): ?string
     {
         $nomes = explode(' ', trim($this->attributes['nome']));

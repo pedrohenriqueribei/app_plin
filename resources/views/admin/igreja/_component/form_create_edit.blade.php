@@ -15,8 +15,10 @@
             <img src="{{ asset('storage/' . $igreja->logo) }}" alt="Logo da igreja atual" class="w-32 h-32 object-cover rounded-md mt-2">
         @endif
 
-        <input type="file" name="logo" id="logo" accept="image/*"  value="{{ old('logo') }}"
-            class="mt-1 block w-full text-sm text-gray-700 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500">
+        <div class="mt-2 rounded-md shadow-sm border border-gray-300 overflow-hidden">
+            <input type="file" name="logo" id="logo" accept="image/*"  value="{{ old('logo') }}"
+            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+        </div>
         <span class="text-yellow-600">{{ $errors->has('logo') ? $errors->first('logo') : '' }}</span>
     </div>
 

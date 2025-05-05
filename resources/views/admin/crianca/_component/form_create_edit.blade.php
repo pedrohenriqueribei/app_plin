@@ -15,8 +15,10 @@
             <img src="{{ asset('storage/' . $crianca->foto) }}" alt="Foto da criança atual" class="w-32 h-32 object-cover rounded-md mt-2">
         @endif
         
-        <input type="file" name="foto" id="foto" accept="image/*" value="{{ old('foto') }}"
-               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <div class="mt-2 rounded-md shadow-sm border border-gray-300 overflow-hidden">
+            <input type="file" name="foto" id="foto" accept="image/*"  value="{{ old('foto') }}"
+            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+        </div>
         <span class="text-yellow-600">{{ $errors->has('foto') ? $errors->first('foto') : '' }}</span> 
     </div>
 

@@ -23,7 +23,7 @@ class Igreja extends Model
 
     //relacionamento com pastores
     public function pastores() {
-        $this->hasMany(Pastor::class);
+        return $this->hasMany(Pastor::class);
     }
 
     //endereço

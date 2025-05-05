@@ -24,7 +24,7 @@
                     @csrf
                     @method('PUT')
 
-                    @component('admin.coordenador._component.form_create_edit',  ['coordenador' => $coordenador])
+                    @component('admin.coordenador._component.form_create_edit',  ['coordenador' => $coordenador, 'igrejas' => $igrejas])
                     
                     @endcomponent
 
