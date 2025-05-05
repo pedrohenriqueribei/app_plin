@@ -152,6 +152,8 @@ class CoordenadorController extends Controller
                 Rule::unique('coordenadores', 'email')->ignore($coordenador->id)
             ];
 
+            $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
+
             $regras['password'] = 'nullable|string|min:8|confirmed'; // 'confirmed' exige um campo 'password_confirmation'
         }
 
