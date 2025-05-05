@@ -1,28 +1,42 @@
 @extends('layouts.simples')
 
-@section('titulo')
-    Atualizar Criança: {{ $crianca->nome }}
-@endsection
+@section('titulo', 'Vincular Filhos')
 
 @section('conteudo')
 
-<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mb-2">
-    <h2 class="text-2xl font-semibold mb-4 text-center">Atualizar dados de: {{ $crianca->nome }}</h2>
+<div class="mx-auto bg-grey-400 mt-28">
 
-    <form action="{{ route('crianca.update', $crianca->id) }}" method="POST" enctype="multipart/form-data">
-        @csrf
-        @method('PUT')
+    <!--Screen-->
+    <div class="min-h-screen flex flex-col">
+        
+        <div class="flex flex-1">
+            
+            @component('admin._component._menu.barra_lateral')
+            @endcomponent
+            
+            <!--Main-->
+            <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
+                @component('msg_feedback_session')
+                @endcomponent
+                <h2 class="text-2xl font-semibold mb-4 text-center">Atualizar dados de: {{ $crianca->nome }}</h2>
 
-        @component('crianca._component.form_create_edit', ['crianca' => $crianca])
-        @endcomponent
+                <form action="{{ route('admin.crianca.update', $crianca->id) }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('PUT')
 
-        <div class="mt-6 text-center">
-            <button type="submit"
-                    class="px-4 py-2 botao_alegre">
-                Atualizar
-            </button>
+                    @component('admin.crianca._component.form_create_edit', ['crianca' => $crianca])
+                    @endcomponent
+
+                    <div class="mt-6 text-center">
+                        <button type="submit"
+                                class="px-4 py-2 botao_alegre">
+                            Atualizar
+                        </button>
+                    </div>
+                </form>
+            </main>
         </div>
-    </form>
+    </div>
 </div>
 
 @endsection

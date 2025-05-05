@@ -1,28 +1,42 @@
 @extends('layouts.simples')
 
-@section('titulo')
-    Atualizar Mãe: {{ $mae->nome }}
-@endsection
+@section('titulo', 'Editar Mãe')
 
 @section('conteudo')
 
-<div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
-    <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Atualizar Mãe:  {{ $mae->nome }}</h2>
+<div class="mx-auto bg-grey-400 mt-28">
 
-    <form action="{{ route('admin.mae.update', ['mae' => $mae]) }}" method="POST" enctype="multipart/form-data">
-        @csrf
-        @method('PUT')
-
-        @component('mae._component.form_create_edit', ['mae' => $mae])
+    <!--Screen-->
+    <div class="min-h-screen flex flex-col">
         
-        @endcomponent
+        <div class="flex flex-1">
+            
+            @component('admin._component._menu.barra_lateral')
+            @endcomponent
+            
+            <!--Main-->
+            <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
+                @component('msg_feedback_session')
+                @endcomponent
+                <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Atualizar Mãe:  {{ $mae->nome }}</h2>
 
-        <div class="mt-6 flex justify-center">
-            <button type="submit" class="bg-yellow-300 text-white text-sm font-medium font-[Poppins] hover:bg-red-500 duration-200 px-4 py-2 rounded botao_alegre">
-                Atualizar
-            </button>
+                <form action="{{ route('admin.mae.update', ['mae' => $mae]) }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('PUT')
+
+                    @component('mae._component.form_create_edit', ['mae' => $mae])
+                    
+                    @endcomponent
+
+                    <div class="mt-6 flex justify-center">
+                        <button type="submit" class="bg-yellow-300 text-white text-sm font-medium font-[Poppins] hover:bg-red-500 duration-200 px-4 py-2 rounded botao_alegre">
+                            Atualizar
+                        </button>
+                    </div>
+                </form>
+            </main>
         </div>
-    </form>
+    </div>
 </div>
 @endsection
 

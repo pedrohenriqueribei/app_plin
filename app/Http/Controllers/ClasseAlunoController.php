@@ -17,7 +17,7 @@ class ClasseAlunoController extends Controller
     {
         //
         $classeAlunos = ClasseAluno::all();
-        return view('classe-aluno.index', compact('classeAlunos'));
+        return view('admin.classe-aluno.index', compact('classeAlunos'));
     }
 
     /**
@@ -25,7 +25,7 @@ class ClasseAlunoController extends Controller
      */
     public function create()
     {
-        return view('classe-aluno.create', ['classeAluno' => new ClasseAluno()]);
+        return view('admin.classe-aluno.create', ['classeAluno' => new ClasseAluno()]);
     }
 
     /**
@@ -43,7 +43,7 @@ class ClasseAlunoController extends Controller
 
         ClasseAluno::create($dados);
 
-        return redirect()->route('classe-aluno.index')->with('success', 'Classe criada com sucesso!');
+        return redirect()->route('admin.classe-aluno.index')->with('success', 'Classe criada com sucesso!');
     }
 
     /**
@@ -52,7 +52,7 @@ class ClasseAlunoController extends Controller
     public function show(ClasseAluno $classeAluno)
     {
         //
-        return view('classe-aluno.show', compact('classeAluno'));
+        return view('admin.classe-aluno.show', compact('classeAluno'));
     }
 
     /**
@@ -61,7 +61,7 @@ class ClasseAlunoController extends Controller
     public function edit(ClasseAluno $classeAluno)
     {
         //
-        return view('classe-aluno.edit', compact('classeAluno'));
+        return view('admin.classe-aluno.edit', compact('classeAluno'));
     }
 
     /**
@@ -83,7 +83,7 @@ class ClasseAlunoController extends Controller
 
         $classeAluno->update($dados);
 
-        return redirect()->route('classe-aluno.index')->with('success', 'Classe atualizada com sucesso!');
+        return redirect()->route('admin.classe-aluno.index')->with('success', 'Classe atualizada com sucesso!');
     
     }
 
@@ -96,7 +96,7 @@ class ClasseAlunoController extends Controller
         $classeAluno->delete();
 
         //redirecionar
-        return redirect()->route('classe-aluno.index')->with('success', 'Classe deletada com sucesso!');
+        return redirect()->route('admin.classe-aluno.index')->with('success', 'Classe deletada com sucesso!');
     }
 
 }

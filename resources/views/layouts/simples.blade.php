@@ -10,15 +10,10 @@
     <title>@yield('titulo')</title>
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/inicial/styles.css', 'resources/css/inicial/all.css', 'resources/js/main.js'])
 </head>
 <body class="bg-sky-50">
-    @include('layouts._menus.topo')
-
-    
-    <!-- CONTEUDO DA BARRA LATERAL-->
-    @component('admin.layouts._menu.barra_lateral')
-    @endcomponent
-       
+    @include('layouts._menus.topo')   
 
     <!--Conteúdo centralizado com largura máxima responsiva. -->
     @yield('conteudo')
