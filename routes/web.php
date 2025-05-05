@@ -13,6 +13,7 @@ use App\Http\Controllers\ProfessorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VincularFilhosController;
 use App\Http\Controllers\ClasseAlunoController;
+use App\Http\Controllers\GestaoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaeDashboardController;
 use App\Http\Controllers\PerfilMaeController;
@@ -62,6 +63,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::get('show/{user_admin}', [UserAdminController::class, 'show'])->name('show');
         Route::get('edit/{user_admin}', [UserAdminController::class, 'edit'])->name('edit');
         Route::delete('destroy/{user_admin}', [UserAdminController::class, 'destroy'])->name('destroy');
+
+        Route::get('dashboard',[GestaoController::class, 'painelInicial'])->name('dashboard');
 
         Route::resource('crianca', CriancaController::class);
         Route::resource('mae', MaeController::class);

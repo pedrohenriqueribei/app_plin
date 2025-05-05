@@ -4,11 +4,10 @@
 
 @section('conteudo')
 
-@if(session()->has('success'))
-    <div class="bg-green-100 text-green-800 border border-green-400 p-4 rounded-md">
-        {{ session('success') }}
-    </div>
-@endif
+@component('msg_feedback_session')
+@endcomponent
+
+
 
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
     <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Detalhes do professor</h2>

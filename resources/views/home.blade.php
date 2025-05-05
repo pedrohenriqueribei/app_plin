@@ -6,27 +6,29 @@
 
 @section('conteudo')
 
-@if(session()->has('success'))
-    <div class="bg-green-100 text-green-800 border border-green-400 p-4 rounded-md">
-        {{ session('success') }}
-    </div>
-@endif
+@component('msg_feedback_session')
+@endcomponent
+
+
 
 <div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-24 mb-3">
 
     <h1 class="text-2xl font-bold mb-4 text-center">Página Inicial</h1>
 
     <div class="text-right">
-        <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
-            <a href="{{ route('tipoLogin') }}">
-                Login
-            </a>
-        </button>
-        <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
-            <a href="{{ route('registrar') }}">
-                Registrar
-            </a>
-        </button>
+        @guest
+            <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
+                <a href="{{ route('tipoLogin') }}">
+                    Login
+                </a>
+            </button>
+            
+            <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
+                <a href="{{ route('registrar') }}">
+                    Registrar
+                </a>
+            </button>
+        @endguest
     </div>
 </div>
 
