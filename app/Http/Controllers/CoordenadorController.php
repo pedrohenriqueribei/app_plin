@@ -185,9 +185,9 @@ class CoordenadorController extends Controller
             'email.max'              => 'O email não pode ter mais de 255 caracteres.',
             'email.unique'           => 'Este email já está cadastrado.',
 
-            'dt_nasc.required'     => 'A data de nascimento é obrigatória.',
-            'dt_nasc.date'         => 'Informe uma data de nascimento válida.',
-            'dt_nasc.before'       => 'A data de nascimento deve ser anterior a hoje.',
+            'dt_nasc.required'       => 'A data de nascimento é obrigatória.',
+            'dt_nasc.date'           => 'Informe uma data de nascimento válida.',
+            'dt_nasc.before'         => 'A data de nascimento deve ser anterior a hoje.',
 
             'estado_civil.required'  => 'O estado civil é obrigatório.',
             'estado_civil.in'        => 'Selecione um estado civil válido.',
@@ -197,6 +197,10 @@ class CoordenadorController extends Controller
 
             'dt_saida.date'          => 'Informe uma data de saída válida.',
             'dt_saida.after_or_equal'=> 'A data de saída não pode ser anterior à data de entrada.',
+
+            'password.required'      => 'A senha é obrigatório',
+            'password.min'           => 'A senha deve ter no mínimo 8 caracteres',
+            'password.confirmed'     => 'As senhas devem ser iguais',
 
             'igreja_id.exists'       => 'A Igreja selecionada é inválida.',
             'igreja_id.required'     => 'É necessário informar uma igreja',
