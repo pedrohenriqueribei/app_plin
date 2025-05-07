@@ -40,6 +40,10 @@ class PerfilCoordenadorController extends Controller
      */
     public function show(Coordenador $coordenador) : View
     {
+        // Carrega o coordenador e a igreja, incluindo os professores ordenados por nome.
+        $coordenador->load(['igreja.professores' => function ($query) {
+            $query->orderBy('nome');
+        }]);
         
         //exibir coordenador
         return view('perfil.coordenador.show', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja]);
@@ -116,4 +120,6 @@ class PerfilCoordenadorController extends Controller
     //coordenador ver classes
 
     //coordenador editar classes
+
+    //coordenador pode ver dados da igreja -pastores -coordenadores -professores -turmas
 }
