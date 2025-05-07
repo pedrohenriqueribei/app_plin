@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Enums\EstadoCivil;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class ProfessorRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+    */
+    public function rules(): array
+    {
+        $professorId = $this->route('professor'); // Obtém o ID do professor da rota, se existir
+
+        return [
+            'nome' => ['required', 'string', 'min:10', 'max:255'],
+            'foto' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
+            'cpf' => [
+                'required',
+                'string',
+                'size:14',
+                Rule::unique('professores', 'cpf')->ignore($professorId), // Ignora o ID para update
+            ],
+            'telefone' => ['required', 'string', 'max:15'],
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('professores', 'email')->ignore($professorId), // Ignora o ID para update
+            ],
+            'dt_nasc' => ['required', 'date', 'before:today'],
+            'estado_civil' => ['required', Rule::in(array_column(EstadoCivil::cases(), 'value'))], // Usa o Enum
+            'dt_entrada' => ['required', 'date'],
+            'dt_saida' => ['nullable', 'date', 'after_or_equal:dt_entrada'],
+        ];
+    }
+
+    //mensagens
+    public function messages()
+    {
+        return [
+            'nome.required'          => 'O nome é obrigatório.',
+            'nome.string'            => 'O nome deve ser um texto válido.',
+            'nome.min'               => 'Informe o nome completo',
+            'nome.max'               => 'O nome não pode ter mais de 255 caracteres.',
+
+            'foto.image'             => 'A foto deve ser uma imagem válida (jpeg, png, jpg, gif).',
+            'foto.mimes'             => 'A foto deve ser do tipo: jpeg, png, jpg ou gif.',
+            'foto.max'               => 'A foto não pode ter mais de 2MB.',
+
+            'cpf.required'           => 'O CPF é obrigatório.',
+            'cpf.string'             => 'O CPF deve ser um texto.',
+            'cpf.size'               => 'O CPF deve ter exatamente 14 caracteres.',
+            'cpf.unique'             => 'Este CPF já está cadastrado.',
+
+            'telefone.required'      => 'O telefone é obrigatório',
+            'telefone.string'        => 'O telefone deve ser um texto válido.',
+            'telefone.max'           => 'O telefone não pode ter mais de 20 caracteres.',
+
+            'email.required'         => 'O email é obrigatório.',
+            'email.email'            => 'Informe um email válido.',
+            'email.max'              => 'O email não pode ter mais de 255 caracteres.',
+            'email.unique'           => 'Este email já está cadastrado.',
+
+            'dt_nasc.required'     => 'A data de nascimento é obrigatória.',
+            'dt_nasc.date'         => 'Informe uma data de nascimento válida.',
+            'dt_nasc.before'       => 'A data de nascimento deve ser anterior a hoje.',
+
+            'estado_civil.required'  => 'O estado civil é obrigatório.',
+            'estado_civil.in'        => 'Selecione um estado civil válido.',
+
+            'dt_entrada.required'    => 'A data de entrada é obrigatória.',
+            'dt_entrada.date'        => 'Informe uma data de entrada válida.',
+
+            'dt_saida.date'          => 'Informe uma data de saída válida.',
+            'dt_saida.after_or_equal'=> 'A data de saída não pode ser anterior à data de entrada.',
+        ];
+    }
+}

@@ -32,12 +32,18 @@ class Professor extends Authenticatable
         'dt_saida',
         'foto',
         'password',
+        'igreja_id',
 
     ];
 
     protected $hidden = [
         'password', 'remember_token',
     ];
+
+    //relacionamento com igreja
+    public function igreja() {
+        return $this->belongsTo(Igreja::class);
+    }
 
     //enum
     public function getEstadoCivilEnumAttribute() {

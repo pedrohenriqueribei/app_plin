@@ -31,6 +31,11 @@ class Igreja extends Model
         return $this->hasMany(Coordenador::class);
     }
 
+    //professores
+    public function professores() {
+        return $this->hasMany(Professor::class);
+    }
+
     //endereço
     public function endereco(){
         return $this->hasOne(Endereco::class);

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\CoordenadorLoginController;
 use App\Http\Controllers\Auth\MaeLoginController;
 use App\Http\Controllers\Auth\PaiLoginController;
 use App\Http\Controllers\Auth\UserAdminLoginController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\ClasseAlunoController;
 use App\Http\Controllers\GestaoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaeDashboardController;
+use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\UserAdminController;
@@ -138,7 +140,20 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
 });
 
 Route::prefix('perfil/coordenador')->name('perfil.coordenador.')->group(function() {
-    Route::get('registrar');
+    Route::get('login', [CoordenadorLoginController::class, 'login'])->name('login');
+    Route::post('login', [CoordenadorLoginController::class, 'autenticar'])->name('login.submit');
+    Route::get('logout', [CoordenadorLoginController::class, 'logout'])->name('logout');
+
+    Route::middleware('auth:coordenador')->controller(PerfilCoordenadorController::class)->group(function(){
+        Route::get('show/{coordenador}', 'show')->name('show');
+        Route::get('edit/{coordenador}', 'edit')->name('edit');
+        Route::put('update/{coordenador}', 'update')->name('update');
+        Route::delete('destroy/{coordenador}', 'destroy')->name('destroy');
+
+        Route::get('prof-create/{coordenador}', 'prof_create')->name('prof.create');
+        Route::post('prof-store', 'prof_store')->name('prof.store');
+        Route::get('/{coordenador}/prof-show/{professor', 'prof_show')->name('prof.show');
+    });
 });
 
 require __DIR__.'/auth.php';

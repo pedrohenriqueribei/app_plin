@@ -31,9 +31,11 @@
                     </button>
                 </div>
                 <div>
-                    <button class="w-full bg-green-600 text-white text-center rounded-lg p-6 md:p-10 hover:bg-green-700 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">
-                        Coordenadores
-                    </button>
+                    <a href="{{ route('perfil.coordenador.login') }}">
+                        <button class="w-full bg-green-600 text-white text-center rounded-lg p-6 md:p-10 hover:bg-green-700 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">
+                            Coordenadores
+                        </button>
+                    </a>
                 </div>
             </div>
         </div>
