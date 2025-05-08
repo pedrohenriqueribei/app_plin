@@ -154,7 +154,9 @@ Route::prefix('perfil/coordenador')->name('perfil.coordenador.')->group(function
         Route::post('/{coordenador}/prof-store', 'professorStore')->name('professor.store');
         Route::get('/{coordenador}/prof-show/{professor}', 'professorShow')->name('professor.show');
         Route::get('/{coordenador}/prof-edit/{professor}', 'professorEdit')->name('professor.edit');
-        Route::put('/{coordenador}/prof-update/{professor}', 'professorUpdate')->name('professor.update');
+        Route::patch('/{coordenador}/prof-update/{professor}', 'professorUpdate')->name('professor.update');
+
+        Route::get('/{coordenador}/igreja/show/{igreja}', 'igrejaShow')->name('igreja.show');
     });
 });
 

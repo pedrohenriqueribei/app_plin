@@ -55,7 +55,7 @@
     </div>
     
     <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
-        <a href="{{ route('perfil.mae.logout') }}">Logout</a>
+        <a href="{{ route('admin.logout') }}">Logout</a>
     </button>
     @endauth
 </nav>

@@ -63,7 +63,23 @@
             @endif
             <strong>{{ auth()->guard('pai')->user()->nome }}</strong>
             <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
-                <a href="{{ route('perfil.mae.logout') }}">Logout</a>
+                <a href="{{ route('perfil.pai.logout') }}">Logout</a>
+            </button>
+
+            
+        @endauth
+
+        @auth('coordenador')
+            @if(auth()->guard('coordenador')->user()->foto)
+                <a href="{{ route('perfil.coordenador.show',['coordenador' => auth()->guard('coordenador')->user()->id ]) }}">
+                    <div class="w-10 h-10 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                        <img src="{{ asset('storage/' . auth()->guard('coordenador')->user()->foto) }}" alt="Foto do coordenador" class="w-full h-full object-cover">
+                    </div>
+                </a>
+            @endif
+            <strong>{{ auth()->guard('coordenador')->user()->nome }}</strong>
+            <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
+                <a href="{{ route('perfil.coordenador.logout') }}">Logout</a>
             </button>
 
             

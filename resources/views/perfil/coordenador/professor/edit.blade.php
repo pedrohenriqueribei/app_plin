@@ -15,9 +15,9 @@
     @endcomponent
     <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Atualizar o professor: {{ $professor->nome }}</h2>
 
-    <form action="{{ route('perfil.coordenador.professor.update' , ['coordenador' => $coordenador->id, 'igrejas' => $igrejas]) }}" method="POST" enctype="multipart/form-data" class="mt-28">
+    <form action="{{ route('perfil.coordenador.professor.update' , [$coordenador, $professor, 'igrejas' => $igrejas]) }}" method="POST" enctype="multipart/form-data" class="mt-28">
         @csrf
-        @method('PUT')
+        @method('PATCH')
     
         @component('perfil.coordenador.professor._component.form_create_edit',  ['coordenador' => $coordenador, 'professor' => $professor, 'igrejas' => $igrejas])        
         @endcomponent

@@ -21,9 +21,13 @@ class ProfessorRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
     */
-    public function rules(): array
+    public function rules(): array 
     {
-        $professorId = $this->route('professor'); // Obtém o ID do professor da rota, se existir
+
+        $professor = $this->route('professor') ?? $this->route('professor_id') ?? $this->route('perfil.coordenador.professor');
+        $professorId = $professor?->id ?? $professor; // se for objeto, pega o id; se já for id, mantém
+
+        $isUpdate = !is_null($professorId);
 
         return [
             'nome' => ['required', 'string', 'min:10', 'max:255'],
@@ -32,27 +36,25 @@ class ProfessorRequest extends FormRequest
                 'required',
                 'string',
                 'size:14',
-                Rule::unique('professores', 'cpf')->ignore($professorId), // Ignora o ID para update
+                Rule::unique('professores', 'cpf')->ignore($professorId),
             ],
             'telefone' => ['required', 'string', 'max:15'],
             'email' => [
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('professores', 'email')->ignore($professorId), // Ignora o ID para update
+                Rule::unique('professores', 'email')->ignore($professorId),
             ],
             'dt_nasc' => ['required', 'date', 'before:today'],
-            'estado_civil' => ['required', Rule::in(array_column(EstadoCivil::cases(), 'value'))], // Usa o Enum
+            'estado_civil' => ['required', Rule::in(array_column(EstadoCivil::cases(), 'value'))],
             'dt_entrada' => ['required', 'date'],
             'dt_saida' => ['nullable', 'date', 'after_or_equal:dt_entrada'],
-            'password' => [
-                'nullable',
-                'string', 
+            'password' => array_filter([
+                $isUpdate ? 'nullable' : 'required',
+                'string',
                 'min:8',
                 'confirmed',
-                Rule::unique('professores', 'password')->ignore($professorId),
-            ], 
-            
+            ]),
         ];
     }
 

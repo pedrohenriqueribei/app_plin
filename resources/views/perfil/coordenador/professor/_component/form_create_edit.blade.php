@@ -3,7 +3,7 @@
     <!-- Nome -->
     <div class="mb-8">
         <label for="nome" class="block font-medium text-sm text-gray-700">Nome</label>
-        <input type="text" name="nome" id="nome" value="{{ $professor->nome ?? old('nome') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
+        <input type="text" name="nome" id="nome" value="{{ old('nome', $professor->nome) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
         <span class="text-yellow-600 text-1xl">{{ $errors->has('nome') ? $errors->first('nome') : '' }}</span>
     </div>
 
@@ -27,29 +27,29 @@
     <!-- CPF -->
     <div>
         <label for="cpf" class="block font-medium text-sm text-gray-700">CPF</label>
-        <input type="text" name="cpf" id="cpf" value="{{ $professor->cpf ?? old('cpf') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($professor) ? 'bg-gray-200' : ''}}" {{ isset($professor) ? 'readonly' : '' }}>
+        <input type="text" name="cpf" id="cpf" value="{{ old('cpf', $professor->cpf) }}"  class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($professor) ? 'bg-gray-200' : ''}}" {{ isset($professor) ? 'readonly' : '' }}>
         <span class="text-yellow-600">{{ $errors->has('cpf') ? $errors->first('cpf') : '' }}</span>
     </div>
 
     <!-- Telefone -->
     <div>
         <label for="telefone" class="block font-medium text-sm text-gray-700">Telefone</label>
-        <input type="text" name="telefone" id="telefone" value="{{ $professor->telefone ?? old('telefone') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
+        <input type="text" name="telefone" id="telefone" value="{{ old('telefone', $professor->telefone) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
         <span class="text-yellow-600">{{ $errors->has('telefone') ? $errors->first('telefone') : '' }}</span>
     </div>
 
     <!-- Email -->
     <div>
         <label for="email" class="block font-medium text-sm text-gray-700">Email</label>
-        <input type="email" name="email" id="email" value="{{ $professor->email ?? old('email') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <input type="email" name="email" id="email" value="{{ old('email', $professor->email) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
         <span class="text-yellow-600">{{ $errors->has('email') ? $errors->first('email') : '' }}</span>
     </div>
 
     <!-- Data de Nascimento -->
     <div>
         <label for="dt_nasc" class="block font-medium text-sm text-gray-700">Data de Nascimento</label>
-        <input type="date" name="dt_nasc" id="dt_nasc"  value="{{ $professor->dt_nasc ?? old('dt_nasc') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600">{{ $errors->has('dt_nasc') ? $errors->first('cpf') : '' }}</span>
+        <input type="date" name="dt_nasc" id="dt_nasc"  value="{{ old('dt_nasc', $professor->dt_nasc) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <span class="text-yellow-600">{{ $errors->first('dt_nasc') }}</span>
     </div>
 
     <!-- Estado Civil -->
@@ -68,7 +68,7 @@
     <!-- Igreja -->
     <div>
         <label for="igreja_id" class="block font-medium text-sm text-gray-700">Igreja</label>
-        <select readonly name="igreja_id" id="igreja_id" class="bg-gray-200 form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <select disabled name="igreja_id" id="igreja_id" class="bg-gray-200 form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
             <option value="" selected>Selecione uma Igreja</option> 
             
             @foreach ($igrejas as $igreja)
@@ -77,6 +77,8 @@
                 </option>
             @endforeach
         </select>
+        <input type="hidden" name="igreja_id" value="{{ $coordenador->igreja_id }}">
+
     </div>
     
     <fieldset class="col-span-full p-4 border border-gray-300 rounded-md shadow-sm">

@@ -56,7 +56,11 @@
                                                 </div>
                                             @endif
                                         </td>
-                                        <td class="py-2 px-4 border-b">{{ $igreja->nome }}</td>
+                                        <td class="py-2 px-4 border-b">
+                                            <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador->id, 'igreja' => $igreja->id]) }}" class="hover:font-bold">
+                                                {{ $igreja->nome }}
+                                            </a>
+                                        </td>
                                     </tr>
                                 @else
                                     <tr>

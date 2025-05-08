@@ -120,6 +120,80 @@
                 </fieldset>
 
                 <br>
+                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold mb-4">Classes de ensino</h3>
+                        @if($igreja->classeAlunos)
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                                    <thead>
+                                        <tr class="bg-gray-100 text-left">
+                                            <th class="py-2 px-4 border-b"></th>
+                                            <th class="py-2 px-4 border-b">Turmas</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($igreja->classeAlunos as $turma)
+                                            <tr class="hover:bg-gray-100">
+                                                <td class="py-2 px-4 border-b">
+                                                    @if($turma->foto)
+                                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                                            <img src="{{ asset('storage/' . $turma->foto) }}" alt="Foto da classe" class="w-full h-full object-cover">
+                                                        </div>
+                                                    @endif
+                                                </td>
+                                                <td class="py-2 px-4 border-b">{{ $turma->nome }}</td>
+                                            </tr>
+                                            @empty
+                                            <tr>
+                                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma turma cadastrada para esta igreja.</td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        @endif
+                    </div>
+                </fieldset>
+
+                <br>
+                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold mb-4">Professores</h3>
+                        @if($igreja->professores)
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                                    <thead>
+                                        <tr class="bg-gray-100 text-left">
+                                            <th class="py-2 px-4 border-b"></th>
+                                            <th class="py-2 px-4 border-b">Professores</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($igreja->professores as $professor)
+                                            <tr class="hover:bg-gray-100">
+                                                <td class="py-2 px-4 border-b">
+                                                    @if($professor->foto)
+                                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                                            <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto do professor" class="w-full h-full object-cover">
+                                                        </div>
+                                                    @endif
+                                                </td>
+                                                <td class="py-2 px-4 border-b">{{ $professor->nome }}</td>
+                                            </tr>
+                                            @empty
+                                            <tr>
+                                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhum professor cadastrado.</td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        @endif
+                    </div>
+                </fieldset>
+
+                <br>
                 @if($igreja->endereco)
                 <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
                     <div class="mt-8">
@@ -137,6 +211,8 @@
                     </div>
                 </fieldset>
                 @endif
+
+                <br>
 
                 <div class="mt-6 flex justify-center  gap-4">
                     <a href="{{ route('admin.igreja.edit', ['igreja' => $igreja->id]) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>

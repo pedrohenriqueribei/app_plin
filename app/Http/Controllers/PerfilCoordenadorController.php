@@ -150,41 +150,49 @@ class PerfilCoordenadorController extends Controller
     }
 
     //coordenador atualizar professor
-    public function professorUpdate(ProfessorRequest $request, Coordenador $coordenador){
-        //dados ja vem validado com professorrequuest
-
-        $professor = new Professor($request->except('cpf'));
-
-        // Verifica e armazena a nova foto (se enviada)
+    public function professorUpdate(ProfessorRequest $request, Coordenador $coordenador, Professor $professor)
+    {
+        // Garante que o professor pertence à mesma igreja do coordenador
+        if ($professor->igreja_id !== $coordenador->igreja_id) {
+            abort(403, 'Acesso não autorizado.');
+        }
+    
+        $dados = $request->except(['cpf', 'password']);
+    
+        /*** Se enviou nova senha, atualiza
+        if ($request->filled('password')) {
+            $dados['password'] = bcrypt($request->input('password'));
+        }
+        */
+        // Verifica e armazena nova foto (se enviada)
         if ($request->hasFile('foto')) {
-            // Deleta a foto antiga, se existir
             if ($professor->foto && Storage::disk('public')->exists($professor->foto)) {
                 Storage::disk('public')->delete($professor->foto);
             }
-
-            // Armazena a nova foto
+    
             $path = $request->file('foto')->store('fotos_professores', 'public');
-            $professor['foto'] = $path;
+            $dados['foto'] = $path;
         }
-
-        //atualiza
-        $professor->update();
-
-        // Retorna a view 'perfil.coordenador.professor.show' com os dados do professor e do coordenador.
+    
+        // Atualiza os dados do professor
+        $professor->update($dados);
+    
         return view('perfil.coordenador.professor.show', [
             'professor' => $professor,
-            'coordenador' => $coordenador, // Passa o coordenador para a view, se precisar.
+            'coordenador' => $coordenador,
         ]);
-
     }
 
     //coordenador logado na barra superior
 
     //coordenador configurar as classes para cada professor
 
+    
+    
     //coordenador ver classes
-
     //coordenador editar classes
-
     //coordenador pode ver dados da igreja -pastores -coordenadores -professores -turmas
+    public function igrejaShow(Coordenador $coordenador, Igreja $igreja) : View {
+        return view('perfil.coordenador.igreja.show', ['igreja' => $igreja, 'coordenador' => $coordenador, 'classes' => $igreja->classeAlunos()]);
+    }
 }
