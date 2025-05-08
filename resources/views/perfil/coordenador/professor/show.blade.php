@@ -1,6 +1,6 @@
 @extends('perfil.layouts.base')
 
-@section('titulo', 'Perfil Pessoal')
+@section('titulo', 'Perfil Professor')
 
 @section('conteudo')
 
@@ -57,7 +57,9 @@
                     </div>
                 @endif
                 <div class="flex justify-start"> 
-                    {{ $professor->igreja->nome }}
+                    <a href="{{ route('perfil.coordenador.igreja.show', [ $coordenador, 'igreja' => $professor->igreja]) }}" class="hover:font-bold">
+                        {{ $professor->igreja->nome }}
+                    </a>
                 </div>
             </div>
         </div>

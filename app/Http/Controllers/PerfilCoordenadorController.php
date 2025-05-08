@@ -183,8 +183,6 @@ class PerfilCoordenadorController extends Controller
         ]);
     }
 
-    //coordenador logado na barra superior
-
     //coordenador configurar as classes para cada professor
 
     

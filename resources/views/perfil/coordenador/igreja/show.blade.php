@@ -173,7 +173,11 @@
                                             </div>
                                         @endif
                                     </td>
-                                    <td class="py-2 px-4 border-b">{{ $professor->nome }}</td>
+                                    <td class="py-2 px-4 border-b">
+                                        <a href="{{ route('perfil.coordenador.professor.show',[$coordenador, $professor]) }}"  class="hover:font-bold">
+                                            {{ $professor->nome }}
+                                        </a>
+                                    </td>
                                 </tr>
                                 @empty
                                 <tr>
@@ -206,4 +210,12 @@
     </fieldset>
     @endif
 
+    <br>
+    <br>
+    <!-- Botão voltar -->
+    <div class="flex justify-center">
+        
+        <a href="{{ route('perfil.coordenador.show', ['coordenador' => $coordenador]) }}" class="botao_verde">Voltar</a>
+        
+    </div>
 </div>
