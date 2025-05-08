@@ -27,4 +27,9 @@ class ClasseAluno extends Model
     {
         return $this->belongsTo(Igreja::class);
     }
+
+    //relacionamento
+    public function professores(){
+        return $this->belongsToMany(Professor::class);
+    }
 }

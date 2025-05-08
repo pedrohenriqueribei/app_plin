@@ -54,6 +54,8 @@ class ProfessorRequest extends FormRequest
                 'string',
                 'min:8',
                 'confirmed',
+            'classe_alunos' => ['nullable', 'array'],
+            'classe_alunos.*' => ['integer', 'exists:classe_alunos,id'],
             ]),
         ];
     }
@@ -97,6 +99,10 @@ class ProfessorRequest extends FormRequest
 
             'dt_saida.date'          => 'Informe uma data de saída válida.',
             'dt_saida.after_or_equal'=> 'A data de saída não pode ser anterior à data de entrada.',
+
+            'classe_alunos.array' => 'As classes selecionadas devem estar em um formato válido.',
+            'classe_alunos.*.integer' => 'Cada classe selecionada deve ser um número válido.',
+            'classe_alunos.*.exists' => 'Uma ou mais classes selecionadas não existem no sistema.',
         ];
     }
 }

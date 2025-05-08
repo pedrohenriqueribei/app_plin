@@ -157,6 +157,8 @@ Route::prefix('perfil/coordenador')->name('perfil.coordenador.')->group(function
         Route::patch('/{coordenador}/prof-update/{professor}', 'professorUpdate')->name('professor.update');
 
         Route::get('/{coordenador}/igreja/show/{igreja}', 'igrejaShow')->name('igreja.show');
+
+        
     });
 });
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfessorRequest;
+use App\Models\ClasseAluno;
 use App\Models\Coordenador;
 use App\Models\Igreja;
 use App\Models\Professor;
@@ -91,21 +92,40 @@ class PerfilCoordenadorController extends Controller
     //formulário para cadastrar professor
     public function professorCreate(Coordenador $coordenador) : View {
         $igrejas = Igreja::all();
-        return view('perfil.coordenador.professor.create', ['coordenador' => $coordenador, 'igrejas' => $igrejas]);
+        $classesAlunos = ClasseAluno::all();
+        return view('perfil.coordenador.professor.create', [
+            'coordenador' => $coordenador, 
+            'igrejas' => $igrejas, 
+            'classeAlunos' => $classesAlunos]);
     }
 
     //salvar professor
     public function professorStore(ProfessorRequest $request) {
 
-        $prof = new Professor($request->all());
+        $professor = new Professor($request->all());
 
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
             $path = $request->file('foto')->store('fotos_professores', 'public');
-            $prof['foto'] = $path; // adiciona ao array
+            $professor['foto'] = $path; // adiciona ao array
         }
 
-        $prof->save();
+        $professor->save();
+
+        //inclui os campos de created_at e updated_ad da tabela pivot relacionamento
+        if ($request->has('classe_alunos')) {
+            $now = now();
+            $classeAlunos = [];
+    
+            foreach ($request->classe_alunos as $id) {
+                $classeAlunos[$id] = [
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+            }
+    
+            $professor->classeAlunos()->attach($classeAlunos);
+        }
 
         return redirect()->route('perfil.coordenador.show', ['coordenador' => $request->input('coordenador')]);
     }
@@ -142,10 +162,13 @@ class PerfilCoordenadorController extends Controller
 
         $igrejas = Igreja::all();
 
+        $classesAlunos = ClasseAluno::all();
+
         return view ('perfil.coordenador.professor.edit', [
             'coordenador' => $coordenador,
             'professor' => $professor, 
-            'igrejas' => $igrejas
+            'igrejas' => $igrejas,
+            'classeAlunos' => $classesAlunos
         ]);
     }
 
@@ -173,10 +196,29 @@ class PerfilCoordenadorController extends Controller
             $path = $request->file('foto')->store('fotos_professores', 'public');
             $dados['foto'] = $path;
         }
-    
+
+        
         // Atualiza os dados do professor
         $professor->update($dados);
+        
+        //atualiza os campos de created_at e updated_ad da tabela pivot relacionamento
+        if ($request->has('classe_alunos')) {
+            $now = now();
+            $classeAlunos = [];
     
+            foreach ($request->classe_alunos as $id) {
+                $classeAlunos[$id] = [
+                    'updated_at' => $now,
+                ];
+            }
+    
+            // Atualiza os vínculos com timestamps
+            $professor->classeAlunos()->sync($classeAlunos);
+        } else {
+            // Remove todas as classes caso nada tenha sido enviado
+            $professor->classeAlunos()->detach();
+        }
+
         return view('perfil.coordenador.professor.show', [
             'professor' => $professor,
             'coordenador' => $coordenador,

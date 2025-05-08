@@ -69,10 +69,44 @@
     <!-- Turmas que o professor está vinculado -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <h3 class="text-xl font-semibold mb-4">Turmas</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-gray-800">
+                <thead class="bg-gray-200">
+                    <tr>
+                        <th></th>
+                        <th>Turma</th>
+                        <th>Incluído em</th>
+                        <th>Atualizado em</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if($professor->classeAlunos->isNotEmpty())
+                        @foreach ($professor->classeAlunos as $classe)
+                            <tr class="hover:bg-gray-100">
+                                <td class="py-2 px-4 border-b">
+                                    @if($classe->foto)
+                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                            <img src="{{ asset('storage/' . $classe->foto) }}" alt="logo da classe" class="w-full h-full object-cover">
+                                        </div>
+                                    @endif
+                                </td>
+                                <td class="py-2 px-4 border-b">{{ $classe->nome }}</td>
+                                <td class="py-2 px-4 border-b">{{ $classe->pivot->created_at->format('d/m/Y') ?? '' }}</td>
+                                <td class="py-2 px-4 border-b">{{ $classe->pivot->updated_at->format('d/m/Y') ?? '' }}</td>
+                            </tr>
+                        @endforeach
+                    @else
+                        <tr>
+                            <td colspan="4" class="py-2 px-4 border-b text-center text-gray-500">
+                                Este professor ainda não está vinculado a nenhuma classe.
+                            </td>
+                        </tr>
+                    @endif
+                </tbody>
+            </table>
         </div>
     </fieldset>
+
 
     <br>
     <br>

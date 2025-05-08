@@ -78,7 +78,7 @@
                             <div class="px-6 py-2 border-b border-light-grey">
                                 <div class="font-bold text-xl">Trending Categories</div>
                             </div>
-                            <div class="table-responsive">
+                            <div class="overflow-x-auto">
                                 <table class="table text-grey-darkest">
                                     <thead class="bg-grey-dark text-white text-normal">
                                     <tr>

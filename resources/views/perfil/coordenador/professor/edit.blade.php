@@ -19,7 +19,7 @@
         @csrf
         @method('PATCH')
     
-        @component('perfil.coordenador.professor._component.form_create_edit',  ['coordenador' => $coordenador, 'professor' => $professor, 'igrejas' => $igrejas])        
+        @component('perfil.coordenador.professor._component.form_create_edit',  ['coordenador' => $coordenador, 'professor' => $professor, 'igrejas' => $igrejas, 'classeAlunos' => $classeAlunos])        
         @endcomponent
         
         <div class="mt-6 flex justify-center">

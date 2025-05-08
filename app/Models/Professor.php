@@ -45,6 +45,12 @@ class Professor extends Authenticatable
         return $this->belongsTo(Igreja::class);
     }
 
+    //relacionamento com Classe de alunos
+    public function classeAlunos(){
+        return $this->belongsToMany(ClasseAluno::class)
+                    ->withTimestamps(); // Isso é essencial para ativar os timestamps
+    }
+
     //enum
     public function getEstadoCivilEnumAttribute() {
         return EstadoCivil::from($this->attributes['estado_civil'])->label();
