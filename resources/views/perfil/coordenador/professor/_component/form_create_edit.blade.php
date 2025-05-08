@@ -3,7 +3,7 @@
     <!-- Nome -->
     <div class="mb-4 w-full">
         <label for="nome" class="block font-medium text-sm text-gray-700">Nome</label>
-        <input type="text" name="nome" id="nome" value="{{ old('nome', $professor->nome) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <input type="text" name="nome" id="nome" value="{{ old('nome', $professor->nome ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
         <span class="text-yellow-600 text-1xl">{{ $errors->first('nome') }}</span>
     </div>
 
@@ -16,7 +16,7 @@
         @endif
 
         <div class="mt-2 rounded-md shadow-sm border border-gray-300 overflow-hidden">
-            <input type="file" name="foto" id="foto" accept="image/*" value="{{ old('foto') }}"
+            <input type="file" name="foto" id="foto" accept="image/*" 
             class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
         </div>
         <span class="text-yellow-600">{{ $errors->first('foto') }}</span>
@@ -25,28 +25,28 @@
     <!-- CPF -->
     <div class="mb-4 w-full">
         <label for="cpf" class="block font-medium text-sm text-gray-700">CPF</label>
-        <input type="text" name="cpf" id="cpf" value="{{ old('cpf', $professor->cpf) }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($professor) ? 'bg-gray-200' : '' }}" {{ isset($professor) ? 'readonly' : '' }}>
+        <input type="text" name="cpf" id="cpf" value="{{ old('cpf', $professor->cpf ?? '') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($professor->id) ? 'bg-gray-200' : '' }}" {{ isset($professor->id) ? 'readonly' : '' }}>
         <span class="text-yellow-600">{{ $errors->first('cpf') }}</span>
     </div>
 
     <!-- Telefone -->
     <div class="mb-4 w-full">
         <label for="telefone" class="block font-medium text-sm text-gray-700">Telefone</label>
-        <input type="text" name="telefone" id="telefone" value="{{ old('telefone', $professor->telefone) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <input type="text" name="telefone" id="telefone" value="{{ old('telefone', $professor->telefone ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
         <span class="text-yellow-600">{{ $errors->first('telefone') }}</span>
     </div>
 
     <!-- Email -->
     <div class="mb-4 w-full">
         <label for="email" class="block font-medium text-sm text-gray-700">Email</label>
-        <input type="email" name="email" id="email" value="{{ old('email', $professor->email) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <input type="email" name="email" id="email" value="{{ old('email', $professor->email ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
         <span class="text-yellow-600">{{ $errors->first('email') }}</span>
     </div>
 
     <!-- Data de Nascimento -->
     <div class="mb-4 w-full">
         <label for="dt_nasc" class="block font-medium text-sm text-gray-700">Data de Nascimento</label>
-        <input type="date" name="dt_nasc" id="dt_nasc" value="{{ old('dt_nasc', $professor->dt_nasc) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <input type="date" name="dt_nasc" id="dt_nasc" value="{{ old('dt_nasc', $professor->dt_nasc ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
         <span class="text-yellow-600">{{ $errors->first('dt_nasc') }}</span>
     </div>
 
@@ -75,7 +75,8 @@
                 </option>
             @endforeach
         </select>
-        <input type="hidden" name="igreja_id" value="{{ $coordenador->igreja_id }}">
+
+         <input type="hidden" name="igreja_id" value="{{ $coordenador->igreja_id ?? '' }}">
     </div>
 
     <!-- Período no Ministério -->
@@ -107,7 +108,7 @@
         <legend class="text-lg font-semibold text-gray-700 mb-4">Classes disponíveis</legend>
         <select name="classe_alunos[]" id="classe_alunos" multiple class="block w-full rounded-md border-gray-300 shadow focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 min-h-[10rem] bg-white p-2">
             @foreach($classeAlunos as $classe)
-                <option value="{{ $classe->id }}" {{ collect(old('classe_alunos', $professor->classeAlunos->pluck('id') ?? []))->contains($classe->id) ? 'selected' : '' }}>
+                <option value="{{ $classe->id }}" {{ collect(old('classe_alunos', optional($professor)->classeAlunos->pluck('id') ?? []))->contains($classe->id) ? 'selected' : '' }}>
                     {{ $classe->nome }}
                 </option>
             @endforeach

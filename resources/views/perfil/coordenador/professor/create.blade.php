@@ -16,7 +16,7 @@
         @csrf
 
     
-        @component('perfil.coordenador.professor._component.form_create_edit',  ['coordenador' => $coordenador, 'igrejas' => $igrejas])        
+        @component('perfil.coordenador.professor._component.form_create_edit',  ['coordenador' => $coordenador, 'igrejas' => $igrejas, 'classeAlunos' => $classeAlunos, 'professor' => $professor])        
         @endcomponent
         
         <div class="mt-6 flex justify-center">

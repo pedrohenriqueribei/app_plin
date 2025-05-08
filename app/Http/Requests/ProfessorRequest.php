@@ -54,9 +54,9 @@ class ProfessorRequest extends FormRequest
                 'string',
                 'min:8',
                 'confirmed',
+            ]),
             'classe_alunos' => ['nullable', 'array'],
             'classe_alunos.*' => ['integer', 'exists:classe_alunos,id'],
-            ]),
         ];
     }
 

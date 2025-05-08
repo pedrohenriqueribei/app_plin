@@ -92,11 +92,13 @@ class PerfilCoordenadorController extends Controller
     //formulário para cadastrar professor
     public function professorCreate(Coordenador $coordenador) : View {
         $igrejas = Igreja::all();
-        $classesAlunos = ClasseAluno::all();
+        $classeAlunos = ClasseAluno::all();
         return view('perfil.coordenador.professor.create', [
             'coordenador' => $coordenador, 
             'igrejas' => $igrejas, 
-            'classeAlunos' => $classesAlunos]);
+            'classeAlunos' => $classeAlunos,
+            'professor' => new Professor()
+        ]);
     }
 
     //salvar professor
@@ -127,7 +129,7 @@ class PerfilCoordenadorController extends Controller
             $professor->classeAlunos()->attach($classeAlunos);
         }
 
-        return redirect()->route('perfil.coordenador.show', ['coordenador' => $request->input('coordenador')]);
+        return redirect()->route('perfil.coordenador.show', ['coordenador' => auth()->guard('coordenador')->user()]);
     }
 
     //coordenador visualizar professor
