@@ -223,11 +223,7 @@ class PerfilCoordenadorController extends Controller
             'professor' => $professor,
             'coordenador' => $coordenador,
         ]);
-    }
-
-    //coordenador configurar as classes para cada professor
-
-    
+    }   
     
     //coordenador ver classes
     //coordenador editar classes
