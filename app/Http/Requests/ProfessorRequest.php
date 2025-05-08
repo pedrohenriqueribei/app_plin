@@ -45,6 +45,14 @@ class ProfessorRequest extends FormRequest
             'estado_civil' => ['required', Rule::in(array_column(EstadoCivil::cases(), 'value'))], // Usa o Enum
             'dt_entrada' => ['required', 'date'],
             'dt_saida' => ['nullable', 'date', 'after_or_equal:dt_entrada'],
+            'password' => [
+                'nullable',
+                'string', 
+                'min:8',
+                'confirmed',
+                Rule::unique('professores', 'password')->ignore($professorId),
+            ], 
+            
         ];
     }
 

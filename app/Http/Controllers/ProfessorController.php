@@ -131,6 +131,8 @@ class ProfessorController extends Controller
             'estado_civil' => 'required|in:solteiro,casado,divorciado,viuvo,uniao_estavel',
             'dt_entrada'   => 'required|date',
             'dt_saida'     => 'nullable|date|after_or_equal:dt_entrada',
+            'password'              => 'required|string|min:8|confirmed', // Mínimo de 8 caracteres e confirmação do campo password_confirmation
+            'password_confirmation' => 'required|string|min:8',
         ];
 
         if (isset($professor)) {
@@ -142,6 +144,10 @@ class ProfessorController extends Controller
             $regras['email'] = [
                 'required', 'email', 'max:255',
                 Rule::unique('professores', 'email')->ignore($professor->id)
+            ];
+            $regras['password'] = [
+                'nullable', 'string', 'min:8', 'confirmed',
+                Rule::unique('professores', 'password')->ignore($professor->id)
             ];
         }
 

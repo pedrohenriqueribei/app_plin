@@ -9,6 +9,8 @@
 
     <!-- Foto -->
     <div class="mb-4">
+        <!-- Foto -->
+        
         <label for="foto" class="block text-sm font-medium text-gray-700">Foto</label>
 
         @if(isset($professor) && $professor->foto)

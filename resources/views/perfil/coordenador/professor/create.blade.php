@@ -12,18 +12,17 @@
     @endcomponent
     <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastrar um novo professor</h2>
 
-    <form action="{{ route('perfil.coordenador.prof.store' , ['coordenador' => $coordenador]) }}" method="POST" enctype="multipart/form-data" class="mt-28">
+    <form action="{{ route('perfil.coordenador.professor.store' , ['coordenador' => $coordenador]) }}" method="POST" enctype="multipart/form-data" class="mt-28">
         @csrf
 
     
-        @component('perfil.coordenador._component.form_prof_create_edit',  ['coordenador' => $coordenador, 'igrejas' => $igrejas])        
+        @component('perfil.coordenador.professor._component.form_create_edit',  ['coordenador' => $coordenador, 'igrejas' => $igrejas])        
         @endcomponent
-        </div>
+        
         <div class="mt-6 flex justify-center">
             <button type="submit" class="bg-yellow-300 text-white text-sm font-medium font-[Poppins] hover:bg-red-500 duration-200 px-4 py-2 rounded botao_alegre">
                 Cadastrar professor
             </button>
-            
         </div>
         <div class="mt-6 flex gap-4">
             <a href="{{ route('perfil.coordenador.show', ['coordenador' => $coordenador]) }}" class="bg-green-400 text-black p-3 rounded hover:bg-green-500 duration-200 px-4 py-2  ">Voltar</a>

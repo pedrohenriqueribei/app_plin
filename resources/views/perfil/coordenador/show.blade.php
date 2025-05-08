@@ -81,6 +81,7 @@
                             <tr class="bg-gray-100 text-left">
                                 <th class="py-2 px-4 border-b"></th>
                                 <th class="py-2 px-4 border-b">Nome do professor</th>
+                                <th class="py-2 px-4 border-b">Turmas</th>
                                 <th class="py-2 px-4 border-b">Ações</th>
                             </tr>
                         </thead>
@@ -94,10 +95,16 @@
                                             </div>
                                         @endif
                                     </td>
-                                    <td class="py-2 px-4 border-b">{{ $professor->nome }}</td>
                                     <td class="py-2 px-4 border-b">
-                                        <a href="" class="text-green-700">Ver</a>
-                                        <a href="" class="text-orange-500">Editar</a>
+                                        <a href="{{ route('perfil.coordenador.professor.show', ['coordenador' => $coordenador, 'professor' => $professor]) }}" class="text-green-500">
+                                            {{ $professor->nome }}
+                                        </a>
+                                    </td>
+                                    <td class="py-2 px-4 border-b">
+
+                                    </td>
+                                    <td class="py-2 px-4 border-b">
+                                        <a href="{{ route('perfil.coordenador.professor.edit', ['coordenador' => $coordenador, 'professor' => $professor]) }}" class="text-orange-500">Editar</a>
                                     </td>
                                 </tr>
                             @empty
@@ -111,7 +118,7 @@
             </div>
             <br>
             <div class="flex justify-end">
-                <a href="{{ route('perfil.coordenador.prof.create', ['coordenador' => $coordenador]) }}" class="p-3 bg-green-400 hover:bg-green-500 duration-200 rounded-md">Cadastrar professor</a>
+                <a href="{{ route('perfil.coordenador.professor.create', ['coordenador' => $coordenador]) }}" class="p-3 bg-green-400 hover:bg-green-500 duration-200 rounded-md">Cadastrar professor</a>
             </div>
         </fieldset>
 

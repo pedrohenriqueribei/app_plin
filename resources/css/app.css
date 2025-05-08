@@ -5,3 +5,15 @@
 .botao_alegre {
     @apply bg-yellow-300 text-sky-500 text-2xl font-medium rounded-md hover:bg-red-500 hover:text-white  duration-200
 }
+
+.botao_verde {
+    @apply p-2 m-2 bg-green-400 text-white text-2xl font-medium rounded-md hover:bg-green-500 hover:text-white  duration-200
+}
+
+.botao_azul {
+    @apply p-2 m-2 bg-blue-400 text-sky-950 text-2xl font-medium rounded-md hover:bg-sky-700 hover:text-white duration-200
+}
+
+.botao_amarelo {
+    @apply p-2 m-2 bg-yellow-300 text-yellow-800 text-2xl font-medium rounded-md hover:bg-yellow-400 hover:text-white duration-200
+}

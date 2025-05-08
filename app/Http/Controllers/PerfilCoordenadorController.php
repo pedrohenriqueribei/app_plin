@@ -7,6 +7,7 @@ use App\Models\Coordenador;
 use App\Models\Igreja;
 use App\Models\Professor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class PerfilCoordenadorController extends Controller
@@ -44,7 +45,7 @@ class PerfilCoordenadorController extends Controller
         $coordenador->load(['igreja.professores' => function ($query) {
             $query->orderBy('nome');
         }]);
-        
+
         //exibir coordenador
         return view('perfil.coordenador.show', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja]);
     }
@@ -88,13 +89,13 @@ class PerfilCoordenadorController extends Controller
     }
 
     //formulário para cadastrar professor
-    public function prof_create(Coordenador $coordenador) : View {
+    public function professorCreate(Coordenador $coordenador) : View {
         $igrejas = Igreja::all();
-        return view('perfil.coordenador.prof_create', ['coordenador' => $coordenador, 'igrejas' => $igrejas]);
+        return view('perfil.coordenador.professor.create', ['coordenador' => $coordenador, 'igrejas' => $igrejas]);
     }
 
     //salvar professor
-    public function prof_store(ProfessorRequest $request) {
+    public function professorStore(ProfessorRequest $request) {
 
         $prof = new Professor($request->all());
 
@@ -110,8 +111,72 @@ class PerfilCoordenadorController extends Controller
     }
 
     //coordenador visualizar professor
+    public function professorShow(Coordenador $coordenador, Professor $professor){
+        // Garante que o professor pertence à mesma igreja do coordenador.
+        // Isso adiciona uma camada de segurança e evita que um coordenador veja
+        // professores de outras igrejas 
+        if ($professor->igreja_id !== $coordenador->igreja_id) {
+            abort(403, 'Acesso não autorizado.'); // Retorna um erro 403 se não pertencer.
+        }
+
+        // Carrega a igreja do professor para exibir informações da igreja, se necessário.
+        $professor->load('igreja');
+
+        // Retorna a view 'perfil.coordenador.professor.show' com os dados do professor e do coordenador.
+        return view('perfil.coordenador.professor.show', [
+            'professor' => $professor,
+            'coordenador' => $coordenador, // Passa o coordenador para a view, se precisar.
+        ]);
+    }
 
     //coordenador editar professor
+    public function professorEdit(Coordenador $coordenador, Professor $professor) : View {
+        // Garante que o professor pertence à mesma igreja do coordenador.
+        // Isso é importante para a segurança da aplicação.
+        if ($professor->igreja_id !== $coordenador->igreja_id) {
+            abort(403, 'Acesso não autorizado.');
+        }
+
+        // Carrega a igreja do professor, se precisar exibir dados da igreja no formulário
+        $professor->load('igreja');
+
+        $igrejas = Igreja::all();
+
+        return view ('perfil.coordenador.professor.edit', [
+            'coordenador' => $coordenador,
+            'professor' => $professor, 
+            'igrejas' => $igrejas
+        ]);
+    }
+
+    //coordenador atualizar professor
+    public function professorUpdate(ProfessorRequest $request, Coordenador $coordenador){
+        //dados ja vem validado com professorrequuest
+
+        $professor = new Professor($request->except('cpf'));
+
+        // Verifica e armazena a nova foto (se enviada)
+        if ($request->hasFile('foto')) {
+            // Deleta a foto antiga, se existir
+            if ($professor->foto && Storage::disk('public')->exists($professor->foto)) {
+                Storage::disk('public')->delete($professor->foto);
+            }
+
+            // Armazena a nova foto
+            $path = $request->file('foto')->store('fotos_professores', 'public');
+            $professor['foto'] = $path;
+        }
+
+        //atualiza
+        $professor->update();
+
+        // Retorna a view 'perfil.coordenador.professor.show' com os dados do professor e do coordenador.
+        return view('perfil.coordenador.professor.show', [
+            'professor' => $professor,
+            'coordenador' => $coordenador, // Passa o coordenador para a view, se precisar.
+        ]);
+
+    }
 
     //coordenador logado na barra superior
 
