@@ -231,13 +231,21 @@ class PerfilCoordenadorController extends Controller
     //coordenador editar classes
     //coordenador pode ver dados da igreja -pastores -coordenadores -professores -turmas
     public function igrejaShow(Coordenador $coordenador, Igreja $igreja) : View {
-        return view('perfil.coordenador.igreja.show', ['igreja' => $igreja, 'coordenador' => $coordenador, 'classes' => $igreja->classeAlunos()]);
+        return view('perfil.coordenador.igreja.show', ['igreja' => $igreja, 'coordenador' => $coordenador, 'classes' => $igreja->classeAlunos]);
     }
 
     //exibir a classe de alunos da igreja
     public function classeShow(Coordenador $coordenador, Igreja $igreja, ClasseAluno $classeAluno) {
 
-        $professores = $classeAluno->professores; // Lazy load ou use ->load() se quiser otimizar
+        // Garante que a classe realmente pertence à igreja especificada
+        if ($classeAluno->igreja_id !== $igreja->id) {
+            abort(403, 'Classe não pertence à igreja especificada.');
+        }
+
+        //carrega os professores da classe
+        $professores = $classeAluno->professores; 
+        // Lazy load ou use ->load() se quiser otimizar
+        //$classeAluno->load('professores');
 
         return view('perfil.coordenador.igreja.classe.show', [
             'classeAluno' => $classeAluno, 
