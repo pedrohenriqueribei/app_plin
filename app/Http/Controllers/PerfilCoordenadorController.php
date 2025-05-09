@@ -233,4 +233,12 @@ class PerfilCoordenadorController extends Controller
     public function igrejaShow(Coordenador $coordenador, Igreja $igreja) : View {
         return view('perfil.coordenador.igreja.show', ['igreja' => $igreja, 'coordenador' => $coordenador, 'classes' => $igreja->classeAlunos()]);
     }
+
+    //exibir a classe de alunos da igreja
+    public function classeShow( Igreja $igreja, ClasseAluno $classeAluno) {
+
+        $professores = $classeAluno->professores; // Lazy load ou use ->load() se quiser otimizar
+
+        return view('perfil.coordenador.igreja.classe.show', ['classeAluno' => $classeAluno, 'igreja' => $igreja, 'professores' => $professores]);
+    }
 }

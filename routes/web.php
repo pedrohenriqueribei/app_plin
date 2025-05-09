@@ -150,15 +150,18 @@ Route::prefix('perfil/coordenador')->name('perfil.coordenador.')->group(function
         Route::put('update/{coordenador}', 'update')->name('update');
         Route::delete('destroy/{coordenador}', 'destroy')->name('destroy');
 
+        //rotas para professor
         Route::get('/{coordenador}/prof-create/', 'professorCreate')->name('professor.create');
         Route::post('/{coordenador}/prof-store', 'professorStore')->name('professor.store');
         Route::get('/{coordenador}/prof-show/{professor}', 'professorShow')->name('professor.show');
         Route::get('/{coordenador}/prof-edit/{professor}', 'professorEdit')->name('professor.edit');
         Route::patch('/{coordenador}/prof-update/{professor}', 'professorUpdate')->name('professor.update');
 
+        //rotas para igreja
         Route::get('/{coordenador}/igreja/show/{igreja}', 'igrejaShow')->name('igreja.show');
 
-        
+        //rotas para classe de alunos (turmas)
+        Route::get('/igreja/{igreja}/classe/{classeAluno}', 'classeShow')->name('igreja.classe.show');
     });
 });
 

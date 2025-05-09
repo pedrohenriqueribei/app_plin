@@ -136,7 +136,11 @@
                                             </div>
                                         @endif
                                     </td>
-                                    <td class="py-2 px-4 border-b">{{ $turma->nome }}</td>
+                                    <td class="py-2 px-4 border-b">
+                                        <a href="{{ route('perfil.coordenador.igreja.classe.show', ['classeAluno' => $turma , 'igreja' => $igreja]) }}" class="hover:font-bold duration-200 hover:text-sky-600">
+                                            {{ $turma->nome }}
+                                        </a>
+                                    </td>
                                 </tr>
                                 @empty
                                 <tr>
