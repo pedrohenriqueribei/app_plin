@@ -139,30 +139,46 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
     });
 });
 
-Route::prefix('perfil/coordenador')->name('perfil.coordenador.')->group(function() {
+//rotas de coordenador
+Route::prefix('perfil/coordenador')
+    ->name('perfil.coordenador.')
+    ->group(function () {
+        
+    // Login e logout
     Route::get('login', [CoordenadorLoginController::class, 'login'])->name('login');
     Route::post('login', [CoordenadorLoginController::class, 'autenticar'])->name('login.submit');
     Route::get('logout', [CoordenadorLoginController::class, 'logout'])->name('logout');
 
-    Route::middleware('auth:coordenador')->controller(PerfilCoordenadorController::class)->group(function(){
-        Route::get('show/{coordenador}', 'show')->name('show');
-        Route::get('edit/{coordenador}', 'edit')->name('edit');
-        Route::put('update/{coordenador}', 'update')->name('update');
-        Route::delete('destroy/{coordenador}', 'destroy')->name('destroy');
+    // Área autenticada
+    Route::middleware('auth:coordenador')->group(function () {
+        
+        Route::prefix('{coordenador}')->group(function () {
+            
+            // Perfil do coordenador
+            Route::get('show', [PerfilCoordenadorController::class, 'show'])->name('show');
+            Route::get('edit', [PerfilCoordenadorController::class, 'edit'])->name('edit');
+            Route::put('update', [PerfilCoordenadorController::class, 'update'])->name('update');
+            Route::delete('destroy', [PerfilCoordenadorController::class, 'destroy'])->name('destroy');
 
-        //rotas para professor
-        Route::get('/{coordenador}/prof-create/', 'professorCreate')->name('professor.create');
-        Route::post('/{coordenador}/prof-store', 'professorStore')->name('professor.store');
-        Route::get('/{coordenador}/prof-show/{professor}', 'professorShow')->name('professor.show');
-        Route::get('/{coordenador}/prof-edit/{professor}', 'professorEdit')->name('professor.edit');
-        Route::patch('/{coordenador}/prof-update/{professor}', 'professorUpdate')->name('professor.update');
+            // Professor
+            Route::prefix('professor')->name('professor.')->group(function () {
+                Route::get('create', [PerfilCoordenadorController::class, 'professorCreate'])->name('create');
+                Route::post('store', [PerfilCoordenadorController::class, 'professorStore'])->name('store');
+                Route::get('show/{professor}', [PerfilCoordenadorController::class, 'professorShow'])->name('show');
+                Route::get('edit/{professor}', [PerfilCoordenadorController::class, 'professorEdit'])->name('edit');
+                Route::patch('update/{professor}', [PerfilCoordenadorController::class, 'professorUpdate'])->name('update');
+            });
 
-        //rotas para igreja
-        Route::get('/{coordenador}/igreja/show/{igreja}', 'igrejaShow')->name('igreja.show');
+            // Igreja
+            Route::prefix('igreja')->name('igreja.')->group(function () {
+                Route::get('show/{igreja}', [PerfilCoordenadorController::class, 'igrejaShow'])->name('show');
 
-        //rotas para classe de alunos (turmas)
-        Route::get('/igreja/{igreja}/classe/{classeAluno}', 'classeShow')->name('igreja.classe.show');
+                // Classe de alunos (turmas)
+                Route::get('{igreja}/classe/{classeAluno}', [PerfilCoordenadorController::class, 'classeShow'])->name('classe.show');
+            });
+        });
     });
 });
+
 
 require __DIR__.'/auth.php';
