@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\DiaSemana;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -22,6 +23,11 @@ class Culto extends Model
     //igreja
     public function igreja(){
         return $this->belongsTo(Igreja::class);
+    }
+
+    //enum dia da semana
+    public function getDiaSemanaEnumAttribute() {
+        return DiaSemana::from($this->attributes['dia_da_semana'])->label();
     }
 
     //formatar hora início

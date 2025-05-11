@@ -38,6 +38,11 @@ class Evento extends Model
         return $this->hasMany(CheckIn::class);
     }
 
+    //enum tipo evento
+    public function getTipoEventoEnumAttribute() {
+        return TipoEvento::from($this->attributes['tipo_evento'])->label();
+    }
+
     //formatar data de início de evento
     protected function dtInicio(): Attribute
     {

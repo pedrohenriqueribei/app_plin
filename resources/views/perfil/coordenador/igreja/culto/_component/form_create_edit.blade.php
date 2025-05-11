@@ -59,6 +59,8 @@
     </div>
 
 
+    <!-- IGREJA -->
+    <input type="hidden" name="igreja_id" value="{{ $igreja->id }}">
 
 
 </div>

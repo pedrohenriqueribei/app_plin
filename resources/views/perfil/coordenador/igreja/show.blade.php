@@ -220,6 +220,7 @@
                         <tr class="bg-gray-100 text-left">
                             <th class="py-2 px-4 border-b"></th>
                             <th class="py-2 px-4 border-b">Nome</th>
+                            <th class="py-2 px-4 border-b">Dia da Semana</th>
                             <th class="py-2 px-4 border-b">Hora Início</th>
                             <th class="py-2 px-4 border-b">Hora Término</th>
                         </tr>
@@ -235,6 +236,7 @@
                                     @endif
                                 </td>
                                 <td class="py-2 px-4 border-b"> {{ $culto->nome }} </td>
+                                <td class="py-2 px-4 border-b"> {{ $culto->dia_semana_enum }} </td>
                                 <td class="py-2 px-4 border-b"> {{ $culto->hr_inicio }} </td>
                                 <td class="py-2 px-4 border-b"> {{ $culto->hr_fim }} </td>
                             </tr>
@@ -284,7 +286,7 @@
                                     @endif
                                 </td>
                                 <td class="py-2 px-4 border-b"> {{ $evento->nome }} </td>
-                                <td class="py-2 px-4 border-b"> {{ $evento->tipo }} </td>
+                                <td class="py-2 px-4 border-b"> {{ $evento->tipo_evento_enum }} </td>
                                 <td class="py-2 px-4 border-b"> {{ $evento->dt_inicio }} </td>
                                 <td class="py-2 px-4 border-b"> {{ $evento->hr_inicio }} </td>
                             </tr>

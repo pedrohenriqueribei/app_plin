@@ -31,7 +31,7 @@ class EventoController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, Coordenador $coordenador, Igreja $igreja)
+    public function store(EventoRequest $request, Coordenador $coordenador, Igreja $igreja)
     {
         $evento = new Evento($request->all());
 

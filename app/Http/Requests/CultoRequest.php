@@ -29,7 +29,7 @@ class CultoRequest extends FormRequest
             'hr_inicio'     => 'required|date_format:H:i',
             'hr_fim'        => 'required|date_format:H:i|after:hr_inicio',
             'banner'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'igreja_id'     => 'required|exists:igrejas,id',
+            'igreja_id'     => 'required|exists:igrejas,id', 
         ];
     }
 
