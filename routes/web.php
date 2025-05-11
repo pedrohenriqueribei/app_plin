@@ -14,9 +14,13 @@ use App\Http\Controllers\ProfessorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VincularFilhosController;
 use App\Http\Controllers\ClasseAlunoController;
+use App\Http\Controllers\CultoController;
+use App\Http\Controllers\EventoController;
 use App\Http\Controllers\GestaoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaeDashboardController;
+use App\Http\Controllers\MaeEventoController;
+use App\Http\Controllers\PaiEventoController;
 use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
@@ -37,8 +41,8 @@ Route::get('tipoLogin', function(){
 
 //rota para voltar
 Route::get('voltar', function() {
-    return back();
-});
+    return redirect()->back();
+})->name('voltar');
 
 Route::get('home', [HomeController::class, 'home'])->name('home');
 
@@ -53,6 +57,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 */
+
 //rotas administrativas
 Route::prefix('admin')->name('admin.')->group(function(){
     Route::get('registrar',[UserAdminLoginController::class, 'registrarUserAdmin'])->name('registrar');
@@ -99,7 +104,8 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
     
     //Route::get('index/{mae}', [PerfilMaeController::class, 'index'])->name('index')->middleware('auth:mae');
     
-    Route::middleware('auth:mae')->group(function(){
+    // Área autenticada
+    Route::middleware(['auth:mae'])->group(function(){
         Route::get('show/{mae}', [PerfilMaeController::class, 'show'])->name('show');
         Route::get('edit/{mae}', [PerfilMaeController::class, 'edit'])->name('edit');
         Route::put('update/{mae}', [PerfilMaeController::class, 'update'])->name('update');
@@ -110,6 +116,10 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
         Route::get('prole/edit/{crianca}', [PerfilMaeController::class, 'proleEdit'])->name('prole.edit');
         Route::put('prole/update/{crianca}', [PerfilMaeController::class, 'proleUpdate'])->name('prole.update');
         Route::get('prole/show/{crianca}', [PerfilMaeController::class, 'proleShow'])->name('prole.show');
+
+        //check-in (EM ANALISE)
+        Route::get('eventos', [MaeEventoController::class, 'index'])->name('eventos.index');
+        Route::post('checkin/{evento}/{crianca}', [MaeEventoController::class, 'checkin'])->name('checkin');
     });
 });
 
@@ -122,7 +132,8 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
     Route::post('login', [PaiLoginController::class, 'login'])->name('login.submit');
     Route::get('logout', [PaiLoginController::class, 'logout'])->name('logout');
 
-    Route::middleware('auth:pai')->controller(PerfilPaiController::class)->group(function(){
+    // Área autenticada
+    Route::middleware(['auth:pai'])->controller(PerfilPaiController::class)->group(function(){
         //rotas de pai
         Route::get('show/{pai}', 'show')->name('show');
         Route::get('edit/{pai}', 'edit')->name('edit');
@@ -136,6 +147,10 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
         Route::get('prole/edit/{crianca}', 'proleEdit')->name('prole.edit');
         Route::put('prole/update/{crianca}', 'proleUpdate')->name('prole.update');
         Route::get('prole/show/{crianca}', 'proleShow')->name('prole.show');
+
+        //check-in EM ANALISE
+        Route::get('eventos', [PaiEventoController::class, 'index'])->name('eventos.index');
+        Route::post('checkin/{evento}/{crianca}', [PaiEventoController::class, 'checkin'])->name('checkin');
     });
 });
 
@@ -171,10 +186,32 @@ Route::prefix('perfil/coordenador')
 
             // Igreja
             Route::prefix('igreja')->name('igreja.')->group(function () {
-                Route::get('show/{igreja}', [PerfilCoordenadorController::class, 'igrejaShow'])->name('show');
+                Route::get('{igreja}', [PerfilCoordenadorController::class, 'igrejaShow'])->name('show');
 
                 // Classe de alunos (turmas)
                 Route::get('{igreja}/classe/{classeAluno}', [PerfilCoordenadorController::class, 'classeShow'])->name('classe.show');
+                
+                //cultos da igreja
+                Route::prefix('{igreja}/culto')->name('culto.')->group(function () {
+                    Route::get('/', [CultoController::class, 'index'])->name('index');
+                    Route::get('create', [CultoController::class, 'create'])->name('create');
+                    Route::post('/', [CultoController::class, 'store'])->name('store');
+                    Route::get('{culto}', [CultoController::class, 'show'])->name('show');
+                    Route::get('{culto}/edit', [CultoController::class, 'edit'])->name('edit');
+                    Route::put('{culto}', [CultoController::class, 'update'])->name('update');
+                    Route::delete('{culto}', [CultoController::class, 'destroy'])->name('destroy');
+                });
+
+                //eventos da igreja
+                Route::prefix('{igreja}/evento')->name('evento.')->group(function () {
+                    Route::get('/', [EventoController::class, 'index'])->name('index');
+                    Route::get('create', [EventoController::class, 'create'])->name('create');
+                    Route::post('/', [EventoController::class, 'store'])->name('store');
+                    Route::get('{evento}', [EventoController::class, 'show'])->name('show');
+                    Route::get('{evento}/edit', [EventoController::class, 'edit'])->name('edit');
+                    Route::put('{evento}', [EventoController::class, 'update'])->name('update');
+                    Route::delete('{evento}', [EventoController::class, 'destroy'])->name('destroy');
+                });
             });
         });
     });

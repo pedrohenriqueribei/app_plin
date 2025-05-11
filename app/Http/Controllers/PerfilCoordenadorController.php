@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ProfessorRequest;
 use App\Models\ClasseAluno;
 use App\Models\Coordenador;
+use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Professor;
 use Illuminate\Http\Request;
@@ -231,7 +232,13 @@ class PerfilCoordenadorController extends Controller
     //coordenador editar classes
     //coordenador pode ver dados da igreja -pastores -coordenadores -professores -turmas
     public function igrejaShow(Coordenador $coordenador, Igreja $igreja) : View {
-        return view('perfil.coordenador.igreja.show', ['igreja' => $igreja, 'coordenador' => $coordenador, 'classes' => $igreja->classeAlunos]);
+        $cultos = Evento::all();
+        return view('perfil.coordenador.igreja.show', [
+            'coordenador' => $coordenador, 
+            'igreja' => $igreja, 
+            'classes' => $igreja->classeAlunos,
+            'cultos' => $cultos
+        ]);
     }
 
     //exibir a classe de alunos da igreja
@@ -248,9 +255,9 @@ class PerfilCoordenadorController extends Controller
         //$classeAluno->load('professores');
 
         return view('perfil.coordenador.igreja.classe.show', [
-            'classeAluno' => $classeAluno, 
-            'igreja' => $igreja, 
             'coordenador' => $coordenador,
+            'igreja' => $igreja, 
+            'classeAluno' => $classeAluno, 
             'professores' => $professores
         ]);
     }

@@ -8,10 +8,10 @@
 
 @section('conteudo')
 
-@component('msg_feedback_session')
-@endcomponent
-
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+
+    @component('msg_feedback_session')
+    @endcomponent
 
     <h2  class="text-xl font-semibold mb-4 text-center">Classe {{ $classeAluno->nome }}</h2>
 

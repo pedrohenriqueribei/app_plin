@@ -9,23 +9,24 @@
 
 @section('conteudo')
 
-@component('msg_feedback_session')
-@endcomponent
-
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+
+    @component('msg_feedback_session')
+    @endcomponent
     
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <div class="mt-8">
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-                <!-- logo -->
+                <!-- LOGO -->
                 @if($igreja->logo)
                     <div class="mb-4 md:col-span-2 text-center">
                         <img src="{{ asset('storage/' . $igreja->logo) }}" alt="logo da igreja" class="w-40 h-40 object-cover rounded-full mx-auto shadow">
                     </div>
                 @endif
 
+                <!-- DADOS PESSOAIS -->
                 <h3 class="text-xl font-semibold mb-4 text-center">Dados Pessoais</h3><br>
 
                 <div><strong>Nome:</strong> {{ $igreja->nome }}</div>
@@ -40,6 +41,8 @@
     </fieldset>
 
     <br>
+
+    <!-- PASTORES -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <div class="mt-8">
             <h3 class="text-xl font-semibold mb-4">Pastores</h3>
@@ -77,6 +80,8 @@
     </fieldset>
 
     <br>
+
+    <!-- COORDENADORES -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <div class="mt-8">
             <h3 class="text-xl font-semibold mb-4">Coordenadores de Ensino</h3>
@@ -114,6 +119,8 @@
     </fieldset>
 
     <br>
+
+    <!-- CLASSES (TURMAS) -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <div class="mt-8">
             <h3 class="text-xl font-semibold mb-4">Classes de ensino</h3>
@@ -137,7 +144,7 @@
                                         @endif
                                     </td>
                                     <td class="py-2 px-4 border-b">
-                                        <a href="{{ route('perfil.coordenador.igreja.classe.show', ['classeAluno' => $turma , 'igreja' => $igreja]) }}" class="hover:font-bold duration-200 hover:text-sky-600">
+                                        <a href="{{ route('perfil.coordenador.igreja.classe.show', ['coordenador' => $coordenador, 'classeAluno' => $turma , 'igreja' => $igreja]) }}" class="hover:font-bold duration-200 hover:text-sky-600">
                                             {{ $turma->nome }}
                                         </a>
                                     </td>
@@ -155,6 +162,8 @@
     </fieldset>
 
     <br>
+
+    <!-- PROFESSORES -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <div class="mt-8">
             <h3 class="text-xl font-semibold mb-4">Professores</h3>
@@ -196,6 +205,105 @@
     </fieldset>
 
     <br>
+
+    <!-- CULTOS DA IGREJA -->
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <div class="mt-8">
+            <h3 class="text-xl font-semibold mb-4">Cultos da igreja</h3>
+            <div class="flex justify-end">
+                <a href="{{ route('perfil.coordenador.igreja.culto.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde mb-2">Cadastrar Culto</a>
+            </div>
+
+            <div class="overflow-x-auto mt-3">
+                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                    <thead>
+                        <tr class="bg-gray-100 text-left">
+                            <th class="py-2 px-4 border-b"></th>
+                            <th class="py-2 px-4 border-b">Nome</th>
+                            <th class="py-2 px-4 border-b">Hora Início</th>
+                            <th class="py-2 px-4 border-b">Hora Término</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($igreja->cultos as $culto)
+                            <tr class="hover:bg-gray-100">
+                                <td class="py-2 px-4 border-b">
+                                    @if($culto->banner)
+                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                            <img src="{{ asset('storage/' . $culto->banner) }}" alt="Banner do Culto" class="w-full h-full object-cover">
+                                        </div>
+                                    @endif
+                                </td>
+                                <td class="py-2 px-4 border-b"> {{ $culto->nome }} </td>
+                                <td class="py-2 px-4 border-b"> {{ $culto->hr_inicio }} </td>
+                                <td class="py-2 px-4 border-b"> {{ $culto->hr_fim }} </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="7" class="py-4 text-center text-gray-500">
+                                    Nenhum culto cadastrado.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </fieldset>
+
+    <br>
+
+    <!-- EVENTOS DA IGREJA -->
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <div class="mt-8">
+            <h3 class="text-xl font-semibold mb-4">Eventos da igreja</h3>
+            <div class="flex justify-end">
+                <a href="{{ route('perfil.coordenador.igreja.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+                    class="botao_verde mb-2">Cadastrar Evento</a>
+            </div>
+
+            <div class="overflow-x-auto mt-3">
+                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                    <thead>
+                        <tr class="bg-gray-100 text-left">
+                            <th class="py-2 px-4 border-b"></th>
+                            <th class="py-2 px-4 border-b">Nome</th>
+                            <th class="py-2 px-4 border-b">Tipo</th>
+                            <th class="py-2 px-4 border-b">Data</th>
+                            <th class="py-2 px-4 border-b">Hora Início</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($igreja->eventos as $evento)
+                            <tr class="hover:bg-gray-100">
+                                <td class="py-2 px-4 border-b">
+                                    @if($evento->banner)
+                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                            <img src="{{ asset('storage/' . $evento->banner) }}" alt="Banner do evento" class="w-full h-full object-cover">
+                                        </div>
+                                    @endif
+                                </td>
+                                <td class="py-2 px-4 border-b"> {{ $evento->nome }} </td>
+                                <td class="py-2 px-4 border-b"> {{ $evento->tipo }} </td>
+                                <td class="py-2 px-4 border-b"> {{ $evento->dt_inicio }} </td>
+                                <td class="py-2 px-4 border-b"> {{ $evento->hr_inicio }} </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="7" class="py-4 text-center text-gray-500">
+                                    Nenhum evento cadastrado.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </fieldset>
+
+    <br>
+
+    <!-- ENDEREÇO -->
     @if($igreja->endereco)
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <div class="mt-8">

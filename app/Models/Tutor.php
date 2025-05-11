@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class ResponsavelLegal extends Model
+class Tutor extends Model
 {
     //
     use SoftDeletes;

@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class CultoRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            //regras
+            'nome'          => 'required|string|max:200',
+            'descricao'     => 'nullable|string',
+            'dia_da_semana' => 'required|string|max:20|in:domingo,segunda-feira,terca-feira,quarta-feira,quinta-feira,sexta-feira,sabado',
+            'hr_inicio'     => 'required|date_format:H:i',
+            'hr_fim'        => 'required|date_format:H:i|after:hr_inicio',
+            'banner'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'igreja_id'     => 'required|exists:igrejas,id',
+        ];
+    }
+
+    //mensagens de validação
+    public function messages(): array
+    {
+        return [
+            'nome.required'         => 'O nome do culto é obrigatório.',
+            'dia_da_semana.required'=> 'O dia da semana é obrigatório.',
+            'dia_da_semana.in'      => 'O dia da semana deve ser um dos dias válidos.',
+            'hr_inicio.required'    => 'A hora de início é obrigatória.',
+            'hr_fim.after'          => 'A hora de término deve ser posterior à hora de início.',
+            'banner.image'          => 'O banner deve ser uma imagem válida.',
+            'igreja_id.exists'      => 'A igreja selecionada não é válida.',
+            'igreja_id.required'    => 'Informar um igreja é obrigatório',
+        ];
+    }
+}

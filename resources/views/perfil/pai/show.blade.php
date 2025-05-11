@@ -4,10 +4,10 @@
 
 @section('conteudo')
 
-@component('msg_feedback_session')
-@endcomponent
-
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+
+    @component('msg_feedback_session')
+    @endcomponent
     
     <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Perfil de {{ $pai->nome }} </h2>
 

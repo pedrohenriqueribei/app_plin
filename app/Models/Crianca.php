@@ -44,6 +44,25 @@ class Crianca extends Model
         return $this->belongsTo(Pai::class, 'pai_id');
     }
 
+    //check-ins feitos da criança
+    public function checkIns() {
+        return $this->hasMany(CheckIn::class);
+    }
+
+    //Responsáveis vinculados a criança
+    public function responsaveis(){
+        return $this->belongsToMany(Responsavel::class, 'crianca_responsavel')
+            ->withTimestamps();
+    }
+
+    /**
+     * Classe (turma) que a criança pertence
+    */
+    public function classe() {
+        return $this->belongsTo(ClasseAluno::class, 'classe_aluno_id');
+    }
+
+    //gerar a idade 
     public function getIdade()
     {
         return Carbon::parse($this->data_nasc)->age;

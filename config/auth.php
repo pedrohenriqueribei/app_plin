@@ -62,6 +62,10 @@ return [
             'driver' => 'session',
             'provider' => 'user_admins',
         ],
+        'responsavel' => [
+            'driver' => 'session',
+            'provider' => 'responsaveis',
+        ],
     ],
 
     /*
@@ -107,6 +111,10 @@ return [
         'user_admins' => [
             'driver' => 'eloquent',
             'model' => App\Models\UserAdmin::class,
+        ],
+        'responsaveis' => [
+            'driver' => 'eloquent',
+            'model' => '',
         ],
     ],
     /*

@@ -4,13 +4,13 @@
 
 @section('conteudo')
 
-@component('msg_feedback_session')
-@endcomponent
 <div>
     <!-- Smile, breathe, and go slowly. - Thich Nhat Hanh -->
 </div>
 
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+    @component('msg_feedback_session')
+    @endcomponent
 
     <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Detalhes do professor</h2>
 
@@ -57,7 +57,7 @@
                     </div>
                 @endif
                 <div class="flex justify-start"> 
-                    <a href="{{ route('perfil.coordenador.igreja.show', [ $coordenador, 'igreja' => $professor->igreja]) }}" class="hover:font-bold">
+                    <a href="{{ route('perfil.coordenador.igreja.show', [ 'coordenador' => $coordenador, 'igreja' => $professor->igreja]) }}" class="hover:font-bold">
                         {{ $professor->igreja->nome }}
                     </a>
                 </div>

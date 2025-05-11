@@ -4,14 +4,14 @@
 
 @extends('perfil.layouts.base')
 
-@section('titulo', 'Perfil Pessoal')
+@section('titulo', 'Coordenador')
 
 @section('conteudo')
 
-@component('msg_feedback_session')
-@endcomponent
-
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+
+    @component('msg_feedback_session')
+    @endcomponent
     
     <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Perfil de {{ $coordenador->nome }} </h2>
 
@@ -24,6 +24,7 @@
             </div>
         @endif
 
+        <!-- Dados pessoais -->
         <div><strong>Nome:</strong> {{ $coordenador->nome }}</div>
         <div><strong>CPF:</strong> {{ $coordenador->cpf }}</div>
         <div><strong>Telefone:</strong> {{ $coordenador->telefone }}</div>
@@ -34,6 +35,8 @@
         <div><strong>Data de Saída:</strong> {{ $coordenador->dt_saida ? \Carbon\Carbon::parse($coordenador->dt_saida)->format('d/m/Y') : 'Não informado' }}</div>
     
         <br>
+
+        <!-- Igreja -->
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
             <div class="mt-2">
                 <h3 class="text-xl font-semibold mb-4">Igreja</h3>
@@ -57,7 +60,7 @@
                                             @endif
                                         </td>
                                         <td class="py-2 px-4 border-b">
-                                            <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador->id, 'igreja' => $igreja->id]) }}" class="hover:font-bold">
+                                            <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja->id]) }}" class="hover:font-bold">
                                                 {{ $igreja->nome }}
                                             </a>
                                         </td>
@@ -75,6 +78,7 @@
         </fieldset>
         <br>
 
+        <!-- Professores -->
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
             <div class="mt-2">
                 <h3 class="text-xl font-semibold mb-4">Professores sob supervisão</h3>
@@ -105,7 +109,11 @@
                                         </a>
                                     </td>
                                     <td class="py-2 px-4 border-b">
-
+                                        @forelse($professor->classeAlunos as $classe)
+                                            <p>{{ $classe->nome }}</p>
+                                            @empty
+                                            <small>Este professor não está cadastrado em nenhuma turma para dar aula</small>
+                                        @endforelse
                                     </td>
                                     <td class="py-2 px-4 border-b">
                                         <a href="{{ route('perfil.coordenador.professor.edit', ['coordenador' => $coordenador, 'professor' => $professor]) }}" class="text-orange-500">Editar</a>

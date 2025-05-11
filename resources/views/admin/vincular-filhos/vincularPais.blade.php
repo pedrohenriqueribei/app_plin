@@ -6,10 +6,10 @@
 
 @section('conteudo')
 
-@component('msg_feedback_session')
-@endcomponent
 
 <div class="mx-auto bg-grey-400 mt-24">
+    @component('msg_feedback_session')
+    @endcomponent
     <!--Screen-->
     <div class="min-h-screen flex flex-col">
         

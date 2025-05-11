@@ -6,12 +6,12 @@
 
 @section('conteudo')
 
-@component('msg_feedback_session')
-@endcomponent
 
 
 
 <div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-24 mb-3">
+    @component('msg_feedback_session')
+    @endcomponent
 
     <h1 class="text-2xl font-bold mb-4 text-center">Página Inicial</h1>
 
