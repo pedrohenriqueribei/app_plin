@@ -41,6 +41,11 @@ class Pai extends Authenticatable
         return $this->hasMany(Crianca::class);
     }
 
+    //check-ins
+    public function check_ins(){
+        return $this->hasMany(CheckIn::class);
+    }
+
     //relacionamento com endereço
     public function endereco(){
         return $this->hasOne(Endereco::class);

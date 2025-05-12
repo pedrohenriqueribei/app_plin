@@ -11,6 +11,7 @@ class Culto extends Model
 {
     //atributos
     protected $fillable = [
+        'id',
         'nome',
         'descricao',
         'dia_da_semana',

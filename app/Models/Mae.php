@@ -41,6 +41,11 @@ class Mae extends Authenticatable
         return $this->hasMany(Crianca::class);
     }
 
+    //check-ins
+    public function check_ins(){
+        return $this->hasMany(CheckIn::class);
+    }
+
     public function endereco() {
         return $this->hasOne(Endereco::class);
     }

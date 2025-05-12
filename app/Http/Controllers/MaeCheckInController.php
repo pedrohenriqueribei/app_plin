@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\CheckInRequest;
+use App\Models\CheckIn;
+use App\Models\Culto;
+use App\Models\Evento;
+use App\Models\Mae;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\View\View;
+
+class MaeCheckInController extends Controller
+{
+    //encaminhar para página de check-in do filho
+    public function index () : View {
+        $mae = auth()->guard('mae')->user();
+        $now = Carbon::now();
+
+        // Pegar o dia da semana em lowercase (ex: 'domingo', 'segunda' etc.)
+        $diaSemana = strtolower(now()->locale('pt_BR')->dayName);
+
+        // Hora atual
+        $horaAtual = Carbon::now()->format('H:i:s');
+        $dataAtual = $now->format('Y-m-d');
+
+        // Buscar culto correspondente
+        $culto = Culto::where('dia_da_semana', $diaSemana)
+            ->where('hr_inicio', '<=', $horaAtual)
+            ->where('hr_fim', '>=', $horaAtual)
+            ->first();
+        
+        $evento = null;
+
+        if ($culto === null) {
+            // Nenhum culto encontrado para o dia/hora atual, busca evento pela data e hora
+            $evento = Evento::where('dt_inicio', '<=', $dataAtual)
+                ->where('dt_fim', '>=', $dataAtual)
+                ->where('hr_inicio', '<=', $horaAtual)
+                ->where('hr_fim', '>=', $horaAtual)
+                ->first();
+        }
+
+        return view('perfil.mae.crianca.index', ['mae' => $mae, 'culto' => $culto, 'evento' => $evento]);
+    }
+
+    //registrar check-in do filho
+    public function checkin (CheckInRequest $request, Mae $mae){
+
+        $checkIn = new CheckIn($request->validated());
+        
+        //associar mãe
+        $checkIn->mae()->associate($mae);
+
+        $checkIn->save();
+
+        // redirecionar ou retornar resposta
+        return redirect()->back()->with('success', "Querida mãe $mae->nome, Check-in realizado com sucesso!");
+    }
+}
