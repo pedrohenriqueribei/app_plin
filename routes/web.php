@@ -135,7 +135,7 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
         Route::get('prole/show/{crianca}', [PerfilMaeController::class, 'proleShow'])->name('prole.show');
 
         //check-in (EM ANALISE)
-        Route::get('checkin', [MaeCheckInController::class, 'index'])->name('checkin.index');
+        Route::get('igreja/{igreja}/checkin', [MaeCheckInController::class, 'index'])->name('checkin.index');
         Route::post('{mae}/crianca/checkin', [MaeCheckInController::class, 'checkin'])->name('crianca.checkin');
     });
 });
@@ -166,7 +166,7 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
         Route::get('prole/show/{crianca}', 'proleShow')->name('prole.show');
 
         //check-in EM ANALISE
-        Route::get('checkin', [PaiCheckInController::class, 'index'])->name('checkin.index');
+        Route::get('igreja/{igreja}/checkin', [PaiCheckInController::class, 'index'])->name('checkin.index');
         Route::post('{pai}/crianca/checkin', [PaiCheckInController::class, 'checkin'])->name('crianca.checkin');
     });
 });

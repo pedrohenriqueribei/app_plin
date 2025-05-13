@@ -6,6 +6,7 @@ use App\Http\Requests\CheckInRequest;
 use App\Models\CheckIn;
 use App\Models\Culto;
 use App\Models\Evento;
+use App\Models\Igreja;
 use App\Models\Mae;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -14,7 +15,7 @@ use Illuminate\View\View;
 class MaeCheckInController extends Controller
 {
     //encaminhar para página de check-in do filho
-    public function index () : View {
+    public function index (Igreja $igreja)  {
         $mae = auth()->guard('mae')->user();
         $now = Carbon::now();
 
@@ -26,7 +27,8 @@ class MaeCheckInController extends Controller
         $dataAtual = $now->format('Y-m-d');
 
         // Buscar culto correspondente
-        $culto = Culto::where('dia_da_semana', $diaSemana)
+        $culto = Culto::where('igreja_id', $igreja->id)
+            ->where('dia_da_semana', $diaSemana)
             ->where('hr_inicio', '<=', $horaAtual)
             ->where('hr_fim', '>=', $horaAtual)
             ->first();
