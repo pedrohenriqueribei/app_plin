@@ -94,6 +94,8 @@ class PerfilPaiController extends Controller
 
     //exibir dados da criança
     public function proleShow(Crianca $crianca) : View {
+        //carregar check-ins da criaça
+        $crianca->load(['checkIns.culto', 'checkIns.evento', 'checkIns.mae', 'checkIns.pai']);
         return view('perfil.pai.prole_show', ['crianca' => $crianca]);
     }
 

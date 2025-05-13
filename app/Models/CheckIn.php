@@ -35,4 +35,14 @@ class CheckIn extends Model
     public function pai() {
         return $this->belongsTo(Pai::class);
     }
+
+    //culto
+    public function culto() {
+        return $this->belongsTo(Culto::class);
+    }
+
+    //evento
+    public function evento(){
+        return $this->belongsTo(Evento::class);
+    }
 }

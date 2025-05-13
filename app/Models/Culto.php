@@ -26,6 +26,11 @@ class Culto extends Model
         return $this->belongsTo(Igreja::class);
     }
 
+    //check-ins
+    public function checkins(){
+        return $this->hasMany(CheckIn::class);
+    }
+
     //enum dia da semana
     public function getDiaSemanaEnumAttribute() {
         return DiaSemana::from($this->attributes['dia_da_semana'])->label();

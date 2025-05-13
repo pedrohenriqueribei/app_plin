@@ -102,6 +102,8 @@ class PerfilMaeController extends Controller
 
     //exibi a criança(filho)
     public function proleShow(Crianca $crianca) {
+        //carregar o culto e evento vinculado ao check-in
+        $crianca->load(['checkIns.culto', 'checkIns.evento', 'checkIns.mae', 'checkIns.pai']);
         return view('perfil.mae.prole_show', ['crianca' => $crianca]);
     }
 
