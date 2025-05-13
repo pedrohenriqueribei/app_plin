@@ -26,9 +26,6 @@
                     </div>
                 @endif
 
-                <!-- DADOS PESSOAIS -->
-                <h3 class="text-xl font-semibold mb-4 text-center">Dados Pessoais</h3><br>
-
                 <div><strong>Nome:</strong> {{ $igreja->nome }}</div>
                 <div><strong>CNPJ:</strong> {{ $igreja->cnpj }}</div>
                 <div><strong>Razão Social:</strong> {{ $igreja->razao_social }}</div>
