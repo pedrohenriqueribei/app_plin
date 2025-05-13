@@ -53,7 +53,7 @@ class UserAdminLoginController extends Controller
             $request->session()->regenerate();
             $user_admin = Auth::guard('user_admin')->user();
 
-            return redirect()->route('admin.show', ['user_admin' => $user_admin])->with('success', 'Usuário logado com sucesso!');
+            return redirect()->intended(route('admin.show', ['user_admin' => $user_admin]))->with('success', 'Usuário logado com sucesso!');
         }
 
         return back()->withErrors([

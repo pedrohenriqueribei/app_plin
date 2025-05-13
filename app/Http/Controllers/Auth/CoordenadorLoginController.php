@@ -29,7 +29,7 @@ class CoordenadorLoginController extends Controller
             $request->session()->regenerate();
             $coordenador = Auth::guard('coordenador')->user();
 
-            return redirect()->route('perfil.coordenador.show', ['coordenador' => $coordenador])->with('success', 'Usuário logado com sucesso!');
+            return redirect()->intended(route('perfil.coordenador.show', ['coordenador' => $coordenador]))->with('success', 'Usuário logado com sucesso!');
         }
 
         return back()->withErrors([

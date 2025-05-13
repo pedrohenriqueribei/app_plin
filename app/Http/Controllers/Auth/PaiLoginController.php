@@ -44,7 +44,7 @@ class PaiLoginController extends Controller
             $request->session()->regenerate();
             $pai = Auth::guard('pai')->user();
 
-            return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('success', 'Usuário logado com sucesso!');
+            return redirect()->intended(route('perfil.pai.show', ['pai' => $pai]))->with('success', 'Usuário logado com sucesso!');
         }
 
         return back()->withErrors([
