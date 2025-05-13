@@ -27,6 +27,7 @@ use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\UserAdminController;
+use App\Http\Middleware\RedirectOnSessionTimeout;
 use Illuminate\Cache\RedisTagSet;
 use Illuminate\Support\Facades\Route;
 
@@ -41,6 +42,10 @@ Route::get('registrar', function(){
 Route::get('tipoLogin', function(){
     return view('tipoLogin');
 })->name('tipoLogin');
+
+Route::get('login', function(){
+    return redirect()->route('tipoLogin');
+})->name('login');
 
 //rota para voltar
 Route::get('voltar', function() {
@@ -83,7 +88,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
     Route::post('login', [UserAdminLoginController::class, 'autenticar'])->name('login.submit');
     Route::get('logout', [UserAdminLoginController::class, 'logout'])->name('logout');
     
-    Route::middleware('auth:user_admin')->group(function(){
+    Route::middleware('web', RedirectOnSessionTimeout::class, 'auth:user_admin')->group(function(){
         Route::get('show/{user_admin}', [UserAdminController::class, 'show'])->name('show');
         Route::get('edit/{user_admin}', [UserAdminController::class, 'edit'])->name('edit');
         Route::delete('destroy/{user_admin}', [UserAdminController::class, 'destroy'])->name('destroy');
@@ -110,7 +115,10 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
 
 //rotas para login de mãe
-Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
+Route::middleware(['web', RedirectOnSessionTimeout::class])
+    ->prefix('perfil/mae')
+    ->name('perfil.mae.')
+    ->group(function() {
 
     Route::get('login', [MaeLoginController::class, 'showLoginForm'])->name('login');
     Route::post('login', [MaeLoginController::class, 'login'])->name('login.submit');
@@ -122,7 +130,7 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
     //Route::get('index/{mae}', [PerfilMaeController::class, 'index'])->name('index')->middleware('auth:mae');
     
     // Área autenticada
-    Route::middleware(['auth:mae'])->group(function(){
+    Route::middleware(['web', RedirectOnSessionTimeout::class, 'auth:mae'])->group(function(){
         Route::get('show/{mae}', [PerfilMaeController::class, 'show'])->name('show');
         Route::get('edit/{mae}', [PerfilMaeController::class, 'edit'])->name('edit');
         Route::put('update/{mae}', [PerfilMaeController::class, 'update'])->name('update');
@@ -150,7 +158,7 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
     Route::get('logout', [PaiLoginController::class, 'logout'])->name('logout');
 
     // Área autenticada
-    Route::middleware(['auth:pai'])->controller(PerfilPaiController::class)->group(function(){
+    Route::middleware(['web', RedirectOnSessionTimeout::class, 'auth:pai'])->controller(PerfilPaiController::class)->group(function(){
         //rotas de pai
         Route::get('show/{pai}', 'show')->name('show');
         Route::get('edit/{pai}', 'edit')->name('edit');
@@ -182,7 +190,7 @@ Route::prefix('perfil/coordenador')
     Route::get('logout', [CoordenadorLoginController::class, 'logout'])->name('logout');
 
     // Área autenticada
-    Route::middleware('auth:coordenador')->group(function () {
+    Route::middleware('web', RedirectOnSessionTimeout::class, 'auth:coordenador')->group(function () {
         
         Route::prefix('{coordenador}')->group(function () {
             
