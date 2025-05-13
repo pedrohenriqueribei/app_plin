@@ -14,9 +14,21 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
-    public function create(): View
+    public function create() 
     {
-        return view('auth.login');
+        //return view('auth.login');
+/**
+        if(auth()->guard('mae')->user()){
+            return view('perfil.mae.login');
+        } elseif (auth()->guard('pai')->user()){
+            return view('perfil.pai.');
+        } elseif (auth()->guard('coordenador')->user()) {
+            return view('perfil.coordenador.login');
+        } elseif (auth()->guard('professor')->user()) {
+            return view('perfil.professor.login');
+        }
+        return redirect()->route('home');
+*/
     }
 
     /**

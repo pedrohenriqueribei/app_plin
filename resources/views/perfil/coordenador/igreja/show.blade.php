@@ -233,7 +233,11 @@
                                         </div>
                                     @endif
                                 </td>
-                                <td class="py-2 px-4 border-b"> {{ $culto->nome }} </td>
+                                <td class="py-2 px-4 border-b"> 
+                                    <!--<a href="{{ route('perfil.coordenador.igreja.culto.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" class="hover:font-bold">-->
+                                        {{ $culto->nome }} 
+                                    <!--</a>-->
+                                </td>
                                 <td class="py-2 px-4 border-b"> {{ $culto->dia_semana_enum }} </td>
                                 <td class="py-2 px-4 border-b"> {{ $culto->hr_inicio }} </td>
                                 <td class="py-2 px-4 border-b"> {{ $culto->hr_fim }} </td>

@@ -38,10 +38,7 @@ return [
     */
 
     'guards' => [
-        'web' => [
-            'driver' => 'session',
-            'provider' => 'users',
-        ],
+        
         'mae' => [
             'driver' => 'session',
             'provider' => 'maes',
@@ -61,11 +58,7 @@ return [
         'user_admin' => [
             'driver' => 'session',
             'provider' => 'user_admins',
-        ],
-        'responsavel' => [
-            'driver' => 'session',
-            'provider' => 'responsaveis',
-        ],
+        ]
     ],
 
     /*
@@ -86,10 +79,7 @@ return [
     */
 
     'providers' => [
-        'users' => [
-            'driver' => 'eloquent',
-            'model' =>  App\Models\User::class,
-        ],
+        
 
         'maes' => [
             'driver' => 'eloquent',
@@ -111,11 +101,7 @@ return [
         'user_admins' => [
             'driver' => 'eloquent',
             'model' => App\Models\UserAdmin::class,
-        ],
-        'responsaveis' => [
-            'driver' => 'eloquent',
-            'model' => '',
-        ],
+        ]
     ],
     /*
     |--------------------------------------------------------------------------

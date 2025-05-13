@@ -7,10 +7,12 @@ use App\Models\Mae;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\CssSelector\XPath\Extension\FunctionExtension;
+use Illuminate\Routing\Controller;
+
 
 class PerfilMaeController extends Controller
 {
+        
     //index após logar
     public function show (Mae $mae){
         return view('perfil.mae.show', ['mae' => $mae, 'filhos' => $mae->filhos ]);
