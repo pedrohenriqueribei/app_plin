@@ -13,9 +13,8 @@
     <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Check-in</h2>
 
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Mãe</legend>
         <div class="mt-2">
-            <h3 class="text-xl font-semibold mb-4">Dados da Mãe</h3>
-
             <table>
                 <tr>
                     <!-- Foto -->
@@ -46,8 +45,9 @@
         @csrf
 
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+            <legend class="text-lg font-semibold mb-2">Check-in em</legend>
             <div class="mt-2">
-                <h3 class="text-xl font-semibold mb-4">Check-in em</h3>
+                
                 @if($culto)
                     <label for="dia">Culto</label>
                     <input type="text" name="culto" id="culto" value="{{ $culto->nome }}" readonly class="w-full p-2 border border-gray-300 rounded">
@@ -70,9 +70,8 @@
 
         
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md mt-6">
-            <div class="mt-2">
-                <h3 class="text-xl font-semibold mb-4">Selecionar o filho(a)</h3>
-    
+            <legend class="text-lg font-semibold mb-2">Selecionar o filho(a)</legend>
+            <div class="mt-2">    
                 <select name="crianca_id" id="crianca_id" class="w-full p-2 border border-gray-300 rounded" {{ is_null($culto) && is_null($evento) ? 'disabled' : ''  }}>
                     @error('crianca_id') border-red-500 @else border-gray-300 @enderror">
 
@@ -88,8 +87,8 @@
         </fieldset>
 
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md mt-6">
+            <legend class="text-lg font-semibold mb-2">Observação</legend>
             <div class="mt-2">
-                <h3 class="text-xl font-semibold mb-4">Observação</h3>
                 <textarea name="observacao_responsavel" id="observacao_responsavel" class="w-full p-2 border border-gray-300 rounded"></textarea>
             </div>
         </fieldset>

@@ -71,15 +71,15 @@
 
     <br>
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Professores</legend>
         <div class="mt-8">
-            <h3 class="text-xl font-semibold mb-4">Professores</h3>
             @if($professores)
                 <div class="overflow-x-auto">
                     <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
                         <thead>
                             <tr class="bg-gray-100 text-left">
                                 <th class="py-2 px-4 border-b"></th>
-                                <th class="py-2 px-4 border-b">Professores</th>
+                                <th class="py-2 px-4 border-b">Nome</th>
                             </tr>
                         </thead>
                         <tbody>

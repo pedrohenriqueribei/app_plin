@@ -18,9 +18,9 @@
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
                 @component('msg_feedback_session')
                 @endcomponent
-                <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Detalhes do professor</h2>
 
                 <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+                    <legend class="text-lg font-semibold mb-2">Professor</legend>
                     <div class="mt-8">
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -53,8 +53,8 @@
                 <br><br>
                 @if($professor->endereco)
                 <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+                    <legend class="text-lg font-semibold mb-2">Endereço</legend>
                     <div class="mt-8">
-                        <h3 class="text-xl font-semibold mb-4">Endereço</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div><strong>CEP:</strong> {{ $professor->endereco->cep }}</div>
                             <div><strong>Logradouro:</strong> {{ $professor->endereco->logradouro }}</div>
@@ -71,7 +71,7 @@
 
                 <!-- Turmas que o professor está vinculado -->
                 <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <h3 class="text-xl font-semibold mb-4">Turmas</h3>
+                    <legend class="text-lg font-semibold mb-2">Turmas</legend>
                     <div class="overflow-x-auto">
                         <table class="min-w-full text-gray-800">
                             <thead class="bg-gray-200">

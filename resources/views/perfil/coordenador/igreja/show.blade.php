@@ -44,8 +44,8 @@
 
     <!-- PASTORES -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Pastores</legend>
         <div class="mt-8">
-            <h3 class="text-xl font-semibold mb-4">Pastores</h3>
             @if($igreja->pastores)
                 <div class="overflow-x-auto">
                     <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
@@ -83,8 +83,9 @@
 
     <!-- COORDENADORES -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Coordenadores de Ensino</legend>
         <div class="mt-8">
-            <h3 class="text-xl font-semibold mb-4">Coordenadores de Ensino</h3>
+            
             @if($igreja->coordenadores)
                 <div class="overflow-x-auto">
                     <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
@@ -122,8 +123,8 @@
 
     <!-- CLASSES (TURMAS) -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Classes de ensino - Turmas</legend>
         <div class="mt-8">
-            <h3 class="text-xl font-semibold mb-4">Classes de ensino</h3>
             @if($igreja->classeAlunos)
                 <div class="overflow-x-auto">
                     <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
@@ -165,8 +166,8 @@
 
     <!-- PROFESSORES -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Professores</legend>
         <div class="mt-8">
-            <h3 class="text-xl font-semibold mb-4">Professores</h3>
             @if($igreja->professores)
                 <div class="overflow-x-auto">
                     <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
@@ -208,8 +209,8 @@
 
     <!-- CULTOS DA IGREJA -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Cultos</legend>
         <div class="mt-8">
-            <h3 class="text-xl font-semibold mb-4">Cultos da igreja</h3>
             <div class="flex justify-end">
                 <a href="{{ route('perfil.coordenador.igreja.culto.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde mb-2">Cadastrar Culto</a>
             </div>
@@ -257,8 +258,9 @@
 
     <!-- EVENTOS DA IGREJA -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Eventos</legend>
         <div class="mt-8">
-            <h3 class="text-xl font-semibold mb-4">Eventos da igreja</h3>
+            
             <div class="flex justify-end">
                 <a href="{{ route('perfil.coordenador.igreja.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
                     class="botao_verde mb-2">Cadastrar Evento</a>
@@ -308,8 +310,8 @@
     <!-- ENDEREÇO -->
     @if($igreja->endereco)
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Endereço</legend>
         <div class="mt-8">
-            <h3 class="text-xl font-semibold mb-4">Endereço</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div><strong>CEP:</strong> {{ $igreja->endereco->cep }}</div>
                 <div><strong>Logradouro:</strong> {{ $igreja->endereco->logradouro }}</div>

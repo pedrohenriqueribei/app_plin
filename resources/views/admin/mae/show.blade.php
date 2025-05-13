@@ -45,8 +45,8 @@
                 <br>
                 
                 <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+                    <legend class="text-lg font-semibold mb-2">Filhos(as)</legend>
                     <div class="mt-8">
-                        <h3 class="text-xl font-semibold mb-4">Filhos(as)</h3>
                         @if($mae->filhos)
                             <div class="overflow-x-auto">
                                 <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">

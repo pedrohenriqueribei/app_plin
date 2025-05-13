@@ -38,8 +38,8 @@
 
         <!-- Igreja -->
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+            <legend class="text-lg font-semibold mb-2">Igreja</legend>
             <div class="mt-2">
-                <h3 class="text-xl font-semibold mb-4">Igreja</h3>
                 @if($coordenador->igreja)
                     <div class="overflow-x-auto">
                         <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
@@ -80,9 +80,8 @@
 
         <!-- Professores -->
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+            <legend class="text-lg font-semibold mb-2">Professores sob supervisão</legend>
             <div class="mt-2">
-                <h3 class="text-xl font-semibold mb-4">Professores sob supervisão</h3>
-
                 <div class="overflow-x-auto">
                     <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
                         <thead>

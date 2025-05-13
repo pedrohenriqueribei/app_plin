@@ -60,10 +60,8 @@
 
 <br><br>
 <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-    <div class="mt-8">
-        
-        <h3 class="text-xl font-semibold mb-4">Filiação</h3>
-        
+    <legend class="text-lg font-semibold mb-2">Filiação</legend>
+    <div class="mt-8">        
         @if($crianca->mae)
             <div class="overflow-x-auto">
                 <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
