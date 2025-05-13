@@ -27,6 +27,7 @@ use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\UserAdminController;
+use Illuminate\Cache\RedisTagSet;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -45,6 +46,20 @@ Route::get('tipoLogin', function(){
 Route::get('voltar', function() {
     return redirect()->back();
 })->name('voltar');
+
+//rota para enviar para página de check-in de uma igreja
+Route::get('igreja/{igreja}/checkin', function($igrejaId){
+    //para caso login de mãe
+    if(auth('mae')->check()){
+        return redirect()->route('perfil.mae.checkin.index', ['igreja' => $igrejaId]);
+    }
+    //para caso login de pai
+    if(auth('pai')->check()){
+        return redirect()->route('perfil.pai.checkin.index', ['igreja' => $igrejaId]);
+    }
+    // Se não estiver logado ou for outro tipo de usuário
+    return redirect()->route('login')->with('error', 'Você precisa estar autenticado como pai ou mãe para acessar o check-in.');
+})->name('igreja.checkin');
 
 Route::get('home', [HomeController::class, 'home'])->name('home');
 
