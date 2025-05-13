@@ -25,3 +25,9 @@
         {{ session('info') }}
     </div>
 @endif
+
+@error('checkin')
+    <div class="bg-red-100 text-red-800 border border-red-400 p-4 rounded-md mb-4">
+        {{ $message }}
+    </div>
+@enderror

@@ -31,7 +31,7 @@ class MaeLoginController extends Controller
             $mae = Auth::guard('mae')->user(); // Obtém a mãe autenticada
             
 
-            return redirect()->route('perfil.mae.show', ['mae' => $mae->id ]);
+            return redirect()->intended(route('perfil.mae.show', ['mae' => $mae->id ]));
         }
 
         return back()->withErrors([
