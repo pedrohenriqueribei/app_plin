@@ -46,7 +46,7 @@ class Crianca extends Model
 
     //check-ins feitos da criança
     public function checkIns() {
-        return $this->hasMany(CheckIn::class);
+        return $this->hasMany(CheckIn::class)->orderBy('created_at', 'desc');
     }
 
     //Responsáveis vinculados a criança
