@@ -42,7 +42,7 @@ class Mae extends Authenticatable
     }
 
     //check-ins
-    public function check_ins(){
+    public function checkIns(){
         return $this->hasMany(CheckIn::class);
     }
 
