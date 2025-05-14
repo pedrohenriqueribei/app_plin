@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class EventoRequest extends FormRequest
 {
@@ -23,7 +24,14 @@ class EventoRequest extends FormRequest
     {
         return [
             //regras
-            'nome' => 'required|string|max:200',
+            'nome' => [
+                'required',
+                'string',
+                'max:200',
+                Rule::unique('eventos')->where(function($query){
+                    return $query->whereDate('dt_inicio', $this->dt_inicio);
+                })
+            ],
             'descricao' => 'nullable|string',
             'tipo_evento' => 'required|string|max:50',
             'dt_inicio' => 'required|date',
@@ -39,6 +47,7 @@ class EventoRequest extends FormRequest
     {
         return [
             'nome.required' => 'O nome do evento é obrigatório.',
+            'nome.unique'  => 'Este evento já foi criado para esta data',
             'tipo_evento.required' => 'O tipo do evento é obrigatório.',
             'dt_inicio.required' => 'A data de início é obrigatória.',
             'dt_fim.after_or_equal' => 'A data de término deve ser igual ou posterior à data de início.',

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Culto;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CultoRequest extends FormRequest
 {
@@ -23,7 +25,11 @@ class CultoRequest extends FormRequest
     {
         return [
             //regras
-            'nome'          => 'required|string|max:200',
+            'nome'          => [
+                'required',
+                'string',
+                'max:200'
+            ],
             'descricao'     => 'nullable|string',
             'dia_da_semana' => 'required|string|max:20|in:domingo,segunda-feira,terca-feira,quarta-feira,quinta-feira,sexta-feira,sabado',
             'hr_inicio'     => 'required|date_format:H:i',
@@ -32,6 +38,21 @@ class CultoRequest extends FormRequest
             'igreja_id'     => 'required|exists:igrejas,id', 
         ];
     }
+
+    public function withValidator($validator)
+{
+    $validator->after(function ($validator) {
+        $existe = Culto::where('nome', $this->nome)
+            ->where('dia_da_semana', $this->dia_da_semana)
+            ->where('hr_inicio', $this->hr_inicio)
+            ->when($this->culto, fn ($q) => $q->where('id', '!=', $this->culto->id)) // Ignora se for update
+            ->exists();
+
+        if ($existe) {
+            $validator->errors()->add('nome', 'Já existe um culto com esse nome no mesmo dia e horário.');
+        }
+    });
+}
 
     //mensagens de validação
     public function messages(): array
