@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfessorRequest;
+use App\Models\CheckIn;
 use App\Models\ClasseAluno;
 use App\Models\Coordenador;
 use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Professor;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -259,6 +261,29 @@ class PerfilCoordenadorController extends Controller
             'igreja' => $igreja, 
             'classeAluno' => $classeAluno, 
             'professores' => $professores
+        ]);
+    }
+
+    //exibir check-ins de hoje
+    public function checkinsHoje(Coordenador $coordenador, Igreja $igreja){
+        $hoje = Carbon::today();
+
+        //buscar os check-ins de hoje
+        $checkins_culto = CheckIn::whereDate('created_at', $hoje)
+            ->whereNotNull('culto_id')
+            ->with(['culto', 'crianca', 'mae', 'pai']) // se quiser as relações na view
+            ->get();
+
+        $checkins_evento = CheckIn::whereDate('created_at', $hoje)
+            ->whereNotNull('evento_id')
+            ->with(['evento' , 'crianca' , 'mae' , 'pai'])
+            ->get();
+
+        return view ('perfil.coordenador.igreja.checkin_hoje', [
+            'coordenador' => $coordenador, 
+            'igreja' => $igreja, 
+            'checkins_culto' => $checkins_culto,
+            'checkins_evento' => $checkins_evento
         ]);
     }
 }

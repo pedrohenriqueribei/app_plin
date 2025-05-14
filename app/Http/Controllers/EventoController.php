@@ -45,16 +45,17 @@ class EventoController extends Controller
 
         $evento->save();
 
-        return redirect()->route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja])
+        return view('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja])
             ->with('success', 'Evento cadastrado com sucesso!!');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Coordenador $coordenador, Igreja $igreja, Evento $evento)
     {
         //
+        return view('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]);
     }
 
     /**

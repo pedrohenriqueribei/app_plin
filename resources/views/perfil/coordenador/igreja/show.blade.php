@@ -38,6 +38,12 @@
     </fieldset>
 
     <br>
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 mt-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Funções</legend>
+
+        <a href="{{ route('perfil.coordenador.igreja.checkins.hoje', ['coordenador' => $coordenador, 'igreja' => $igreja] ) }}" class="botao_verde">Check-ins de Hoje</a>
+    </fieldset>
+    <br>
 
     <!-- PASTORES -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
@@ -234,9 +240,9 @@
                                     @endif
                                 </td>
                                 <td class="py-2 px-4 border-b"> 
-                                    <!--<a href="{{ route('perfil.coordenador.igreja.culto.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" class="hover:font-bold">-->
+                                    <a href="{{ route('perfil.coordenador.igreja.culto.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" class="font-bold hover:text-blue-700">
                                         {{ $culto->nome }} 
-                                    <!--</a>-->
+                                    </a>
                                 </td>
                                 <td class="py-2 px-4 border-b"> {{ $culto->dia_semana_enum }} </td>
                                 <td class="py-2 px-4 border-b"> {{ $culto->hr_inicio }} </td>
@@ -288,7 +294,11 @@
                                         </div>
                                     @endif
                                 </td>
-                                <td class="py-2 px-4 border-b"> {{ $evento->nome }} </td>
+                                <td class="py-2 px-4 border-b">
+                                    <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="hover:text-blue-700 font-bold"> 
+                                        {{ $evento->nome }} 
+                                    </a>
+                                </td>
                                 <td class="py-2 px-4 border-b"> {{ $evento->tipo_evento_enum }} </td>
                                 <td class="py-2 px-4 border-b"> {{ $evento->dt_inicio }} </td>
                                 <td class="py-2 px-4 border-b"> {{ $evento->hr_inicio }} </td>

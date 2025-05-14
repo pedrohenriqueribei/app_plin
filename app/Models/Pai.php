@@ -51,7 +51,7 @@ class Pai extends Authenticatable
         return $this->hasOne(Endereco::class);
     }
 
-    public function getIdade()
+    public function getIdadeAttribute()
     {
         return Carbon::parse($this->data_nasc)->age;
     }

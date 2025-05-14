@@ -63,7 +63,7 @@ class Coordenador extends Authenticatable
     }
 
     //idade do coordenador
-    public function getIdade()
+    public function getIdadeAttribute()
     {
         return Carbon::parse($this->data_nasc)->age;
     }

@@ -63,7 +63,7 @@ class Crianca extends Model
     }
 
     //gerar a idade 
-    public function getIdade()
+    public function getIdadeAttribute()
     {
         return Carbon::parse($this->data_nasc)->age;
     }

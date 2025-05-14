@@ -47,7 +47,7 @@
                                     <td class="py-2 px-4 border-b">{{ $crianca->nome }}</td>
                     
                                     <td class="py-2 px-4 border-b">{{ $crianca->sexo_enum }}</td>
-                                    <td class="py-2 px-4 border-b">{{ $crianca->getIdade() }} anos</td>
+                                    <td class="py-2 px-4 border-b">{{ $crianca->idade }} anos</td>
                                     <td class="py-2 px-4 border-b font-bold">{{ $crianca->mae->nome ?? 'Sem mãe cadastrada'}} </td>
                                     <td class="py-2 px-4 border-b">{{ $crianca->pai->nome ?? 'Sem pai cadastrado'}} </td>
                                     <td class="py-2 px-4 border-b">

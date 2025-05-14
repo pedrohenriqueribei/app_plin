@@ -61,8 +61,9 @@ class CultoController extends Controller
      */
     public function show(Coordenador $coordenador, Igreja $igreja, Culto $culto)
     {
-        //
-        return redirect()->route('perfil.coordenador.igreja.culto.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]);
+        //carregar culto com os check-ins
+        //$culto->load('checkins');
+        return view('perfil.coordenador.igreja.culto.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]);
     }
 
     /**

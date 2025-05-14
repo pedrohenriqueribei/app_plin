@@ -63,7 +63,7 @@
                                     <td class="py-2 px-4 border-b">{{ $filho->nome }}</td>
                     
                                     <td class="py-2 px-4 border-b">{{ $filho->sexo_enum }}</td>
-                                    <td class="py-2 px-4 border-b">{{ $filho->getIdade() }} anos</td>
+                                    <td class="py-2 px-4 border-b">{{ $filho->idade }} anos</td>
                                     <td class="py-2 px-4 border-b">
                                             
                                             <a href="{{ route('perfil.pai.prole.show', ['crianca' => $filho->id]) }}" class="text-blue-600 hover:underline">Ver</a>

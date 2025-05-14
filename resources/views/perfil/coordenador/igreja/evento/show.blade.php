@@ -1,0 +1,94 @@
+@extends('perfil.layouts.base')
+
+@section('titulo', 'Evento')
+
+@section('conteudo')
+
+<!--Main-->
+<main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+
+    @component('msg_feedback_session')
+    @endcomponent
+
+    <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">{{ $evento->nome }} </h2>
+
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Informações</legend>
+    
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <!-- Banner -->
+            @if($evento->banner)
+                <div class="mb-4 md:col-span-2 text-center">
+                    <img src="{{ asset('storage/' . $evento->banner) }}" alt="Banner" class="w-40 h-40 object-cover mx-auto shadow">
+                </div>
+            @endif
+            <div>
+                <strong>Descrição:</strong>
+                <p>{{ $evento->descricao }}</p>
+            </div>
+
+            <div>
+                <strong>Tipo do evento:</strong>
+                <p>{{ $evento->tipo_evento_enum }}</p>
+            </div>
+
+            <div>
+                <strong>Data Início:</strong>
+                <p>{{ $evento->dt_inicio }}</p>
+            </div>
+
+            <div>
+                <strong>Hora disponível para check-in</strong>
+                <p>{{ $evento->hr_inicio }}</p>
+            </div>
+
+            <div>
+                <strong>Data Término:</strong>
+                <p>{{ $evento->dt_fim }}</p>
+            </div>
+
+            <div>
+                <strong>Hora fim para check-in</strong>
+                <p>{{ $evento->hr_fim }}</p>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 mt-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Check-ins</legend>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                <thead>
+                    <tr>
+                        <th class="py-2 px-4 border-b"></th>
+                        <th class="py-2 px-4 border-b">Criança</th>
+                        <th class="py-2 px-4 border-b">Responsável</th>
+                        <th class="py-2 px-4 border-b">Data do check-in</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @forelse ($evento->checkins as $checkin)
+                        <tr class="hover:bg-gray-100">
+                            <td class="py-2 px-4 border-b"></td>
+                            <td class="py-2 px-4 border-b">{{ $checkin->crianca->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $checkin->mae_id ? $checkin->mae->nome : $checkin->pai->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $checkin->created_at->format('d/M/Y H:i') }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="py-4 text-center text-gray-500">Não há checki-ins para este evento</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+
+    <div>
+        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="mt-8 botao_verde">Voltar</a>
+    </div>
+</main>
+
+@endsection
