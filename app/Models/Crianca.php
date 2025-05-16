@@ -85,4 +85,41 @@ class Crianca extends Model
         $quantidadeNomes = count($nomes);
         return $quantidadeNomes > 1 ? $nomes[$quantidadeNomes - 1] : null;
     }
+
+    //filtro para verificar alergias reais
+    public function hasAlergiaReal(): bool
+    {
+        $alergia = strtolower(trim($this->alergias));
+
+        return $alergia !== null &&
+            $alergia !== '' &&
+            !in_array($alergia, ['não', 'nao', 'nenhum', 'nenhuma', 'Nenhuma', 'teste', 'n/a', 'sem alergia']);
+    }
+
+    //filtro para verificar restrições alimentares reais
+    public function hasRestricaoAlimentarReal(): bool
+    {
+        $restricao_alimentar = strtolower(trim($this->restricao_alimentar));
+
+        return $restricao_alimentar !== null &&
+            $restricao_alimentar !== '' &&
+            !in_array($restricao_alimentar, ['não', 'nao', 'nenhum', 'nenhuma', 'Nenhuma','teste', 'Não', 'n/a', ' ', 'sem restrição alimentar']);
+    }
+
+    //filtro para verificar PNE reais
+    public function hasPneReal(): bool
+    {
+        return (bool) $this->pne === true;
+    }
+
+    //filtro para verificar medicadas reais
+    public function hasMedicadasReal(): bool
+    {
+        $medicamentos = strtolower(trim($this->medicamentos));
+
+        return $medicamentos !== null &&
+            $medicamentos !== '' &&
+            !in_array($medicamentos, ['não', 'nao', 'nenhum', 'nenhuma', 'teste', ' ', 'n/a', 'sem medicamentos']);
+    }
+
 }

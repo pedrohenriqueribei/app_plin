@@ -89,4 +89,10 @@ class CultoController extends Controller
     {
         //
     }
+
+    //exibir check-ins do culto
+    public function checkins(Coordenador $coordenador, Igreja $igreja, Culto $culto){
+        $culto->load('checkins.crianca', 'checkins.mae', 'checkins.pai');
+        return view('perfil.coordenador.igreja.culto.checkins.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]);
+    }
 }

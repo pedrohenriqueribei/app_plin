@@ -63,6 +63,8 @@
                     <tr>
                         <th class="py-2 px-4 border-b"></th>
                         <th class="py-2 px-4 border-b">Criança</th>
+                        <th class="py-2 px-4 border-b">Idade</th>
+                        <th class="py-2 px-4 border-b">Sexo</th>
                         <th class="py-2 px-4 border-b">Responsável</th>
                         <th class="py-2 px-4 border-b">Data do check-in</th>
                     </tr>
@@ -71,8 +73,16 @@
                 <tbody>
                     @forelse ($evento->checkins as $checkin)
                         <tr class="hover:bg-gray-100">
-                            <td class="py-2 px-4 border-b"></td>
+                            <td class="py-2 px-4 border-b">
+                                @if($checkin->crianca->foto)
+                                    <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                        <img src="{{ asset('storage/' . $crianca->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
+                                    </div>
+                                @endif
+                            </td>
                             <td class="py-2 px-4 border-b">{{ $checkin->crianca->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $checkin->crianca->idade }}</td>
+                            <td class="py-2 px-4 border-b">{{ $checkin->crianca->sexo_enum}}</td>
                             <td class="py-2 px-4 border-b">{{ $checkin->mae_id ? $checkin->mae->nome : $checkin->pai->nome }}</td>
                             <td class="py-2 px-4 border-b">{{ $checkin->created_at->format('d/M/Y H:i') }}</td>
                         </tr>

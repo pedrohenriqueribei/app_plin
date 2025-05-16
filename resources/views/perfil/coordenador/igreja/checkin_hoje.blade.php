@@ -1,6 +1,4 @@
-<div>
-    <!-- You must be the change you wish to see in the world. - Mahatma Gandhi -->
-</div>
+
 
 @extends('perfil.layouts.base')
 
@@ -16,10 +14,17 @@
 
     <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Check-ins de hoje </h2>
 
+    <div class="flex justify-end">
+        @if($checkins_culto->isNotEmpty())
+        <a href="{{ route('perfil.coordenador.igreja.culto.checkins.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $checkins_culto->first()->culto]) }}" class="botao_azul m-5">Detalhes</a>
+        @endif
+    </div>
+
     <!-- CULTO -->
     @if(isset($checkins_culto))
         <div class="overflow-x-auto">
-           <h3>Culto</h3>
+           <h2 class="titulo-2">Culto</h2>
+           <h3 class="titulo-3 text-end">{{ $checkins_culto->count() }} Check-ins de crianças</h3>
             <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
                 <thead>
                     <tr class="bg-gray-100 text-left">
@@ -34,7 +39,13 @@
                 <tbody>
                     @forelse($checkins_culto as $checkin)
                         <tr class="hover:bg-gray-100">
-                            <td class="py-2 px-4 border-b"></td>
+                            <td class="py-2 px-4 border-b">
+                                @if($checkin->crianca->foto)
+                                    <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                        <img src="{{ asset('storage/' . $checkin->crianca->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
+                                    </div>
+                                @endif
+                            </td>
                             <td class="py-2 px-4 border-b">{{ $checkin->crianca->nome }}</td>
                             <td class="py-2 px-4 border-b">{{ $checkin->crianca->idade }}</td>
                             <td class="py-2 px-4 border-b">{{ $checkin->crianca->sexo_enum }}</td>
@@ -53,10 +64,12 @@
         </div>
     @endif
 
+    <br>
     <!-- EVENTO -->
     @if(!empty($checkins_evento))
         <div class="overflow-x-auto">
-           <h3>Evento</h3>
+           <h3 class="titulo-2">Evento</h3>
+           <h3 class="titulo-3 text-end">{{ $checkins_evento->count() }} Check-ins de crianças</h3>
             <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
                 <thead>
                     <tr class="bg-gray-100 text-left">
@@ -71,7 +84,9 @@
                 <tbody>
                     @forelse($checkins_evento as $checkin_ev)
                         <tr class="hover:bg-gray-100">
-                            <td class="py-2 px-4 border-b"></td>
+                            <td class="py-2 px-4 border-b">
+
+                            </td>
                             <td class="py-2 px-4 border-b">{{ $checkin_ev->crianca->nome }}</td>
                             <td class="py-2 px-4 border-b">{{ $checkin_ev->crianca->idade }}</td>
                             <td class="py-2 px-4 border-b">{{ $checkin_ev->crianca->sexo_enum }}</td>
@@ -89,6 +104,12 @@
             </table>
         </div>
     @endif
+
+    <div class="flex justify-end">
+        @if($checkins_evento->isNotEmpty())
+        <a href="{{ route('perfil.coordenador.igreja.evento.checkins.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $checkins_evento->first()->evento]) }}" class="botao_azul m-5">Detalhes</a>
+        @endif
+    </div>
     <br>
     <br>
     <!-- Botão voltar -->
@@ -98,3 +119,5 @@
         
     </div>
 </main>
+
+@endsection

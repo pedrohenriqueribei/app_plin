@@ -14,6 +14,7 @@ use App\Http\Controllers\ProfessorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VincularFilhosController;
 use App\Http\Controllers\ClasseAlunoController;
+use App\Http\Controllers\CuidadosEmCheckins;
 use App\Http\Controllers\CultoController;
 use App\Http\Controllers\EventoController;
 use App\Http\Controllers\GestaoController;
@@ -225,6 +226,12 @@ Route::prefix('perfil/coordenador')
                     Route::get('{culto}/edit', [CultoController::class, 'edit'])->name('edit');
                     Route::put('{culto}', [CultoController::class, 'update'])->name('update');
                     Route::delete('{culto}', [CultoController::class, 'destroy'])->name('destroy');
+                    //check-ins
+                    Route::get('{culto}/checkins', [CultoController::class, 'checkins'])->name('checkins.index');
+                    Route::get('{culto}/alergicas', [CuidadosEmCheckins::class, 'alergicas'])->name('cuidados.alergicas');
+                    Route::get('{culto}/restricao-alimentar', [CuidadosEmCheckins::class, 'restricaoAlimentar'])->name('cuidados.restricao.alimentar');
+                    Route::get('{culto}/pne', [CuidadosEmCheckins::class, 'pne'])->name('cuidados.pne');
+                    Route::get('{culto}/medicamentos', [CuidadosEmCheckins::class, 'medicadas'])->name('cuidados.medicadas');
                 });
 
                 //eventos da igreja
