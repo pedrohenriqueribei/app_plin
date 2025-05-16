@@ -187,11 +187,11 @@ class PerfilCoordenadorController extends Controller
     
         $dados = $request->except(['cpf', 'password']);
     
-        /*** Se enviou nova senha, atualiza
+        // Se enviou nova senha, atualiza
         if ($request->filled('password')) {
-            $dados['password'] = bcrypt($request->input('password'));
+            $dados['password'] = $request->input('password');
         }
-        */
+        
         // Verifica e armazena nova foto (se enviada)
         if ($request->hasFile('foto')) {
             if ($professor->foto && Storage::disk('public')->exists($professor->foto)) {

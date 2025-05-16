@@ -26,9 +26,11 @@
                     </a>
                 </div>
                 <div>
-                    <button class="w-full bg-red-500 text-white text-center rounded-lg p-6 md:p-10 hover:bg-red-600 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">
-                        Professores
-                    </button>
+                    <a href="{{ route('perfil.professor.login') }}">
+                        <button class="w-full bg-red-500 text-white text-center rounded-lg p-6 md:p-10 hover:bg-red-600 hover:scale-105 transition duration-300 font-bold text-2xl font-[Poppins]">
+                            Professores
+                        </button>
+                    </a>
                 </div>
                 <div>
                     <a href="{{ route('perfil.coordenador.login') }}">

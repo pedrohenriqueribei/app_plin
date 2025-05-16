@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\CoordenadorLoginController;
 use App\Http\Controllers\Auth\MaeLoginController;
 use App\Http\Controllers\Auth\PaiLoginController;
+use App\Http\Controllers\Auth\ProfessorLoginController;
 use App\Http\Controllers\Auth\UserAdminLoginController;
 use App\Http\Controllers\CoordenadorController;
 use App\Http\Controllers\CriancaController;
@@ -27,6 +28,7 @@ use App\Http\Controllers\PaiEventoController;
 use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
+use App\Http\Controllers\PerfilProfessorController;
 use App\Http\Controllers\UserAdminController;
 use App\Http\Middleware\RedirectOnSessionTimeout;
 use Illuminate\Cache\RedisTagSet;
@@ -252,5 +254,27 @@ Route::prefix('perfil/coordenador')
     });
 });
 
+//rotas de professor
+Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
+    //login
+    Route::get('login', [ProfessorLoginController::class, 'login'])->name('login');
+    Route::post('login', [ProfessorLoginController::class, 'autenticar'])->name('login.submit');
+    Route::get('logout', [ProfessorLoginController::class, 'logout'])->name('logout');
+    Route::get('registrar', [ProfessorLoginController::class, 'registrar'])->name('registrar');
+    Route::post('registrar', [ProfessorLoginController::class, 'store'])->name('registrar');
+
+    //área autenticada
+    Route::middleware('web', RedirectOnSessionTimeout::class, 'auth:professor')->group(function () {
+
+        Route::prefix('{professor}')->group(function(){
+
+            //perfil professor
+            Route::get('show', [PerfilProfessorController::class, 'show'])->name('show');
+            Route::get('edit', [PerfilProfessorController::class, 'edit'])->name('edit');
+            Route::put('update', [PerfilProfessorController::class, 'update'])->name('update');
+            Route::delete('destroy', [PerfilProfessorController::class, 'destroy'])->name('destroy');
+        });
+    });
+});
 
 //require __DIR__.'/auth.php';
