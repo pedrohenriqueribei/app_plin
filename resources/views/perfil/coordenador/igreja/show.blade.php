@@ -39,9 +39,11 @@
 
     <br>
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 mt-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Funções</legend>
+        <legend class="text-lg font-semibold mb-2">Menu</legend>
 
         <a href="{{ route('perfil.coordenador.igreja.checkins.hoje', ['coordenador' => $coordenador, 'igreja' => $igreja] ) }}" class="botao_verde">Check-ins de Hoje</a>
+
+        <a href="{{ route('perfil.coordenador.igreja.calendario.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_azul">Calendário</a>
     </fieldset>
     <br>
 
