@@ -43,21 +43,13 @@ class Evento extends Model
         return TipoEvento::from($this->attributes['tipo_evento'])->label();
     }
 
-    //formatar data de início de evento
-    protected function dtInicio(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => Carbon::parse($value)->format('d/m/Y'),
-            set: fn ($value) => Carbon::parse($value)->format('Y-m-d')
-        );
-    }
+    
+    
 
-    //formatar data de término de evento
-    protected function dtFim(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => Carbon::parse($value)->format('d/m/Y'),
-            set: fn ($value) => Carbon::parse($value)->format('Y-m-d')
-        );
-    }
+    // Casts para garantir que datas venham como Carbon
+    protected $casts = [
+        'dt_inicio' => 'datetime',
+        'dt_fim'    => 'datetime',
+    ];
+
 }

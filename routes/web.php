@@ -15,6 +15,7 @@ use App\Http\Controllers\ProfessorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VincularFilhosController;
 use App\Http\Controllers\ClasseAlunoController;
+use App\Http\Controllers\CoordenacaoController;
 use App\Http\Controllers\CuidadosEmCheckins;
 use App\Http\Controllers\CultoController;
 use App\Http\Controllers\EventoController;
@@ -249,6 +250,9 @@ Route::prefix('perfil/coordenador')
 
                 //check-ins do dia (hoje)
                 Route::get('{igreja}/checkins_hoje', [PerfilCoordenadorController::class, 'checkinsHoje'])->name('checkins.hoje');
+
+                //coordenação de ensino
+                Route::get('{igreja}/calendario', [CoordenacaoController::class, 'calendarioMensal'])->name('calendario.index');
             });
         });
     });
