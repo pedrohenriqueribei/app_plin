@@ -64,9 +64,9 @@
                                     <td class="py-2 px-4 border-b">{{ $mae->obreira ? 'Sim' : 'Não' }} </td>
                                     
                                     <td class="py-2 px-4 border-b">
-                                        <a href="{{ route('admin.mae.show', $mae->id) }}" class="text-blue-600 hover:underline">Ver</a>
-                                        <a href="{{ route('admin.mae.edit', $mae->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
-                                        <form action="{{ route('admin.mae.destroy', $mae->id) }}" method="POST" class="inline">
+                                        <a href="{{ route('admin.mae.show', ['mae' => $mae]) }}" class="text-blue-600 hover:underline">Ver</a>
+                                        <a href="{{ route('admin.mae.edit', ['mae' => $mae]) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                                        <form action="{{ route('admin.mae.destroy', ['mae' => $mae]) }}" method="POST" class="inline">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="ml-2 text-red-600 hover:underline" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>

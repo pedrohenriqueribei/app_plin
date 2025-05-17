@@ -50,7 +50,7 @@
 
                 <div class="mt-6 flex justify-center  gap-4">
                     <a href="{{ route('admin.edit', ['user_admin' => $user_admin]) }}" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-yellow-400">Editar</a>
-                    <form action="{{ route('admin.destroy', ['user_admin' => $user_admin->id]) }}" method="POST" class="inline content-center">
+                    <form action="{{ route('admin.destroy', ['user_admin' => $user_admin]) }}" method="POST" class="inline content-center">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="ml-2 text-red-600 hover:bg-red-600 hover:text-white" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir minha conta</button>

@@ -141,7 +141,7 @@
         
         <a href="{{ route('perfil.coordenador.edit', ['coordenador' => $coordenador]) }}" class="botao_alegre p-3">Editar</a>
 
-        <form action="{{ route('perfil.coordenador.destroy', ['coordenador' => $coordenador->id]) }}" method="POST" class="inline content-center">
+        <form action="{{ route('perfil.coordenador.destroy', ['coordenador' => $coordenador]) }}" method="POST" class="inline content-center">
             @csrf
             @method('DELETE')
             <button type="submit" class="ml-2 text-red-600 hover:bg-red-600 hover:text-white" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir minha conta</button>

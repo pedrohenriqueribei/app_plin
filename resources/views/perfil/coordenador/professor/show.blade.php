@@ -114,7 +114,7 @@
         
         <a href="{{ route('perfil.coordenador.show', ['coordenador' => $coordenador]) }}" class="botao_verde">Voltar</a>
     
-        <a href="{{ route('perfil.coordenador.professor.edit', ['coordenador' => $coordenador->id, 'professor' => $professor->id]) }}" class="botao_amarelo">Editar</a>
+        <a href="{{ route('perfil.coordenador.professor.edit', ['coordenador' => $coordenador, 'professor' => $professor]) }}" class="botao_amarelo">Editar</a>
         
     </div>
 </div>

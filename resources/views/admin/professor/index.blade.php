@@ -58,9 +58,9 @@
                                     
                                     
                                     <td class="py-2 px-4 border-b">
-                                        <a href="{{ route('admin.professor.show', $professor->id) }}" class="text-blue-600 hover:underline">Ver</a>
-                                        <a href="{{ route('admin.professor.edit', $professor->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
-                                        <form action="{{ route('admin.professor.destroy', $professor->id) }}" method="POST" class="inline">
+                                        <a href="{{ route('admin.professor.show', ['professor' => $professor]) }}" class="text-blue-600 hover:underline">Ver</a>
+                                        <a href="{{ route('admin.professor.edit', ['professor' => $professor]) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                                        <form action="{{ route('admin.professor.destroy', ['professor' => $professor]) }}" method="POST" class="inline">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="ml-2 text-red-600 hover:underline" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>

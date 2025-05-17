@@ -20,7 +20,7 @@
                 @endcomponent
                 <h2 class="text-2xl font-semibold mb-4 text-center">Atualizar dados de: {{ $crianca->nome }}</h2>
 
-                <form action="{{ route('admin.crianca.update', $crianca->id) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.crianca.update', ['crianca' => $crianca]) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
