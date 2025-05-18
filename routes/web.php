@@ -18,6 +18,7 @@ use App\Http\Controllers\ClasseAlunoController;
 use App\Http\Controllers\CoordenacaoController;
 use App\Http\Controllers\CuidadosEmCheckins;
 use App\Http\Controllers\CultoController;
+use App\Http\Controllers\EscalaController;
 use App\Http\Controllers\EventoController;
 use App\Http\Controllers\GestaoController;
 use App\Http\Controllers\HomeController;
@@ -192,9 +193,12 @@ Route::prefix('perfil/coordenador')
     Route::get('login', [CoordenadorLoginController::class, 'login'])->name('login');
     Route::post('login', [CoordenadorLoginController::class, 'autenticar'])->name('login.submit');
     Route::get('logout', [CoordenadorLoginController::class, 'logout'])->name('logout');
-
+    
     // Área autenticada
     Route::middleware('web', RedirectOnSessionTimeout::class, 'auth:coordenador')->group(function () {
+        
+        //rota do javascript para selecionar professores na escala
+        Route::get('/ajax/professores-por-classe/{classeId}', [App\Http\Controllers\AjaxController::class, 'professoresPorClasse'])->name('ajax.professores.por.classe');
         
         Route::prefix('{coordenador}')->group(function () {
             
@@ -253,6 +257,18 @@ Route::prefix('perfil/coordenador')
 
                 //coordenação de ensino
                 Route::get('{igreja}/calendario', [CoordenacaoController::class, 'calendarioMensal'])->name('calendario.index');
+
+                //escala de professores
+                Route::prefix('{igreja}/escala')->name('escala.')->group(function () {
+                    Route::get('/', [EscalaController::class, 'index'])->name('index');
+                    Route::get('/create', [EscalaController::class, 'create'])->name('create');
+                    Route::post('/store', [EscalaController::class, 'store'])->name('store');
+                    Route::get('/{escala}/editar', [EscalaController::class, 'edit'])->name('edit');
+                    Route::put('/{escala}', [EscalaController::class, 'update'])->name('update');
+                    Route::delete('/{escala}', [EscalaController::class, 'destroy'])->name('destroy');
+                    
+                });
+                
             });
         });
     });

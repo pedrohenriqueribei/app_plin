@@ -30,6 +30,16 @@ class ClasseAluno extends Model
 
     //relacionamento
     public function professores(){
-        return $this->belongsToMany(Professor::class);
+        /**
+         * 'classe_aluno_professor': nome da tabela pivot.
+         * 'classe_aluno_id': chave estrangeira para a tabela classe_aluno.
+         * 'professor_id': chave estrangeira para a tabela professores.
+         */
+        return $this->belongsToMany(Professor::class, 'classe_aluno_professor', 'classe_aluno_id', 'professor_id');
+    }
+
+    //escalas
+    public function escalas(){
+        return $this->hasMany(Escala::class);
     }
 }

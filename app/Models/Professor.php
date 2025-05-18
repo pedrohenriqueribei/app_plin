@@ -47,8 +47,13 @@ class Professor extends Authenticatable
 
     //relacionamento com Classe de alunos
     public function classeAlunos(){
-        return $this->belongsToMany(ClasseAluno::class)
+        return $this->belongsToMany(ClasseAluno::class, 'classe_aluno_professor', 'professor_id', 'classe_aluno_id')
                     ->withTimestamps(); // Isso é essencial para ativar os timestamps
+    }
+
+    //escalas do professor
+    public function escalas() {
+        return $this->hasMany(Escala::class);
     }
 
     //enum
