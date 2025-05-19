@@ -12,7 +12,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Calendário Mensal </h2>
+    <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Calendário Mensal  </h2>
 
     <div class="max-w-6xl mx-auto px-4 py-6">
         <h1 class="text-3xl font-bold text-blue-800 mb-4">Calendário do Mês</h1>
@@ -56,7 +56,10 @@
                     {{-- Cultos --}}
                     @foreach ($cultosDoDia as $culto)
                         <div class="text-xs text-blue-700">
-                            {{ $culto->nome }} <span class="text-gray-500">({{ $culto->hr_inicio }})</span>
+                            <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'data' => $dia->format('Y-m-d'), 'culto_id' => $culto->id]) }}" class="text-blue-600 hover:font-semibold">
+                                {{ $culto->nome }}
+                            </a>
+                            <span class="text-gray-500">({{ $culto->hr_inicio }})</span>
                         </div>
                     @endforeach
 

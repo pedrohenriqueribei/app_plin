@@ -68,9 +68,21 @@ class EscalaController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Escala $escala)
+    public function show(Request $request, Coordenador $coordenador, Igreja $igreja, Escala $escala)
     {
         //
+        $data = $request->query('data');
+        $cultoId = $request->query('culto_id');
+
+        $culto = Culto::findOrFail($cultoId);
+
+        $escalas = Escala::with(['classe', 'professor'])
+            ->whereDate('dt_escala', $data)
+            ->where('culto_id', $culto->id)
+            ->where('igreja_id', $igreja->id)
+            ->get();
+
+        return view('perfil.coordenador.igreja.escala.show', compact('coordenador', 'igreja','data', 'culto', 'escalas'));
     }
 
     /**
@@ -121,5 +133,20 @@ class EscalaController extends Controller
 
         return redirect()->route('coordenador.igreja.escala.index', [$coordenador, $igreja])
             ->with('success', 'Escala excluída com sucesso!');
+    }
+
+    //lançar presença para o professor
+    public function lancarPresenca(Coordenador $coordenador, Igreja $igreja, Escala $escala, Professor $professor){
+        $escala['presenca'] = true;
+        $escala->update();
+
+        return redirect()->back();
+    }
+    //lançar falta para o professor
+    public function lancarFalta(Coordenador $coordenador, Igreja $igreja, Escala $escala, Professor $professor){
+        $escala['presenca'] = false;
+        $escala->update();
+
+        return redirect()->back();
     }
 }

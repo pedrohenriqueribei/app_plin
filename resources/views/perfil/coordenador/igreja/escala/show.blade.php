@@ -1,0 +1,84 @@
+@extends('perfil.layouts.base')
+
+@section('titulo', 'Escala de professores')
+
+@section('conteudo')
+
+<main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
+
+    @component('msg_feedback_session')
+    @endcomponent
+
+    <h1 class="titulo-1">Escala de professores do dia {{ \Carbon\Carbon::parse($data)->format('d/m/Y') }}</h1>
+
+    <div class="bg-white shadow rounded p-4 mb-6">
+        <p><strong>Data:</strong> {{ \Carbon\Carbon::parse($data)->format('d/m/Y') }}</p>
+        <p><strong>Culto:</strong> {{ $culto->nome }} ({{ ucfirst($culto->dia_da_semana) }})</p>
+    </div>
+
+    <h2 class="titulo-2">Classes</h2>
+
+    @if($escalas->count())
+        <table class="w-full bg-white shadow rounded overflow-hidden">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th></th>
+                    <th class="px-4 py-2 text-left">Classe</th>
+                    <th class="px-4 py-2 text-left">Professor</th>
+                    <th class="px-4 py-2 text-left">Presença</th>
+                    <th class="px-4 py-2 text-left">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($escalas as $escala)
+                    <tr class="border-t">
+                        <td class="py-2 px-4 border-b">
+                            @if($escala->classe->foto)
+                                <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                    <img src="{{ asset('storage/' . $escala->classe->foto) }}" alt="logo da classe" class="w-full h-full object-cover">
+                                </div>
+                            @endif
+                        </td>
+                        <td class="px-4 py-2">{{ $escala->classe->nome }}</td>
+                        <td class="px-4 py-2">{{ $escala->professor->nome }}</td>
+                        <td class="px-4 py-2 font-bold">
+                            {{ $escala->presenca ? 'Sim' : 'Falta' }}
+                        </td>
+                        <td class="px-4 py-2">
+                            <form action="{{ route('perfil.coordenador.igreja.escala.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex items-center">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="text-blue-600 hover:font-semibold">
+                                    Professor Presente
+                                </button>
+                            </form>
+                            <form action="{{ route('perfil.coordenador.igreja.escala.lancar.falta', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex items-center">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="text-red-600 hover:font-semibold">
+                                    Professor faltou
+                                </button>
+                            </form>
+                            
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @else
+        <p class="text-gray-600">Nenhuma escala cadastrada para esta data e culto.</p>
+    @endif
+
+    <h2 class="titulo-2">Classes</h2>
+
+    <br>
+    <br>
+    <!-- Botão voltar -->
+    <div class="flex justify-center">
+        
+        <a href="{{ route('perfil.coordenador.igreja.calendario.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">← Voltar</a>
+    </div>
+</main>
+
+
+@endsection
