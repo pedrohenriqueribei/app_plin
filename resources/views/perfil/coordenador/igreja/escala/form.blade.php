@@ -20,31 +20,47 @@
         @endif
 
         <!-- Data da escala -->
-        <div>
-            <label for="dt_escala" class="block font-semibold mb-1">Data da Escala</label>
-            <input type="date" id="dt_escala" name="dt_escala" value="{{ old('dt_escala', isset($escala) ? $escala->dt_escala->format('Y-m-d') : '') }}" required
-                class="w-full border rounded px-3 py-2">
-            @error('data')
-                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+        @if(empty($dt_escala))
+            <div>
+                <label for="dt_escala" class="block font-semibold mb-1">Data da Escala</label>
+                <input type="date" id="dt_escala" name="dt_escala" value="{{ old('dt_escala', isset($escala) ? $escala->dt_escala->format('Y-m-d') : '') }}" required
+                    class="w-full border rounded px-3 py-2">
+                @error('data')
+                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+        @else
+            <div>
+                <label for="dt_escala" class="block font-semibold mb-1">Data da Escala</label>
+                <p class="text-2xl"> {{ \Carbon\Carbon::parse($dt_escala)->format('d/m/Y') }} </p>
+                <input type="hidden" id="dt_escala" name="dt_escala" value="{{ $dt_escala }}">
+            </div>
+        @endif
 
         <!-- Culto -->
-        <div>
-            <label for="culto_id" class="block font-semibold mb-1">Culto</label>
-            <select id="culto_id" name="culto_id" required class="w-full border rounded px-3 py-2">
-                <option value="">Selecione um culto</option>
-                @foreach($cultos as $culto)
-                    <option value="{{ $culto->id }}" 
-                        {{ old('culto_id', isset($escala) ? $escala->culto_id : '') == $culto->id ? 'selected' : '' }}>
-                        {{ $culto->nome }} ({{ $culto->dia_da_semana }})
-                    </option>
-                @endforeach
-            </select>
-            @error('culto_id')
-                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+        @if(empty($culto))
+            <div>
+                <label for="culto_id" class="block font-semibold mb-1">Culto</label>
+                <select id="culto_id" name="culto_id" required class="w-full border rounded px-3 py-2">
+                    <option value="">Selecione um culto</option>
+                    @foreach($cultos as $culto)
+                        <option value="{{ $culto->id }}" 
+                            {{ old('culto_id', isset($escala) ? $escala->culto_id : '') == $culto->id ? 'selected' : '' }}>
+                            {{ $culto->nome }} ({{ $culto->dia_da_semana }})
+                        </option>
+                    @endforeach
+                </select>
+                @error('culto_id')
+                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+        @else
+            <div>
+                <label for="culto_id" class="block font-semibold mb-1">Culto</label>
+                <p class="text-2xl"> {{ $culto->nome }} </p>
+                <input type="hidden" id="culto_id" name="culto_id" value="{{ $culto->id }}">
+            </div>
+        @endif
 
         <!-- Classe -->
         <div>

@@ -87,8 +87,9 @@
         </div>
     </fieldset>
 
-    <div>
-        <a href="{{ route('perfil.coordenador.igreja.show' ,['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Voltar</a>
+    <div class="flex justify-center">
+        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Voltar</a>
+        <a href="{{ route('perfil.coordenador.igreja.culto.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" class="botao_amarelo">Editar</a>
     </div>
 </main>
 

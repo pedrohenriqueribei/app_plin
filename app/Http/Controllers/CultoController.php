@@ -69,17 +69,33 @@ class CultoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Culto $culto)
+    public function edit(Coordenador $coordenador, Igreja $igreja, Culto $culto)
     {
         //
+        return view('perfil.coordenador.igreja.culto.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Culto $culto)
+    public function update(CultoRequest $request, Coordenador $coordenador, Igreja $igreja, Culto $culto)
     {
-        //
+        //validação
+        $dados = $request->validated();
+        
+        //verifica e armazena o banner
+        if($request->hasFile('banner')){
+            $path = $request->file('banner')->store('banners_cultos', 'public');
+            $dados['banner'] = $path;
+        }
+
+        $culto->update($dados);
+
+        return redirect()->route('perfil.coordenador.igreja.culto.show', [
+            'coordenador' => $coordenador,
+            'igreja' => $igreja,
+            'culto' => $culto
+        ]);
     }
 
     /**

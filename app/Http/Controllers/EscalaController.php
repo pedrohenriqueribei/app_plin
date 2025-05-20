@@ -11,6 +11,7 @@ use App\Models\Igreja;
 use App\Models\Professor;
 use DragonCode\Contracts\Cashier\Auth\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Date;
 
 class EscalaController extends Controller
 {
@@ -29,19 +30,28 @@ class EscalaController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(Coordenador $coordenador, Igreja $igreja)
+    public function create(Coordenador $coordenador, Igreja $igreja, Request $request)
     {
         //carregar os professores da igreja do coordenador logado
         $professores = Professor::where('igreja_id', $igreja->id)->get();
         $cultos = Culto::where('igreja_id', $igreja->id)->get();
         $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
 
+        $cultoId = $request->input('culto');
+        $dataEscala = $request->input('dt_escala');
+        $culto = null;
+        if($cultoId){
+            $culto = Culto::find($cultoId);
+        }
+
         return view('perfil.coordenador.igreja.escala.form', [
             'coordenador' => $coordenador, 
             'igreja' => $igreja, 
             'cultos' => $cultos,
             'classes' => $classes,
-            'professores' => $professores
+            'professores' => $professores,
+            'culto' => $culto,
+            'dt_escala' => $dataEscala
         ]);
     }
 
