@@ -203,7 +203,7 @@ Route::prefix('perfil/coordenador')
         Route::prefix('{coordenador}')->group(function () {
             
             // Perfil do coordenador
-            Route::get('show', [PerfilCoordenadorController::class, 'show'])->name('show');
+            Route::get('/', [PerfilCoordenadorController::class, 'show'])->name('show');
             Route::get('edit', [PerfilCoordenadorController::class, 'edit'])->name('edit');
             Route::put('update', [PerfilCoordenadorController::class, 'update'])->name('update');
             Route::delete('destroy', [PerfilCoordenadorController::class, 'destroy'])->name('destroy');
@@ -291,7 +291,7 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
         Route::prefix('{professor}')->group(function(){
 
             //perfil professor
-            Route::get('show', [PerfilProfessorController::class, 'show'])->name('show');
+            Route::get('/', [PerfilProfessorController::class, 'show'])->name('show');
             Route::get('edit', [PerfilProfessorController::class, 'edit'])->name('edit');
             Route::put('update', [PerfilProfessorController::class, 'update'])->name('update');
             Route::delete('destroy', [PerfilProfessorController::class, 'destroy'])->name('destroy');
