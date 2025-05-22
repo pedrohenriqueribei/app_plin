@@ -16,7 +16,7 @@
         <!-- Foto -->
         @if($professor->foto)
             <div class="mb-4 md:col-span-2 text-center">
-                <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto do professor" class="w-40 h-40 object-cover rounded-full mx-auto shadow">
+                <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto do professor" class="w-40 h-40 object-cover  mx-auto shadow">
             </div>
         @endif
 
@@ -75,7 +75,7 @@
     <div class="mt-6 flex justify-center  gap-4">
         <a href="{{ route('perfil.professor.edit', ['professor' => $professor]) }}" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-yellow-400">Editar</a>
 
-        <form action="{{ route('perfil.professor.destroy', ['professor' => $professor-]) }}" method="POST" class="inline content-center">
+        <form action="{{ route('perfil.professor.destroy', ['professor' => $professor]) }}" method="POST" class="inline content-center">
             @csrf
             @method('DELETE')
             <button type="submit" class="ml-2 text-red-600 hover:bg-red-600 hover:text-white" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir minha conta</button>

@@ -22,7 +22,7 @@
                 <!-- LOGO -->
                 @if($igreja->logo)
                     <div class="mb-4 md:col-span-2 text-center">
-                        <img src="{{ asset('storage/' . $igreja->logo) }}" alt="logo da igreja" class="w-40 h-40 object-cover rounded-full mx-auto shadow">
+                        <img src="{{ asset('storage/' . $igreja->logo) }}" alt="logo da igreja" class="w-40 h-40 object-cover  mx-auto shadow">
                     </div>
                 @endif
 

@@ -16,7 +16,7 @@
         <!-- Foto -->
         @if($pai->foto)
             <div class="mb-4 md:col-span-2 text-center">
-                <img src="{{ asset('storage/' . $pai->foto) }}" alt="Foto da Mãe" class="w-40 h-40 object-cover rounded-full mx-auto shadow">
+                <img src="{{ asset('storage/' . $pai->foto) }}" alt="Foto da Mãe" class="w-40 h-40 object-cover  mx-auto shadow">
             </div>
         @endif
 

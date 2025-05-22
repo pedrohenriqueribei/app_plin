@@ -23,7 +23,7 @@
                     <!-- Foto -->
                     @if($pai->foto)
                         <td class="mb-4 md:col-span-2 flex justify-start">
-                            <img src="{{ asset('storage/' . $pai->foto) }}" alt="Foto do pai" class="w-12 h-10 object-cover rounded-full mx-auto shadow">
+                            <img src="{{ asset('storage/' . $pai->foto) }}" alt="Foto do pai" class="w-12 h-10 object-cover  mx-auto shadow">
                         </td>
                     @endif
                     <td>
