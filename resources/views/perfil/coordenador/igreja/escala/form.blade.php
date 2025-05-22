@@ -1,4 +1,3 @@
-
 @extends('perfil.layouts.base')
 
 @section('titulo')
@@ -32,45 +31,42 @@
         @else
             <div>
                 <label for="dt_escala" class="block font-semibold mb-1">Data da Escala</label>
-                <p class="text-2xl"> {{ \Carbon\Carbon::parse($dt_escala)->format('d/m/Y') }} </p>
-                <input type="hidden" id="dt_escala" name="dt_escala" value="{{ $dt_escala }}">
+                <input type="date" id="dt_escala" name="dt_escala" value="{{ \Carbon\Carbon::parse($dt_escala)->format('Y-m-d') }}" required
+                    class="w-full border rounded px-3 py-2" readonly>
+                    @error('data')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                    @enderror
             </div>
+
         @endif
 
-        <!-- Culto -->
-        @if(empty($culto))
-            <div>
-                <label for="culto_id" class="block font-semibold mb-1">Culto</label>
-                <select id="culto_id" name="culto_id" required class="w-full border rounded px-3 py-2">
-                    <option value="">Selecione um culto</option>
-                    @foreach($cultos as $culto)
-                        <option value="{{ $culto->id }}" 
-                            {{ old('culto_id', isset($escala) ? $escala->culto_id : '') == $culto->id ? 'selected' : '' }}>
-                            {{ $culto->nome }} ({{ $culto->dia_da_semana }})
-                        </option>
-                    @endforeach
-                </select>
-                @error('culto_id')
-                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-        @else
-            <div>
-                <label for="culto_id" class="block font-semibold mb-1">Culto</label>
-                <p class="text-2xl"> {{ $culto->nome }} </p>
-                <input type="hidden" id="culto_id" name="culto_id" value="{{ $culto->id }}">
-            </div>
-        @endif
+        <!-- CULTO -->
+        <div>
+            <label for="culto_id" class="block font-semibold mb-1">Culto</label>
+            <select id="culto_id" name="culto_id" required class="w-full border rounded px-3 py-2">
+                <option value="">Selecione um culto</option>
+                @foreach($cultos as $culto)
+                    <option value="{{ $culto->id }}" data-dia="{{ strtolower($culto->dia_da_semana) }}"
+                        {{ old('culto_id', isset($escala) ? $escala->culto_id : '') == $culto->id ? 'selected' : '' }}>
+                        {{ $culto->nome }} ({{ $culto->dia_semana_enum }})
+                    </option>
+
+                @endforeach
+            </select>
+            @error('culto_id')
+                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+            @enderror
+        </div>
 
         <!-- Classe -->
         <div>
             <label for="classe_id" class="block font-semibold mb-1">Classe</label>
             <select id="classe_id" name="classe_id" required class="w-full border rounded px-3 py-2">
                 <option value="">Selecione uma classe</option>
-                @foreach($classes as $classe)
-                    <option value="{{ $classe->id }}" 
-                        {{ old('classe_id', isset($escala) ? $escala->classe_id : '') == $classe->id ? 'selected' : '' }}>
-                        {{ $classe->nome }}
+                @foreach($classes as $c)
+                    <option value="{{ $c->id }}"
+                        {{ old('classe_id', isset($escala) ? $escala->classe_id : request('classe_id')) == $c->id ? 'selected' : '' }}>
+                        {{ $c->nome }}
                     </option>
                 @endforeach
             </select>
@@ -78,6 +74,7 @@
                 <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
             @enderror
         </div>
+
 
         <!-- Professor -->
         <div>
@@ -96,19 +93,10 @@
             @enderror
         </div>
 
-        <!-- Presença 
-        <div class="flex items-center space-x-2">
-            <input type="checkbox" id="presente" name="presente" value="1" 
-            {{ old('presente', isset($escala) ? $escala->presente : false) ? 'checked' : '' }}>
-            <label for="presente" class="font-semibold">Presente</label>
-        </div>
-        -->
-
         <!-- Botões -->
         <div class="pt-4 flex justify-between">
             <a href="{{ route('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="text-gray-600 hover:underline">Cancelar</a>
-            <button type="submit" 
-                class="botao_alegre p-2">
+            <button type="submit" class="botao_alegre p-2">
                 {{ isset($escala) ? 'Atualizar' : 'Salvar' }}
             </button>
         </div>
@@ -117,23 +105,20 @@
         <input type="hidden" name="igreja_id" id="igreja_id" value="{{ $igreja->id }}">
     </form>
 
-   <script>
-        document.getElementById('classe_id').addEventListener('change', function () {
+    {{-- Script para carregar professores por classe --}}
+    <script>
+        document.getElementById('classe_id')?.addEventListener('change', function () {
             const classeId = this.value;
             const professorSelect = document.getElementById('professor_id');
-            console.log('Classe selecionada:', classeId);
 
             professorSelect.innerHTML = '<option value="">Carregando...</option>';
 
-            // Gera a rota com coordenador e igreja
             const url = `{{ route('perfil.coordenador.ajax.professores.por.classe', ['coordenador' => $coordenador, 'igreja' => $igreja, 'classeId' => 'CLASSE_ID']) }}`.replace('CLASSE_ID', classeId);
-            console.log('URL da requisição:', url);
 
             fetch(url)
                 .then(response => response.json())
                 .then(data => {
                     professorSelect.innerHTML = '<option value="">Selecione um professor</option>';
-
                     data.forEach(professor => {
                         const option = document.createElement('option');
                         option.value = professor.id;
@@ -147,6 +132,42 @@
         });
     </script>
 
+    {{-- Script para sugerir culto com base na data --}}
+    <script>
+        document.getElementById('dt_escala').addEventListener('change', function () {
+        //const dataSelecionada = new Date(this.value);
+        const cultoSelect = document.getElementById('culto_id');
+        const partes = this.value.split('-');
+        const dataSelecionada = new Date(partes[0], partes[1] - 1, partes[2]); // ano, mês (0-based), dia
 
+        if (!this.value || isNaN(dataSelecionada.getTime())) {
+            return;
+        }
+
+
+
+        // Obter o dia da semana no formato do ENUM
+        const diasEnum = [
+            'domingo', 'segunda-feira', 'terca-feira',
+            'quarta-feira', 'quinta-feira', 'sexta-feira', 'sabado'
+        ];
+        const diaSemana = diasEnum[dataSelecionada.getDay()]; // 0=domingo, 1=segunda...
+
+        // Seleciona o culto correspondente
+        let encontrou = false;
+        for (let option of cultoSelect.options) {
+            if (option.dataset.dia === diaSemana) {
+                option.selected = true;
+                encontrou = true;
+                break;
+            }
+        }
+
+        if (!encontrou) {
+            cultoSelect.selectedIndex = 0; // volta pro "Selecione um culto"
+        }
+    });
+
+    </script>
 </main>
 @endsection

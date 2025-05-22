@@ -7,25 +7,71 @@ use App\Models\ClasseAluno;
 use App\Models\Coordenador;
 use App\Models\Culto;
 use App\Models\Escala;
+use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Professor;
+use Carbon\Carbon;
 use DragonCode\Contracts\Cashier\Auth\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
+use Psy\TabCompletion\Matcher\ClassAttributesMatcher;
 
 class EscalaController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(Coordenador $coordenador, Igreja $igreja)
+    public function index(Coordenador $coordenador, Igreja $igreja, Request $request)
     {
-        //exibir apenas escalas da igreja do coordenador
-        $escalas = Escala::with(['culto', 'classe', 'professor'])
-            ->where('igreja_id', $igreja->id)->get();
+        // Pega a data base (segunda da semana atual ou a passada via query)
+        $dataBase = $request->query('data') 
+            ? Carbon::parse($request->query('data')) 
+            : now();
+
+        $inicioSemana = $dataBase->copy()->startOfWeek();
+        $fimSemana = $inicioSemana->copy()->endOfWeek();
+
+        // Lista de classes da igreja
+        $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
+
+        // Cultos da igreja
+        $cultos = Culto::where('igreja_id', $igreja->id)->get();
+
+        // Escalas da semana
+        $escalas = Escala::with(['classe', 'professor', 'culto'])
+            ->where('igreja_id', $igreja->id)
+            ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
+            ->get();
+
+        // Agrupar escalas por tipo
+        $escalasCulto = $escalas->whereNotNull('culto_id')->groupBy(function ($escala) {
+            return \Carbon\Carbon::parse($escala->dt_escala)->format('Y-m-d');
+        });
+
+        $escalasEvento = $escalas->whereNull('culto_id')->groupBy(function ($escala) {
+            return \Carbon\Carbon::parse($escala->dt_escala)->format('Y-m-d');
+        });
+
+
+        $escalasEvento = $escalas->whereNull('culto_id')->groupBy(function ($escala) {
+            return $escala->dt_escala->format('Y-m-d');
+        });
+
         
-        return view('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escalas' => $escalas]);
+
+        return view('perfil.coordenador.igreja.escala.index', compact(
+            'coordenador',
+            'igreja',
+            'classes',
+            'cultos',
+            'inicioSemana',
+            'fimSemana',
+            'escalasCulto',
+            'escalasEvento',
+            
+        ));
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -37,11 +83,10 @@ class EscalaController extends Controller
         $cultos = Culto::where('igreja_id', $igreja->id)->get();
         $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
 
-        $cultoId = $request->input('culto');
-        $dataEscala = $request->input('dt_escala');
-        $culto = null;
-        if($cultoId){
-            $culto = Culto::find($cultoId);
+        $classe = null;
+
+        if ($request->filled('classe_id')) {
+            $classe = ClasseAluno::find($request->classe_id);
         }
 
         return view('perfil.coordenador.igreja.escala.form', [
@@ -50,9 +95,11 @@ class EscalaController extends Controller
             'cultos' => $cultos,
             'classes' => $classes,
             'professores' => $professores,
-            'culto' => $culto,
-            'dt_escala' => $dataEscala
+            'dt_escala' => $request->input('dt_escala'),
+            'classe' => $classe,
+            'culto' => $request->input('culto')
         ]);
+
     }
 
     /**
