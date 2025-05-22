@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfessorRequest;
+use App\Models\Escala;
 use App\Models\Professor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -78,8 +79,15 @@ class PerfilProfessorController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Professor $professor)
     {
         //
+    }
+
+    public function minhasEscalas(Professor $professor) {
+        //buscar escalas
+        $escalas = Escala::where('professor_id', $professor->id)->orderBy('dt_escala', 'desc')->get();
+
+        return view('perfil.professor.escala.show', ['professor' => $professor, 'escalas' => $escalas]);
     }
 }

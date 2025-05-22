@@ -20,6 +20,17 @@ class Escala extends Model
         'dt_escala' => 'date'
     ];
 
+    //data formatado
+    public function getDtEscalaFormatadoAttribute()
+    {
+        return $this->dt_escala ? $this->dt_escala->format('d/m/Y') : null;
+    }
+
+    //formatar presença
+    public function getPresencaFormatadoAttribute() {
+        return $this->presenca == 1 ? 'Presente' : 'Falta';
+    }
+
     //relacionamento com culto
     public function culto(){
         return $this->belongsTo(Culto::class);

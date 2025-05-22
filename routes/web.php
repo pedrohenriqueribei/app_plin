@@ -295,6 +295,7 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
             Route::get('edit', [PerfilProfessorController::class, 'edit'])->name('edit');
             Route::put('update', [PerfilProfessorController::class, 'update'])->name('update');
             Route::delete('destroy', [PerfilProfessorController::class, 'destroy'])->name('destroy');
+            Route::get('/minhasescalas', [PerfilProfessorController::class, 'minhasEscalas'])->name('minhas.escalas');
         });
     });
 });

@@ -9,7 +9,7 @@
     @component('msg_feedback_session')
     @endcomponent
     
-    <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Perfil de {{ $professor->nome }} </h2>
+    <h2 class="titulo-1 font-[Poppins]">Perfil de {{ $professor->nome }} </h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
@@ -31,7 +31,10 @@
         <div><strong>Data da saída:</strong> {{ $professor->dt_saida ? \Carbon\Carbon::parse($professor->dt_saida)->format('d/m/Y') : 'Não informado' }}</div>
         @endif
     </div>
-    
+    <br>
+
+    <a href="{{ route('perfil.professor.minhas.escalas', ['professor' => $professor]) }}" class="botao_alegre p-2 m-5">Minhas escalas</a>
+    <br>
     <br>
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Minhas Classes</legend>

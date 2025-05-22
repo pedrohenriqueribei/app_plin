@@ -23,7 +23,7 @@
 }
 
 .titulo-1 {
-    @apply text-2xl font-bold mb-4 text-center
+    @apply font-[Poppins] text-4xl font-bold mb-4 text-center text-sky-500
 }
 
 .titulo-2 {
