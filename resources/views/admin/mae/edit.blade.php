@@ -18,7 +18,7 @@
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
                 @component('msg_feedback_session')
                 @endcomponent
-                <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Atualizar Mãe:  {{ $mae->nome }}</h2>
+                <h1 class="titulo-1">>Atualizar Mãe:  {{ $mae->nome }}</h1>
 
                 <form action="{{ route('admin.mae.update', ['mae' => $mae]) }}" method="POST" enctype="multipart/form-data">
                     @csrf

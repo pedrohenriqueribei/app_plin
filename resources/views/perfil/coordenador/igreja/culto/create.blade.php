@@ -10,7 +10,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastrar culto</h2>
+    <h1 class="titulo-1">>Cadastrar culto</h1>
 
     <form action="{{ route('perfil.coordenador.igreja.culto.store' , ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" method="POST" enctype="multipart/form-data" class="mt-28">
         @csrf

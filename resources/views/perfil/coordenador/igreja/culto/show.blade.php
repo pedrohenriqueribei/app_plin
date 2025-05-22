@@ -10,7 +10,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">{{ $culto->nome }} </h2>
+    <h1 class="titulo-1">>{{ $culto->nome }} </h1>
 
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Informações</legend>

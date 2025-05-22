@@ -9,7 +9,7 @@
 </div>
 
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
-    <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastrar filho(a)</h2>
+    <h1 class="titulo-1">>Cadastrar filho(a)</h1>
 
     <form action="{{ route('perfil.pai.prole.store') }}" method="POST" enctype="multipart/form-data">
         @csrf

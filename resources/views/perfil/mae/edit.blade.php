@@ -7,7 +7,7 @@
 @section('conteudo')
 
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
-    <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Atualizar Mãe:  {{ $mae->nome }}</h2>
+    <h1 class="titulo-1">>Atualizar Mãe:  {{ $mae->nome }}</h1>
 
     <form action="{{ route('perfil.mae.update', ['mae' => $mae]) }}" method="POST" enctype="multipart/form-data">
         @csrf

@@ -12,10 +12,10 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Calendário Mensal  </h2>
+    <h1 class="titulo-1">>Calendário Mensal  </h1>
 
     <div class="max-w-6xl mx-auto px-4 py-6">
-        <h1 class="text-3xl font-bold text-blue-800 mb-4">Calendário do Mês</h1>
+        <h2 class="titulo-2">Calendário do Mês</h2>
 
         {{-- Navegação entre meses --}}
         <div class="flex justify-between items-center mb-4">

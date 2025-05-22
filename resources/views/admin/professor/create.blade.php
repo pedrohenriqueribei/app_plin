@@ -18,7 +18,7 @@
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
                 @component('msg_feedback_session')
                 @endcomponent
-                <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Cadastro de Novo professor</h2>
+                <h1 class="titulo-1">>Cadastro de Novo professor</h1>
 
                 <form action="{{ route('admin.professor.store') }}" method="POST" enctype="multipart/form-data" class="">
                     @csrf

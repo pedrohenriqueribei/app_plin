@@ -12,7 +12,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h2 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Check-ins de hoje </h2>
+    <h1 class="titulo-1">>Check-ins de hoje </h1>
 
     <div class="flex justify-end">
         @if($checkins_culto->isNotEmpty())
