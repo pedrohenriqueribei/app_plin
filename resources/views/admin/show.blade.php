@@ -18,7 +18,7 @@
                 @component('msg_feedback_session')
                 @endcomponent
     
-                <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Perfil de Admin {{ $user_admin->nome }} </h2>
+                <h2 class="titulo-1">Perfil de Admin {{ $user_admin->nome }} </h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 

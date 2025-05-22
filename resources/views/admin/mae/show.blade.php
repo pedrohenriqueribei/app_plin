@@ -18,7 +18,7 @@
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
                 @component('msg_feedback_session')
                 @endcomponent
-                <h2 class="text-3xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">Detalhes da Mãe</h2>
+                <h2 class="titulo-1">Detalhes da Mãe</h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
