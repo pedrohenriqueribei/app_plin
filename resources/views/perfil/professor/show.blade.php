@@ -33,7 +33,7 @@
     </div>
     <br>
 
-    <a href="{{ route('perfil.professor.minhas.escalas', ['professor' => $professor]) }}" class="botao_alegre p-2 m-5">Minhas escalas</a>
+    <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor]) }}" class="botao_alegre p-2 m-5">Minhas escalas</a>
     <br>
     <br>
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">

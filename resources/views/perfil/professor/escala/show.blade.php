@@ -67,13 +67,13 @@
 
     {{-- Navegação entre semanas --}}
     <div class="flex justify-between items-center mb-6">
-        <a href="{{ route('perfil.professor.minhas.escalas', ['professor' => $professor, 'data' => $inicioSemana->copy()->subWeek()->toDateString()]) }}"
+        <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor, 'data' => $inicioSemana->copy()->subWeek()->toDateString()]) }}"
         class="text-blue-600 hover:underline">&larr; Semana Anterior</a>
 
-        <a href="{{ route('perfil.professor.minhas.escalas', ['professor' => $professor]) }}"
+        <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor]) }}"
         class="text-blue-600 hover:underline font-semibold">Semana Atual</a>
 
-        <a href="{{ route('perfil.professor.minhas.escalas', ['professor' => $professor, 'data' => $inicioSemana->copy()->addWeek()->toDateString()]) }}"
+        <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor, 'data' => $inicioSemana->copy()->addWeek()->toDateString()]) }}"
         class="text-blue-600 hover:underline">Próxima Semana &rarr;</a>
     </div>
 

@@ -19,6 +19,7 @@ use App\Http\Controllers\CoordenacaoController;
 use App\Http\Controllers\CuidadosEmCheckins;
 use App\Http\Controllers\CultoController;
 use App\Http\Controllers\EscalaController;
+use App\Http\Controllers\EscalaProfessorController;
 use App\Http\Controllers\EventoController;
 use App\Http\Controllers\GestaoController;
 use App\Http\Controllers\HomeController;
@@ -295,7 +296,10 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
             Route::get('edit', [PerfilProfessorController::class, 'edit'])->name('edit');
             Route::put('update', [PerfilProfessorController::class, 'update'])->name('update');
             Route::delete('destroy', [PerfilProfessorController::class, 'destroy'])->name('destroy');
-            Route::get('/minhasescalas', [PerfilProfessorController::class, 'minhasEscalas'])->name('minhas.escalas');
+
+            Route::prefix('/escala')->name('escala.')->group(function () {
+                Route::get('/', [EscalaProfessorController::class, 'index'])->name('index');
+            });
         });
     });
 });
