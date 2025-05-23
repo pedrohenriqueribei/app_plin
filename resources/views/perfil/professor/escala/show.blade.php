@@ -51,9 +51,10 @@
                     <td class="border px-2 py-2 align-top">
                         @forelse ($escalasDoDia as $escala)
                             <div class="mb-2">
-                                <strong class="text-sky-600">{{ $escala->classe->nome ?? '-' }}</strong><br>
+                                <a href="{{ route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala]) }}" class="text-sky-600 font-semibold hover:font-bold">{{ $escala->classe->nome ?? '-' }}</a><br>
                                 <small class="text-gray-600">
-                                    <b>{{ $escala->culto->nome }}</b>  {{ \Carbon\Carbon::parse($escala->culto->hr_inicio)->format('H:i') }}
+                                    <b>{{ $escala->culto->nome }}</b>  
+                                    {{ \Carbon\Carbon::parse($escala->culto->hr_inicio)->format('H:i') }}
                                 </small>
                             </div>
                         @empty

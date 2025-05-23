@@ -299,6 +299,7 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
 
             Route::prefix('/escala')->name('escala.')->group(function () {
                 Route::get('/', [EscalaProfessorController::class, 'index'])->name('index');
+                Route::get('{escala}/store', [EscalaProfessorController::class, 'store'])->name('store');
             });
         });
     });

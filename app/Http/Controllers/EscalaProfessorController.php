@@ -31,4 +31,8 @@ class EscalaProfessorController extends Controller
             
         return view('perfil.professor.escala.show', compact('professor', 'dias', 'escalas', 'inicioSemana', 'fimSemana'));
     }
+
+    public function store (Professor $professor, Escala $escala) {
+        return view ('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala]);
+    }
 }

@@ -1,0 +1,46 @@
+@extends('perfil.layouts.base')
+
+@section('titulo', 'Minhas escalas')
+
+@section('conteudo')
+
+<main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+
+    @component('msg_feedback_session')
+    @endcomponent
+    
+    <h2 class="titulo-1">Minha escala de {{ $escala->dt_escala_formatado }}</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Foto -->
+        @if($professor->foto)
+            <div class="mb-4 md:col-span-2 text-center">
+                <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto do professor" class="w-20 h-20 object-cover  mx-auto shadow">
+            </div>
+        @endif
+        <div><strong>Nome:</strong> {{ $professor->nome }}</div>
+
+        <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+            <legend class="text-lg font-semibold mb-2">Detalhes</legend>
+
+            <div><strong>Culto:</strong> {{ $escala->culto->nome }}</div>
+            <div><strong>Data:</strong> {{ $escala->dt_escala_formatado }}</div>
+            <div><strong>Dia da semana:</strong> {{ $escala->culto->dia_semana_enum }}</div>
+            <div><strong>Hora:</strong> {{ $escala->culto->hr_inicio }}</div>
+            <div><strong>Classe:</strong> {{ $escala->classe->nome }}</div>
+            <div><strong>Presença:</strong> {{ $escala->presenca_formatado }}</div>
+        </fieldset>
+    </div>
+
+ <br><br>
+    <!-- Botão voltar -->
+    <div class="flex justify-center">
+        
+        <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor]) }}" class="botao_verde">Voltar</a>
+        
+    </div>
+</main>
+
+
+@endsection
