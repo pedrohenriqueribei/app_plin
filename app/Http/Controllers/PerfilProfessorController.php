@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\DiaSemana;
 use App\Http\Requests\ProfessorRequest;
 use App\Models\Escala;
 use App\Models\Professor;
+use Carbon\Carbon;
+use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -84,10 +87,25 @@ class PerfilProfessorController extends Controller
         //
     }
 
-    public function minhasEscalas(Professor $professor) {
-        //buscar escalas
-        $escalas = Escala::where('professor_id', $professor->id)->orderBy('dt_escala', 'desc')->get();
+    public function minhasEscalas(Request $request, Professor $professor) {
+        
+        $dataBase = $request->query('data') 
+        ? Carbon::parse($request->query('data')) 
+        : now();
 
-        return view('perfil.professor.escala.show', ['professor' => $professor, 'escalas' => $escalas]);
+        $inicioSemana = $dataBase->copy()->startOfWeek(); // segunda
+        $fimSemana = $dataBase->copy()->endOfWeek(); // domingo
+
+        $dias = collect(DiaSemana::cases());
+
+        $escalas = Escala::with(['classe', 'culto'])
+            ->where('professor_id', $professor->id)
+            ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
+            ->get()
+            ->groupBy(function ($escala) {
+                return $escala->dt_escala->toDateString();
+            });
+            
+        return view('perfil.professor.escala.show', compact('professor', 'dias', 'escalas', 'inicioSemana', 'fimSemana'));
     }
 }
