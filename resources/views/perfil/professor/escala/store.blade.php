@@ -31,6 +31,21 @@
             <div><strong>Classe:</strong> {{ $escala->classe->nome }}</div>
             <div><strong>Status:</strong> {{ \App\Enums\StatusEscala::from($escala->status)->label() }}</div>
         </fieldset>
+
+        <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+            <legend class="text-lg font-semibold mb-2">Ações</legend>
+            <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="inline">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="botao_azul">Confirmar escala</button>
+            </form>
+
+            <form action="{{ route('perfil.professor.escala.naoconfirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="inline">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="botao_amarelo"> Não confirmar escala</button>
+            </form>
+        </fieldset>
     </div>
 
  <br><br>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\DiaSemana;
+use App\Enums\StatusEscala;
 use App\Models\Escala;
 use App\Models\Professor;
 use Carbon\Carbon;
@@ -35,4 +36,22 @@ class EscalaProfessorController extends Controller
     public function store (Professor $professor, Escala $escala) {
         return view ('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala]);
     }
+
+    //confirmar escala
+    public function confirmarEscala(Professor $professor, Escala $escala) {
+
+        $escala['status'] = StatusEscala::from(2); // StatusEscala::CONFIRMADO
+        $escala->update();
+
+        return redirect()->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala]);
+    }
+
+    //não confirmar escala
+    public function naoConfirmarEscala(Professor $professor, Escala $escala){
+        $escala['status'] = StatusEscala::from(-2); // StatusEscala::NAO_CONFIRMADO
+        $escala->update();
+
+        return redirect()->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala]);
+    }
+
 }
