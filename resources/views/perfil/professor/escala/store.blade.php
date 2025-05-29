@@ -34,17 +34,29 @@
 
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
             <legend class="text-lg font-semibold mb-2">Ações</legend>
-            <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="inline">
-                @csrf
-                @method('PATCH')
-                <button type="submit" class="botao_azul">Confirmar escala</button>
-            </form>
 
-            <form action="{{ route('perfil.professor.escala.naoconfirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="inline">
-                @csrf
-                @method('PATCH')
-                <button type="submit" class="botao_amarelo"> Não confirmar escala</button>
-            </form>
+            @php
+                use App\Enums\StatusEscala;
+            @endphp
+
+            {{-- Mostrar botão somente se status for ESCALADO --}}
+            @if ($escala->status === StatusEscala::ESCALADO->value && \Carbon\Carbon::parse($escala->dt_escala)->isToday() || \Carbon\Carbon::parse($escala->dt_escala)->isFuture())
+                <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="mt-4">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="botao_azul">Confirmar escala</button>
+                </form>
+            @endif
+
+            
+            {{-- Mostrar botão somente se status for ESCALADO --}}
+            @if ($escala->status === StatusEscala::ESCALADO->value && \Carbon\Carbon::parse($escala->dt_escala)->isToday() || \Carbon\Carbon::parse($escala->dt_escala)->isFuture())
+                <form action="{{ route('perfil.professor.escala.naoconfirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="inline">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="botao_amarelo"> Não confirmar escala</button>
+                </form>
+            @endif
         </fieldset>
     </div>
 

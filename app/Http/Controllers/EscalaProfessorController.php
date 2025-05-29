@@ -40,18 +40,53 @@ class EscalaProfessorController extends Controller
     //confirmar escala
     public function confirmarEscala(Professor $professor, Escala $escala) {
 
-        $escala['status'] = StatusEscala::from(2); // StatusEscala::CONFIRMADO
-        $escala->update();
+        // Verifica se a data atual é maior que a data da escala
+        if (Carbon::today()->gt(Carbon::parse($escala->dt_escala))) {
+            return redirect()
+                ->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala])
+                ->with('error', 'Não é possível confirmar uma escala com data anterior à data atual.');
+        }
 
-        return redirect()->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala]);
+        // Verifica se o status atual é ESCALADO
+        if ($escala->status !== StatusEscala::ESCALADO->value && $escala->status !== StatusEscala::NAO_CONFIRMADO->value) {
+            return redirect()
+                ->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala])
+                ->with('error', 'A escala só pode ser confirmada se estiver com o status "Escalado".');
+        }
+
+        // Atualiza status
+        $escala->update([
+            'status' => StatusEscala::CONFIRMADO,
+        ]);
+
+        return redirect()
+            ->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala])
+            ->with('success', 'Presença confirmada com sucesso.');
     }
 
     //não confirmar escala
     public function naoConfirmarEscala(Professor $professor, Escala $escala){
-        $escala['status'] = StatusEscala::from(-2); // StatusEscala::NAO_CONFIRMADO
-        $escala->update();
+        // Verifica se a data atual é maior que a data da escala
+        if (Carbon::today()->gt(Carbon::parse($escala->dt_escala))) {
+            return redirect()
+                ->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala])
+                ->with('error', 'Não é possível não confirmar uma escala com data anterior à data atual.');
+        }
 
-        return redirect()->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala]);
+        // Verifica se o status atual é ESCALADO
+        if ($escala->status !== StatusEscala::ESCALADO->value) {
+            return redirect()
+                ->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala])
+                ->with('error', 'A escala só pode ser ALTERADA se estiver com o status "Escalado".');
+        }
+
+        // Atualiza status
+        $escala->update([
+            'status' => StatusEscala::NAO_CONFIRMADO,
+        ]);
+        
+        return redirect()->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala])
+            ->with('adv', "Você marcou como presença não confirmada");
     }
 
 }
