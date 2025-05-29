@@ -2,6 +2,10 @@
 
 @section('titulo', 'Minhas escalas')
 
+@php
+    use App\Enums\StatusEscala;
+@endphp
+
 @section('conteudo')
 
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
@@ -55,6 +59,15 @@
                                 <small class="text-gray-600">
                                     <b>{{ $escala->culto->nome }}</b>  
                                     {{ \Carbon\Carbon::parse($escala->culto->hr_inicio)->format('H:i') }}
+                                    
+                                    {{-- Mostrar botão somente se status for ESCALADO --}}
+                                    @if ($escala->status === StatusEscala::ESCALADO->value && \Carbon\Carbon::parse($escala->dt_escala)->isToday() || (\Carbon\Carbon::parse($escala->dt_escala)->isFuture() && $escala->status != StatusEscala::CONFIRMADO->value))
+                                        <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="mt-4">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="text-blue-600 hover:underline">Confirmar</button>
+                                        </form>
+                                    @endif
                                 </small>
                             </div>
                         @empty

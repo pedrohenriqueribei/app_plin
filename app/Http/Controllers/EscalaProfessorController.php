@@ -60,7 +60,7 @@ class EscalaProfessorController extends Controller
         ]);
 
         return redirect()
-            ->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala])
+            ->back()
             ->with('success', 'Presença confirmada com sucesso.');
     }
 
