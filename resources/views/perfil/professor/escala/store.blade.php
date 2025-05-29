@@ -29,7 +29,7 @@
             <div><strong>Dia da semana:</strong> {{ $escala->culto->dia_semana_enum }}</div>
             <div><strong>Hora:</strong> {{ $escala->culto->hr_inicio }}</div>
             <div><strong>Classe:</strong> {{ $escala->classe->nome }}</div>
-            <div><strong>Presença:</strong> {{ $escala->presenca_formatado }}</div>
+            <div><strong>Status:</strong> {{ \App\Enums\StatusEscala::from($escala->status)->label() }}</div>
         </fieldset>
     </div>
 

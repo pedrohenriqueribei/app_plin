@@ -12,7 +12,7 @@ class Escala extends Model
         'classe_id',
         'professor_id',
         'dt_escala',
-        'presenca',
+        'status',
         'igreja_id'
     ];
 
@@ -24,11 +24,6 @@ class Escala extends Model
     public function getDtEscalaFormatadoAttribute()
     {
         return $this->dt_escala ? $this->dt_escala->format('d/m/Y') : null;
-    }
-
-    //formatar presença
-    public function getPresencaFormatadoAttribute() {
-        return $this->presenca == 1 ? 'Presente' : 'Falta';
     }
 
     //relacionamento com culto

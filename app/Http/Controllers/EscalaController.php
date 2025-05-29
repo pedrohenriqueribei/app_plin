@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\StatusEscala;
 use App\Http\Requests\EscalaRequest;
 use App\Models\ClasseAluno;
 use App\Models\Coordenador;
@@ -111,7 +112,7 @@ class EscalaController extends Controller
         $dados = $request->validated();
 
         // Se 'presente' não veio marcado, defina false explicitamente
-        $dados['presente'] = $request->has('presente') ? true : false;
+        $dados['status'] = StatusEscala::from(1); // StatusEscala::ESCALADO
         $dados['igreja_id'] = $igreja->id;
 
         Escala::create($dados);
