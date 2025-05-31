@@ -27,9 +27,13 @@
 }
 
 .titulo-2 {
-    @apply font-bold text-gray-500 text-3xl
+    @apply font-[Poppins] font-bold text-gray-500 text-3xl
 }
 
 .titulo-3 {
-    @apply font-semibold text-gray-400 text-2xl
+    @apply font-[Poppins] font-semibold text-gray-400 text-2xl
+}
+
+.titulo-4 {
+    @apply font-[Poppins] font-bold text-black
 }

@@ -45,4 +45,9 @@ class CheckIn extends Model
     public function evento(){
         return $this->belongsTo(Evento::class);
     }
+
+    //classe
+    public function classe() {
+        return $this->belongsTo(ClasseAluno::class);
+    }
 }

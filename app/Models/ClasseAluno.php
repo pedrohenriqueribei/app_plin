@@ -42,4 +42,9 @@ class ClasseAluno extends Model
     public function escalas(){
         return $this->hasMany(Escala::class);
     }
+
+    //check-ins
+    public function checkins() {
+        return $this->hasMany(CheckIn::class);
+    }
 }

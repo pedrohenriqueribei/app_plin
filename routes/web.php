@@ -32,6 +32,7 @@ use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\PerfilProfessorController;
+use App\Http\Controllers\TurmaProfessorController;
 use App\Http\Controllers\UserAdminController;
 use App\Http\Middleware\RedirectOnSessionTimeout;
 use Illuminate\Cache\RedisTagSet;
@@ -302,7 +303,12 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
                 Route::get('{escala}/store', [EscalaProfessorController::class, 'store'])->name('store');
                 Route::patch('{escala}/confirmar', [EscalaProfessorController::class, 'confirmarEscala'])->name('confirmar');
                 Route::patch('{escala}/naoconfirmar', [EscalaProfessorController::class, 'naoConfirmarEscala'])->name('naoconfirmar');
+                
+                Route::prefix('{escala}/turma')->name('turma.')->group(function(){
+                    Route::get('/', [TurmaProfessorController::class, 'store'])->name('store');
+                });
             });
+
         });
     });
 });

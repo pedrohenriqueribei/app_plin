@@ -2,6 +2,10 @@
 
 @section('titulo', 'Minhas escalas')
 
+@php
+    use App\Enums\StatusEscala;
+@endphp
+
 @section('conteudo')
 
 <main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
@@ -35,10 +39,6 @@
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
             <legend class="text-lg font-semibold mb-2">Ações</legend>
 
-            @php
-                use App\Enums\StatusEscala;
-            @endphp
-
             {{-- Mostrar botão somente se status for ESCALADO --}}
             @if ($escala->status === StatusEscala::ESCALADO->value && \Carbon\Carbon::parse($escala->dt_escala)->isToday() || \Carbon\Carbon::parse($escala->dt_escala)->isFuture())
                 <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="mt-4">
@@ -57,10 +57,12 @@
                     <button type="submit" class="botao_amarelo"> Não confirmar escala</button>
                 </form>
             @endif
+
+            <a href="{{ route('perfil.professor.escala.turma.store', ['professor' => $professor, 'escala' => $escala]) }}" class="botao_vermelho">Minha turma de hoje</a>
         </fieldset>
     </div>
 
- <br><br>
+    <br><br>
     <!-- Botão voltar -->
     <div class="flex justify-center">
         
