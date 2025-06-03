@@ -11,7 +11,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h1 class="titulo-1">>Check-ins do Culto de hoje </h1>
+    <h1 class="titulo-1">Check-ins do Culto de hoje </h1>
     <h2 class="titulo-2 font-[Poppins]">{{ $culto->nome }} </h2>
 
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">

@@ -18,7 +18,7 @@
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
                 @component('msg_feedback_session')
                 @endcomponent
-                <h1 class="titulo-1">>Atualizar cadastro de professor</h1>
+                <h1 class="titulo-1">Atualizar cadastro de professor</h1>
 
                 <form action="{{ route('admin.professor.update' , ['professor' => $professor]) }}" method="POST" enctype="multipart/form-data" class="">
                     @csrf

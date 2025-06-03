@@ -12,7 +12,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h1 class="titulo-1">>Calendário Mensal  </h1>
+    <h1 class="titulo-1">Calendário Mensal  </h1>
 
     <div class="max-w-6xl mx-auto px-4 py-6">
         <h2 class="titulo-2">Calendário do Mês</h2>

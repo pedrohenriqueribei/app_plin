@@ -13,7 +13,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h1 class="titulo-1">>Atualizar culto</h1>
+    <h1 class="titulo-1">Atualizar culto</h1>
 
     <form action="{{ route('perfil.coordenador.igreja.culto.update' , ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" method="POST" enctype="multipart/form-data" class="mt-28">
         @csrf

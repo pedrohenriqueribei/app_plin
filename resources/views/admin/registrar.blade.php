@@ -6,7 +6,7 @@
 
 
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
-    <h1 class="titulo-1">>Cadastro de usuário Admin</h1>
+    <h1 class="titulo-1">Cadastro de usuário Admin</h1>
 
     <form action="{{ route('admin.store') }}" method="POST" enctype="multipart/form-data">
         @csrf

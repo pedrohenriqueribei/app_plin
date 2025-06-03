@@ -13,7 +13,7 @@
 
     @component('msg_feedback_session')
     @endcomponent
-    <h1 class="titulo-1">>Atualizar o professor: {{ $professor->nome }}</h1>
+    <h1 class="titulo-1">Atualizar o professor: {{ $professor->nome }}</h1>
 
     <form action="{{ route('perfil.coordenador.professor.update' , [$coordenador, $professor, 'igrejas' => $igrejas]) }}" method="POST" enctype="multipart/form-data" class="mt-28">
         @csrf

@@ -10,7 +10,7 @@
 
     @component('msg_feedback_session')
     @endcomponent
-    <h1 class="titulo-1">>Cadastrar um novo professor</h1>
+    <h1 class="titulo-1">Cadastrar um novo professor</h1>
 
     <form action="{{ route('perfil.coordenador.professor.store' , ['coordenador' => $coordenador]) }}" method="POST" enctype="multipart/form-data" class="mt-28">
         @csrf

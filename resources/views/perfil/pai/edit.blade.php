@@ -7,7 +7,7 @@
 @section('conteudo')
 
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
-    <h1 class="titulo-1">>Atualizar Pai:  {{ $pai->nome }}</h1>
+    <h1 class="titulo-1">Atualizar Pai:  {{ $pai->nome }}</h1>
 
     <form action="{{ route('perfil.pai.update', ['pai' => $pai]) }}" method="POST" enctype="multipart/form-data">
         @csrf

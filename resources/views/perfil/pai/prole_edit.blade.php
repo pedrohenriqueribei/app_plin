@@ -6,7 +6,7 @@
 @section('conteudo')
 
 <div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
-    <h1 class="titulo-1">>Atualizar Cadastro de filho(a)</h1>
+    <h1 class="titulo-1">Atualizar Cadastro de filho(a)</h1>
 
     <form action="{{ route('perfil.pai.prole.update', ['crianca' => $crianca]) }}" method="POST" enctype="multipart/form-data">
         @csrf

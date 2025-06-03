@@ -15,7 +15,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h1 class="titulo-1">>Crianças sob atenção especial </h1>
+    <h1 class="titulo-1">Crianças sob atenção especial </h1>
 
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Crianças PNE</legend>
