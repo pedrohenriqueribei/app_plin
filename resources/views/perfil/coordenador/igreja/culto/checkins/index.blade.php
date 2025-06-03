@@ -114,7 +114,11 @@
                                                 </div>
                                             @endif
                                         </td>
-                                        <td class="py-2 px-4 border-b">{{ $checkin->crianca->nome }}</td>
+                                        <td class="py-2 px-4 border-b">
+                                            <a href="{{ route('perfil.coordenador.checkin.crianca.store', ['coordenador' => $coordenador, 'checkin' => $checkin]) }}" class="link">
+                                                {{ $checkin->crianca->nome }}
+                                            </a>
+                                        </td>
                                         <td class="py-2 px-4 border-b">{{ $checkin->crianca->idade }}</td>
                                         <td class="py-2 px-4 border-b">{{ $checkin->crianca->sexo_enum }}</td>
                                         <td class="py-2 px-4 border-b">{{ $checkin->mae->nome ?? $checkin->pai->nome }}</td>

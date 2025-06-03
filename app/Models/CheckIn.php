@@ -12,10 +12,14 @@ class CheckIn extends Model
     //atributos
     protected $fillable = [
         'crianca_id',
+        'classe_id',
         'culto_id',
         'evento_id',
         'mae_id',
         'pai_id',
+        'presenca',
+        'dt_presenca',
+        'professor_id',
         'observacao_responsavel',
         'observacao_professor',
         'created_at',
@@ -49,5 +53,25 @@ class CheckIn extends Model
     //classe
     public function classe() {
         return $this->belongsTo(ClasseAluno::class);
+    }
+
+    //professor
+    public function professor() {
+        return $this->belongsTo(Professor::class);
+    }
+
+    //responsavel acionado
+    public function acionamentos(){
+        return $this->hasMany(Chamada::class, 'checkin_id');
+    }
+
+    //presença formatada
+     public function getPresencaFormatadaAttribute()
+    {
+        return match ($this->presenca) {
+            null => 'Não registrado',
+            1    => 'Presente',
+            0    => 'Falta',
+        };
     }
 }

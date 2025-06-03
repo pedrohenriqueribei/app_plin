@@ -1,0 +1,93 @@
+@extends('perfil.layouts.base')
+
+@section('titulo', 'Chamar Responsável')
+
+@section('conteudo')
+
+<main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+
+    @component('msg_feedback_session')
+    @endcomponent
+
+    <h1 class="titulo-1">Chamar responsável</h1>
+
+    <h1 class="text-2xl font-bold mb-6 text-gray-800">📋 Check-in da Criança</h1>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-8 items-start">
+        {{-- Foto da criança --}}
+        <div class="text-center md:col-span-1">
+            @if($check_in->crianca->foto)
+                <img src="{{ asset('storage/' . $check_in->crianca->foto) }}"
+                    alt="Foto de {{ $check_in->crianca->nome }}"
+                    class="w-40 h-40 object-cover mx-auto shadow">
+            @else
+                <div class="w-40 h-40 bg-gray-200 flex items-center justify-center text-gray-500 mx-auto">
+                    Sem foto
+                </div>
+            @endif
+            <p class="mt-4 font-semibold text-lg text-gray-700">{{ $check_in->crianca->nome }}</p>
+        </div>
+
+        {{-- Informações principais --}}
+        <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-700">
+            <div><strong>Idade:</strong> {{ $check_in->crianca->idade }} anos</div>
+            <div><strong>Sexo:</strong> {{ $check_in->crianca->sexo_enum }}</div>
+            <div><strong>Alergia:</strong> {{ $check_in->crianca->alergia }}</div>
+            <div><strong>Restrição Alimentar:</strong> {{ $check_in->crianca->restricao_alimentar }}</div>
+            <div><strong>Medicamentos:</strong> {{ $check_in->crianca->medicamentos }}</div>
+            <div><strong>PNE:</strong> {{ $check_in->crianca->pne ? 'Sim' : 'Não' }}</div>
+            <div><strong>Classe:</strong> {{ $check_in->classe->nome ?? '-' }}</div>
+            
+            @if(!empty($check_in->culto))
+                <div><strong>Culto:</strong> {{ $check_in->culto->nome ?? '-' }}</div>
+            @endif
+            
+            @if(!empty($check_in->evento))
+                <div><strong>Evento:</strong> {{ $check_in->evento->nome ?? '-' }}</div>
+            @endif
+            <div><strong>Check-in feito por:</strong>
+                {{ $check_in->mae->nome ?? $check_in->pai->nome ?? '-' }}
+            </div>
+
+            <div><strong>Data do check-in:</strong> {{ $check_in->created_at->format('d/m/Y H:i') }}</div>
+        </div>
+    </div>
+
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md mt-10">
+        <legend class="text-lg font-semibold mb-2">Responsável</legend>
+
+        <div><strong>Nome: </strong>{{ $check_in->mae->nome ?? $check_in->pai->nome }}</div>
+        <div><strong>Telefone: </strong>{{ $check_in->mae->telefone ?? $check_in->pai->telefone }}</div>
+    </fieldset>
+    <br>
+
+    {{-- Observações --}}
+    <div class="space-y-6 text-sm text-gray-800">
+        <div>
+            <h2 class="font-semibold text-gray-900">📝 Observação do Responsável</h2>
+            <p class="mt-1 bg-gray-50 p-3 rounded-md border">{{ $check_in->observacao_responsavel ?: 'Nenhuma observação.' }}</p>
+        </div>
+        <div>
+            <h2 class="font-semibold text-gray-900">📚 Observação do Professor</h2>
+            <p class="mt-1 bg-gray-50 p-3 rounded-md border">{{ $check_in->observacao_professor ?: 'Nenhuma observação.' }}</p>
+        </div>
+    </div>
+
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md mt-10">
+        <legend class="text-lg font-semibold mb-2">Preciso acionar o Responsável</legend>
+        
+        <form action="{{ route('perfil.professor.escala.turma.chamar.responsavel.store', ['professor' => $professor, 'escala' => $escala, 'check_in' => $check_in]) }}" method="POST" class="mt-4">
+            @csrf
+
+            <label for="motivo">Motivo</label>
+            <input type="text" name="motivo" id="motivo"  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <div class="flex justify-center">
+                <button type="submit" class="botao_vermelho ">Chamar Responsável</button>
+            </div>
+        </form>
+    </fieldset>
+
+</main>
+
+
+@endsection

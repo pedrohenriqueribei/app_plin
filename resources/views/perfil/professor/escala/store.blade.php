@@ -58,7 +58,7 @@
                 </form>
             @endif
 
-            <a href="{{ route('perfil.professor.escala.turma.store', ['professor' => $professor, 'escala' => $escala]) }}" class="botao_vermelho">Minha turma de hoje</a>
+            <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala]) }}" class="botao_vermelho">Minha turma de hoje</a>
         </fieldset>
     </div>
 

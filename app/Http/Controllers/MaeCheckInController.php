@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CheckInRequest;
 use App\Models\CheckIn;
+use App\Models\ClasseAluno;
+use App\Models\Crianca;
 use App\Models\Culto;
 use App\Models\Evento;
 use App\Models\Igreja;
@@ -51,13 +53,32 @@ class MaeCheckInController extends Controller
     public function checkin (CheckInRequest $request, Mae $mae){
 
         $checkIn = new CheckIn($request->validated());
+
+        // Buscar a criança
+        $crianca = Crianca::findOrFail($checkIn['crianca_id']);
+
+        // Encontrar a classe compatível com a idade
+        $classe = ClasseAluno::where('idade_min', '<=', $crianca->idade)
+            ->where('idade_max', '>=', $crianca->idade)
+            ->first();
         
+        if (!$classe) {
+            return redirect()->back()->with('error', "Não há classe definida para a idade da criança.");
+        }
+
+
         //associar mãe
         $checkIn->mae()->associate($mae);
+
+        //associar criança
+        $checkIn->crianca()->associate($crianca);
+
+        //associar classe
+        $checkIn->classe()->associate($classe);
 
         $checkIn->save();
 
         // redirecionar ou retornar resposta
-        return redirect()->back()->with('success', "Querida mãe $mae->nome, Check-in realizado com sucesso!");
+        return redirect()->back()->with('success', "Querida mãe $mae->nome, Check-in de $crianca->nome na Turma $classe->nome realizado com sucesso!");
     }
 }

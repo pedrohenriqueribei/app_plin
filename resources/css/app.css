@@ -37,3 +37,11 @@
 .titulo-4 {
     @apply font-[Poppins] font-bold text-black
 }
+
+.link {
+    @apply font-semibold text-green-400 hover:font-semibold hover:text-orange-400 duration-200
+}
+
+.link-red {
+    @apply font-semibold text-red-400 hover:font-semibold hover:text-red-600 duration-200
+}

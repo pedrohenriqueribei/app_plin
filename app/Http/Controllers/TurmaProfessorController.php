@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Chamada;
 use App\Models\CheckIn;
 use App\Models\Escala;
 use App\Models\Professor;
@@ -15,15 +16,77 @@ class TurmaProfessorController extends Controller
     }
     
     //exibir a turma do dia do professor escalado
-    public function store(Professor $professor, Escala $escala){
+    public function show (Professor $professor, Escala $escala){
         $dateEscala = \Carbon\Carbon::parse($escala->dt_escala)->toDateString();
 
 
-        $checkinCriancas = CheckIn::where('id', $escala->classe_id)
+        $checkinCriancas = CheckIn::where('classe_id', $escala->classe_id)
             ->whereDate('created_at', $dateEscala) // certifique-se que a coluna seja "data" ou "dt_checkin"
             ->with('crianca') // carrega os dados da criança
             ->get();
 
-        return view('perfil.professor.turma.store', ['professor' => $professor, 'escala' => $escala, 'checkinCriancas' => $checkinCriancas]);
+        return view('perfil.professor.turma.show', ['professor' => $professor, 'escala' => $escala, 'checkinCriancas' => $checkinCriancas]);
     }
+
+    //exibir informações da criança
+    public function criancaShow(Professor $professor, Escala $escala, CheckIn $check_in) {
+        //$check_in->load('acionamentos');
+        return view('perfil.professor.turma.crianca.show', ['professor' => $professor, 'escala' => $escala, 'check_in' => $check_in, 'crianca' => $check_in->crianca]);
+    }
+
+    //atualizar observação do professor no check-in da criança
+    public function atualizarObservacaoProfessor(Request $request, Professor $professor, Escala $escala, CheckIn $check_in){
+        //dd($check_in);
+        $check_in->observacao_professor = $request->input('observacao_professor');
+
+        $check_in->update();
+
+        echo $request->input('observacao_professor');
+        return redirect()->back()->with('success', 'Observação atualizada com sucesso!!!');
+    }
+
+    //fazer chamada e confirmar presença da criança na turma
+    public function confirmarPresenca(Professor $professor, Escala $escala, CheckIn $check_in) {
+
+        $check_in->presenca = true;
+        $check_in->dt_presenca = now();
+        $check_in->professor()->associate($professor);
+
+        $check_in->update();
+
+        return redirect()->back()->with('status', 'Presença confirmada com sucesso.');
+    }
+
+    //fazer chamada e não confirmar presença da criança na turma
+    public function marcarFalta(Professor $professor, Escala $escala, CheckIn $check_in) {
+        $check_in->presenca = false;
+        $check_in->dt_presenca = now();
+        $check_in->professor()->associate($professor);
+        
+        $check_in->update();
+
+        return redirect()->back()->with('status', 'Falta marcada com sucesso.');
+    }
+
+    //chamar responsável
+    public function chamarResponsavel(Professor $professor, Escala $escala, CheckIn $check_in) {
+        return view ('perfil.professor.turma.chamar_responsavel.create', ['professor' => $professor, 'escala' => $escala, 'check_in' => $check_in]);
+    }
+
+    //salvar o registro de chamar responsável
+    public function registrarChamadaDoResponsavel(Request $request, Professor $professor, Escala $escala, CheckIn $check_in) {
+
+        $chamada = new Chamada();
+        $chamada->crianca()->associate($check_in->crianca);
+        $chamada->professor()->associate($professor);
+        $chamada->checkin()->associate($check_in);
+        $chamada->motivo = $request->input('motivo');
+
+        $chamada->save();
+
+        return redirect()->route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala])->with('success', 'Responsável será acionado!');
+    }
+
+    //confirmar chegada do responsável
+    public function confirmarChegadaResponsavel(Professor $professor, Escala $escala, CheckIn $check_in) {}
 }
