@@ -52,7 +52,7 @@
                                 </a>
                             </td>
                             <td class="px-4 py-2 text-sm">{{ $checkin->crianca->sexo_enum }}</td>
-                            <td class="px-4 py-2 text-sm">{{ $checkin->crianca->idade }}</td>
+                            <td class="px-4 py-2 text-sm text-center">{{ $checkin->crianca->idade }}</td>
                             <td class="px-4 py-2 text-sm">{{ $checkin->mae->nome ?? $checkin->pai->nome ?? '-' }}</td>
                             <td class="px-4 py-2 text-sm">{{ $checkin->presenca_formatada  }}</td>
                             <!--<td class="px-4 py-2">{{ \Carbon\Carbon::parse($checkin->created_at)->format('H:i') }}</td>-->
