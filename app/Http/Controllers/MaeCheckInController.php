@@ -46,7 +46,7 @@ class MaeCheckInController extends Controller
                 ->first();
         }
 
-        return view('perfil.mae.crianca.index', ['mae' => $mae, 'culto' => $culto, 'evento' => $evento]);
+        return view('perfil.mae.crianca.index', ['mae' => $mae, 'culto' => $culto, 'evento' => $evento, 'igreja' => $igreja]);
     }
 
     //registrar check-in do filho
@@ -60,7 +60,7 @@ class MaeCheckInController extends Controller
         // Encontrar a classe compatível com a idade
         $classe = ClasseAluno::where('idade_min', '<=', $crianca->idade)
             ->where('idade_max', '>=', $crianca->idade)
-            ->where('igreja_id', $checkIn->igreja)
+            ->where('igreja_id', $request->input('igreja_id'))
             ->first();
         
         if (!$classe) {

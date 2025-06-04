@@ -8,6 +8,7 @@ use App\Models\ClasseAluno;
 use App\Models\Crianca;
 use App\Models\Culto;
 use App\Models\Evento;
+use App\Models\Igreja;
 use App\Models\Pai;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ use Illuminate\View\View;
 class PaiCheckInController extends Controller
 {
     //encaminhar para página de check-in do filho
-    public function index () : View {
+    public function index (Igreja $igreja) : View {
         $pai = auth()->guard('pai')->user();
         $now = Carbon::now();
 
@@ -44,7 +45,7 @@ class PaiCheckInController extends Controller
                 ->first();
         }
 
-        return view('perfil.pai.crianca.index', ['pai' => $pai, 'culto' => $culto, 'evento' => $evento]);
+        return view('perfil.pai.crianca.index', ['pai' => $pai, 'culto' => $culto, 'evento' => $evento, 'igreja' => $igreja]);
     }
 
 
@@ -59,7 +60,7 @@ class PaiCheckInController extends Controller
         // Encontrar a classe compatível com a idade
         $classe = ClasseAluno::where('idade_min', '<=', $crianca->idade)
             ->where('idade_max', '>=', $crianca->idade)
-            ->where('igreja_id', $checkIn->igreja)
+            ->where('igreja_id', $request->input('igreja_id'))
             ->first();
         
         if (!$classe) {
