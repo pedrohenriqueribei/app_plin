@@ -9,7 +9,7 @@
     @component('msg_feedback_session')
     @endcomponent
     
-    <h1 class="titulo-1">Minha turma de hoje, {{ $escala->dt_escala_formatado }}</h1>
+    <h1 class="titulo-1">Minha turma de {{ $escala->dt_escala_formatado }}</h1>
 
     <h2 class="titulo-2">Culto: {{ $escala->culto->nome}}</h2>
 
