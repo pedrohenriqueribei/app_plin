@@ -80,7 +80,9 @@
                 <input type="text" name="observacao_professor" id="observacao_professor" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" value="{{ $check_in->observacao_professor ?: 'Nenhuma observação.' }}"></input>
             </div>
 
-            <button type="submit" class="botao_amarelo">Atualizar observação</button>
+            @if($escala->estaNoHorarioDoCulto())
+                <button type="submit" class="botao_amarelo">Atualizar observação</button>
+            @endif
         </form>
     </div>
 
@@ -108,15 +110,17 @@
                         <tr class="hover:bg-gray-100">
                             <td class="py-2 px-4 border-b">{{ $acionamento->checkin->mae->nome ?? $acionamento->checkin->pai->nome }}</td>
                             <td class="py-2 px-4 border-b text-sm">{{ $acionamento->motivo }}</td>
-                            <td class="py-2 px-4 border-b">{{ $acionamento->created_at->format('d/m/Y \a\s\ H:i') }}</td>
-                            <td class="py-2 px-4 border-b">{{ $acionamento->propagada === null ? 'Não' : 'Sim' }}</td>
-                            <td class="py-2 px-4 border-b">{{ $acionamento->atendida === null ? 'Não' : 'Sim' }}</td>
+                            <td class="py-2 px-4 border-b text-center">{{ $acionamento->created_at->format('d/m/Y \à\s\ H:i') }}</td>
+                            <td class="py-2 px-4 border-b text-center">{{ $acionamento->propagada === null ? 'Não' : 'Sim' }}</td>
+                            <td class="py-2 px-4 border-b text-center">{{ $acionamento->atendida === null ? 'Não' : 'Sim' }}</td>
                             <td class="py-2 px-4 border-b">
+                                @if($escala->estaNoHorarioDoCulto())
                                 <form action="{{ route('perfil.professor.escala.turma.chamar.responsavel.confirmar', ['professor' => $professor, 'escala' => $escala, 'check_in' => $acionamento->checkin, 'chamada' => $acionamento]) }}" method="post">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit" class="link-blue text-sm">Confirmar presença do responsável</button>
                                 </form>
+                                @endif
                             </td>
                         </tr>
                     @endforeach

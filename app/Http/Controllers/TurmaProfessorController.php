@@ -106,9 +106,7 @@ class TurmaProfessorController extends Controller
         }
 
         // Verifica se já existe uma chamada em aberto para este check-in
-        $chamadaAberta = $check_in->acionamentos()->where('atendida', '!=', true)->exists();
-
-        if ($chamadaAberta) {
+        if ($check_in->temChamadaEmAberto()) {
             return redirect()->back()->with('error', 'Já existe uma chamada em aberto para este responsável. Obs: só é possível abrir outra solicitação depois que a atual seja atendida.');
         }
 

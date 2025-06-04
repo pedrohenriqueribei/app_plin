@@ -57,21 +57,32 @@
                             <td class="px-4 py-2 text-sm">{{ $checkin->presenca_formatada  }}</td>
                             <!--<td class="px-4 py-2">{{ \Carbon\Carbon::parse($checkin->created_at)->format('H:i') }}</td>-->
                             <td class="px-4 py-2">
-                                <form action="{{ route('perfil.professor.escala.turma.chamada.presenca', ['professor' => $professor, 'escala' => $escala, 'check_in' => $checkin]) }}" method="POST" class="mt-4">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="link text-sm">Marcar presença</button>
-                                </form>
+                                @if($escala->estaNoHorarioDoCulto())
+                                    <form action="{{ route('perfil.professor.escala.turma.chamada.presenca', ['professor' => $professor, 'escala' => $escala, 'check_in' => $checkin]) }}" method="POST" class="mt-4">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="link text-sm">Marcar presença</button>
+                                    </form>
 
-                                <form action="{{ route('perfil.professor.escala.turma.chamada.falta', ['professor' => $professor, 'escala' => $escala, 'check_in' => $checkin]) }}" method="POST" class="mt-4">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="link-red text-sm">Marcar falta</button>
-                                </form>
-                                <div class="text-center">
-                                    <a href="{{ route('perfil.professor.escala.turma.chamar.responsavel.create', ['professor' => $professor, 'escala' => $escala, 'check_in' => $checkin]) }}" class="text-sm text-blue-600 font-semibold hover:text-yellow-400">Chamar responsável</a>
-                                </div>
-
+                                    <form action="{{ route('perfil.professor.escala.turma.chamada.falta', ['professor' => $professor, 'escala' => $escala, 'check_in' => $checkin]) }}" method="POST" class="mt-4">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="link-red text-sm">Marcar falta</button>
+                                    </form>
+                                    @if($checkin->temChamadaEmAberto())
+                                        <div class="text-center">
+                                            <a href="{{ route('perfil.professor.escala.turma.checkin.crianca', ['professor' => $professor, 'escala' => $escala, 'check_in' => $checkin]) }}" class="link">
+                                                Ver acionamento do responsável
+                                            </a>
+                                        </div>
+                                    @else
+                                        <div class="text-center">
+                                            <a href="{{ route('perfil.professor.escala.turma.chamar.responsavel.create', ['professor' => $professor, 'escala' => $escala, 'check_in' => $checkin]) }}" class="text-sm text-blue-600 font-semibold hover:text-yellow-400">
+                                                Chamar responsável
+                                            </a>
+                                        </div>
+                                    @endif
+                                @endif
                             </td>
                         </tr>
                     @endforeach

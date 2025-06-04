@@ -80,4 +80,13 @@ class CheckIn extends Model
             0    => 'Falta',
         };
     }
+
+    //verifica se tem chamada em aberto
+    public function temChamadaEmAberto(): bool
+    {
+        return $this->acionamentos()
+                    ->where('atendida', '!=', true)
+                    ->exists();
+    }
+
 }
