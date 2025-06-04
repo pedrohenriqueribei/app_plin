@@ -11,7 +11,7 @@
     @component('msg_feedback_session')
     @endcomponent
     
-    <h1 class="text-2xl font-bold mb-4 text-center">{{ $crianca->nome }}</h1>
+    <h1 class="titulo-1">{{ $crianca->nome }}</h1>
 
     @component('admin.crianca._component.grid_show', ['crianca' => $crianca])
     @endcomponent

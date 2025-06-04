@@ -6,7 +6,7 @@
 
 <div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-24 mb-3">
 
-    <h1 class="text-2xl font-bold mb-4 text-center">Escolha um perfil para se registrar</h1>
+    <h1 class="titulo-1">Escolha um perfil para se registrar</h1>
 
     <div class="flex justify-center items-center h-screen">
         <div class="container mx-auto">

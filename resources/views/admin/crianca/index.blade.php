@@ -19,7 +19,7 @@
                 @component('msg_feedback_session')
                 @endcomponent
     
-                <h1 class="text-2xl font-bold mb-4 text-center">Crianças Cadastradas</h1>
+                <h1 class="titulo-1">Crianças Cadastradas</h1>
 
                 <div class="mb-4 text-right">
                     <a href="{{ route('admin.crianca.create') }}"

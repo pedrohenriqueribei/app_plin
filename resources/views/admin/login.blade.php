@@ -13,7 +13,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h1 class="text-2xl font-bold mb-4 text-center">Login Admin</h1>
+    <h1 class="titulo-1">Login Admin</h1>
 
     
     <div class="min-h-screen flex items-center justify-center bg-white">

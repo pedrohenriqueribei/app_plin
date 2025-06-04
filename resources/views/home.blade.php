@@ -13,7 +13,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h1 class="text-2xl font-bold mb-4 text-center">Página Inicial</h1>
+    <h1 class="titulo-1">Página Inicial</h1>
 
     <div class="text-right">
         @guest

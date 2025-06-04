@@ -6,7 +6,7 @@
 
 <div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-24 mb-3">
 
-    <h1 class="text-2xl font-bold mb-4 text-center">Login de coordenador</h1>
+    <h1 class="titulo-1">Login de coordenador</h1>
     
     <div class="min-h-screen flex items-center justify-center bg-white">
         <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 m-4 w-full max-w-md">
