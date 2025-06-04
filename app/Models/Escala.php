@@ -45,28 +45,32 @@ class Escala extends Model
     //verifica se está dentro do horário de culto
     public function estaNoHorarioDoCulto(): bool
     {
-        $hoje = Carbon::today();
-        $agora = Carbon::now();
-
-        // Garante que dt_escala é uma instância de Carbon
-        if (!$this->dt_escala instanceof Carbon) {
-            $this->dt_escala = Carbon::parse($this->dt_escala);
-        }
-
-        // Verifica se é o dia certo
-        if (!$this->dt_escala->isSameDay($hoje)) {
+        // Garante que os horários existem
+        if (!$this->culto || !$this->culto->hr_inicio || !$this->culto->hr_fim || !$this->dt_escala) {
             return false;
         }
 
-        // Pega horários
-        $horaInicio = Carbon::createFromFormat('H:i:s', $this->culto->hr_inicio);
-        $horaFim = Carbon::createFromFormat('H:i:s', $this->culto->hr_fim);
+        try {
+            $dataEscala = Carbon::parse($this->dt_escala)->format('Y-m-d');
+            $hoje = Carbon::now()->format('Y-m-d');
 
-        // Combina com a data da escala
-        $inicio = $this->dt_escala->copy()->setTimeFrom($horaInicio);
-        $fim = $this->dt_escala->copy()->setTimeFrom($horaFim);
+            // Verifica se é a mesma data
+            if ($dataEscala !== $hoje) {
+                return false;
+            }
 
-        return $agora->between($inicio, $fim);
+            // Hora atual
+            $horaAtual = Carbon::now();
+
+            // Monta as horas de início e fim do culto
+            $horaInicio = Carbon::createFromFormat('H:i:s', $this->culto->hr_inicio);
+            $horaFim = Carbon::createFromFormat('H:i:s', $this->culto->hr_fim);
+
+            return $horaAtual->between($horaInicio, $horaFim);
+        } catch (\Exception $e) {
+            // Se falhar ao converter qualquer data, retorna false
+            return false;
+        }
     }
 
 
