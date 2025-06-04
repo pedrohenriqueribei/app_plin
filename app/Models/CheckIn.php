@@ -15,6 +15,7 @@ class CheckIn extends Model
         'classe_id',
         'culto_id',
         'evento_id',
+        'igreja_id',
         'mae_id',
         'pai_id',
         'presenca',
@@ -58,6 +59,11 @@ class CheckIn extends Model
     //professor
     public function professor() {
         return $this->belongsTo(Professor::class);
+    }
+
+    //igreja
+    public function igreja() {
+        return $this->belongsTo(Igreja::class);
     }
 
     //responsavel acionado

@@ -59,6 +59,7 @@ class PaiCheckInController extends Controller
         // Encontrar a classe compatível com a idade
         $classe = ClasseAluno::where('idade_min', '<=', $crianca->idade)
             ->where('idade_max', '>=', $crianca->idade)
+            ->where('igreja_id', $checkIn->igreja)
             ->first();
         
         if (!$classe) {
@@ -73,6 +74,9 @@ class PaiCheckInController extends Controller
 
         //associar classe
         $checkIn->classe()->associate($classe);
+
+        //associar igreja
+        $checkIn->igreja()->associate($checkIn->igreja);
 
         $checkIn->save();
 

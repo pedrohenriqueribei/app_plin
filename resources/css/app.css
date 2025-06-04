@@ -45,3 +45,11 @@
 .link-red {
     @apply font-semibold text-red-400 hover:font-semibold hover:text-red-600 duration-200
 }
+
+.link-blue {
+    @apply font-semibold text-blue-400 hover:font-semibold hover:text-blue-600 duration-200
+}
+
+.link-yellow {
+    @apply font-semibold text-yellow-400 hover:font-semibold hover:text-yellow-600 duration-200
+}

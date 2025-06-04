@@ -98,6 +98,7 @@
                         <th class="py-2 px-4 border-b">Motivo</th>
                         <th class="py-2 px-4 border-b">Data</th>
                         <th class="py-2 px-4 border-b">Avisado</th>
+                        <th class="py-2 px-4 border-b">Pais presente</th>
                         <th class="py-2 px-4 border-b">Ação</th>
                     </tr>
                 </thead>
@@ -108,13 +109,14 @@
                             <td class="py-2 px-4 border-b">{{ $acionamento->checkin->mae->nome ?? $acionamento->checkin->pai->nome }}</td>
                             <td class="py-2 px-4 border-b text-sm">{{ $acionamento->motivo }}</td>
                             <td class="py-2 px-4 border-b">{{ $acionamento->created_at->format('d/m/Y \a\s\ H:i') }}</td>
-                            <td class="py-2 px-4 border-b">{{ $acionamento->propagado == null ? 'Não' : 'Sim' }}</td>
+                            <td class="py-2 px-4 border-b">{{ $acionamento->propagada === null ? 'Não' : 'Sim' }}</td>
+                            <td class="py-2 px-4 border-b">{{ $acionamento->atendida === null ? 'Não' : 'Sim' }}</td>
                             <td class="py-2 px-4 border-b">
-                                <!--
-                                    1 - Confirmar presença do responsável
-                                    2 - mídia confirmar o envio
-                                    3 - registrar a ação do responsável (deixou em sala de aula ou levou filho)
-                                -->
+                                <form action="{{ route('perfil.professor.escala.turma.chamar.responsavel.confirmar', ['professor' => $professor, 'escala' => $escala, 'check_in' => $acionamento->checkin, 'chamada' => $acionamento]) }}" method="post">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="link-blue text-sm">Confirmar presença do responsável</button>
+                                </form>
                             </td>
                         </tr>
                     @endforeach

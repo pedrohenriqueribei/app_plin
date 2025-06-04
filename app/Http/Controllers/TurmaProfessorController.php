@@ -36,8 +36,13 @@ class TurmaProfessorController extends Controller
 
     //atualizar observação do professor no check-in da criança
     public function atualizarObservacaoProfessor(Request $request, Professor $professor, Escala $escala, CheckIn $check_in){
-        //dd($check_in);
-        $check_in->observacao_professor = $request->input('observacao_professor');
+        
+        // Validação
+        $validated = $request->validate([
+            'observacao_professor' => 'nullable|string|max:255',
+        ]);
+
+        $check_in->observacao_professor = $validated['observacao_professor'];
 
         $check_in->update();
 
@@ -88,5 +93,12 @@ class TurmaProfessorController extends Controller
     }
 
     //confirmar chegada do responsável
-    public function confirmarChegadaResponsavel(Professor $professor, Escala $escala, CheckIn $check_in) {}
+    public function confirmarChegadaResponsavel(Professor $professor, Escala $escala, CheckIn $check_in, Chamada $chamada) {
+        $chamada->atendida = true;
+        $chamada->dt_atendimento = now();
+
+        $chamada-> update();
+
+        return redirect()->back()->with('success', 'Presença dos pais e/ou responsáveis confirmado com sucesso');
+    }
 }

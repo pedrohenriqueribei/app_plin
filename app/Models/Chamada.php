@@ -19,7 +19,8 @@ class Chamada extends Model
         'atendida',
         'dt_atendimento',
         'motivo',
-        'decisao_responsavel'
+        'decisao_responsavel',
+        'igreja_id',
     ];
 
     //crianca
@@ -35,6 +36,11 @@ class Chamada extends Model
     //professor
     public function professor() {
         return $this->belongsTo(Professor::class);
+    }
+
+    //igreja
+    public function igreja() {
+        return $this->belongsTo(Igreja::class);
     }
 
 }

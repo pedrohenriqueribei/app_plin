@@ -25,6 +25,7 @@ class CheckInRequest extends FormRequest
     {
         return [
             //regras
+            'igreja_id'     => ['required', 'exists:igrejas,id'],
             'crianca_id'    => ['required', 'exists:criancas,id'],
             'culto_id'      => ['nullable', 'exists:cultos,id'],
             'evento_id'     => ['nullable', 'exists:eventos,id'],

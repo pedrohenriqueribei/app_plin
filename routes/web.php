@@ -19,6 +19,7 @@ use App\Http\Controllers\CoordenacaoController;
 use App\Http\Controllers\CoordenadorCheckinController;
 use App\Http\Controllers\CuidadosEmCheckins;
 use App\Http\Controllers\CultoController;
+use App\Http\Controllers\DepartamentoMidiaController;
 use App\Http\Controllers\EscalaController;
 use App\Http\Controllers\EscalaProfessorController;
 use App\Http\Controllers\EventoController;
@@ -74,7 +75,12 @@ Route::get('igreja/{igreja}/checkin', function($igrejaId){
     return redirect()->route('login')->with('error', 'Você precisa estar autenticado como pai ou mãe para acessar o check-in.');
 })->name('igreja.checkin');
 
+/*
+    rotas gerais
+*/
 Route::get('home', [HomeController::class, 'home'])->name('home');
+Route::get('/igreja/{igreja}/departamentoMidia', [DepartamentoMidiaController::class, 'acionarResponsaveis'])->name('departamento.midia.chamadas');
+Route::get('/igreja/{igreja}/departamentoMidia/checkin/{check_in}/acionamento/{chamada}', [DepartamentoMidiaController::class, 'show'])->name('departamento.midia.chamadas.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -315,7 +321,7 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
                     Route::patch('/fazerchamada/checkins/{check_in}/falta', [TurmaProfessorController::class, 'marcarFalta'])->name('chamada.falta');
                     Route::get  ('/checkins/{check_in}/chamar-responsavel', [TurmaProfessorController::class, 'chamarResponsavel'])->name('chamar.responsavel.create');
                     Route::post('/checkins/{check_in}/chamar-responsavel', [TurmaProfessorController::class, 'registrarChamadaDoResponsavel'])->name('chamar.responsavel.store');
-                    Route::patch('/checkins/{check_in}/confirmar-responsavel', [TurmaProfessorController::class, 'confirmarChegadaResponsavel'])->name('chamar.responsavel.confirmar');
+                    Route::patch('/checkins/{check_in}/confirmar-responsavel/chamada/{chamada}', [TurmaProfessorController::class, 'confirmarChegadaResponsavel'])->name('chamar.responsavel.confirmar');
                 });
             });
 

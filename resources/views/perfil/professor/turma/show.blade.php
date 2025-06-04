@@ -68,8 +68,9 @@
                                     @method('PATCH')
                                     <button type="submit" class="link-red text-sm">Marcar falta</button>
                                 </form>
-
-                                <a href="{{ route('perfil.professor.escala.turma.chamar.responsavel.create', ['professor' => $professor, 'escala' => $escala, 'check_in' => $checkin]) }}" class="text-sm text-blue-600 font-semibold hover:text-yellow-400">Chamar responsável</a>
+                                <div class="text-center">
+                                    <a href="{{ route('perfil.professor.escala.turma.chamar.responsavel.create', ['professor' => $professor, 'escala' => $escala, 'check_in' => $checkin]) }}" class="text-sm text-blue-600 font-semibold hover:text-yellow-400">Chamar responsável</a>
+                                </div>
 
                             </td>
                         </tr>
