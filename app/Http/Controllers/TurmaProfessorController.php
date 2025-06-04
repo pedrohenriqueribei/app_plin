@@ -6,6 +6,7 @@ use App\Models\Chamada;
 use App\Models\CheckIn;
 use App\Models\Escala;
 use App\Models\Professor;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class TurmaProfessorController extends Controller
@@ -17,7 +18,7 @@ class TurmaProfessorController extends Controller
     
     //exibir a turma do dia do professor escalado
     public function show (Professor $professor, Escala $escala){
-        $dateEscala = \Carbon\Carbon::parse($escala->dt_escala)->toDateString();
+        $dateEscala = Carbon::parse($escala->dt_escala)->toDateString();
 
 
         $checkinCriancas = CheckIn::where('classe_id', $escala->classe_id)
@@ -36,6 +37,11 @@ class TurmaProfessorController extends Controller
 
     //atualizar observação do professor no check-in da criança
     public function atualizarObservacaoProfessor(Request $request, Professor $professor, Escala $escala, CheckIn $check_in){
+
+        //verifica se está no horaário de culto
+        if (!$escala->estaNoHorarioDoCulto()) {
+            return redirect()->back()->withErrors('A chamada só pode ser feita no horário do culto, na data correta.');
+        }
         
         // Validação
         $validated = $request->validate([
@@ -53,6 +59,11 @@ class TurmaProfessorController extends Controller
     //fazer chamada e confirmar presença da criança na turma
     public function confirmarPresenca(Professor $professor, Escala $escala, CheckIn $check_in) {
 
+        if (!$escala->estaNoHorarioDoCulto()) {
+            return redirect()->back()->withErrors('A chamada só pode ser feita no horário do culto, na data correta.');
+        }
+
+        // Se passou nas verificações, registra presença
         $check_in->presenca = true;
         $check_in->dt_presenca = now();
         $check_in->professor()->associate($professor);
@@ -64,6 +75,11 @@ class TurmaProfessorController extends Controller
 
     //fazer chamada e não confirmar presença da criança na turma
     public function marcarFalta(Professor $professor, Escala $escala, CheckIn $check_in) {
+
+        if (!$escala->estaNoHorarioDoCulto()) {
+            return redirect()->back()->withErrors('A chamada só pode ser feita no horário do culto, na data correta.');
+        }
+        
         $check_in->presenca = false;
         $check_in->dt_presenca = now();
         $check_in->professor()->associate($professor);
@@ -75,11 +91,19 @@ class TurmaProfessorController extends Controller
 
     //chamar responsável
     public function chamarResponsavel(Professor $professor, Escala $escala, CheckIn $check_in) {
+        if (!$escala->estaNoHorarioDoCulto()) {
+            return redirect()->back()->withErrors('A chamada só pode ser feita no horário do culto, na data correta.');
+        }
+
         return view ('perfil.professor.turma.chamar_responsavel.create', ['professor' => $professor, 'escala' => $escala, 'check_in' => $check_in]);
     }
 
     //salvar o registro de chamar responsável
     public function registrarChamadaDoResponsavel(Request $request, Professor $professor, Escala $escala, CheckIn $check_in) {
+
+        if (!$escala->estaNoHorarioDoCulto()) {
+            return redirect()->back()->withErrors('A chamada só pode ser feita no horário do culto, na data correta.');
+        }
 
         $chamada = new Chamada();
         $chamada->crianca()->associate($check_in->crianca);
@@ -94,6 +118,11 @@ class TurmaProfessorController extends Controller
 
     //confirmar chegada do responsável
     public function confirmarChegadaResponsavel(Professor $professor, Escala $escala, CheckIn $check_in, Chamada $chamada) {
+        //verifica se está dentro do horário de culto
+        if (!$escala->estaNoHorarioDoCulto()) {
+            return redirect()->back()->withErrors('A chamada só pode ser feita no horário do culto, na data correta.');
+        }
+        
         $chamada->atendida = true;
         $chamada->dt_atendimento = now();
 
