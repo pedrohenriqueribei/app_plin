@@ -89,8 +89,16 @@
                 </tbody>
             </table>
         @endif
-
     </fieldset>
+
+    <br>
+    <br>
+    <!-- Botão voltar -->
+    <div class="flex justify-center">
+        
+        <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor ]) }}" class="botao_verde">Voltar</a>
+        
+    </div>
 </main>
 
 

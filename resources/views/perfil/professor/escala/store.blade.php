@@ -34,6 +34,19 @@
             <div><strong>Hora:</strong> {{ $escala->culto->hr_inicio }}</div>
             <div><strong>Classe:</strong> {{ $escala->classe->nome }}</div>
             <div><strong>Status:</strong> {{ \App\Enums\StatusEscala::from($escala->status)->label() }}</div>
+
+            @if ($escala->status === StatusEscala::ESCALADO->value && \Carbon\Carbon::parse($escala->dt_escala)->isToday() || (\Carbon\Carbon::parse($escala->dt_escala)->isFuture() && $escala->status != StatusEscala::CONFIRMADO->value))
+                <div class="flex justify-center p-2">
+                    <strong class="bg-orange-300 p-2 rounded">Você precisa confirmar sua escala desta data.</strong>
+                </div>
+                <div class="flex justify-center p-2">
+                    <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="mt-4">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" class="botao_azul">Confirmar</button>
+                    </form>
+                </div>
+            @endif
         </fieldset>
 
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
