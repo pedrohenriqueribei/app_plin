@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\StatusEscala;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
@@ -55,5 +56,9 @@ class Escala extends Model
         return $agora->between($inicio, $fim);
     }
 
+    //enum status
+    public function getStatusLabelAttribute(): string {
+        return StatusEscala::fromValue($this->status)?->label() ?? 'Desconhecido';
+    }
 
 }

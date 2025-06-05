@@ -32,7 +32,7 @@ class EscalaRequest extends FormRequest
             'dt_escala' => ['required', 'date', 'date_format:Y-m-d'],
             'culto_id' => ['required', 'exists:cultos,id'],
             'classe_id' => ['required', 'exists:classe_alunos,id'],
-            'presente' => ['nullable', 'boolean'],
+            'status' => ['nullable', 'int'],
             'igreja_id' => ['required', 'exists:igrejas,id'],
             'professor_id' => [
                 'required', 

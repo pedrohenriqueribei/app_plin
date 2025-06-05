@@ -45,8 +45,8 @@
                         </td>
                         <td class="px-4 py-2">{{ $escala->classe->nome }}</td>
                         <td class="px-4 py-2">{{ $escala->professor->nome }}</td>
-                        <td class="px-4 py-2 font-bold">
-                            {{ $escala->presenca ? 'Sim' : 'Falta' }}
+                        <td class="px-4 py-2 font-bold text-center text-blue-800">
+                            {{ $escala->status_label }}
                         </td>
                         <td class="px-4 py-2">
                             <form action="{{ route('perfil.coordenador.igreja.escala.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex items-center">

@@ -112,7 +112,7 @@ class EscalaController extends Controller
         $dados = $request->validated();
 
         // Se 'presente' não veio marcado, defina false explicitamente
-        $dados['status'] = StatusEscala::from(1); // StatusEscala::ESCALADO
+        $dados['status'] = StatusEscala::ESCALADO;
         $dados['igreja_id'] = $igreja->id;
 
         Escala::create($dados);
@@ -171,7 +171,7 @@ class EscalaController extends Controller
         //validação
         $dados = $request->validated();
 
-        $dados['presente'] = $request->has('presente') ? true : false;
+        //$dados['presente'] = $request->has('presente') ? true : false; 
 
         $escala->update($dados);
 
@@ -195,14 +195,14 @@ class EscalaController extends Controller
 
     //lançar presença para o professor
     public function lancarPresenca(Coordenador $coordenador, Igreja $igreja, Escala $escala, Professor $professor){
-        $escala['presenca'] = true;
+        $escala['status'] = StatusEscala::PRESENTE;
         $escala->update();
 
         return redirect()->back();
     }
     //lançar falta para o professor
     public function lancarFalta(Coordenador $coordenador, Igreja $igreja, Escala $escala, Professor $professor){
-        $escala['presenca'] = false;
+        $escala['status'] = StatusEscala::AUSENTE;
         $escala->update();
 
         return redirect()->back();

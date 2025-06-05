@@ -61,7 +61,7 @@ class EscalaProfessorController extends Controller
 
         return redirect()
             ->back()
-            ->with('success', 'Presença confirmada com sucesso.');
+            ->with('success', 'Escala confirmada com sucesso.');
     }
 
     //não confirmar escala

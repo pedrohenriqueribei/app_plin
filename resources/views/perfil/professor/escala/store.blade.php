@@ -33,7 +33,7 @@
             <div><strong>Dia da semana:</strong> {{ $escala->culto->dia_semana_enum }}</div>
             <div><strong>Hora:</strong> {{ $escala->culto->hr_inicio }}</div>
             <div><strong>Classe:</strong> {{ $escala->classe->nome }}</div>
-            <div><strong>Status:</strong> {{ \App\Enums\StatusEscala::from($escala->status)->label() }}</div>
+            <div><strong>Status:</strong> {{ $escala->status_label }}</div>
 
             @if ($escala->status === StatusEscala::ESCALADO->value && \Carbon\Carbon::parse($escala->dt_escala)->isToday() || (\Carbon\Carbon::parse($escala->dt_escala)->isFuture() && $escala->status != StatusEscala::CONFIRMADO->value))
                 <div class="flex justify-center p-2">
