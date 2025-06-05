@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class CheckIn extends Model
@@ -87,6 +88,12 @@ class CheckIn extends Model
         return $this->acionamentos()
                     ->where('atendida', '!=', true)
                     ->exists();
+    }
+
+    //formatar data
+    public function getCreatedAtFormatadoAttribute()
+    {
+        return Carbon::parse($this->created_at)->format('d/m/Y \à\s H:i');
     }
 
 }

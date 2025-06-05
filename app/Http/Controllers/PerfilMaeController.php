@@ -15,7 +15,11 @@ class PerfilMaeController extends Controller
         
     //index após logar
     public function show (Mae $mae){
-        return view('perfil.mae.show', ['mae' => $mae, 'filhos' => $mae->filhos ]);
+        $mae->load(['checkIns' => function($query){
+            $query->latest()->limit(10);
+        },
+            'filhos']);
+        return view('perfil.mae.show', ['mae' => $mae ]);
     }
 
     //atualizar cadastro de mãe
