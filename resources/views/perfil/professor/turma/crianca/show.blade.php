@@ -41,6 +41,7 @@
             <div><strong>Medicamentos:</strong> {{ $check_in->crianca->medicamentos }}</div>
             <div><strong>PNE:</strong> {{ $check_in->crianca->pne ? 'Sim' : 'Não' }}</div>
             <div><strong>Classe:</strong> {{ $check_in->classe->nome ?? '-' }}</div>
+            <div><strong>Presença:</strong> {{ $check_in->presenca==null ? 'Não registrado' : $check_in->presenca }}</div>
             
             @if(!empty($check_in->culto))
                 <div><strong>Culto:</strong> {{ $check_in->culto->nome ?? '-' }}</div>
@@ -53,7 +54,7 @@
                 {{ $check_in->mae->nome ?? $check_in->pai->nome ?? '-' }}
             </div>
 
-            <div><strong>Data do check-in:</strong> {{ $check_in->created_at->format('d/m/Y H:i') }}</div>
+            <div><strong>Data do check-in:</strong> {{ $check_in->created_at->format('d/m/Y \à\s H:i') }}</div>
         </div>
     </div>
 
