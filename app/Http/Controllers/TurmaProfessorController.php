@@ -91,8 +91,13 @@ class TurmaProfessorController extends Controller
 
     //chamar responsável
     public function chamarResponsavel(Professor $professor, Escala $escala, CheckIn $check_in) {
+        
         if (!$escala->estaNoHorarioDoCulto()) {
             return redirect()->back()->with('error', 'A chamada só pode ser feita no horário do culto, na data correta.');
+        }
+
+        if(!$check_in->presenca) {
+            return redirect()->back()->with('adv', 'Para solicitar a presença de responsável, é necessário marcar presença da criança');
         }
 
         return view ('perfil.professor.turma.chamar_responsavel.create', ['professor' => $professor, 'escala' => $escala, 'check_in' => $check_in]);
