@@ -69,6 +69,7 @@
                                         @method('PATCH')
                                         <button type="submit" class="link-red text-sm">Marcar falta</button>
                                     </form>
+                                    
                                     @if($checkin->temChamadaEmAberto())
                                         <div class="text-center">
                                             <a href="{{ route('perfil.professor.escala.turma.checkin.crianca', ['professor' => $professor, 'escala' => $escala, 'check_in' => $checkin]) }}" class="link">
