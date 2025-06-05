@@ -29,7 +29,8 @@ class PaiCheckInController extends Controller
         $dataAtual = $now->format('Y-m-d');
 
         // Buscar culto correspondente
-        $culto = Culto::where('dia_da_semana', $diaSemana)
+        $culto = Culto::where('igreja_id', $igreja->id)
+            ->where('dia_da_semana', $diaSemana)
             ->where('hr_inicio', '<=', $horaAtual)
             ->where('hr_fim', '>=', $horaAtual)
             ->first();

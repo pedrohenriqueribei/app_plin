@@ -107,6 +107,8 @@
             </button>
             
         </div>
+
+        <input type="hidden" id="igreja_id" name="igreja_id" value="{{ $igreja->id }}">
     </form>
 
 </main>
