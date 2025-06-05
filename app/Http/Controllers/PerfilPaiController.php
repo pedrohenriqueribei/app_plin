@@ -12,7 +12,11 @@ class PerfilPaiController extends Controller
 {
     //após logar
     public function show(Pai $pai){
-        return view('perfil.pai.show', ['pai' => $pai, 'filhos' => $pai->filhos]);
+        $pai->load(['filhos', 'checkIns' => function($query){
+            $query->latest()->limit(10);
+        }]);
+
+        return view('perfil.pai.show', ['pai' => $pai]);
     }
 
     //formulário para atualizar pai

@@ -51,7 +51,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse ($filhos as $filho)
+                            @forelse ($pai->filhos as $filho)
                                 <tr class="hover:bg-gray-100">
                                     <td class="py-2 px-4 border-b">
                                         @if($filho->foto)
@@ -115,6 +115,59 @@
                 </button>
             </div>
         </form>
+    </fieldset>
+
+    <br>
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Meus últimos check-ins realizados</legend>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                <thead>
+                    <tr class="bg-gray-100 text-left">
+                        <th class="py-2 px-4 border-b">Filho(a)</th>
+                        <th class="py-2 px-4 border-b">Igreja</th>
+                        <th class="py-2 px-4 border-b">Culto</th>
+                        <th class="py-2 px-4 border-b">Classe</th>
+                        <th class="py-2 px-4 border-b">Professor</th>
+                        <th class="py-2 px-4 border-b">Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($pai->checkIns as $checkin)
+                        <tr class="hover:bg-gray-100">
+                            <td class="py-2 px-4 border-b">
+                                {{ $checkin->crianca->nome }}
+                            </td>
+
+                            <td class="py-2 px-4 border-b">
+                                {{ $checkin->igreja->nome }}
+                            </td>
+
+                            <td class="py-2 px-4 border-b">
+                                {{ $checkin->culto->nome }}
+                            </td>
+
+                            <td class="py-2 px-4 border-b">
+                                {{ $checkin->classe->nome ?? '-' }}
+                            </td>
+
+                            <td class="py-2 px-4 border-b">
+                                {{ $checkin->professor->nome ?? '-' }}
+                            </td>
+
+                            <td class="py-2 px-4 border-b">
+                                {{ $checkin->created_at_formatado }}
+                            </td>
+                        </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhum check-in realizado.</td>
+                            </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </fieldset>
     
     <br>

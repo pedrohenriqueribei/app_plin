@@ -17,8 +17,9 @@ class PerfilMaeController extends Controller
     public function show (Mae $mae){
         $mae->load(['checkIns' => function($query){
             $query->latest()->limit(10);
-        },
+            },
             'filhos']);
+            
         return view('perfil.mae.show', ['mae' => $mae ]);
     }
 

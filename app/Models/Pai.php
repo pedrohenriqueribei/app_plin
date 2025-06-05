@@ -43,7 +43,7 @@ class Pai extends Authenticatable
 
     //check-ins
     public function checkIns(){
-        return $this->hasMany(CheckIn::class);
+        return $this->hasMany(CheckIn::class)->latest();
     }
 
     //relacionamento com endereço
