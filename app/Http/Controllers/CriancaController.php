@@ -97,7 +97,7 @@ class CriancaController extends Controller
         // Atualiza os dados da criança
         $crianca->update($dados);
 
-        return redirect()->route('admin.admin.crianca.show', ['crianca' => $crianca]);
+        return redirect()->back()->with('success', 'Dados atualizados com sucesso!!');
     }
 
     /**
