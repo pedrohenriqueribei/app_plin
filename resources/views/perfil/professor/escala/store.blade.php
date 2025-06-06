@@ -36,8 +36,8 @@
             <div><strong>Status:</strong> {{ $escala->status_label }}</div>
 
             @if ($escala->status === StatusEscala::ESCALADO->value && \Carbon\Carbon::parse($escala->dt_escala)->isToday() || (\Carbon\Carbon::parse($escala->dt_escala)->isFuture() && $escala->status != StatusEscala::CONFIRMADO->value))
-                <div class="flex justify-center p-2" >
-                    <strong class="p-2 rounded text-white border-orange-700" style='background-color: #FFA832; border-color: #FFCC33;'>Você precisa confirmar sua escala desta data.</strong>
+                <div class="flex justify-center p-2">
+                    <strong class="p-2 rounded text-white" style='background-color: #FFA832;'>Você precisa confirmar sua escala desta data.</strong>
                 </div>
                 <div class="flex justify-center p-2">
                     <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="mt-4">
