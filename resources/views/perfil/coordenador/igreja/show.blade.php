@@ -152,7 +152,7 @@
                                         @endif
                                     </td>
                                     <td class="py-2 px-4 border-b">
-                                        <a href="{{ route('perfil.coordenador.igreja.classe.show', ['coordenador' => $coordenador, 'classeAluno' => $turma , 'igreja' => $igreja]) }}" class="hover:font-bold duration-200 hover:text-sky-600">
+                                        <a href="{{ route('perfil.coordenador.igreja.classe.show', ['coordenador' => $coordenador, 'classeAluno' => $turma , 'igreja' => $igreja]) }}" class="link-blue">
                                             {{ $turma->nome }}
                                         </a>
                                     </td>
@@ -195,7 +195,7 @@
                                         @endif
                                     </td>
                                     <td class="py-2 px-4 border-b">
-                                        <a href="{{ route('perfil.coordenador.professor.show',[$coordenador, $professor]) }}"  class="hover:font-bold">
+                                        <a href="{{ route('perfil.coordenador.professor.show',[$coordenador, $professor]) }}"  class="link-yellow">
                                             {{ $professor->nome }}
                                         </a>
                                     </td>
@@ -244,7 +244,7 @@
                                     @endif
                                 </td>
                                 <td class="py-2 px-4 border-b"> 
-                                    <a href="{{ route('perfil.coordenador.igreja.culto.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" class="font-bold hover:text-blue-700">
+                                    <a href="{{ route('perfil.coordenador.igreja.culto.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" class="link-red">
                                         {{ $culto->nome }} 
                                     </a>
                                 </td>
@@ -299,7 +299,7 @@
                                     @endif
                                 </td>
                                 <td class="py-2 px-4 border-b">
-                                    <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="hover:text-blue-700 font-bold"> 
+                                    <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="link"> 
                                         {{ $evento->nome }} 
                                     </a>
                                 </td>
