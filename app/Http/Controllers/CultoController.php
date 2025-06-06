@@ -6,6 +6,7 @@ use App\Http\Requests\CultoRequest;
 use App\Models\Coordenador;
 use App\Models\Culto;
 use App\Models\Igreja;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -101,9 +102,16 @@ class CultoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Culto $culto)
+    public function destroy(Coordenador $coordenador, Igreja $igreja, Culto $culto)
     {
-        //
+        //excluir culto
+        try {
+            $culto->delete();
+            return redirect()->route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja ])->with('success', 'Culto excluído com sucesso!!');
+        } catch(Exception $e) {
+            return redirect()->back()->with('erro', 'Erro ao excluir culto: ' . $e->getMessage());
+        }
+
     }
 
     //exibir check-ins do culto

@@ -90,6 +90,13 @@
     <div class="flex justify-center">
         <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Voltar</a>
         <a href="{{ route('perfil.coordenador.igreja.culto.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" class="botao_amarelo">Editar</a>
+
+        <form action="{{ route('perfil.coordenador.igreja.culto.destroy', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto ]) }}" method="post">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit" class="botao_vermelho">Excluir culto</button>
+        </form>
     </div>
 </main>
 
