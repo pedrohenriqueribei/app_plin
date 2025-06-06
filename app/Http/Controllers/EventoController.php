@@ -6,7 +6,9 @@ use App\Http\Requests\EventoRequest;
 use App\Models\Coordenador;
 use App\Models\Evento;
 use App\Models\Igreja;
+use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class EventoController extends Controller
@@ -61,24 +63,55 @@ class EventoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Coordenador $coordenador, Igreja $igreja, Evento $evento)
     {
-        //
+        //retorna para a view de edição
+        return view('perfil.coordenador.igreja.evento.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(EventoRequest $request, Coordenador $coordenador, Igreja $igreja, Evento $evento)
     {
-        //
+        
+        // Atualiza os campos básicos com os dados do request
+        $evento->fill($request->all());
+
+        // Garante que o evento continua associado à igreja correta
+        $evento->igreja_id = $igreja->id;
+
+        // Se houver novo banner, exclui o antigo e salva o novo
+        if ($request->hasFile('banner')) {
+            if ($evento->banner && Storage::disk('public')->exists($evento->banner)) {
+                Storage::disk('public')->delete($evento->banner);
+            }
+
+            $path = $request->file('banner')->store('banners_eventos', 'public');
+            $evento->banner = $path;
+        }
+
+        $evento->save();
+
+        return view('perfil.coordenador.igreja.evento.show', [
+            'coordenador' => $coordenador,
+            'igreja' => $igreja,
+            'evento' => $evento
+        ])->with('success', 'Evento atualizado com sucesso!');
+
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Coordenador $coordenador, Igreja $igreja, Evento $evento)
     {
-        //
+        //excluir evento
+        try {
+            $evento->delete();
+            return redirect()->route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja ])->with('success', 'Evento excluído com sucesso!!');
+        } catch(Exception $e) {
+            return redirect()->back()->with('erro', 'Erro ao excluir culto: ' . $e->getMessage());
+        }
     }
 }

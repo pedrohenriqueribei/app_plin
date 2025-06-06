@@ -34,22 +34,22 @@
 
             <div>
                 <strong>Data Início:</strong>
-                <p>{{ $evento->dt_inicio }}</p>
+                <p>{{ $evento->dt_inicio_formatado }}</p>
             </div>
 
             <div>
                 <strong>Hora disponível para check-in</strong>
-                <p>{{ $evento->hr_inicio }}</p>
+                <p>{{ $evento->hora_inicio_formatado }}</p>
             </div>
 
             <div>
                 <strong>Data Término:</strong>
-                <p>{{ $evento->dt_fim }}</p>
+                <p>{{ $evento->dt_fim_formatado }}</p>
             </div>
 
             <div>
                 <strong>Hora fim para check-in</strong>
-                <p>{{ $evento->hr_fim }}</p>
+                <p>{{ $evento->hora_fim_formatado }}</p>
             </div>
         </div>
     </fieldset>
@@ -95,9 +95,18 @@
             </table>
         </div>
     </fieldset>
+    <br>
 
-    <div>
-        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="mt-8 botao_verde">Voltar</a>
+    <div class="flex justify-center">
+        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Voltar</a>
+        <a href="{{ route('perfil.coordenador.igreja.evento.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="botao_amarelo">Editar</a>
+
+        <form action="{{ route('perfil.coordenador.igreja.evento.destroy', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento ]) }}" method="post">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit" class="botao_vermelho">Excluir evento</button>
+        </form>
     </div>
 </main>
 

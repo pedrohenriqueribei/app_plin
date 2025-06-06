@@ -25,19 +25,21 @@ class EventoRequest extends FormRequest
         return [
             //regras
             'nome' => [
-                'required',
-                'string',
-                'max:200',
-                Rule::unique('eventos')->where(function($query){
+            'required',
+            'string',
+            'max:200',
+            Rule::unique('eventos')
+                ->ignore($this->evento?->id) // Ignora o próprio evento ao editar
+                ->where(function ($query) {
                     return $query->whereDate('dt_inicio', $this->dt_inicio);
-                })
+                }),
             ],
             'descricao' => 'nullable|string',
             'tipo_evento' => 'required|string|max:50',
             'dt_inicio' => 'required|date',
             'dt_fim' => 'required|date|after_or_equal:dt_inicio',
-            'hr_inicio' => 'required|date_format:H:i',
-            'hr_fim' => 'required|date_format:H:i|after:hr_inicio',
+            'hr_inicio' => 'required|date_format:H:i:s',
+            'hr_fim' => 'required|date_format:H:i:s|after:hr_inicio',
             'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             
         ];

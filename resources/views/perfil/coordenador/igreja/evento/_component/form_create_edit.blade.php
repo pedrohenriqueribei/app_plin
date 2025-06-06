@@ -32,7 +32,10 @@
     <!-- Data Início -->
     <div class="mb-4 w-full">
         <label for="dt_inicio" class="block font-medium text-sm text-gray-700">Data de Início</label>
-        <input type="date" name="dt_inicio" id="dt_inicio" value="{{ old('dt_inicio', $evento->dt_inicio ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <input type="date" name="dt_inicio" id="dt_inicio"
+            value="{{ old('dt_inicio', isset($evento) && $evento->dt_inicio ? $evento->dt_inicio->format('Y-m-d') : '') }}"
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+
         <span class="text-yellow-600">{{ $errors->first('dt_inicio') }}</span>
     </div>
 
@@ -46,7 +49,10 @@
     <!-- Data do término -->
     <div class="mb-4 w-full">
         <label for="dt_fim" class="block font-medium text-sm text-gray-700">Data de Término</label>
-        <input type="date" name="dt_fim" id="dt_fim" value="{{ old('dt_fim', $evento->dt_fim ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        <input type="date" name="dt_fim" id="dt_fim"
+            value="{{ old('dt_fim', isset($evento) && $evento->dt_fim ? $evento->dt_fim->format('Y-m-d') : '') }}"
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+
         <span class="text-yellow-600">{{ $errors->first('dt_fim') }}</span>
     </div>
 

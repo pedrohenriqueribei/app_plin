@@ -304,8 +304,8 @@
                                     </a>
                                 </td>
                                 <td class="py-2 px-4 border-b"> {{ $evento->tipo_evento_enum }} </td>
-                                <td class="py-2 px-4 border-b"> {{ $evento->dt_inicio }} </td>
-                                <td class="py-2 px-4 border-b"> {{ $evento->hr_inicio }} </td>
+                                <td class="py-2 px-4 border-b"> {{ $evento->dt_inicio_formatado }} </td>
+                                <td class="py-2 px-4 border-b"> {{ $evento->hora_inicio_formatado }} </td>
                             </tr>
                             @empty
                             <tr>
