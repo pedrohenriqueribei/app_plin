@@ -81,7 +81,7 @@
                             <td class="py-2 px-4 border-b">
                                 @if($checkin->crianca->foto)
                                     <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                        <img src="{{ asset('storage/' . $crianca->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
+                                        <img src="{{ asset('storage/' . $checkin->crianca->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
                                     </div>
                                 @endif
                             </td>
