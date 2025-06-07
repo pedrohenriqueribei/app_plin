@@ -33,10 +33,6 @@
                 <div><strong>Email:</strong> {{ $professor->email }}</div>
                 <div><strong>Data de Nascimento:</strong> {{ $professor->dt_nascimento_formatado }}</div>
                 <div><strong>Estado Civil:</strong> {{ $professor->estado_civil_enum }}</div>
-                <div><strong>É Membro?</strong> {{ $professor->membro ? 'Sim' : 'Não' }}</div>
-                <div><strong>Batizado?</strong> {{ $professor->batizado ? 'Sim' : 'Não' }}</div>
-                <div><strong>Obreiro?</strong> {{ $professor->obreira ? 'Sim' : 'Não' }}</div>
-                <div><strong>Líder?</strong> {{ $professor->lider ? 'Sim' : 'Não' }}</div>
                 <div><strong>Data de entrada:</strong> {{ $professor->dt_entrada ? $professor->dt_entrada_formatado : 'Não informado' }}</div>
                 <div><strong>Data de saída:</strong> {{ $professor->dt_saida ? $professor->dt_saida_formatado : 'Não informado' }}</div>
             </div>
