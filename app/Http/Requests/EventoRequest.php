@@ -41,6 +41,7 @@ class EventoRequest extends FormRequest
             'hr_inicio' => 'required|date_format:H:i:s',
             'hr_fim' => 'required|date_format:H:i:s|after:hr_inicio',
             'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'valor_inscricao' => 'nullable|string|min:0',
             
         ];
     }
@@ -57,6 +58,8 @@ class EventoRequest extends FormRequest
             'banner.image' => 'O arquivo enviado deve ser uma imagem.',
             'banner.max' => 'A imagem do banner não pode ultrapassar 2MB.',
             'igreja_id.exists' => 'A igreja selecionada é inválida.',
+            'valor_inscricao.min' => 'O valor da taxa de inscrição não pode ser negativo',
+            
         ];
     }
 }

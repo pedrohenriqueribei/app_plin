@@ -20,7 +20,8 @@ class Evento extends Model
         'hr_inicio',
         'hr_fim',
         'banner',
-        'igreja_id'
+        'igreja_id',
+        'valor_inscricao'
     ];
 
     //enum tipo de evento
@@ -72,5 +73,13 @@ class Evento extends Model
         'dt_fim'    => 'date',
         
     ];
+
+    //valor da taxa de inscrição formatado
+    public function getValorInscricaoFormatadoAttribute(): ?string
+    {
+        return $this->valor_inscricao !== null
+            ? 'R$ ' . number_format($this->valor_inscricao, 2, ',', '.')
+            : null;
+    }
 
 }

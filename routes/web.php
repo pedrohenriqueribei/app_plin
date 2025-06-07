@@ -257,7 +257,7 @@ Route::prefix('perfil/coordenador')
                     Route::post('/', [EventoController::class, 'store'])->name('store');
                     Route::get('{evento}', [EventoController::class, 'show'])->name('show');
                     Route::get('{evento}/edit', [EventoController::class, 'edit'])->name('edit');
-                    Route::put('{evento}/update', [EventoController::class, 'update'])->name('update');
+                    Route::put('{evento}', [EventoController::class, 'update'])->name('update');
                     Route::delete('{evento}', [EventoController::class, 'destroy'])->name('destroy');
                 });
 

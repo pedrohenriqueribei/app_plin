@@ -51,6 +51,11 @@
                 <strong>Hora fim para check-in</strong>
                 <p>{{ $evento->hora_fim_formatado }}</p>
             </div>
+
+            <div>
+                <strong>Taxa de Inscrição</strong>
+                <p>{{ $evento->valor_inscricao_formatado }}</p>
+            </div>
         </div>
     </fieldset>
 
