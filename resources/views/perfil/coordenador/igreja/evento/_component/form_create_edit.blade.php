@@ -81,14 +81,12 @@
     <!-- Valor da Inscrição -->
     <div class="mb-4 w-full">
         <label for="valor_inscricao" class="block font-medium text-sm text-gray-700">Valor da Inscrição (R$)</label>
-        <input 
-            type="text" 
-            step="0.01" 
-            name="valor_inscricao" 
-            id="valor_inscricao" 
-            value="{{ old('valor_inscricao', $evento->valor_inscricao ?? '') }}" 
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 valor-monetario"
-        >
+        <input
+            type="text"
+            name="valor_inscricao"
+            value="{{ old('valor_inscricao', number_format($evento->valor_inscricao, 2, ',', '.')) }}"
+            class="valor-monetario mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+
         <span class="text-yellow-600">{{ $errors->first('valor_inscricao') }}</span>
     </div>
 

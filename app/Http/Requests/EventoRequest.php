@@ -38,10 +38,10 @@ class EventoRequest extends FormRequest
             'tipo_evento' => 'required|string|max:50',
             'dt_inicio' => 'required|date',
             'dt_fim' => 'required|date|after_or_equal:dt_inicio',
-            'hr_inicio' => 'required|date_format:H:i:s',
-            'hr_fim' => 'required|date_format:H:i:s|after:hr_inicio',
+            'hr_inicio' => 'required|date_format:H:i',
+            'hr_fim' => 'required|date_format:H:i|after:hr_inicio',
             'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'valor_inscricao' => 'nullable|string|min:0',
+            'valor_inscricao' => 'nullable|numeric|min:0',
             
         ];
     }
@@ -61,5 +61,16 @@ class EventoRequest extends FormRequest
             'valor_inscricao.min' => 'O valor da taxa de inscrição não pode ser negativo',
             
         ];
+    }
+
+    protected function prepareForValidation()
+    {
+        $this->merge([
+            'hr_inicio' => substr($this->hr_inicio, 0, 5),
+            'hr_fim' => substr($this->hr_fim, 0, 5),
+            'valor_inscricao' => $this->valor_inscricao
+                ? str_replace(['.', ','], ['', '.'], $this->valor_inscricao)
+                : null,
+        ]);
     }
 }

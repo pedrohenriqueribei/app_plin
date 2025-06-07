@@ -37,6 +37,9 @@ class EventoController extends Controller
     {
         $evento = new Evento($request->all());
 
+        //converter o valor de (,) para (.) 
+        $evento->valor_inscricao = str_replace(',', '.', $request->valor_inscricao);
+
         $evento['igreja_id'] = $igreja->id;
 
         //verifica e armazena o banner
@@ -72,11 +75,13 @@ class EventoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(EventoRequest $request, Coordenador $coordenador, Igreja $igreja, Evento $evento)
-    {
-        
+    public function update(Request $request, Coordenador $coordenador, Igreja $igreja, Evento $evento)
+    {        
         // Atualiza os campos básicos com os dados do request
         $evento->fill($request->all());
+
+        //converter o valor de (,) para (.) 
+        $evento->valor_inscricao = str_replace(',', '.', $request->valor_inscricao);
 
         // Garante que o evento continua associado à igreja correta
         $evento->igreja_id = $igreja->id;
