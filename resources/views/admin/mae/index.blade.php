@@ -55,7 +55,7 @@
                                         @endif
                                     </td>
                                     <td class="py-2 px-4 border-b">{{ $mae->nome }}</td>
-                                    <td class="py-2 px-4 border-b">{{ \Carbon\Carbon::parse($mae->data_nasc)->format('d/m/Y') }}</td>
+                                    <td class="py-2 px-4 border-b">{{ $mae->dt_nascimento_formatado }}</td>
                                     <td class="py-2 px-4 border-b">{{ $mae->telefone }}</td>
                                     <td class="py-2 px-4 border-b">{{ $mae->estado_civil_enum
                                         }}</td>

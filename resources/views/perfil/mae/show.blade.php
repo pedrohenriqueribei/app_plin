@@ -24,13 +24,13 @@
         <div><strong>CPF:</strong> {{ $mae->cpf }}</div>
         <div><strong>Telefone:</strong> {{ $mae->telefone }}</div>
         <div><strong>Email:</strong> {{ $mae->email }}</div>
-        <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($mae->data_nasc)->format('d/m/Y') }}</div>
+        <div><strong>Data de Nascimento:</strong> {{ $mae->dt_nascimento_formatado }}</div>
         <div><strong>Estado Civil:</strong> {{ $mae->estado_civil_enum }}</div>
         <div><strong>É Membro?</strong> {{ $mae->membro ? 'Sim' : 'Não' }}</div>
         <div><strong>Batizada?</strong> {{ $mae->batizada ? 'Sim' : 'Não' }}</div>
         <div><strong>Obreira?</strong> {{ $mae->obreira ? 'Sim' : 'Não' }}</div>
         <div><strong>Líder?</strong> {{ $mae->lider ? 'Sim' : 'Não' }}</div>
-        <div><strong>Membro desde:</strong> {{ $mae->membro_at ? \Carbon\Carbon::parse($mae->membro_at)->format('d/m/Y') : 'Não informado' }}</div>
+        <div><strong>Membro desde:</strong> {{ $mae->membro_at ? $mae->membro_at_formatado : 'Não informado' }}</div>
     </div>
 
     <br>

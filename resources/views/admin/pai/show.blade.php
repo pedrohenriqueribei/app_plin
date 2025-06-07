@@ -38,13 +38,13 @@
                             <div><strong>CPF:</strong> {{ $pai->cpf }}</div>
                             <div><strong>Telefone:</strong> {{ $pai->telefone }}</div>
                             <div><strong>Email:</strong> {{ $pai->email }}</div>
-                            <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($pai->data_nasc)->format('d/m/Y') }}</div>
+                            <div><strong>Data de Nascimento:</strong> {{ $pai->dt_nascimento_formatado }}</div>
                             <div><strong>Estado Civil:</strong> {{ $pai->estado_civil_enum }}</div>
                             <div><strong>É Membro?</strong> {{ $pai->membro ? 'Sim' : 'Não' }}</div>
                             <div><strong>Batizado?</strong> {{ $pai->batizado ? 'Sim' : 'Não' }}</div>
                             <div><strong>Obreiro?</strong> {{ $pai->obreira ? 'Sim' : 'Não' }}</div>
                             <div><strong>Líder?</strong> {{ $pai->lider ? 'Sim' : 'Não' }}</div>
-                            <div><strong>Membro desde:</strong> {{ $pai->membro_at ? \Carbon\Carbon::parse($pai->membro_at)->format('d/m/Y') : 'Não informado' }}</div>
+                            <div><strong>Membro desde:</strong> {{ $pai->membro_at ? $pai->membro_at_formatado : 'Não informado' }}</div>
                         </div>
                     </div>
                 </fieldset>

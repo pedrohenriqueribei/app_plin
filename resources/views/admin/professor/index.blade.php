@@ -52,7 +52,7 @@
                                         @endif
                                     </td>
                                     <td class="py-2 px-4 border-b">{{ $professor->nome }}</td>
-                                    <td class="py-2 px-4 border-b">{{ \Carbon\Carbon::parse($professor->data_nasc)->format('d/m/Y') }}</td>
+                                    <td class="py-2 px-4 border-b">{{ $professor->dt_nascimento_formatado }}</td>
                                     <td class="py-2 px-4 border-b">{{ $professor->telefone }}</td>
                                     <td class="py-2 px-4 border-b">{{ $professor->estado_civil_enum }}</td>
                                     

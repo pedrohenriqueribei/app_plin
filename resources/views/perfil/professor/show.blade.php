@@ -24,12 +24,13 @@
         <div><strong>CPF:</strong> {{ $professor->cpf }}</div>
         <div><strong>Telefone:</strong> {{ $professor->telefone }}</div>
         <div><strong>Email:</strong> {{ $professor->email }}</div>
-        <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($professor->data_nasc)->format('d/m/Y') }}</div>
+        <div><strong>Data de Nascimento:</strong> {{ $professor->dt_nascimento_formatado }}</div>
         <div><strong>Estado Civil:</strong> {{ $professor->estado_civil_enum }}</div>
-        <div><strong>Data de entrada:</strong> {{ $professor->dt_entrada ? \Carbon\Carbon::parse($professor->dt_entrada)->format('d/m/Y') : 'Não informado' }}</div>
+        <div><strong>Data de entrada:</strong> {{ $professor->dt_entrada ? $professor->dt_entrada_formatado : 'Não informado' }}</div>
         @if($professor->dt_saida)
-        <div><strong>Data da saída:</strong> {{ $professor->dt_saida ? \Carbon\Carbon::parse($professor->dt_saida)->format('d/m/Y') : 'Não informado' }}</div>
+        <div><strong>Data da saída:</strong> {{ $professor->dt_saida ? $professor->dt_saida_formatado : 'Não informado' }}</div>
         @endif
+        <div><strong>Vinculado a: </strong>{{ $professor->igreja->nome }}</div>
     </div>
     <br>
 

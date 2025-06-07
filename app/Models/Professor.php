@@ -78,16 +78,32 @@ class Professor extends Authenticatable
         $this->attributes['password'] = Hash::make($value);
     }
 
+    //primeiro nome
     public function getPrimeiroNomeAttribute(): ?string
     {
         $nomes = explode(' ', trim($this->attributes['nome']));
         return $nomes[0] ?? null;
     }
 
-    public function getUltimoNomeAttribute(): ?string
-    {
+    //ultimo nome
+    public function getUltimoNomeAttribute(): ?string {
         $nomes = explode(' ', trim($this->attributes['nome']));
         $quantidadeNomes = count($nomes);
         return $quantidadeNomes > 1 ? $nomes[$quantidadeNomes - 1] : null;
+    }
+
+    //data nascimento formatada
+    public function getDtNascimentoFormatadoAttribute() {
+        return Carbon::parse($this->dt_nasc)->format('d/m/Y');
+    }
+    
+    //data inicio formatado
+    public function getDtEntradaFormatadoAttribute() {
+        return Carbon::parse($this->dt_entrada)->format('d/m/Y');
+    }
+
+    //data inicio formatado
+    public function getDtSaidaFormatadoAttribute() {
+        return Carbon::parse($this->dt_entrada)->format('d/m/Y');
     }
 }

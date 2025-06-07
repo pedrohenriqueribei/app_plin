@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\EstadoCivil;
 use App\Enums\Funcao;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -80,5 +81,20 @@ class UserAdmin extends Authenticatable
         $nomes = explode(' ', trim($this->attributes['nome']));
         $quantidadeNomes = count($nomes);
         return $quantidadeNomes > 1 ? $nomes[$quantidadeNomes - 1] : null;
+    }
+
+    //data nascimento formatada
+    public function getDtNascimentoFormatadoAttribute() {
+        return Carbon::parse($this->dt_nasc)->format('d/m/Y');
+    }
+
+    //dt_ativacao
+    public function getDtAtivacaoFormatadoAttribute() {
+        return Carbon::parse($this->dt_ativacao)->format('d/m/Y H:i');
+    }
+
+    //dt_desativacao
+    public function getDtDesativacaoFormatadoAttribute() {
+        return Carbon::parse($this->dt_desativacao)->format('d/m/Y H:i');
     }
 }

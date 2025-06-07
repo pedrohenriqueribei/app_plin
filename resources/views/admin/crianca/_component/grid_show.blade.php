@@ -18,7 +18,7 @@
     <!-- Data de Nascimento -->
     <div>
         <strong>Data de Nascimento:</strong>
-        <p>{{ \Carbon\Carbon::parse($crianca->data_nasc)->format('d/m/Y') }}</p>
+        <p>{{ $crianca->dt_nascimento_formatado }}</p>
     </div>
 
     <!-- Sexo -->

@@ -39,11 +39,11 @@
                             <div><strong>CPF:</strong> {{ $pastor->cpf }}</div>
                             <div><strong>Telefone:</strong> {{ $pastor->telefone }}</div>
                             <div><strong>Email:</strong> {{ $pastor->email }}</div>
-                            <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($pastor->data_nasc)->format('d/m/Y') }}</div>
+                            <div><strong>Data de Nascimento:</strong> {{ $pastor->dt_nascimento_formatado }}</div>
                             <div><strong>Estado Civil:</strong> {{ $pastor->estado_civil_enum }}</div>
                             <div><strong>Sexo: </strong>{{ $pastor->sexo_enum }}</div>
                             <div><strong>Igreja</strong> {{ $pastor->igreja->nome ?? '' }} </div>
-                            <div><strong>Ativo desde:</strong> {{ $pastor->dt_entrada ? \Carbon\Carbon::parse($pastor->dt_entrada)->format('d/m/Y') : 'Não informado' }}</div>
+                            <div><strong>Ativo desde:</strong> {{ $pastor->dt_entrada ? $pastor->dt_entrada_formatado : 'Não informado' }}</div>
                         </div>
                     </div>
                 </fieldset>

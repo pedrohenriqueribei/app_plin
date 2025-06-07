@@ -29,10 +29,10 @@
         <div><strong>CPF:</strong> {{ $coordenador->cpf }}</div>
         <div><strong>Telefone:</strong> {{ $coordenador->telefone }}</div>
         <div><strong>Email:</strong> {{ $coordenador->email }}</div>
-        <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($coordenador->data_nasc)->format('d/m/Y') }}</div>
+        <div><strong>Data de Nascimento:</strong> {{ $coordenador->dt_nascimento_formatado }}</div>
         <div><strong>Estado Civil:</strong> {{ $coordenador->estado_civil_enum }}</div>
-        <div><strong>Data de Entrada:</strong> {{ $coordenador->dt_entrada ? \Carbon\Carbon::parse($coordenador->dt_entrada)->format('d/m/Y') : 'Não informado' }}</div>
-        <div><strong>Data de Saída:</strong> {{ $coordenador->dt_saida ? \Carbon\Carbon::parse($coordenador->dt_saida)->format('d/m/Y') : 'Não informado' }}</div>
+        <div><strong>Data de Entrada:</strong> {{ $coordenador->dt_entrada ? $coordenador->dt_entrada_formatado : 'Não informado' }}</div>
+        <div><strong>Data de Saída:</strong> {{ $coordenador->dt_saida ? $coordenador->dt_saida_formatado : 'Não informado' }}</div>
     
         <br>
 

@@ -33,12 +33,12 @@
                     <div><strong>CPF:</strong> {{ $user_admin->cpf }}</div>
                     <div><strong>Telefone:</strong> {{ $user_admin->telefone }}</div>
                     <div><strong>Email:</strong> {{ $user_admin->email }}</div>
-                    <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($user_admin->dt_nasc)->format('d/m/Y') }}</div>
+                    <div><strong>Data de Nascimento:</strong> {{ $user_admin->dt_nascimento_formatado }}</div>
                     <div><strong>Estado Civil:</strong> {{ $user_admin->estado_civil_enum }}</div>
                     <div><strong>Função: </strong> {{$user_admin->funcao_enum }} </div>
-                    <div><strong>Data de ativação: </strong> {{ \Carbon\Carbon::parse($user_admin->dt_ativacao)->format('d/m/Y') }} </div>
+                    <div><strong>Data de ativação: </strong> {{ $user_admin->dt_ativacao_formatado }} </div>
                     @if(!is_null($user_admin->desativacao))
-                        <div><strong>Data de Desativação: </strong> {{ \Carbon\Carbon::parse($user_admin->dt_desativacao)->format('d/m/Y') }} </div>
+                        <div><strong>Data de Desativação: </strong> {{ $user_admin->dt_desativacao_formatado }} </div>
                     @endif
                 </div>
 

@@ -73,4 +73,19 @@ class Coordenador extends Authenticatable
     {
         $this->attributes['password'] = Hash::make($value);
     }
+
+    //data nascimento formatada
+    public function getDtNascimentoFormatadoAttribute() {
+        return Carbon::parse($this->dt_nasc)->format('d/m/Y');
+    }
+
+    //data inicio formatado
+    public function getDtEntradaFormatadoAttribute() {
+        return Carbon::parse($this->dt_entrada)->format('d/m/Y');
+    }
+
+    //data inicio formatado
+    public function getDtSaidaFormatadoAttribute() {
+        return Carbon::parse($this->dt_entrada)->format('d/m/Y');
+    }
 }

@@ -122,4 +122,9 @@ class Crianca extends Model
             !in_array($medicamentos, ['não', 'nao', 'nenhum', 'nenhuma', 'teste', ' ', 'n/a', 'sem medicamentos']);
     }
 
+    //data nascimento formatada
+    public function getDtNascimentoFormatadoAttribute() {
+        return Carbon::parse($this->data_nasc)->format('d/m/Y');
+    }
+
 }

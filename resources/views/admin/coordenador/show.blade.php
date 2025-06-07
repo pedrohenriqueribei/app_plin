@@ -39,7 +39,7 @@
                             <div><strong>CPF:</strong> {{ $coordenador->cpf }}</div>
                             <div><strong>Telefone:</strong> {{ $coordenador->telefone }}</div>
                             <div><strong>Email:</strong> {{ $coordenador->email }}</div>
-                            <div><strong>Data de Nascimento:</strong> {{ \Carbon\Carbon::parse($coordenador->data_nasc)->format('d/m/Y') }}</div>
+                            <div><strong>Data de Nascimento:</strong> {{ $coordenador->dt_nascimento_formatado }}</div>
                             <div><strong>Estado Civil:</strong> {{ $coordenador->estado_civil_enum }}</div>
                             <div><strong>Igreja: </strong> {{ $coordenador->igreja->nome ?? '' }} </div>
                         </div>

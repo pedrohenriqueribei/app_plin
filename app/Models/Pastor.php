@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\EstadoCivil;
 use App\Enums\Sexo;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -62,5 +63,20 @@ class Pastor extends Model
         $nomes = explode(' ', trim($this->attributes['nome']));
         $quantidadeNomes = count($nomes);
         return $quantidadeNomes > 1 ? $nomes[$quantidadeNomes - 1] : null;
+    }
+
+    //data nascimento formatada
+    public function getDtNascimentoFormatadoAttribute() {
+        return Carbon::parse($this->dt_nasc)->format('d/m/Y');
+    }
+
+    //data inicio formatado
+    public function getDtEntradaFormatadoAttribute() {
+        return Carbon::parse($this->dt_entrada)->format('d/m/Y');
+    }
+
+    //data inicio formatado
+    public function getDtSaidaFormatadoAttribute() {
+        return Carbon::parse($this->dt_entrada)->format('d/m/Y');
     }
 }

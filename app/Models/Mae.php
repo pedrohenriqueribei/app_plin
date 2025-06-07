@@ -89,4 +89,15 @@ class Mae extends Authenticatable
         $quantidadeNomes = count($nomes);
         return $quantidadeNomes > 1 ? $nomes[$quantidadeNomes - 1] : null;
     }
+
+    //data inicio formatado
+    public function getDtNascimentoFormatadoAttribute() {
+        return Carbon::parse($this->data_nasc)->format('d/m/Y');
+    }
+
+    //membro_at
+    public function getMembroAtFormatadoAttribute() {
+        return Carbon::parse($this->membro_at)->format('d/m/Y');
+    }
+
 }
