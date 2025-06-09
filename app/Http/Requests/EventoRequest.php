@@ -41,7 +41,19 @@ class EventoRequest extends FormRequest
             'hr_inicio' => 'required|date_format:H:i',
             'hr_fim' => 'required|date_format:H:i|after:hr_inicio',
             'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'valor_inscricao' => 'nullable|numeric|min:0',
+            'taxa_inscricao' => 'nullable|numeric|min:0|max:999999.99',
+            'dt_inicio_inscricoes' => [
+                'nullable',
+                'date',
+                'before:dt_inicio', // deve ser antes do início do evento
+            ],
+            'dt_limite_inscricoes' => [
+                'nullable',
+                'date',
+                'after_or_equal:dt_inicio_inscricoes', // não pode ser menor que o início das inscrições
+                'before_or_equal:dt_inicio', // até o dia do evento
+            ],
+            'checkin_somente_inscritos' => 'boolean',
             
         ];
     }
@@ -58,7 +70,18 @@ class EventoRequest extends FormRequest
             'banner.image' => 'O arquivo enviado deve ser uma imagem.',
             'banner.max' => 'A imagem do banner não pode ultrapassar 2MB.',
             'igreja_id.exists' => 'A igreja selecionada é inválida.',
-            'valor_inscricao.min' => 'O valor da taxa de inscrição não pode ser negativo',
+            'taxa_inscricao.numeric' => 'A taxa de inscrição deve ser um número válido.',
+            'taxa_inscricao.min' => 'A taxa de inscrição não pode ser negativa.',
+            'taxa_inscricao.max' => 'A taxa de inscrição excede o valor máximo permitido.',
+
+            'dt_inicio_inscricoes.date' => 'A data de início das inscrições deve ser uma data válida.',
+            'dt_inicio_inscricoes.before' => 'A data de início das inscrições deve ser anterior à data do evento.',
+
+            'dt_limite_inscricoes.date' => 'A data limite das inscrições deve ser uma data válida.',
+            'dt_limite_inscricoes.after_or_equal' => 'A data limite das inscrições não pode ser anterior à data de início das inscrições.',
+            'dt_limite_inscricoes.before_or_equal' => 'A data limite das inscrições deve ser no máximo até o dia do evento.',
+
+            'checkin_somente_inscritos.boolean' => 'O campo de check-in somente para inscritos deve ser verdadeiro ou falso.',
             
         ];
     }
@@ -68,8 +91,8 @@ class EventoRequest extends FormRequest
         $this->merge([
             'hr_inicio' => substr($this->hr_inicio, 0, 5),
             'hr_fim' => substr($this->hr_fim, 0, 5),
-            'valor_inscricao' => $this->valor_inscricao
-                ? str_replace(['.', ','], ['', '.'], $this->valor_inscricao)
+            'taxa_inscricao' => $this->taxa_inscricao
+                ? str_replace(['.', ','], ['', '.'], $this->taxa_inscricao)
                 : null,
         ]);
     }

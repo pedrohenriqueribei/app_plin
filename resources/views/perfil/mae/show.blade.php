@@ -34,7 +34,8 @@
     </div>
 
     <br>
-    
+
+    <!-- Filhos -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Filhos(as)</legend>
         <div class="mt-8">
@@ -114,7 +115,41 @@
     
     <br>
 
+    <!-- Inscrição em eventos-->
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Inscrição em eventos</legend>
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                <thead>
+                    <tr class="bg-gray-100 text-left">
+                        <th class="py-2 px-4 border-b">Filho(a)</th>
+                        <th class="py-2 px-4 border-b">Evento</th>
+                        <th class="py-2 px-4 border-b">Classe</th>
+                        <th class="py-2 px-4 border-b">Data</th>
+                        <th class="py-2 px-4 border-b">Valor</th>
+                        <th class="py-2 px-4 border-b">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($mae->inscricoes as $inscricao)
+                        <td class="py-2 px-4 border-b">{{ $inscricao->crianca->nome }}</td>
+                        <td class="py-2 px-4 border-b">{{ $inscricao->evento->nome }}</td>
+                        <td class="py-2 px-4 border-b">{{ $inscricao->classe->nome }}</td>
+                        <td class="py-2 px-4 border-b">{{ $inscricao->evento->dtInicioFormatado }}</td>
+                        <td class="py-2 px-4 border-b">{{ $inscricao->evento->taxa_inscricao_formatado }}</td>
+                        <td class="py-2 px-4 border-b">{{ $inscricao->status_pagamento_label }}</td>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma inscrição exibida.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+
     <br>
+    <!-- Check-ins realizados-->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Meus últimos check-ins realizados</legend>
 

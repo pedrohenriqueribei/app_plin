@@ -25,9 +25,11 @@ use App\Http\Controllers\EscalaProfessorController;
 use App\Http\Controllers\EventoController;
 use App\Http\Controllers\GestaoController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InscricaoController;
 use App\Http\Controllers\MaeCheckInController;
 use App\Http\Controllers\MaeDashboardController;
 use App\Http\Controllers\MaeEventoController;
+use App\Http\Controllers\MaeInscricaoController;
 use App\Http\Controllers\PaiCheckInController;
 use App\Http\Controllers\PaiEventoController;
 use App\Http\Controllers\PerfilCoordenadorController;
@@ -159,6 +161,11 @@ Route::middleware(['web', RedirectOnSessionTimeout::class])
         //check-in
         Route::get('igreja/{igreja}/checkin', [MaeCheckInController::class, 'index'])->name('checkin.index');
         Route::post('{mae}/crianca/checkin', [MaeCheckInController::class, 'checkin'])->name('crianca.checkin');
+
+        //inscrição
+        Route::get('{mae}/inscricao/{igreja}', [MaeInscricaoController::class, 'index'])->name('inscricao.index');
+        Route::get('{mae}/inscricao/{igreja}/evento/{evento}', [MaeInscricaoController::class, 'create'])->name('inscricao.create');
+        Route::post('{mae}/inscricao/{igreja}/evento/{evento}', [MaeInscricaoController::class, 'store'])->name('inscricao.store');
     });
 });
 
@@ -259,6 +266,17 @@ Route::prefix('perfil/coordenador')
                     Route::get('{evento}/edit', [EventoController::class, 'edit'])->name('edit');
                     Route::put('{evento}', [EventoController::class, 'update'])->name('update');
                     Route::delete('{evento}', [EventoController::class, 'destroy'])->name('destroy');
+                });
+
+                //Inscrição em eventos
+                Route::prefix('{igreja}/inscricao')->name('inscricao.')->group(function() {
+                    Route::get('/', [InscricaoController::class, 'index'])->name('index');
+                    Route::get('create', [InscricaoController::class, 'create'])->name('create');
+                    Route::post('/', [InscricaoController::class, 'store'])->name('store');
+                    Route::get('{inscricao}', [InscricaoController::class, 'show'])->name('show');
+                    Route::get('{inscricao}/edit', [InscricaoController::class, 'edit'])->name('edit');
+                    Route::put('{inscricao}', [InscricaoController::class, 'update'])->name('update');
+                    Route::delete('{inscricao}', [InscricaoController::class, 'destroy'])->name('destroy');
                 });
 
                 //check-ins do dia (hoje)

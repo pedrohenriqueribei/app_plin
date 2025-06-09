@@ -21,12 +21,16 @@ class Evento extends Model
         'hr_fim',
         'banner',
         'igreja_id',
-        'valor_inscricao'
+        'taxa_inscricao',
+        'dt_inicio_inscricoes',
+        'dt_limite_inscricoes',
+        'checkin_somente_inscritos,'
+
     ];
 
-    //enum tipo de evento
-    public function getTipoEventoEnumAttibute(){
-        return TipoEvento::from($this->attributes['tipo_evento'])->label();
+    //inscrições
+    public function inscricoes() {
+        return $this->hasMany(Inscricao::class);
     }
     
     //relacionamento com igreja 
@@ -71,15 +75,32 @@ class Evento extends Model
     protected $casts = [
         'dt_inicio' => 'date',
         'dt_fim'    => 'date',
-        
+        'dt_inicio_inscricoes'    => 'date',
+        'dt_limite_inscricoes'    => 'date',
     ];
 
     //valor da taxa de inscrição formatado
-    public function getValorInscricaoFormatadoAttribute(): ?string
+    public function getTaxaInscricaoFormatadoAttribute(): ?string
     {
-        return $this->valor_inscricao !== null
-            ? 'R$ ' . number_format($this->valor_inscricao, 2, ',', '.')
+        return $this->taxa_inscricao !== null
+            ? 'R$ ' . number_format($this->taxa_inscricao, 2, ',', '.')
             : null;
+    }
+
+    //dt_inicio_inscricoes
+    public function getDtInicioInscricoesFormatadoAttribute() {
+        return Carbon::parse($this->dt_inicio_inscricoes)->format('d/m/Y');
+    }
+
+    //dt_limite_inscricoes
+    public function getDtLimiteInscricoesFormatadoAttribute() {
+        return Carbon::parse($this->dt_limite_inscricoes)->format('d/m/Y');
+    }
+
+    //checkin_somente_inscritos
+    public function getCheckinSomenteInscritosLabelAttribute(): string
+    {
+        return $this->checkin_somente_inscritos ? 'Somente inscritos' : 'Aberto para todos';
     }
 
 }

@@ -12,6 +12,7 @@
 
     <h1 class="titulo-1">{{ $evento->nome }} </h1>
 
+    <!-- Informações do evento -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Informações</legend>
     
@@ -54,11 +55,29 @@
 
             <div>
                 <strong>Taxa de Inscrição</strong>
-                <p>{{ $evento->valor_inscricao_formatado }}</p>
+                <p>{{ $evento->taxa_inscricao_formatado }}</p>
+            </div>
+
+            <div>
+                <strong>Data Início das Inscrições</strong>
+                <p>{{ $evento->dt_inicio_inscricoes_formatado }}</p>
+            </div>
+
+            <div>
+                <strong>Data Limite das Inscrições</strong>
+                <p>{{ $evento->dt_limite_inscricoes_formatado }}</p>
+            </div>
+
+            <div>
+                <strong>Permite Apenas Check-in de Inscrito</strong>
+                <p>{{ $evento->checkin_somente_inscritos_label }}</p>
             </div>
         </div>
     </fieldset>
 
+    <br>
+
+    <!-- Check-ins -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 mt-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Check-ins</legend>
 
@@ -69,7 +88,8 @@
                         <th class="py-2 px-4 border-b"></th>
                         <th class="py-2 px-4 border-b">Criança</th>
                         <th class="py-2 px-4 border-b">Idade</th>
-                        <th class="py-2 px-4 border-b">Sexo</th>
+                        
+                        <th class="py-2 px-4 border-b">Classe</th>
                         <th class="py-2 px-4 border-b">Responsável</th>
                         <th class="py-2 px-4 border-b">Data do check-in</th>
                     </tr>
@@ -80,20 +100,65 @@
                         <tr class="hover:bg-gray-100">
                             <td class="py-2 px-4 border-b">
                                 @if($checkin->crianca->foto)
-                                    <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                    <div class="w-20 h-20 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
                                         <img src="{{ asset('storage/' . $checkin->crianca->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
                                     </div>
                                 @endif
                             </td>
                             <td class="py-2 px-4 border-b">{{ $checkin->crianca->nome }}</td>
                             <td class="py-2 px-4 border-b">{{ $checkin->crianca->idade }}</td>
-                            <td class="py-2 px-4 border-b">{{ $checkin->crianca->sexo_enum}}</td>
+                            
+                            <td class="py-2 px-4 border-b">{{ $checkin->classe->nome }}</td>
                             <td class="py-2 px-4 border-b">{{ $checkin->mae_id ? $checkin->mae->nome : $checkin->pai->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $checkin->created_at->format('d/M/Y H:i') }}</td>
+                            <td class="py-2 px-4 border-b">{{ $checkin->created_at->format('d/M/Y \à\s H:i') }}</td>
                         </tr>
                     @empty
                         <tr>
                             <td colspan="4" class="py-4 text-center text-gray-500">Não há checki-ins para este evento</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+    <br>
+
+    <!-- Inscrições no evento -->
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 mt-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Inscrições de crianças</legend>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                <thead>
+                    <tr>
+                        <th class="py-2 px-4 border-b"></th>
+                        <th class="py-2 px-4 border-b">Criança</th>
+                        <th class="py-2 px-4 border-b">Idade</th>
+                        <th class="py-2 px-4 border-b">Classe</th>
+                        <th class="py-2 px-4 border-b">Responsável</th>
+                        <th class="py-2 px-4 border-b">Data da inscrição</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @forelse ($evento->inscricoes as $inscricao)
+                        <tr class="hover:bg-gray-100">
+                            <td class="py-2 px-4 border-b">
+                                @if($inscricao->crianca->foto)
+                                    <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                        <img src="{{ asset('storage/' . $inscricao->crianca->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
+                                    </div>
+                                @endif
+                            </td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->crianca->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->crianca->idade }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->crianca->sexo_enum}}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->mae_id ? $inscricao->mae->nome : $inscricao->pai->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->created_at->format('d/M/Y H:i') }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="py-4 text-center text-gray-500">Não há inscrição para este evento</td>
                         </tr>
                     @endforelse
                 </tbody>

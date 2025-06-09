@@ -38,7 +38,7 @@ class EventoController extends Controller
         $evento = new Evento($request->all());
 
         //converter o valor de (,) para (.) 
-        $evento->valor_inscricao = str_replace(',', '.', $request->valor_inscricao);
+        $evento->taxa_inscricao = str_replace(',', '.', $request->taxa_inscricao);
 
         $evento['igreja_id'] = $igreja->id;
 
@@ -81,7 +81,7 @@ class EventoController extends Controller
         $evento->fill($request->all());
 
         //converter o valor de (,) para (.) 
-        $evento->valor_inscricao = str_replace(',', '.', $request->valor_inscricao);
+        $evento->taxa_inscricao = str_replace(',', '.', $request->taxa_inscricao);
 
         // Garante que o evento continua associado à igreja correta
         $evento->igreja_id = $igreja->id;
