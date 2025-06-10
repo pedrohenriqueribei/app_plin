@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\StatusPagamento;
 use App\Http\Requests\InscricaoRequest;
+use App\Models\Coordenador;
+use App\Models\Igreja;
 use App\Models\Inscricao;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -70,5 +73,39 @@ class InscricaoController extends Controller
         $inscricao->delete();
 
         return redirect()->route('perfil.coordenador.igreja.inscricao.index')->with('success', 'Inscrição removida.');
+    }
+
+    
+    //ver comprovante de pagamento
+    public function comprovante (Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao) {
+        //view
+        return view ('perfil.coordenador.igreja.inscricao.comprovante', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]);
+    }
+
+    //confirmar pagamento
+    public function confirmarPagamento (Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao) {
+        $inscricao->status_pagamento = StatusPagamento::PAGO;
+
+        $inscricao->update();
+
+        return redirect()->back()->with('success', 'Pagamento confirmado para inscrição de '. $inscricao->crianca->nome);
+    }
+
+    //cancelar inscrição
+    public function cancelarInscricao (Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao) {
+        $inscricao->status_pagamento = StatusPagamento::CANCELADO;
+
+        $inscricao->update();
+
+        return redirect()->back()->with('success', 'Inscrição de '. $inscricao->crianca->nome .' cancelado com sucesso!!');
+    }
+
+    //insentar inscrição da taxa de pagamento
+    public function insentarInscricao (Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao) {
+        $inscricao->status_pagamento = StatusPagamento::ISENTO;
+
+        $inscricao->update();
+
+        return redirect()->back()->with('success', 'Inscrição de '. $inscricao->crianca->nome.' foi atualizado para insento.');
     }
 }

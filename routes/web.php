@@ -277,6 +277,10 @@ Route::prefix('perfil/coordenador')
                     Route::get('{inscricao}/edit', [InscricaoController::class, 'edit'])->name('edit');
                     Route::put('{inscricao}', [InscricaoController::class, 'update'])->name('update');
                     Route::delete('{inscricao}', [InscricaoController::class, 'destroy'])->name('destroy');
+                    Route::get('{inscricao}/comprovantedepagamento', [InscricaoController::class, 'comprovante'])->name('comprovante');
+                    Route::put('{inscricao}/confirmarpagamento', [InscricaoController::class, 'confirmarPagamento'])->name('confirmar.pagamento');
+                    Route::put('{inscricao}/cancelarinscricao', [InscricaoController::class, 'cancelarInscricao'])->name('cancelar');
+                    Route::put('{inscricao}/insentarinscricao', [InscricaoController::class, 'insentarInscricao'])->name('insentar');
                 });
 
                 //check-ins do dia (hoje)

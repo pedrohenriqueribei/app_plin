@@ -106,7 +106,7 @@
                                 @endif
                             </td>
                             <td class="py-2 px-4 border-b">{{ $checkin->crianca->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $checkin->crianca->idade }}</td>
+                            <td class="py-2 px-4 border-b">{{ $checkin->crianca->idade }} anos</td>
                             
                             <td class="py-2 px-4 border-b">{{ $checkin->classe->nome }}</td>
                             <td class="py-2 px-4 border-b">{{ $checkin->mae_id ? $checkin->mae->nome : $checkin->pai->nome }}</td>
@@ -133,10 +133,11 @@
                     <tr>
                         <th class="py-2 px-4 border-b"></th>
                         <th class="py-2 px-4 border-b">Criança</th>
-                        <th class="py-2 px-4 border-b">Idade</th>
-                        <th class="py-2 px-4 border-b">Classe</th>
+                        
                         <th class="py-2 px-4 border-b">Responsável</th>
                         <th class="py-2 px-4 border-b">Data da inscrição</th>
+                        <th class="py-2 px-4 border-b">Status Pagamento</th>
+                        <th class="py-2 px-4 border-b">Ação</th>
                     </tr>
                 </thead>
 
@@ -145,16 +146,38 @@
                         <tr class="hover:bg-gray-100">
                             <td class="py-2 px-4 border-b">
                                 @if($inscricao->crianca->foto)
-                                    <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                    <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
                                         <img src="{{ asset('storage/' . $inscricao->crianca->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
                                     </div>
                                 @endif
                             </td>
                             <td class="py-2 px-4 border-b">{{ $inscricao->crianca->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->crianca->idade }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->crianca->sexo_enum}}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->mae_id ? $inscricao->mae->nome : $inscricao->pai->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->created_at->format('d/M/Y H:i') }}</td>
+                            
+                            <td class="py-2 px-4 border-b text-center">{{ $inscricao->mae_id ? $inscricao->mae->nome : $inscricao->pai->nome }}</td>
+                            <td class="py-2 px-4 border-b text-center">{{ $inscricao->created_at->format('d/M \à\s H:i') }}</td>
+                            <td class="py-2 px-4 border-b text-center">{{ $inscricao->status_pagamento_label }}</td>
+                            <td class="py-2 px-4 border-b text-center">
+                                <form action="{{ route('perfil.coordenador.igreja.inscricao.confirmar.pagamento', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="POST">
+                                    @csrf
+                                    @method('PUT')
+
+                                    <button type="submit" class="link">Confirmar pagamento</button>
+                                </form>
+                                
+                                <form action="{{ route('perfil.coordenador.igreja.inscricao.cancelar', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="post">
+                                    @csrf
+                                    @method('PUT')
+                                    <button type="submit" class="link-yellow">Cancelar</button>
+                                </form>
+
+                                <form action="{{ route('perfil.coordenador.igreja.inscricao.insentar', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="post">
+                                    @csrf
+                                    @method('PUT')
+                                    <button type="submit" class="link-blue">Insentar</button>
+                                </form>
+                                
+                                <a href="{{ route('perfil.coordenador.igreja.inscricao.comprovante', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao ]) }}" class="link-red">Ver comprovante</a>
+                            </td>
                         </tr>
                     @empty
                         <tr>

@@ -60,6 +60,6 @@ class Inscricao extends Model
 
     //exibir o enum
     public function getStatusPagamentoLabelAttribute(): string {
-        return StatusPagamento::fromValue($this->status_pagamento)?->label() ?? 'Desconhecido';
+        return $this->status_pagamento?->label() ?? 'Desconhecido';
     }
 }
