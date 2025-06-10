@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignId('crianca_id')->constrained('criancas')->onDelete('cascade');
             $table->foreignId('mae_id')->nullable()->constrained('maes')->onDelete('cascade');
             $table->foreignId('pai_id')->nullable()->constrained('pais')->onDelete('cascade');
+            $table->foreignId('classe_id')->constrained('classe_alunos')->onDelete('cascade');
             
             $table->integer('status_pagamento')->nullable();
             $table->string('comprovante')->nullable();

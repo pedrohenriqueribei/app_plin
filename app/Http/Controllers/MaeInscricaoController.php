@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\StatusPagamento;
 use App\Http\Requests\StoreInscricaoRequest;
+use App\Models\ClasseAluno;
 use App\Models\Crianca;
 use App\Models\Evento;
 use App\Models\Igreja;
@@ -51,6 +52,19 @@ class MaeInscricaoController extends Controller
         $inscricao->igreja()->associate($igreja);
         $inscricao->evento()->associate($evento);
         $inscricao->status_pagamento = StatusPagamento::PENDENTE;
+
+        // Encontrar a classe compatível com a idade
+        $classe = ClasseAluno::where('idade_min', '<=', $inscricao->crianca->idade)
+            ->where('idade_max', '>=', $inscricao->crianca->idade)
+            ->where('igreja_id', $igreja->id)
+            ->first();
+        
+        if (!$classe) {
+            return redirect()->back()->with('error', "Não há classe definida para a idade da criança.");
+        }
+
+        //associar classe
+        $inscricao->classe()->associate($classe);
 
         // Verifica se um comprovante foi enviado
         if ($request->hasFile('comprovante')) {

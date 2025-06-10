@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\StatusPagamento;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Inscricao extends Model
 {
@@ -50,6 +51,11 @@ class Inscricao extends Model
     //pai
     public function pai() {
         return $this->belongsTo(Pai::class);
+    }
+
+    //classe
+    public function classe() {
+        return $this->belongsTo(ClasseAluno::class);
     }
 
     //igreja
