@@ -128,16 +128,31 @@
                         <th class="py-2 px-4 border-b">Data</th>
                         <th class="py-2 px-4 border-b">Valor</th>
                         <th class="py-2 px-4 border-b">Status</th>
+                        <th class="py-2 px-4 border-b">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($mae->inscricoes as $inscricao)
-                        <td class="py-2 px-4 border-b">{{ $inscricao->crianca->nome }}</td>
-                        <td class="py-2 px-4 border-b">{{ $inscricao->evento->nome }}</td>
-                        <td class="py-2 px-4 border-b">{{ $inscricao->classe->nome }}</td>
-                        <td class="py-2 px-4 border-b">{{ $inscricao->evento->dtInicioFormatado }}</td>
-                        <td class="py-2 px-4 border-b">{{ $inscricao->evento->taxa_inscricao_formatado }}</td>
-                        <td class="py-2 px-4 border-b">{{ $inscricao->status_pagamento_label }}</td>
+                        <tr>
+
+                            <td class="py-2 px-4 border-b">{{ $inscricao->crianca->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->classe->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->dtInicioFormatado }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->taxa_inscricao_formatado }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->status_pagamento_label }}</td>
+                            <td class="py-2 px-4 border-b">
+                                <a href="{{ route('perfil.mae.inscricao.show', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento]) }}" class="link">Ver inscrição</a>
+                                <a href="{{ route('perfil.mae.inscricao.anexar.comprovante', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="link-yellow">Enviar Comprovante</a>
+                                
+                                <form action="{{ route('perfil.mae.inscricao.cancelar', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" method="post" >
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="link-red">Cancelar</button>
+                                </form>
+                                
+                            </td>
+                        </tr>
                     @empty
                         <tr>
                             <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma inscrição exibida.</td>

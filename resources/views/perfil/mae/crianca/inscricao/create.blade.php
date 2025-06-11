@@ -94,7 +94,7 @@
             </div>
         </fieldset>
 
-        <!-- Foto -->
+        <!-- Comprovante -->
         <div class="mb-4">
             <label for="comprovante" class="block text-sm font-medium text-gray-700">Comprovante de pagamento</label>
             <input type="file" name="comprovante" id="comprovante" accept="image/*"  value="{{ old('comprovante') }}"

@@ -28,12 +28,12 @@
         </div>
     @endif
 
-    @if($inscricao->comprovante && $inscricao->status_pagamento_label == 'PENDENTE')
+    @if($inscricao->comprovante)
     <form action="{{ route('perfil.coordenador.igreja.inscricao.confirmar.pagamento', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="POST">
         @csrf
         @method('PUT')
 
-        <button type="submit" class="link">Confirmar pagamento</button>
+        <button type="submit" class="botao_verde">Confirmar pagamento</button>
     </form>
     @endif
 

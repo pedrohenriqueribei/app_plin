@@ -163,9 +163,18 @@ Route::middleware(['web', RedirectOnSessionTimeout::class])
         Route::post('{mae}/crianca/checkin', [MaeCheckInController::class, 'checkin'])->name('crianca.checkin');
 
         //inscrição
-        Route::get('{mae}/inscricao/{igreja}', [MaeInscricaoController::class, 'index'])->name('inscricao.index');
-        Route::get('{mae}/inscricao/{igreja}/evento/{evento}', [MaeInscricaoController::class, 'create'])->name('inscricao.create');
-        Route::post('{mae}/inscricao/{igreja}/evento/{evento}', [MaeInscricaoController::class, 'store'])->name('inscricao.store');
+        Route::prefix('{mae}/inscricao/{igreja}')->name('inscricao.')->group(function () {
+            Route::get('/', [MaeInscricaoController::class, 'index'])->name('index');
+
+            Route::get('evento/{evento}/create', [MaeInscricaoController::class, 'create'])->name('create');
+            Route::post('evento/{evento}/store', [MaeInscricaoController::class, 'store'])->name('store');
+            Route::get('evento/{evento}', [MaeInscricaoController::class, 'show'])->name('show');
+
+            Route::get('evento/{evento}/comprovante/{inscricao}', [MaeInscricaoController::class, 'formAnexarComprovantePagamento'])->name('anexar.comprovante');
+            Route::put('evento/{evento}/comprovante/{inscricao}', [MaeInscricaoController::class, 'anexarComprovantePagamento'])->name('anexar.comprovante');
+            Route::patch('evento/{evento}/cancelar/{inscricao}', [MaeInscricaoController::class, 'cancelar'])->name('cancelar');
+        });
+
     });
 });
 

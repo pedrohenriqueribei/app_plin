@@ -12,6 +12,7 @@ use App\Models\Inscricao;
 use App\Models\Mae;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class MaeInscricaoController extends Controller
 {
@@ -35,7 +36,7 @@ class MaeInscricaoController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(Mae $mae, Igreja $igreja, Evento $evento)
+    public function create(Mae $mae, Igreja $igreja, Evento $evento) : View
     {
         //view
         return view('perfil.mae.crianca.inscricao.create', ['mae' => $mae, 'igreja' => $igreja, 'evento' => $evento]);
@@ -80,9 +81,14 @@ class MaeInscricaoController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Mae $mae, Igreja $igreja, Evento $evento)  : View
     {
         //
+        $inscricoes = Inscricao::where('mae_id', $mae->id)
+            ->where('evento_id', $evento->id)
+            ->get();
+
+        return view('perfil.mae.crianca.inscricao.show', ['mae' => $mae, 'igreja' => $igreja, 'evento' => $evento, 'inscricoes' => $inscricoes]);
     }
 
     /**
@@ -107,5 +113,37 @@ class MaeInscricaoController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    //mãe anexar comprovante de pagamento
+    public function formAnexarComprovantePagamento(Mae $mae, Igreja $igreja, Evento $evento, Inscricao $inscricao) : view {
+        return view ('perfil.mae.crianca.inscricao.anexar', ['mae' => $mae, 'igreja' => $igreja, 'evento' => $evento, 'inscricao' => $inscricao]);
+    }
+
+    public function anexarComprovantePagamento(Request $request, Mae $mae, Igreja $igreja, Evento $evento, Inscricao $inscricao)  {
+        //validação
+         $validated = $request->validate([
+            'comprovante' => 'required|mimes:jpeg,png,jpg,gif,pdf|max:2048', // 2MB máx
+        ]);
+
+        // Aqui você pode salvar o comprovante, exemplo:
+        if ($request->hasFile('comprovante')) {
+            $path = $request->file('comprovante')->store('comprovantes', 'public');
+
+            // Exemplo: salvar o path na inscrição
+            $inscricao->comprovante = $path;
+            $inscricao->update();
+        }
+
+        return redirect()->back()->with('success', 'Comprovante enviado com sucesso! Vamos analisar as informações passadas e em breve confirmaremos a inscrição.');
+    }
+
+    //mãe cancelar inscrição de filho
+    public function cancelar (Mae $mae, Igreja $igreja, Evento $evento, Inscricao $inscricao) {
+
+        $inscricao->status_pagamento = StatusPagamento::CANCELADO;
+        $inscricao->update();
+
+        return redirect()->back()->with('success', 'Inscrição cancelada com sucesso!!');
     }
 }

@@ -60,12 +60,12 @@
 
             <div>
                 <strong>Data Início das Inscrições</strong>
-                <p>{{ $evento->dt_inicio_inscricoes_formatado }}</p>
+                <p>{{ !is_null($evento->dt_inicio_inscricoes) ? $evento->dt_inicio_inscricoes_formatado : 'Não informado' }}</p>
             </div>
 
             <div>
                 <strong>Data Limite das Inscrições</strong>
-                <p>{{ $evento->dt_limite_inscricoes_formatado }}</p>
+                <p>{{ !is_null($evento->dt_limite_inscricoes) ? $evento->dt_limite_inscricoes_formatado : 'Não informado'}}</p>
             </div>
 
             <div>
