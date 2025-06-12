@@ -23,6 +23,7 @@ use App\Http\Controllers\DepartamentoMidiaController;
 use App\Http\Controllers\EscalaController;
 use App\Http\Controllers\EscalaProfessorController;
 use App\Http\Controllers\EventoController;
+use App\Http\Controllers\EventoGestaoController;
 use App\Http\Controllers\GestaoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InscricaoController;
@@ -275,6 +276,10 @@ Route::prefix('perfil/coordenador')
                     Route::get('{evento}/edit', [EventoController::class, 'edit'])->name('edit');
                     Route::put('{evento}', [EventoController::class, 'update'])->name('update');
                     Route::delete('{evento}', [EventoController::class, 'destroy'])->name('destroy');
+
+                    Route::prefix('{evento}/gestao')->name('gestao.')->group(function () {
+                        Route::get('/', [EventoGestaoController::class, 'index'])->name('index');
+                    });
                 });
 
                 //Inscrição em eventos

@@ -76,6 +76,8 @@
     </fieldset>
 
     <br>
+    <a href="{{ route('perfil.coordenador.igreja.evento.gestao.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="botao_amarelo flex align-baseline"><ion-icon name="cash" size="large"></ion-icon> Gestão Financeira</a>
+    <br>
 
     <!-- Check-ins -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 mt-4 border rounded-md">
