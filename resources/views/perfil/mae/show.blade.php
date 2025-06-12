@@ -134,6 +134,9 @@
                 <tbody>
                     @forelse ($mae->inscricoes as $inscricao)
                         <tr>
+                            <td colspan="7"><p class="text-sm text-sky-600 text-center">{{ $inscricao->igreja->nome }}</p></td>
+                        </tr>
+                        <tr class="hover:bg-gray-100">
 
                             <td class="py-2 px-4 border-b">{{ $inscricao->crianca->nome }}</td>
                             <td class="py-2 px-4 border-b">{{ $inscricao->evento->nome }}</td>
@@ -173,7 +176,6 @@
                 <thead>
                     <tr class="bg-gray-100 text-left">
                         <th class="py-2 px-4 border-b">Filho(a)</th>
-                        <th class="py-2 px-4 border-b">Igreja</th>
                         <th class="py-2 px-4 border-b">Culto</th>
                         <th class="py-2 px-4 border-b">Classe</th>
                         <th class="py-2 px-4 border-b">Professor</th>
@@ -182,13 +184,12 @@
                 </thead>
                 <tbody>
                     @forelse ($mae->checkIns as $checkin)
+                        <tr>
+                            <td colspan="5"><p class="text-sm text-sky-600 text-center">{{ $inscricao->igreja->nome }}</p></td>
+                        </tr>
                         <tr class="hover:bg-gray-100">
                             <td class="py-2 px-4 border-b">
                                 {{ $checkin->crianca->nome }}
-                            </td>
-
-                            <td class="py-2 px-4 border-b">
-                                {{ $checkin->igreja->nome ?? '-' }}
                             </td>
 
                             <td class="py-2 px-4 border-b">
