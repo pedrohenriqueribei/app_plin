@@ -66,7 +66,9 @@
                     {{-- Eventos --}}
                     @foreach ($eventosDoDia as $evento)
                         <div class="text-xs text-green-600 font-semibold mt-1">
-                            {{ $evento->nome }}
+                            <a href="{{ route('perfil.coordenador.igreja.escala.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}">
+                                {{ $evento->nome }}
+                            </a>
                         </div>
                     @endforeach
                 </div>

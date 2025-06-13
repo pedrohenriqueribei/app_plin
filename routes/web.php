@@ -21,6 +21,7 @@ use App\Http\Controllers\CuidadosEmCheckins;
 use App\Http\Controllers\CultoController;
 use App\Http\Controllers\DepartamentoMidiaController;
 use App\Http\Controllers\EscalaController;
+use App\Http\Controllers\EscalaEventoController;
 use App\Http\Controllers\EscalaProfessorController;
 use App\Http\Controllers\EventoController;
 use App\Http\Controllers\EventoGestaoController;
@@ -314,6 +315,13 @@ Route::prefix('perfil/coordenador')
                     Route::get('/show', [EscalaController::class, 'show'])->name('show');
                     Route::patch('{escala}/lancarPresenca/{professor}', [EscalaController::class, 'lancarPresenca'])->name('lancar.presenca');
                     Route::patch('{escala}/lancarFalta/{professor}', [EscalaController::class, 'lancarFalta'])->name('lancar.falta');
+
+                    //escala em eventos
+                    Route::prefix('/evento/{evento}')->name('evento.')->group(function () {
+                        Route::get('/show', [EscalaEventoController::class, 'show'])->name('show');
+                        Route::get('/create', [EscalaEventoController::class, 'create'])->name('create');
+                        Route::post('/store', [EscalaEventoController::class, 'store'])->name('store');
+                    });
                 });
 
             });

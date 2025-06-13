@@ -7,7 +7,7 @@
 @section('conteudo')
 <main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
     <h2 class="text-2xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">
-        {{ isset($escala) ? 'Editar Escala' : 'Criar Escala' }}
+        {{ isset($escala) ? 'Atualizar Escala' : 'Nova Escala' }}
     </h2>
 
     <form action="{{ isset($escala) 
