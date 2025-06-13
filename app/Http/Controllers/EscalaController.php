@@ -198,13 +198,13 @@ class EscalaController extends Controller
         $escala['status'] = StatusEscala::PRESENTE;
         $escala->update();
 
-        return redirect()->back();
+        return redirect()->back()->with('success', "Lançado presença para o professor $professor->nome");
     }
     //lançar falta para o professor
     public function lancarFalta(Coordenador $coordenador, Igreja $igreja, Escala $escala, Professor $professor){
         $escala['status'] = StatusEscala::AUSENTE;
         $escala->update();
 
-        return redirect()->back();
+        return redirect()->back()->with('success', "Lançado falta para o professor $professor->nome");
     }
 }

@@ -74,7 +74,7 @@ class EscalaEventoController extends Controller
         $escalasEvento = EscalaEvento::where('evento_id', $evento->id)->get();
 
         // view
-        return view('perfil.coordenador.igreja.escala.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escalas' => $escalasEvento]);
+        return view('perfil.coordenador.igreja.escala.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escalas_evento' => $escalasEvento]);
     }
 
     /**
@@ -102,5 +102,22 @@ class EscalaEventoController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    //lançar presenca para professor
+    public function lancarPresenca(Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escala_evento, Professor $professor) {
+
+        $escala_evento['status'] = StatusEscala::PRESENTE;
+        $escala_evento->update();
+
+        return redirect()->back()->with('success', "Lançado PRESENÇA para o professor $professor->nome");
+    }
+
+    //lançar falta para professor
+    public function lancarFalta(Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escala_evento, Professor $professor) {
+        $escala_evento['status'] = StatusEscala::AUSENTE;
+        $escala_evento->update();
+
+        return redirect()->back()->with('success', "Lançado FALTA para o professor $professor->nome");
     }
 }

@@ -9,7 +9,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <h1 class="titulo-1"><small>Escala de professores</small> {{ $evento->nome }}</h1>
+    <h1 class="titulo-1"><small class="text-sky-300">Escala de professores</small> {{ $evento->nome }}</h1>
 
     <div class="bg-white shadow rounded p-4 mb-6">
         <p><strong>Data:</strong> {{ $evento->dt_inicio_formatado }}</p>
@@ -22,7 +22,7 @@
 
     <h2 class="titulo-2 mt-2">Escala de professores</h2>
 
-    @if($escalas->count())
+    @if($escalas_evento->count())
         <table class="w-full bg-white shadow rounded overflow-hidden">
             <thead class="bg-gray-100">
                 <tr>
@@ -34,29 +34,29 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($escalas as $escala)
+                @foreach($escalas_evento as $escala_evento)
                     <tr class="border-t">
                         <td class="py-2 px-4 border-b">
-                            @if($escala->classe->foto)
+                            @if($escala_evento->classe->foto)
                                 <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                    <img src="{{ asset('storage/' . $escala->classe->foto) }}" alt="logo da classe" class="w-full h-full object-cover">
+                                    <img src="{{ asset('storage/' . $escala_evento->classe->foto) }}" alt="logo da classe" class="w-full h-full object-cover">
                                 </div>
                             @endif
                         </td>
-                        <td class="px-4 py-2">{{ $escala->classe->nome }}</td>
-                        <td class="px-4 py-2">{{ $escala->professor->nome }}</td>
+                        <td class="px-4 py-2">{{ $escala_evento->classe->nome }}</td>
+                        <td class="px-4 py-2">{{ $escala_evento->professor->nome }}</td>
                         <td class="px-4 py-2 font-bold text-center text-blue-800">
-                            {{ $escala->status_label }}
+                            {{ $escala_evento->status_label }}
                         </td>
                         <td class="px-4 py-2">
-                            <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex items-center">
+                            <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.presenca', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post" class="flex items-center">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="text-blue-600 hover:font-semibold">
                                     Professor Presente
                                 </button>
                             </form>
-                            <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.falta', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex items-center">
+                            <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.falta', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post" class="flex items-center">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="text-red-600 hover:font-semibold">
