@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\StatusEscala;
+use App\Models\EscalaEvento;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
@@ -24,25 +25,10 @@ class EscalaEventoRequest extends FormRequest
      */
     public function rules(): array
     {
-        $eventoId = $this->input('evento_id');
-        $classeId = $this->input('classe_id');
-        $professorId = $this->input('professor_id');
-        $escalaEventoId = $this->route('escala_evento')?->id;
-
         return [
-            //regras
-            
+            'evento_id' => 'required|exists:eventos,id',
             'classe_id' => 'required|exists:classe_alunos,id',
-            'professor_id' => [
-                'required',
-                'exists:professores,id',
-                Rule::unique('escala_eventos')
-                    ->where(fn ($query) =>
-                        $query->where('evento_id', $eventoId)
-                              ->where('classe_id', $classeId)
-                    )
-                    ->ignore($escalaEventoId),
-            ],
+            'professor_id' => 'required|exists:professores,id',
         ];
     }
 
@@ -50,14 +36,30 @@ class EscalaEventoRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'professor_id.unique' => 'Este professor já está escalado para este evento e classe.',
             'evento_id.required' => 'O evento é obrigatório.',
             'classe_id.required' => 'A classe é obrigatória.',
             'professor_id.required' => 'O professor é obrigatório.',
-            'igreja_id.required' => 'A igreja é obrigatória.',
-            'status.required' => 'O status é obrigatório.',
-            'dt_escala.required' => 'A data da escala é obrigatória.',
-            'dt_escala.date' => 'A data da escala deve ser válida.',
+            'evento_id.exists' => 'O evento selecionado não é válido.',
+            'classe_id.exists' => 'A classe selecionada não é válida.',
+            'professor_id.exists' => 'O professor selecionado não é válido.',
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $eventoId = $this->input('evento_id');
+            $classeId = $this->input('classe_id');
+            $escalaEventoId = $this->route('escala_evento')?->id;
+
+            $jaExiste = EscalaEvento::where('evento_id', $eventoId)
+                ->where('classe_id', $classeId)
+                ->when($escalaEventoId, fn($query) => $query->where('id', '!=', $escalaEventoId))
+                ->exists();
+
+            if ($jaExiste) {
+                $validator->errors()->add('classe_id', 'Já existe um professor escalado para esta classe neste evento.');
+            }
+        });
     }
 }
