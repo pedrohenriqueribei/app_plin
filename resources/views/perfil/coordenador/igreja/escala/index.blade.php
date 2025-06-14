@@ -112,20 +112,27 @@
                             @for ($i = 0; $i < 7; $i++)
                                 @php
                                     $dia = $inicioSemana->copy()->addDays($i)->format('Y-m-d');
-                                    $escala = $escalasEvento->get($dia)?->firstWhere('classe_id', $classe->id);
+                                    $eventosDoDia = $escalas_evento->get($dia)?->where('classe_id', $classe->id) ?? collect();
                                 @endphp
-                                <td class="border px-2 py-1 text-center">
-                                    @if ($escala)
-                                        <a href="{{ route('perfil.coordenador.igreja.escala.edit', [$coordenador, $igreja, $escala]) }}" class="text-blue-700 underline">
-                                            {{ $escala->professor->nome ?? '-' }}
-                                        </a>
-                                    @else
-                                        <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'classe' => $classe->id, 'dt_escala' => $dia]) }}" class="text-gray-400 italic hover:underline">+</a>
-                                    @endif
+                                <td class="border px-2 py-1 text-center align-top">
+                                    @forelse ($eventosDoDia as $evento)
+                                        <div class="mb-1 text-center">
+                                            <a href="{{ route('perfil.coordenador.igreja.escala.edit', [$coordenador, $igreja, $evento]) }}"
+                                            class="text-blue-700 hover:font-semibold block">
+                                                {{ $evento->professor->nome ?? '-' }}
+                                            </a>
+                                            <small class="text-gray-500">{{ $evento->evento->nome }}</small>
+                                        </div>
+                                        <hr>
+                                    @empty
+                                        <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'classe_id' => $classe->id, 'dt_escala' => $dia]) }}"
+                                        class="text-gray-400 hover:font-bold hover:text-3xl">+</a>
+                                    @endforelse
                                 </td>
                             @endfor
                         </tr>
                     @endforeach
+
                 </tbody>
             </table>
         </div>

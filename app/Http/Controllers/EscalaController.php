@@ -8,6 +8,7 @@ use App\Models\ClasseAluno;
 use App\Models\Coordenador;
 use App\Models\Culto;
 use App\Models\Escala;
+use App\Models\EscalaEvento;
 use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Professor;
@@ -49,17 +50,14 @@ class EscalaController extends Controller
             return \Carbon\Carbon::parse($escala->dt_escala)->format('Y-m-d');
         });
 
-        $escalasEvento = $escalas->whereNull('culto_id')->groupBy(function ($escala) {
-            return \Carbon\Carbon::parse($escala->dt_escala)->format('Y-m-d');
-        });
+        $escalas_evento = EscalaEvento::with(['professor', 'evento'])
+            ->whereBetween('dt_escala',[$inicioSemana, $fimSemana])
+            ->where('igreja_id', $igreja->id)
+            ->get()
+            ->groupBy(fn($item) => $item->dt_escala->format('Y-m-d'));
 
-
-        $escalasEvento = $escalas->whereNull('culto_id')->groupBy(function ($escala) {
-            return $escala->dt_escala->format('Y-m-d');
-        });
-
+        //dd($escalas_evento);
         
-
         return view('perfil.coordenador.igreja.escala.index', compact(
             'coordenador',
             'igreja',
@@ -68,7 +66,7 @@ class EscalaController extends Controller
             'inicioSemana',
             'fimSemana',
             'escalasCulto',
-            'escalasEvento',
+            'escalas_evento',
             
         ));
     }
