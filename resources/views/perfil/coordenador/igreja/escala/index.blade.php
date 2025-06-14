@@ -125,8 +125,7 @@
                                         </div>
                                         <hr>
                                     @empty
-                                        <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'classe_id' => $classe->id, 'dt_escala' => $dia]) }}"
-                                        class="text-gray-400 hover:font-bold hover:text-3xl">+</a>
+                                        
                                     @endforelse
                                 </td>
                             @endfor
