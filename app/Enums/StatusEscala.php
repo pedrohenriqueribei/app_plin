@@ -12,6 +12,7 @@ enum StatusEscala : int
     case SUBSTITUIDO = -1;
     case NAO_CONFIRMADO = -2;
     case AUSENTE = -3;
+    case CANCELADO = -4;
 
     public function label() : string {
         return match($this) {
@@ -22,6 +23,7 @@ enum StatusEscala : int
             self::SUBSTITUIDO => 'Substituído',
             self::NAO_CONFIRMADO => 'Não confirmado',
             self::AUSENTE => 'Ausente',
+            self::CANCELADO => 'Cancelado',
         };
     }
 
