@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Culto;
+use App\Models\Escala;
 use App\Models\Professor;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
@@ -105,11 +106,10 @@ class EscalaRequest extends FormRequest
             }
 
             // Verifica se já existe outro professor escalado no mesmo culto, classe e data
-            if ($dt_escala && $cultoId && $professorId && $classeId) {
-                $escalaExistente = \App\Models\Escala::where('dt_escala', $dt_escala)
+            if ($dt_escala && $cultoId && $classeId) {
+                $escalaExistente = Escala::where('dt_escala', $dt_escala)
                     ->where('culto_id', $cultoId)
                     ->where('classe_id', $classeId)
-                    ->where('professor_id', '!=', $professorId)
                     ->when($this->route('escala'), function ($query) {
                         // Ignora a própria escala em caso de edição
                         $query->where('id', '!=', $this->route('escala')->id);
@@ -117,7 +117,7 @@ class EscalaRequest extends FormRequest
                     ->exists();
 
                 if ($escalaExistente) {
-                    $validator->errors()->add('professor_id', 'Já existe outro professor escalado neste mesmo culto, classe e data.');
+                    $validator->errors()->add('classe_id', 'Já existe um professor escalado para esta classe, culto e data.');
                 }
             }
         });
