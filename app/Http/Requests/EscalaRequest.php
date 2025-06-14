@@ -90,7 +90,7 @@ class EscalaRequest extends FormRequest
                     $diaSemanaCulto = $this->converterDiaSemana($culto->dia_da_semana);
 
                     if ($diaSemanaForm !== $diaSemanaCulto) {
-                        $validator->errors()->add('data', 'A data não corresponde ao dia da semana do culto.');
+                        $validator->errors()->add('dt_escala', 'A data não corresponde ao dia da semana do culto.');
                     }
                 }
             }
@@ -129,7 +129,7 @@ class EscalaRequest extends FormRequest
         return match(strtolower($dia)) {
             'domingo' => 0,
             'segunda', 'segunda-feira' => 1,
-            'terça', 'terça-feira' => 2,
+            'terça', 'terça-feira', 'terca-feira', 'terca' => 2,
             'quarta', 'quarta-feira' => 3,
             'quinta', 'quinta-feira' => 4,
             'sexta', 'sexta-feira' => 5,
