@@ -63,6 +63,15 @@
                                     Professor faltou
                                 </button>
                             </form>
+                            <a href="{{ route('perfil.coordenador.igreja.escala.evento.edit', [
+                                    'coordenador' => $coordenador, 
+                                    'igreja' => $igreja, 
+                                    'evento' => $evento, 
+                                    'escala_evento' => $escala_evento, 
+                                    'professor' => $escala_evento->professor
+                                    ]) }}" class="link-yellow">
+                                Editar
+                            </a>
                             
                         </td>
                     </tr>

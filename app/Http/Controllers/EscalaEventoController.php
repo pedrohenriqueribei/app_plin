@@ -80,10 +80,21 @@ class EscalaEventoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(EscalaEventoRequest $request, Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escalaEvento, Professor $professor)
+    public function edit( Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escalaEvento, Professor $professor)
     {
+        $professores = Professor::where('igreja_id', $igreja->id)->get();
+        $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
+
         //view
-        return view('perfil.coordenador.igreja.escala.evento.form', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala' => $escalaEvento, 'professor' => $professor]);
+        return view('perfil.coordenador.igreja.escala.evento.form', [
+            'coordenador' => $coordenador, 
+            'igreja' => $igreja, 
+            'evento' => $evento, 
+            'escala_evento' => $escalaEvento, 
+            'professor' => $professor,
+            'classes' => $classes,
+            'professores' => $professores
+        ]);
     }
 
     /**

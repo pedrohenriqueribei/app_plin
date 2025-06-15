@@ -7,16 +7,18 @@
 @section('conteudo')
 
 <main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
+    @component('msg_feedback_session') @endcomponent
+    
     <h1 class="titulo-1">
-        {{ isset($escalas) ? 'Atualizar Escala' : 'Nova Escala' }} Evento: {{ $evento->nome }}
+        {{ isset($escala_evento) ? 'Atualizar Escala' : 'Nova Escala' }} Evento: {{ $evento->nome }}
     </h1>
 
-    <form action="{{ isset($escalas) 
-        ? route('perfil.coordenador.igreja.escala.evento.update', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) 
+    <form action="{{ isset($escala_evento) 
+        ? route('perfil.coordenador.igreja.escala.evento.update', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $professor]) 
         : route('perfil.coordenador.igreja.escala.evento.store', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" method="POST">
 
         @csrf
-        @if(isset($escalas))
+        @if(isset($escala_evento))
             @method('PUT')
         @endif
 
@@ -26,7 +28,7 @@
             <select name="classe_id" id="classe_id" class="w-full border rounded p-2">
                 <option value="">Selecione uma classe</option>
                 @foreach($classes as $classe)
-                    <option value="{{ $classe->id }}" {{ old('classe_id', $escalaEvento->classe_id ?? '') == $classe->id ? 'selected' : '' }}>
+                    <option value="{{ $classe->id }}" {{ old('classe_id', $escala_evento->classe_id ?? '') == $classe->id ? 'selected' : '' }}>
                         {{ $classe->nome }}
                     </option>
                 @endforeach
@@ -42,7 +44,7 @@
             <select name="professor_id" id="professor_id" class="w-full border rounded p-2">
                 <option value="">Selecione um professor</option>
                 @foreach($professores as $professor)
-                    <option value="{{ $professor->id }}" {{ old('professor_id', $escalaEvento->professor_id ?? '') == $professor->id ? 'selected' : '' }}>
+                    <option value="{{ $professor->id }}" {{ old('professor_id', $escala_evento->professor_id ?? '') == $professor->id ? 'selected' : '' }}>
                         {{ $professor->nome }}
                     </option>
                 @endforeach
@@ -63,7 +65,7 @@
         
         <div class="text-right">
             <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                {{ isset($escalaEvento) ? 'Atualizar' : 'Salvar' }} Escala
+                {{ isset($escala_evento) ? 'Atualizar' : 'Salvar' }} Escala
             </button>
         </div>
     </form>

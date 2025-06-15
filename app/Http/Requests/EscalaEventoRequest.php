@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Enums\StatusEscala;
 use App\Models\EscalaEvento;
+use App\Models\Professor;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
@@ -52,6 +53,7 @@ class EscalaEventoRequest extends FormRequest
         $validator->after(function ($validator) {
             $eventoId = $this->input('evento_id');
             $classeId = $this->input('classe_id');
+            $professorId = $this->input('professor_id');
             $escalaEventoId = $this->route('escala_evento')?->id;
 
             $jaExiste = EscalaEvento::where('evento_id', $eventoId)
@@ -61,6 +63,15 @@ class EscalaEventoRequest extends FormRequest
 
             if ($jaExiste) {
                 $validator->errors()->add('classe_id', 'Já existe um professor escalado para esta classe neste evento.');
+            }
+
+            // Validar se o professor pertence à classe
+            if ($classeId && $professorId) {
+                $professor = Professor::with('classeAlunos')->find($professorId);
+
+                if (!$professor || !optional($professor->classeAlunos)->contains($classeId)) {
+                    $validator->errors()->add('professor_id', 'O professor selecionado não pertence à classe escolhida.');
+                }
             }
         });
     }

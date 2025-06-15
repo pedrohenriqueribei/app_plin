@@ -322,6 +322,7 @@ Route::prefix('perfil/coordenador')
                         Route::get('/create', [EscalaEventoController::class, 'create'])->name('create');
                         Route::post('/store', [EscalaEventoController::class, 'store'])->name('store');
                         Route::get('/edit/{escala_evento}/professor/{professor}', [EscalaEventoController::class, 'edit'])->name('edit');
+                        Route::put('/update/{escala_evento}/professor/{professor}', [EscalaEventoController::class, 'update'])->name('update');
 
                         Route::patch('{escala_evento}/lancarpresenca/{professor}', [EscalaEventoController::class, 'lancarPresenca'])->name('lancar.presenca');
                         Route::patch('{escala_evento}/lancarFalta/{professor}', [EscalaEventoController::class, 'lancarFalta'])->name('lancar.falta');
