@@ -51,9 +51,8 @@ class EscalaEventoController extends Controller
         $dados = $request->validated();
 
         $dados['status'] = StatusEscala::ESCALADO;
-        $dados['evento_id'] = $evento->id;
-        $dados['dt_escala'] = $evento->dt_inicio;
-        $dados['igreja_id'] = $igreja->id;
+        
+        
 
         EscalaEvento::create($dados);
         
@@ -99,9 +98,12 @@ class EscalaEventoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escala_evento, Professor $professor)
     {
         //
+        $escala_evento['status'] = StatusEscala::CANCELADO;
+        $escala_evento->delete();
+        return redirect()->back()->with('success', "Escala CANCELADA para o professor $professor->nome");
     }
 
     //lançar presenca para professor

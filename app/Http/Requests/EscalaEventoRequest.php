@@ -26,7 +26,7 @@ class EscalaEventoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'evento_id' => 'required|exists:eventos,id',
+            
             'classe_id' => 'required|exists:classe_alunos,id',
             'professor_id' => 'required|exists:professores,id',
         ];

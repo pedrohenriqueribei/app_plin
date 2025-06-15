@@ -12,7 +12,7 @@
     <h1 class="titulo-1">Agenda da Semana</h1>
 
     <div class="flex justify-end">
-        <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Fazer escala</a>
+        <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Escalar para culto</a>
     </div>
 
     {{-- Navegação entre semanas --}}
@@ -85,6 +85,12 @@
                 </tbody>
             </table>
         </div>
+
+        <br>
+        <div class="flex justify-end">
+            <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Escalar para evento</a>
+        </div>
+        <br>
 
         {{-- TABELA DE EVENTOS --}}
         <h2 class="titulo-2">Eventos</h2>

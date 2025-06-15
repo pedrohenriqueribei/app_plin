@@ -56,11 +56,20 @@
                                     Professor Presente
                                 </button>
                             </form>
+                            
                             <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.falta', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post" class="flex items-center">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="text-red-600 hover:font-semibold">
                                     Professor faltou
+                                </button>
+                            </form>
+
+                            <form action="{{ route('perfil.coordenador.igreja.escala.evento.cancelar', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post" class="flex items-center">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-orange-500 hover:font-semibold">
+                                    Cancelar
                                 </button>
                             </form>
                             
