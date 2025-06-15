@@ -47,6 +47,7 @@ class EscalaEventoController extends Controller
      */
     public function store(EscalaEventoRequest $request, Coordenador $coordenador, Igreja $igreja, Evento $evento)
     {
+        //dd($request->validated());
         //validação
         $dados = $request->validated();
 
