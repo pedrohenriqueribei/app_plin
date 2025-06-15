@@ -45,7 +45,7 @@
 
         <a href="{{ route('perfil.coordenador.igreja.calendario.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_azul">Calendário</a>
 
-        <a href="{{ route('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_vermelho">Escala</a>
+        <a href="{{ route('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_vermelho">Escala Semanal</a>
     </fieldset>
     <br>
 
