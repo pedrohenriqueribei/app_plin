@@ -53,7 +53,7 @@
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="text-blue-600 hover:font-semibold">
-                                    Professor Presente
+                                    Presente
                                 </button>
                             </form>
                             
@@ -61,7 +61,7 @@
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="text-red-600 hover:font-semibold">
-                                    Professor faltou
+                                    Falta
                                 </button>
                             </form>
 

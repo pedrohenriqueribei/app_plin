@@ -80,10 +80,10 @@ class EscalaEventoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(EscalaEventoRequest $request, Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escalaEvento)
+    public function edit(EscalaEventoRequest $request, Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escalaEvento, Professor $professor)
     {
         //view
-        return view('perfil.coordenador.igreja.escala.evento.form', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala' => $escalaEvento]);
+        return view('perfil.coordenador.igreja.escala.evento.form', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala' => $escalaEvento, 'professor' => $professor]);
     }
 
     /**

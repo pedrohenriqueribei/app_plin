@@ -99,16 +99,46 @@
                                 <tr>
                                     <th class="px-4 py-2 border-b">Classe</th>
                                     <th class="px-4 py-2 border-b">Professor</th>
+                                    <th class="px-4 py-2 border-b">Status</th>
+                                    <th class="px-4 py-2 border-b">Ação</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach($evento->escalaEventos as $escala)
+                                @foreach($evento->escalaEventos as $escala_evento)
                                     <tr>
                                         <td class="px-4 py-2 border-b">
-                                            {{ $escala->classe->nome ?? '-' }}
+                                            {{ $escala_evento->classe->nome ?? '-' }}
                                         </td>
                                         <td class="px-4 py-2 border-b">
-                                            {{ $escala->professor->nome ?? '-' }}
+                                            {{ $escala_evento->professor->nome ?? '-' }}
+                                        </td>
+                                        <td class="px-4 py-2 border-b">
+                                            {{ $escala_evento->status_label }}
+                                        </td>
+                                        <td class="px-4 py-2 border-b">
+                                            {{-- Editar Escala --}}
+                                            <a href="{{ route('perfil.coordenador.igreja.escala.evento.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" class="link-orange">
+                                                Editar
+                                            </a>
+                                            {{-- Presença --}}
+                                            <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.presenca', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post" class="flex items-center">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="text-blue-600 hover:font-semibold">
+                                                    Presente
+                                                </button>
+                                            </form>
+
+                                            {{-- Falta --}}
+                                            <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.falta', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post" class="flex items-center">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="text-red-600 hover:font-semibold">
+                                                    Falta
+                                                </button>
+                                            </form>
+
+
                                         </td>
                                     </tr>
                                 @endforeach
