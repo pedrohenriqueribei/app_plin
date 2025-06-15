@@ -43,6 +43,11 @@ class Evento extends Model
         return $this->hasMany(CheckIn::class);
     }
 
+    //relacionamento com escalas de eventos
+    public function escalaEventos() {
+        return $this->hasMany(EscalaEvento::class);
+    }
+
     //enum tipo evento
     public function getTipoEventoEnumAttribute() {
         return TipoEvento::from($this->attributes['tipo_evento'])->label();

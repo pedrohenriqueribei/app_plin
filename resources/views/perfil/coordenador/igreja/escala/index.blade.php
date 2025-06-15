@@ -50,7 +50,7 @@
                 </thead>
                 <tbody>
                     @foreach($classes as $classe)
-                        <tr>
+                        <tr class="hover:bg-gray-100">
                             <td class="border px-2 py-1 font-medium text-gray-700">{{ $classe->nome }}</td>
                             @for ($i = 0; $i < 7; $i++)
                                 @php
@@ -76,9 +76,6 @@
                                         class="text-gray-400 hover:font-bold hover:text-3xl">+</a>
                                     @endforelse
                                 </td>
-
-
-
                             @endfor
                         </tr>
                     @endforeach
@@ -93,54 +90,52 @@
         <br>
 
         {{-- TABELA DE EVENTOS --}}
+
         <h2 class="titulo-2">Eventos</h2>
         <div class="overflow-auto">
             <table class="min-w-full border border-gray-300 text-sm">
                 <thead>
                     <tr>
                         <th class="border px-2 py-1 bg-gray-100">Classe</th>
-                        @for ($i = 0; $i < 7; $i++)
-                            @php
-                                $dia = $inicioSemana->copy()->addDays($i);
-                                ;
-                            @endphp
+                        @foreach($diasSemana as $dataISO => $info)
                             <th class="border px-2 py-1 text-center bg-gray-100">
-                                {{ ucfirst($dia->locale('pt_BR')->dayName) }}<br>
-                                {{ $dia->format('d/m') }}
+                                {{ $info['label'] }}<br>
+                                {{ $info['data'] }}<br>
+                                @php
+                                    $eventoDoDia = $eventos->first(fn($e) => $e->dt_inicio === $dataISO);
+                                @endphp
+                                <strong>{{ $eventoDoDia?->nome }}</strong>
                             </th>
-                        @endfor
+                        @endforeach
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($classes as $classe)
-                        <tr>
+                        <tr class="hover:bg-gray-100">
                             <td class="border px-2 py-1 font-medium text-gray-700">{{ $classe->nome }}</td>
-                            @for ($i = 0; $i < 7; $i++)
+                            @foreach($diasSemana as $dataISO => $info)
                                 @php
-                                    $dia = $inicioSemana->copy()->addDays($i)->format('Y-m-d');
-                                    $eventosDoDia = $escalas_evento->get($dia)?->where('classe_id', $classe->id) ?? collect();
+                                    $eventoDoDia = $eventos->first(fn($e) => $e->dt_inicio === $dataISO);
+                                    $professor = $eventoDoDia?->escalaEventos
+                                        ?->firstWhere('classe_id', $classe->id)
+                                        ?->professor;
                                 @endphp
-                                <td class="border px-2 py-1 text-center align-top">
-                                    @forelse ($eventosDoDia as $evento)
-                                        <div class="mb-1 text-center">
-                                            <a href="{{ route('perfil.coordenador.igreja.escala.edit', [$coordenador, $igreja, $evento]) }}"
-                                            class="text-blue-700 hover:font-semibold block">
-                                                {{ $evento->professor->nome ?? '-' }}
-                                            </a>
-                                            <small class="text-gray-500">{{ $evento->evento->nome }}</small>
-                                        </div>
-                                        <hr>
-                                    @empty
-                                        
-                                    @endforelse
+                                <td class="border px-2 py-1 text-sm text-center">
+                                    @if($professor)
+                                        <a href="#" class="text-blue-600 hover:underline">
+                                            {{ $professor->nome }}
+                                        </a>
+                                    @else
+                                        <span class="text-gray-400">—</span>
+                                    @endif
                                 </td>
-                            @endfor
+                            @endforeach
                         </tr>
                     @endforeach
-
                 </tbody>
             </table>
         </div>
+
     </div>
 
 
