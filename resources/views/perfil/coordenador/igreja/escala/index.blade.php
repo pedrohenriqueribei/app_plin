@@ -36,14 +36,12 @@
                         @for ($i = 0; $i < 7; $i++)
                             @php
                                 $dia = $inicioSemana->copy()->addDays($i);
-                                
                             @endphp
                             <th class="border px-2 py-1 text-center bg-gray-100">
                                 {{ $dia->format('d/m') }}
                                 <small class="text-gray-900 font-normal">
                                     {{ ucfirst($dia->locale('pt_BR')->dayName) }}<br>
                                 </small>
-                                
                             </th>
                         @endfor
                     </tr>
@@ -84,61 +82,59 @@
         </div>
 
         <br>
-        <div class="flex justify-end">
-            <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Escalar para evento</a>
-        </div>
-        <br>
-
+        
         {{-- TABELA DE EVENTOS --}}
-
         <h2 class="titulo-2">Eventos</h2>
-        <div class="overflow-auto">
-            <table class="min-w-full border border-gray-300 text-sm">
-                <thead>
-                    <tr>
-                        <th class="border px-2 py-1 bg-gray-100">Classe</th>
-                        @foreach($diasSemana as $dataISO => $info)
-                            <th class="border px-2 py-1 text-center bg-gray-100">
-                                {{ $info['label'] }}<br>
-                                {{ $info['data'] }}<br>
-                                @php
-                                    $eventoDoDia = $eventos->first(fn($e) => $e->dt_inicio === $dataISO);
-                                @endphp
-                                <strong>{{ $eventoDoDia?->nome }}</strong>
-                            </th>
-                        @endforeach
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($classes as $classe)
-                        <tr class="hover:bg-gray-100">
-                            <td class="border px-2 py-1 font-medium text-gray-700">{{ $classe->nome }}</td>
-                            @foreach($diasSemana as $dataISO => $info)
-                                @php
-                                    $eventoDoDia = $eventos->first(fn($e) => $e->dt_inicio === $dataISO);
-                                    $professor = $eventoDoDia?->escalaEventos
-                                        ?->firstWhere('classe_id', $classe->id)
-                                        ?->professor;
-                                @endphp
-                                <td class="border px-2 py-1 text-sm text-center">
-                                    @if($professor)
-                                        <a href="#" class="text-blue-600 hover:underline">
-                                            {{ $professor->nome }}
-                                        </a>
-                                    @else
-                                        <span class="text-gray-400">—</span>
-                                    @endif
-                                </td>
-                            @endforeach
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+
+        @if($eventosSemana->isNotEmpty())
+            @foreach($eventosSemana as $evento)
+                <div class="mt-6">
+                    <h3 class="titulo-3 mb-2">
+                        {{ $evento->nome }} – {{ $evento->dt_inicio_formatado }} - {{ $evento->hora_inicio_formatado }}
+                    </h3>
+
+                    @if($evento->escalaEventos->isNotEmpty())
+                        <table class="min-w-full bg-white border border-gray-300 text-sm">
+                            <thead class="bg-gray-100 text-left">
+                                <tr>
+                                    <th class="px-4 py-2 border-b">Classe</th>
+                                    <th class="px-4 py-2 border-b">Professor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($evento->escalaEventos as $escala)
+                                    <tr>
+                                        <td class="px-4 py-2 border-b">
+                                            {{ $escala->classe->nome ?? '-' }}
+                                        </td>
+                                        <td class="px-4 py-2 border-b">
+                                            {{ $escala->professor->nome ?? '-' }}
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    @else
+                        <tr>
+                            <td>Nenhuma escala cadastrada para este evento.</td>
+                            <td>
+                                <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="link mb-2 ">Escalar professores</a>
+                            </td>
+                        </tr> 
+                    @endif
+                </div>
+            @endforeach
+        @else
+            <div class="mt-4 text-gray-500">
+                Nenhum evento cadastrado para esta semana.
+            </div>
+        @endif
+
+
+
+
 
     </div>
-
-
 
     @php
         $semanaAnterior = $inicioSemana->copy()->subWeek()->toDateString();
@@ -157,17 +153,12 @@
         class="text-blue-600 hover:underline">Próxima semana →</a>
     </div>
 
-
-
     <br>
     <br>
     <!-- Botão voltar -->
     <div class="flex justify-center">
-        
         <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Voltar</a>
-        
     </div>
 </main>
-
 
 @endsection

@@ -50,29 +50,22 @@ class EscalaController extends Controller
             return \Carbon\Carbon::parse($escala->dt_escala)->format('Y-m-d');
         });
 
-        $escalas_evento = EscalaEvento::with(['professor', 'evento'])
-            ->whereBetween('dt_escala',[$inicioSemana, $fimSemana])
-            ->where('igreja_id', $igreja->id)
-            ->get()
-            ->groupBy(fn($item) => $item->dt_escala->format('Y-m-d'));
-
-        // Data inicial (ex: domingo da semana atual)
-        $dataInicial = Carbon::now()->startOfWeek(); // domingo da semana atual
-        $diasSemana = [];
-
-        for ($i = 0; $i < 7; $i++) {
-            $data = $dataInicial->copy()->addDays($i);
-            $diasSemana[$data->toDateString()] = [
-                'label' => ucfirst($data->translatedFormat('l')), // "Domingo", "Segunda-feira", etc.
-                'data' => $data->format('d/m'),
-            ];
-        }
-
-        //os eventos da semana atual
-        $eventos = Evento::whereBetween('dt_inicio', [$inicioSemana->toDateString(), $fimSemana->toDateString()])
-            ->with(['escalaEventos.professor', 'escalaEventos.classe']) // nomes reais dos métodos no Model
-            ->get();
         
+        $eventosSemana = Evento::whereBetween('dt_inicio', [$inicioSemana, $fimSemana])
+            ->where('igreja_id', $igreja->id)
+            ->with([
+                'escalaEventos' => function ($query) use ($igreja) {
+                    $query->whereHas('classe', function ($subQuery) use ($igreja) {
+                        $subQuery->where('igreja_id', $igreja->id);
+                    })
+                    ->with(['professor', 'classe']);
+                }
+            ])
+            ->orderBy('dt_inicio')
+            ->get();
+
+        
+
         return view('perfil.coordenador.igreja.escala.index', compact(
             'coordenador',
             'igreja',
@@ -81,9 +74,7 @@ class EscalaController extends Controller
             'inicioSemana',
             'fimSemana',
             'escalasCulto',
-            'escalas_evento',
-            'diasSemana',
-            'eventos'
+            'eventosSemana',
         ));
     }
 
