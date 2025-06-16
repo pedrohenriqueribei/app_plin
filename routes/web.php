@@ -38,6 +38,7 @@ use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\PerfilProfessorController;
+use App\Http\Controllers\TurmaEventoDeProfessorController;
 use App\Http\Controllers\TurmaProfessorController;
 use App\Http\Controllers\UserAdminController;
 use App\Http\Middleware\RedirectOnSessionTimeout;
@@ -366,6 +367,7 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
                 Route::patch('{escala_evento}/positivo', [EscalaProfessorController::class, 'positivo'])->name('positivo');
                 Route::patch('{escala_evento}/negativo', [EscalaProfessorController::class, 'negativo'])->name('negativo');
                 
+                //turma para cultos
                 Route::prefix('{escala}/turma')->name('turma.')->group(function(){
                     Route::get  ('/', [TurmaProfessorController::class, 'show'])->name('show');
                     Route::get  ('/checkins/{check_in}', [TurmaProfessorController::class, 'criancaShow'])->name('checkin.crianca');
@@ -373,8 +375,18 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
                     Route::patch('/fazerchamada/checkins/{check_in}/presenca', [TurmaProfessorController::class, 'confirmarPresenca'])->name('chamada.presenca');
                     Route::patch('/fazerchamada/checkins/{check_in}/falta', [TurmaProfessorController::class, 'marcarFalta'])->name('chamada.falta');
                     Route::get  ('/checkins/{check_in}/chamar-responsavel', [TurmaProfessorController::class, 'chamarResponsavel'])->name('chamar.responsavel.create');
-                    Route::post('/checkins/{check_in}/chamar-responsavel', [TurmaProfessorController::class, 'registrarChamadaDoResponsavel'])->name('chamar.responsavel.store');
+                    Route::post ('/checkins/{check_in}/chamar-responsavel', [TurmaProfessorController::class, 'registrarChamadaDoResponsavel'])->name('chamar.responsavel.store');
                     Route::patch('/checkins/{check_in}/confirmar-responsavel/chamada/{chamada}', [TurmaProfessorController::class, 'confirmarChegadaResponsavel'])->name('chamar.responsavel.confirmar');
+                });
+
+                //turma para eventos
+                Route::prefix('{escala_evento}/turma/evento')->name('turma.evento.')->group(function(){
+                    Route::get  ('/', [TurmaEventoDeProfessorController::class, 'show'])->name('show');
+                    Route::get  ('/checkins/{check_in}', [TurmaEventoDeProfessorController::class, 'criancaShow'])->name('checkin.crianca');
+                    Route::patch('/checkins/{check-in}/observacao/atualizar', [TurmaEventoDeProfessorController::class, 'atualizarObservacaoProfessor'])->name('checkin.observacao');
+                    Route::patch('fazerchamadaevento/checkins/{check_in}/presenca', [TurmaEventoDeProfessorController::class, 'presenca'])->name('chamada.presenca');
+                    Route::patch('fazerchamadaevento/checkins/{check_in}/falta', [TurmaEventoDeProfessorController::class, 'falta'])->name('chamada.falta');
+                    Route::get  ('/checkins/{check_in}/chamar-responsavel', [TurmaEventoDeProfessorController::class, 'chamarResponsavel'])->name('chamar.responsavel.create');
                 });
             });
 

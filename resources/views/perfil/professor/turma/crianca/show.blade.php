@@ -1,10 +1,8 @@
-<div>
-    <!-- Order your soul. Reduce your wants. - Augustine -->
-</div>
+
 
 @extends('perfil.layouts.base')
 
-@section('titulo', 'Chamar Responsável')
+@section('titulo', 'Check-in da criança')
 
 @section('conteudo')
 
@@ -54,7 +52,7 @@
                 {{ $check_in->mae->nome ?? $check_in->pai->nome ?? '-' }}
             </div>
 
-            <div><strong>Data do check-in:</strong> {{ $check_in->created_at->format('d/m/Y \à\s H:i') }}</div>
+            <div><strong>Data do check-in:</strong> {{ $check_in->created_at_formatado }}</div>
         </div>
     </div>
 

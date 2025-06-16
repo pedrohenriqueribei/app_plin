@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\StatusEscala;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -66,5 +67,18 @@ class EscalaEvento extends Model
             return "{$this->evento->nome} - {$this->evento->hr_inicio}";
         }
         return '-';
+    }
+
+    //verifica se está dentro do horário de culto
+    public function getEstaNoHorarioDoEventoAttribute(): bool
+    {
+         // Data e hora atuais
+        $agora = Carbon::now();
+
+        // Combina a data da escala com o horário de início e término do culto
+        $inicio = Carbon::parse($this->dt_escala->format('Y-m-d') . ' ' . $this->evento->hr_inicio);
+        $fim = Carbon::parse($this->dt_escala->format('Y-m-d') . ' ' . $this->evento->hr_fim);
+
+        return $agora->between($inicio, $fim);
     }
 }

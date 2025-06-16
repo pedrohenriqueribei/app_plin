@@ -117,7 +117,7 @@
                                     (\Carbon\Carbon::parse($escalaEvento->dt_escala)->isToday() ||
                                     (\Carbon\Carbon::parse($escalaEvento->dt_escala)->isFuture() &&
                                     $escalaEvento->status != StatusEscala::CONFIRMADO->value)))
-                                    <form action="{{ route('perfil.professor.evento.confirmar', ['professor' => $professor, 'escala' => $escalaEvento]) }}" method="POST" class="mt-2">
+                                    <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escalaEvento]) }}" method="POST" class="mt-2">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="text-green-600 hover:underline">Confirmar</button>

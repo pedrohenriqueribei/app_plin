@@ -18,21 +18,74 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-        <!-- Foto -->
-        @if($professor->foto)
-            <div class="mb-4 md:col-span-2 text-center">
-                <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto do professor" class="w-20 h-20 object-cover  mx-auto shadow">
+        <!-- Informações do evento -->
+        <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+            <legend class="text-lg font-semibold mb-2">Informações do evento</legend>
+        
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <!-- Banner -->
+                @if($escala_evento->evento->banner)
+                    <div class="mb-4 md:col-span-2 text-center">
+                        <img src="{{ asset('storage/' . $escala_evento->evento->banner) }}" alt="Banner" class="w-40 h-40 object-cover mx-auto shadow">
+                    </div>
+                @endif
+                <div>
+                    <strong>Descrição:</strong>
+                    <p>{{ $escala_evento->evento->descricao }}</p>
+                </div>
+
+                <div>
+                    <strong>Tipo do evento:</strong>
+                    <p>{{ $escala_evento->evento->tipo_evento_enum }}</p>
+                </div>
+
+                <div>
+                    <strong>Data Início:</strong>
+                    <p>{{ $escala_evento->evento->dt_inicio_formatado }}</p>
+                </div>
+
+                <div>
+                    <strong>Hora disponível para check-in</strong>
+                    <p>{{ $escala_evento->evento->hora_inicio_formatado }}</p>
+                </div>
+
+                <div>
+                    <strong>Data Término:</strong>
+                    <p>{{ $escala_evento->evento->dt_fim_formatado }}</p>
+                </div>
+
+                <div>
+                    <strong>Hora fim para check-in</strong>
+                    <p>{{ $escala_evento->evento->hora_fim_formatado }}</p>
+                </div>
+
+                <div>
+                    <strong>Taxa de Inscrição</strong>
+                    <p>{{ $escala_evento->evento->taxa_inscricao_formatado }}</p>
+                </div>
+
+                <div>
+                    <strong>Data Início das Inscrições</strong>
+                    <p>{{ !is_null($escala_evento->evento->dt_inicio_inscricoes) ? $escala_evento->evento->dt_inicio_inscricoes_formatado : 'Não informado' }}</p>
+                </div>
+
+                <div>
+                    <strong>Data Limite das Inscrições</strong>
+                    <p>{{ !is_null($escala_evento->evento->dt_limite_inscricoes) ? $escala_evento->evento->dt_limite_inscricoes_formatado : 'Não informado'}}</p>
+                </div>
+
+                <div>
+                    <strong>Permite Apenas Check-in de Inscrito</strong>
+                    <p>{{ $escala_evento->evento->checkin_somente_inscritos_label }}</p>
+                </div>
             </div>
-        @endif
-        <div><strong>Nome:</strong> {{ $professor->nome }}</div>
+        </fieldset>
+        <br>
 
         <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
             <legend class="text-lg font-semibold mb-2">Detalhes</legend>
 
             <div><strong>Evento:</strong> {{ $escala_evento->evento->nome }}</div>
-            <div><strong>Data:</strong> {{ $escala_evento->dt_evento_formatado }}</div>
-            
-            <div><strong>Hora:</strong> {{ $escala_evento->evento->hora_inicio_formatado }}</div>
             <div><strong>Classe:</strong> {{ $escala_evento->classe->nome }}</div>
             <div><strong>Status:</strong> {{ $escala_evento->status_label }}</div>
 
@@ -41,8 +94,7 @@
                     <strong class="p-2 rounded text-white" style='background-color: #FFA832;'>Você precisa confirmar sua escala desta data.</strong>
                 </div>
 
-                <!-- TESTE -->
-                <a href="{{ route('perfil.professor.escala.positivo', ['professor' => $professor, 'escala_evento' => $escala_evento]) }}">CONFIRMAR</a>
+                
 
 
                 <div class="flex justify-center">
@@ -60,6 +112,26 @@
                     </form>
                 </div>
             @endif
+        </fieldset>
+
+        <br>
+
+        <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+            <legend class="text-lg font-semibold mb-2">Ações</legend>
+
+            <a href="{{ route('perfil.professor.escala.turma.evento.show', ['professor' => $professor, 'escala_evento' => $escala_evento]) }}" class="botao_azul">Minha turma</a>
+        </fieldset>
+
+        <br>
+
+        <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md mt-10">
+            <legend class="text-lg font-semibold mb-2">Inscrições</legend>
+        </fieldset>
+
+        <br>
+
+        <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+            <legend class="text-lg font-semibold mb-2">Crianças</legend>
         </fieldset>
     </div>
 

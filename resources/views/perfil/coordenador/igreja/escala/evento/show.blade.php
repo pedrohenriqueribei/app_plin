@@ -11,10 +11,69 @@
 
     <h1 class="titulo-1"><small class="text-sky-300">Escala de professores</small> {{ $evento->nome }}</h1>
 
-    <div class="bg-white shadow rounded p-4 mb-6">
-        <p><strong>Data:</strong> {{ $evento->dt_inicio_formatado }}</p>
-        <p><strong>Termina em:</strong>{{ $evento->dt_fim_formatado }}</p>
-    </div>
+    <!-- Informações do evento -->
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Informações do evento</legend>
+    
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <!-- Banner -->
+            @if($evento->banner)
+                <div class="mb-4 md:col-span-2 text-center">
+                    <img src="{{ asset('storage/' . $evento->banner) }}" alt="Banner" class="w-40 h-40 object-cover mx-auto shadow">
+                </div>
+            @endif
+            <div>
+                <strong>Descrição:</strong>
+                <p>{{ $evento->descricao }}</p>
+            </div>
+
+            <div>
+                <strong>Tipo do evento:</strong>
+                <p>{{ $evento->tipo_evento_enum }}</p>
+            </div>
+
+            <div>
+                <strong>Data Início:</strong>
+                <p>{{ $evento->dt_inicio_formatado }}</p>
+            </div>
+
+            <div>
+                <strong>Hora disponível para check-in</strong>
+                <p>{{ $evento->hora_inicio_formatado }}</p>
+            </div>
+
+            <div>
+                <strong>Data Término:</strong>
+                <p>{{ $evento->dt_fim_formatado }}</p>
+            </div>
+
+            <div>
+                <strong>Hora fim para check-in</strong>
+                <p>{{ $evento->hora_fim_formatado }}</p>
+            </div>
+
+            <div>
+                <strong>Taxa de Inscrição</strong>
+                <p>{{ $evento->taxa_inscricao_formatado }}</p>
+            </div>
+
+            <div>
+                <strong>Data Início das Inscrições</strong>
+                <p>{{ !is_null($evento->dt_inicio_inscricoes) ? $evento->dt_inicio_inscricoes_formatado : 'Não informado' }}</p>
+            </div>
+
+            <div>
+                <strong>Data Limite das Inscrições</strong>
+                <p>{{ !is_null($evento->dt_limite_inscricoes) ? $evento->dt_limite_inscricoes_formatado : 'Não informado'}}</p>
+            </div>
+
+            <div>
+                <strong>Permite Apenas Check-in de Inscrito</strong>
+                <p>{{ $evento->checkin_somente_inscritos_label }}</p>
+            </div>
+        </div>
+    </fieldset>
+    <br>
 
     <div class="flex justify-end">
         <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="botao_verde mb-2 ">Escalar professores</a>
