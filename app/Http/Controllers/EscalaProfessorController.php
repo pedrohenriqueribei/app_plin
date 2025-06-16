@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\DiaSemana;
 use App\Enums\StatusEscala;
 use App\Models\Escala;
+use App\Models\EscalaEvento;
 use App\Models\Professor;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -12,29 +13,38 @@ use Illuminate\Http\Request;
 class EscalaProfessorController extends Controller
 {
     public function index(Request $request, Professor $professor) {
-        
         $dataBase = $request->query('data') 
-        ? Carbon::parse($request->query('data')) 
-        : now();
+            ? Carbon::parse($request->query('data')) 
+            : now();
 
         $inicioSemana = $dataBase->copy()->startOfWeek(); // segunda
         $fimSemana = $dataBase->copy()->endOfWeek(); // domingo
 
         $dias = collect(DiaSemana::cases());
 
-        $escalas = Escala::with(['classe', 'culto'])
+        $escalasCulto = Escala::with(['classe', 'culto'])
             ->where('professor_id', $professor->id)
             ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
-            ->get()
-            ->groupBy(function ($escala) {
-                return $escala->dt_escala->toDateString();
-            });
-            
-        return view('perfil.professor.escala.show', compact('professor', 'dias', 'escalas', 'inicioSemana', 'fimSemana'));
+            ->get();
+
+        $escalasEvento = EscalaEvento::with(['classe', 'evento'])
+            ->where('professor_id', $professor->id)
+            ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
+            ->get();
+
+        return view('perfil.professor.escala.index', compact(
+            'professor', 'dias', 'escalasCulto', 'escalasEvento', 'inicioSemana', 'fimSemana'
+        ));
     }
 
+    //exibi escala de culto
     public function store (Professor $professor, Escala $escala) {
         return view ('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala]);
+    }
+
+    //exibi escala de evento
+    public function showEscalaEvento(Professor $professor, EscalaEvento $escala_evento) {
+        return view ('perfil.professor.escala.evento.show', ['professor' => $professor, 'escala_evento' => $escala_evento]);
     }
 
     //confirmar escala
@@ -48,7 +58,7 @@ class EscalaProfessorController extends Controller
         }
 
         // Verifica se o status atual é ESCALADO
-        if ($escala->status !== StatusEscala::ESCALADO->value && $escala->status !== StatusEscala::NAO_CONFIRMADO->value) {
+        if ($escala->status !== StatusEscala::ESCALADO && $escala->status !== StatusEscala::NAO_CONFIRMADO) {
             return redirect()
                 ->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala])
                 ->with('error', 'A escala só pode ser confirmada se estiver com o status "Escalado".');
@@ -74,7 +84,7 @@ class EscalaProfessorController extends Controller
         }
 
         // Verifica se o status atual é ESCALADO
-        if ($escala->status !== StatusEscala::ESCALADO->value) {
+        if ($escala->status !== StatusEscala::ESCALADO) {
             return redirect()
                 ->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala])
                 ->with('error', 'A escala só pode ser ALTERADA se estiver com o status "Escalado".');
@@ -86,6 +96,58 @@ class EscalaProfessorController extends Controller
         ]);
         
         return redirect()->route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala])
+            ->with('adv', "Você marcou como presença não confirmada");
+    }
+
+    //confirmar escala de evento
+    public function positivo(Professor $professor, EscalaEvento $escalaEvento) {
+        //dd($escalaEvento);
+        // Verifica se a data atual é maior que a data da escala
+        if (Carbon::today()->gt(Carbon::parse($escalaEvento->dt_escala))) {
+            return redirect()
+                ->route('perfil.professor.escala.evento.show', ['professor' => $professor, 'escala_evento' => $escalaEvento])
+                ->with('error', 'Não é possível confirmar uma escala com data anterior à data atual.');
+        }
+
+        // Verifica se o status atual é ESCALADO
+        if ($escalaEvento->status != StatusEscala::ESCALADO ) {
+            return redirect()
+                ->route('perfil.professor.escala.evento.show', ['professor' => $professor, 'escala_evento' => $escalaEvento])
+                ->with('error', 'A escala só pode ser confirmada se estiver com o status "Escalado".');
+        }
+
+        // Atualiza status
+        $escalaEvento->update([
+            'status' => StatusEscala::CONFIRMADO,
+        ]);
+
+        return redirect()
+            ->back()
+            ->with('success', 'Escala no Evento confirmada com sucesso.');
+    }
+
+    //não confirmar escala de evento
+    public function negativo(Professor $professor, EscalaEvento $escalaEvento){
+        // Verifica se a data atual é maior que a data da escala
+        if (Carbon::today()->gt(Carbon::parse($escalaEvento->dt_escala))) {
+            return redirect()
+                ->route('perfil.professor.escala.evento.show', ['professor' => $professor, 'escala_evento' => $escalaEvento])
+                ->with('error', 'Não é possível não confirmar uma escala de evento com data anterior à data atual.');
+        }
+
+        // Verifica se o status atual é ESCALADO
+        if ($escalaEvento->status !== StatusEscala::ESCALADO) {
+            return redirect()
+                ->route('perfil.professor.escala.evento.show', ['professor' => $professor, 'escala_evento' => $escalaEvento])
+                ->with('error', 'A escala de evento só pode ser ALTERADA se estiver com o status "Escalado".');
+        }
+
+        // Atualiza status
+        $escalaEvento->update([
+            'status' => StatusEscala::NAO_CONFIRMADO,
+        ]);
+        
+        return redirect()->route('perfil.professor.escala.evento.show', ['professor' => $professor, 'escala_evento' => $escalaEvento])
             ->with('adv', "Você marcou como presença não confirmada");
     }
 

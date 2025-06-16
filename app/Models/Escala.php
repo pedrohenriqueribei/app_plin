@@ -19,7 +19,8 @@ class Escala extends Model
     ];
 
     protected $casts = [
-        'dt_escala' => 'date'
+        'dt_escala' => 'date',
+        'status' => StatusEscala::class,
     ];
 
     //data formatado
@@ -58,7 +59,17 @@ class Escala extends Model
 
     //enum status
     public function getStatusLabelAttribute(): string {
-        return StatusEscala::fromValue($this->status)?->label() ?? 'Desconhecido';
+        return $this->status?->label() ?? 'Desconhecido';
+    }
+
+    //formatar nome e hora
+    public function getNomeHoraAttribute()
+    {
+        if ($this->culto) {
+            return "{$this->culto->nome} - {$this->culto->hr_inicio}";
+        }
+
+        return '-';
     }
 
 }

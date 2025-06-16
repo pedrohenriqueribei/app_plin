@@ -60,4 +60,11 @@ class EscalaEvento extends Model
         return $this->status->label();
     }
 
+    //formatar nome e hora do evento
+    public function getNomeHoraAttribute() {
+        if ($this->evento) {
+            return "{$this->evento->nome} - {$this->evento->hr_inicio}";
+        }
+        return '-';
+    }
 }
