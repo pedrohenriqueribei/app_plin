@@ -101,28 +101,18 @@
                                 </small>
                                 
                                 {{-- Confirmar se for escalado --}}
-                                @if ($escala->status === StatusEscala::ESCALADO &&
-                                    (\Carbon\Carbon::parse($escala->dt_escala)->isToday() ||
-                                    (\Carbon\Carbon::parse($escala->dt_escala)->isFuture() &&
-                                    $escala->status != StatusEscala::CONFIRMADO->value)))
-                                    <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="mt-2">
+                                @if ($escalaEvento->status === StatusEscala::ESCALADO &&
+                                    (\Carbon\Carbon::parse($escalaEvento->dt_escala)->isToday() ||
+                                    (\Carbon\Carbon::parse($escalaEvento->dt_escala)->isFuture() &&
+                                    $escalaEvento->status != StatusEscala::CONFIRMADO->value)))
+                                    <form action="{{ route('perfil.professor.escala.positivo', ['professor' => $professor, 'escala_evento' => $escalaEvento]) }}" method="POST" class="mt-2">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="text-blue-600 hover:underline">Confirmar</button>
                                     </form>
                                 @endif
                                 <hr>
-                                {{-- Confirmar se for escalado --}}
-                                @if ($escalaEvento->status === StatusEscala::ESCALADO &&
-                                    (\Carbon\Carbon::parse($escalaEvento->dt_escala)->isToday() ||
-                                    (\Carbon\Carbon::parse($escalaEvento->dt_escala)->isFuture() &&
-                                    $escalaEvento->status != StatusEscala::CONFIRMADO->value)))
-                                    <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escalaEvento]) }}" method="POST" class="mt-2">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit" class="text-green-600 hover:underline">Confirmar</button>
-                                    </form>
-                                @endif
+                                
                             </div>
                         @empty
                             @if ($cultosDoDia->isEmpty())
