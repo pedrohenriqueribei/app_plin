@@ -176,7 +176,7 @@
                 <thead>
                     <tr class="bg-gray-100 text-left">
                         <th class="py-2 px-4 border-b">Filho(a)</th>
-                        <th class="py-2 px-4 border-b">Culto</th>
+                        <th class="py-2 px-4 border-b">Atividade</th>
                         <th class="py-2 px-4 border-b">Classe</th>
                         <th class="py-2 px-4 border-b">Professor</th>
                         <th class="py-2 px-4 border-b">Data</th>
@@ -193,7 +193,7 @@
                             </td>
 
                             <td class="py-2 px-4 border-b">
-                                {{ $checkin->culto->nome ?? '-' }}
+                                {{ $checkin->culto->nome ??  $checkin->evento->nome ?? '-' }}
                             </td>
 
                             <td class="py-2 px-4 border-b">
