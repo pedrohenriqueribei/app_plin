@@ -34,7 +34,8 @@
     </div>
 
     <br>
-    
+
+    <!-- Filhos -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Filhos(as)</legend>
         <div class="mt-8">
@@ -86,6 +87,8 @@
     </fieldset>
 
     <br>
+
+    <!-- Vincular Filhos -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Cadastrar filho(a)</legend>
         <div class="text-right">
@@ -118,6 +121,60 @@
     </fieldset>
 
     <br>
+
+    <!-- Inscrição em eventos-->
+    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+        <legend class="text-lg font-semibold mb-2">Inscrição em eventos</legend>
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                <thead>
+                    <tr class="bg-gray-100 text-left">
+                        <th class="py-2 px-4 border-b">Filho(a)</th>
+                        <th class="py-2 px-4 border-b">Evento</th>
+                        <th class="py-2 px-4 border-b">Classe</th>
+                        <th class="py-2 px-4 border-b">Data</th>
+                        <th class="py-2 px-4 border-b">Valor</th>
+                        <th class="py-2 px-4 border-b">Status</th>
+                        <th class="py-2 px-4 border-b">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($pai->inscricoes as $inscricao)
+                        <tr>
+                            <td colspan="7"><p class="text-sm text-sky-600 text-center">{{ $inscricao->igreja->nome }}</p></td>
+                        </tr>
+                        <tr class="hover:bg-gray-100">
+
+                            <td class="py-2 px-4 border-b">{{ $inscricao->crianca->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->classe->nome }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->dtInicioFormatado }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->taxa_inscricao_formatado }}</td>
+                            <td class="py-2 px-4 border-b">{{ $inscricao->status_pagamento_label }}</td>
+                            <td class="py-2 px-4 border-b">
+                                <a href="{{ route('perfil.pai.inscricao.show', ['pai' => $pai, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento]) }}" class="link">Ver inscrição</a>
+                                <a href="{{ route('perfil.pai.inscricao.anexar.comprovante', ['pai' => $pai, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="link-yellow">Enviar Comprovante</a>
+                                
+                                <form action="{{ route('perfil.pai.inscricao.cancelar', ['pai' => $pai, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" method="post" >
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="link-red">Cancelar</button>
+                                </form>
+                                
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma inscrição exibida.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+
+    <br>
+    <!-- Últimos check-ins de Filhos -->
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Meus últimos check-ins realizados</legend>
 

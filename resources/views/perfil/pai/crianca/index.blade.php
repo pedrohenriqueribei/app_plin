@@ -111,6 +111,13 @@
         <input type="hidden" id="igreja_id" name="igreja_id" value="{{ $igreja->id }}">
     </form>
 
+    <br><br><br><br><br>
+
+    <p>Você está na:</p>
+    <h2 class="titulo-2">{{ $igreja->nome }}</h2>
+
+    <h4 class="titulo-4">Quero fazer inscrição do(a) meu(minha) filho(a) em um evento dessa igreja</h4><br>
+    <a href="{{ route('perfil.pai.inscricao.index', ['pai' => $pai, 'igreja' => $igreja]) }}" class="botao_alegre px-4 py-2 mt-4">Fazer inscrição</a>
 </main>
 
 @endsection

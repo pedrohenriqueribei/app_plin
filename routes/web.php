@@ -34,6 +34,7 @@ use App\Http\Controllers\MaeEventoController;
 use App\Http\Controllers\MaeInscricaoController;
 use App\Http\Controllers\PaiCheckInController;
 use App\Http\Controllers\PaiEventoController;
+use App\Http\Controllers\PaiInscricaoController;
 use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
@@ -209,6 +210,19 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
         //check-in
         Route::get('igreja/{igreja}/checkin', [PaiCheckInController::class, 'index'])->name('checkin.index');
         Route::post('{pai}/crianca/checkin', [PaiCheckInController::class, 'checkin'])->name('crianca.checkin');
+
+        //inscrição
+        Route::prefix('{pai}/inscricao/{igreja}')->name('inscricao.')->group(function () {
+            Route::get('/', [PaiInscricaoController::class, 'index'])->name('index');
+
+            Route::get('evento/{evento}/create', [PaiInscricaoController::class, 'create'])->name('create');
+            Route::post('evento/{evento}/store', [PaiInscricaoController::class, 'store'])->name('store');
+            Route::get('evento/{evento}', [PaiInscricaoController::class, 'show'])->name('show');
+
+            Route::get('evento/{evento}/comprovante/{inscricao}', [PaiInscricaoController::class, 'formAnexarComprovantePagamento'])->name('anexar.comprovante');
+            Route::put('evento/{evento}/comprovante/{inscricao}', [PaiInscricaoController::class, 'anexarComprovantePagamento'])->name('anexar.comprovante');
+            Route::patch('evento/{evento}/cancelar/{inscricao}', [PaiInscricaoController::class, 'cancelar'])->name('cancelar');
+        });
     });
 });
 

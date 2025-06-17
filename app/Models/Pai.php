@@ -46,6 +46,11 @@ class Pai extends Authenticatable
         return $this->hasMany(CheckIn::class)->latest();
     }
 
+    //inscricoes
+    public function inscricoes() {
+        return $this->hasMany(Inscricao::class)->latest();
+    }
+
     //relacionamento com endereço
     public function endereco(){
         return $this->hasOne(Endereco::class);
