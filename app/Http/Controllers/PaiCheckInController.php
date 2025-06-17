@@ -67,7 +67,7 @@ class PaiCheckInController extends Controller
             if ($evento->checkin_somente_inscritos) {
                 $inscricao = Inscricao::where('evento_id', $evento->id)
                     ->where('crianca_id', $crianca->id)
-                    ->where('status_pagamento', StatusPagamento::PAGO)
+                    ->whereIn('status_pagamento', [StatusPagamento::PAGO, StatusPagamento::ISENTO])
                     ->first();
 
                 if (!$inscricao) {
@@ -78,7 +78,7 @@ class PaiCheckInController extends Controller
                 $checkIn->evento()->associate($evento);
             }
         }
-        
+
         // Encontrar a classe compatível com a idade
         $classe = ClasseAluno::where('idade_min', '<=', $crianca->idade)
             ->where('idade_max', '>=', $crianca->idade)
