@@ -89,7 +89,7 @@ class TurmaEventoDeProfessorController extends Controller
 
         $check_in->update();
 
-        return redirect()->back()->with('status', 'Presença confirmada com sucesso.');
+        return redirect()->back()->with('success', 'Presença confirmada com sucesso.');
     }
 
     //marcar falta
