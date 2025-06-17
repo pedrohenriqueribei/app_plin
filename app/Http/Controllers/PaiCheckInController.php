@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\StatusPagamento;
 use App\Http\Requests\CheckInRequest;
 use App\Models\CheckIn;
 use App\Models\ClasseAluno;
@@ -9,6 +10,7 @@ use App\Models\Crianca;
 use App\Models\Culto;
 use App\Models\Evento;
 use App\Models\Igreja;
+use App\Models\Inscricao;
 use App\Models\Pai;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -58,6 +60,25 @@ class PaiCheckInController extends Controller
         // Buscar a criança
         $crianca = Crianca::findOrFail($checkIn['crianca_id']);
 
+        //verificar se há evento e se requer inscrição paga
+        if ($request->filled('evento_id')) {
+            $evento = Evento::findOrFail($request->input('evento_id'));
+
+            if ($evento->checkin_somente_inscritos) {
+                $inscricao = Inscricao::where('evento_id', $evento->id)
+                    ->where('crianca_id', $crianca->id)
+                    ->where('status_pagamento', StatusPagamento::PAGO)
+                    ->first();
+
+                if (!$inscricao) {
+                    return redirect()->back()->with('error', "Para este evento, o check-in só é permitido para crianças com inscrição confirmada.");
+                }
+
+                // associa o evento ao check-in (se necessário)
+                $checkIn->evento()->associate($evento);
+            }
+        }
+        
         // Encontrar a classe compatível com a idade
         $classe = ClasseAluno::where('idade_min', '<=', $crianca->idade)
             ->where('idade_max', '>=', $crianca->idade)
