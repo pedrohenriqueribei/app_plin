@@ -330,6 +330,7 @@ Route::prefix('perfil/coordenador')
                     Route::get('/show', [EscalaController::class, 'show'])->name('show');
                     Route::patch('{escala}/lancarPresenca/{professor}', [EscalaController::class, 'lancarPresenca'])->name('lancar.presenca');
                     Route::patch('{escala}/lancarFalta/{professor}', [EscalaController::class, 'lancarFalta'])->name('lancar.falta');
+                    Route::get('/nao/confirmadas', [EscalaController::class, 'naoConfirmadas'])->name('nao.confirmadas');
 
                     //escala em eventos
                     Route::prefix('/evento/{evento}')->name('evento.')->group(function () {

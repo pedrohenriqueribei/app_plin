@@ -205,11 +205,30 @@ class EscalaController extends Controller
 
         return redirect()->back()->with('success', "Lançado presença para o professor $professor->nome");
     }
+    
     //lançar falta para o professor
     public function lancarFalta(Coordenador $coordenador, Igreja $igreja, Escala $escala, Professor $professor){
         $escala['status'] = StatusEscala::AUSENTE;
         $escala->update();
 
         return redirect()->back()->with('success', "Lançado falta para o professor $professor->nome");
+    }
+
+    //página de escalas que os professores ainda não confirmaram
+    public function naoConfirmadas (Coordenador $coordenador, Igreja $igreja) {
+        $escalas_culto = Escala::where('status', StatusEscala::ESCALADO)
+            ->where('igreja_id', $igreja->id)
+            ->get();
+
+        $escalas_evento = EscalaEvento::where('status', StatusEscala::ESCALADO)
+            ->where('igreja_id', $igreja->id)
+            ->get();
+
+        return view('perfil.coordenador.igreja.escala.naoconfirmados', [
+            'coordenador' => $coordenador, 
+            'igreja' => $igreja, 
+            'escalas_culto' => $escalas_culto, 
+            'escalas_evento' => $escalas_evento
+        ]);
     }
 }
