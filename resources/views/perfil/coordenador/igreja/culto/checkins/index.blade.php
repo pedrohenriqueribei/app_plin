@@ -81,7 +81,16 @@
            @forelse ($culto->igreja->classeAlunos as $classe)
                 <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
                     <legend class="text-lg font-semibold mb-2">{{ $classe->nome }} (Idades de: {{$classe->idade_min}} a {{$classe->idade_max}} anos)</legend>
-                
+                    
+                    @php
+                        $escalaDaClasse = $culto->escalas->firstWhere('classe_id', $classe->id);
+                    @endphp
+
+                    <h3 class="titulo-4">
+                        Professor:
+                        <strong class="text-blue-800">{{ optional($escalaDaClasse?->professor)->nome ?? 'Não escalado' }}</strong>
+                    </h3>
+
                     
                     @php
                         // Filtrar os check-ins da idade correspondente à classe

@@ -124,7 +124,8 @@ class CultoController extends Controller
             'checkins' => function ($query) use ($hoje) {
                 $query->whereDate('created_at', $hoje)
                     ->with(['crianca', 'mae', 'pai']);
-            }
+            },
+            'escalas.professor' 
         ]);
         return view('perfil.coordenador.igreja.culto.checkins.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]);
     }
