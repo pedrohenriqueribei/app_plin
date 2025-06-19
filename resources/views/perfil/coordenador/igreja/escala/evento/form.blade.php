@@ -45,7 +45,7 @@
                 <option value="">Selecione um professor</option>
                 @foreach($professores as $professor)
                     <option value="{{ $professor->id }}" {{ old('professor_id', $escala_evento->professor_id ?? '') == $professor->id ? 'selected' : '' }}>
-                        {{ $professor->nome }}
+                        {{ $professor->nome_com_classes }}
                     </option>
                 @endforeach
             </select>

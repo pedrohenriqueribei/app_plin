@@ -106,4 +106,19 @@ class Professor extends Authenticatable
     public function getDtSaidaFormatadoAttribute() {
         return Carbon::parse($this->dt_entrada)->format('d/m/Y');
     }
+
+    //nome do professor com as classes
+    public function getNomeComClassesAttribute(): string
+    {
+        $nome = $this->nome; 
+
+        $nomesDasClasses = $this->classeAlunos
+            ->pluck('nome') 
+            ->implode(', ');
+
+        return $nomesDasClasses
+            ? "$nome ({$nomesDasClasses})"
+            : $nome;
+    }
+
 }
