@@ -71,7 +71,10 @@
                 </form>
             @endif
 
-            <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala]) }}" class="botao_vermelho">Minha turma</a>
+            {{-- Mostrar botão de turma somente se o status for confirmado ou presente --}}
+            @if ($escala->status === StatusEscala::CONFIRMADO || $escala->status === StatusEscala::PRESENTE)
+                <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala]) }}" class="botao_vermelho">Minha turma</a>
+            @endif
         </fieldset>
     </div>
 
