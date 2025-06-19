@@ -29,6 +29,7 @@
                     <th></th>
                     <th class="px-4 py-2 text-left">Classe</th>
                     <th class="px-4 py-2 text-left">Professor</th>
+                    <th class="px-4 py-2 text-left">Data</th>
                     <th class="px-4 py-2 text-left">Presença</th>
                     <th class="px-4 py-2 text-left">Ação</th>
                 </tr>
@@ -45,6 +46,7 @@
                         </td>
                         <td class="px-4 py-2">{{ $escala->classe->nome }}</td>
                         <td class="px-4 py-2">{{ $escala->professor->nome }}</td>
+                        <td class="px-4 py-2">{{ $escala->dt_escala_formatado}}</td>
                         <td class="px-4 py-2 font-bold text-center text-blue-800">
                             {{ $escala->status_label }}
                         </td>

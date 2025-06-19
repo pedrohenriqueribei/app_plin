@@ -141,6 +141,14 @@ class EscalaController extends Controller
 
         $culto = Culto::findOrFail($cultoId);
 
+        // carrega check-ins da data selecionada
+        $culto->load([
+            'checkins' => function ($query) use ($data) {
+                $query->whereDate('created_at', Carbon::parse($data))
+                    ->with(['crianca', 'mae', 'pai']);
+            }
+        ]);
+
         $escalas = Escala::with(['classe', 'professor'])
             ->whereDate('dt_escala', $data)
             ->where('culto_id', $culto->id)
