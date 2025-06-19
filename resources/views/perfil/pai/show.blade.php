@@ -141,7 +141,7 @@
                 <tbody>
                     @forelse ($pai->inscricoes as $inscricao)
                         <tr>
-                            <td colspan="7"><p class="text-sm text-sky-600 text-center">{{ $inscricao->igreja->nome }}</p></td>
+                            <td colspan="7"><p class="text-sm text-sky-600 text-center">{{ $inscricao->igreja->nome ?? '-' }}</p></td>
                         </tr>
                         <tr class="hover:bg-gray-100">
 
