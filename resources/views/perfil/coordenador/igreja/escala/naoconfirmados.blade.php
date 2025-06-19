@@ -39,7 +39,7 @@
                         @endif
                     </td>
                     <td class="py-2 px-4 border-b font-semibold">{{ $escala->dt_escala_formatado }}
-                        <p><small>{{$escala->culto->dia_semana_enum}}</small></p>
+                        <p class="text-center"><small>{{$escala->culto->dia_semana_enum}}</small></p>
                     </td>
                     <td class="py-2 px-4 border-b">{{ $escala->culto->nome }}</td>
                     <td class="py-2 px-4 border-b">{{ $escala->classe->nome }}</td>
