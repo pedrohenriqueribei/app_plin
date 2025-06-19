@@ -63,7 +63,7 @@
                                 <td class="border px-2 py-1 text-center align-top">
                                     @forelse ($escalasOrdenadas as $escala)
                                         <div class="mb-1 text-center">
-                                            <a href="{{ route('perfil.coordenador.igreja.escala.edit', [$coordenador, $igreja, $escala]) }}"
+                                            <a href="{{ route('perfil.coordenador.igreja.escala.show', [$coordenador, $igreja, $escala]) }}"
                                             class="text-yellow-700 hover:font-semibold block">
                                                 {{ $escala->professor->nome ?? '-' }}
                                             </a>
