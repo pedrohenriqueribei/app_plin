@@ -116,7 +116,7 @@ class EscalaController extends Controller
         //validação
         $dados = $request->validated();
 
-        // Se 'presente' não veio marcado, defina false explicitamente
+        // Se 'presente' não veio marcado
         $dados['status'] = StatusEscala::ESCALADO;
         $dados['igreja_id'] = $igreja->id;
 
