@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\StatusEscala;
 use App\Models\Culto;
 use App\Models\Escala;
 use App\Models\Professor;
@@ -76,6 +77,13 @@ class EscalaRequest extends FormRequest
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
+            // Pega o status enviado no request
+            $status = $this->input('status');
+
+            if (StatusEscala::isNegativo($status)) {
+                return;
+            }
+            
             $dt_escala = $this->input('dt_escala');
             $cultoId = $this->input('culto_id');
             $classeId = $this->input('classe_id');
@@ -133,7 +141,7 @@ class EscalaRequest extends FormRequest
             'quarta', 'quarta-feira' => 3,
             'quinta', 'quinta-feira' => 4,
             'sexta', 'sexta-feira' => 5,
-            'sábado', 'sabado' => 6,
+            'sábado', 'sabado', 'sábado' => 6,
             default => -1,
         };
     }

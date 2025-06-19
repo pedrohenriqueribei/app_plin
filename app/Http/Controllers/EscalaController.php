@@ -43,6 +43,7 @@ class EscalaController extends Controller
         $escalas = Escala::with(['classe', 'professor', 'culto'])
             ->where('igreja_id', $igreja->id)
             ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
+            ->whereIn('status', StatusEscala::positivos())
             ->get();
 
         // Agrupar escalas por tipo
@@ -61,6 +62,7 @@ class EscalaController extends Controller
                     ->with(['professor', 'classe']);
                 }
             ])
+            ->whereIn('status', StatusEscala::positivos())
             ->orderBy('dt_inicio')
             ->get();
 

@@ -51,6 +51,15 @@ class EscalaEventoRequest extends FormRequest
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
+
+            // Pega o status enviado no request
+            $status = $this->input('status');
+
+            // Se o status for "negativo", pula a validação
+            if (StatusEscala::isNegativo($status)) {
+                return;
+            }
+            
             $eventoId = $this->input('evento_id');
             $classeId = $this->input('classe_id');
             $professorId = $this->input('professor_id');

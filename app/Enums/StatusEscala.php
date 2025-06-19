@@ -30,4 +30,28 @@ enum StatusEscala : int
     public static function fromValue (int $value) : ?self {
         return collect(self::cases())->first(fn($case) => $case->value === $value);
     }
+
+    //valores positivos
+    public static function positivos(): array
+    {
+        return [
+            self::NAO_INICIADO->value,
+            self::ESCALADO->value,
+            self::CONFIRMADO->value,
+            self::PRESENTE->value,
+        ];
+    }
+
+    //valores negativos
+    public static function isNegativo(StatusEscala|int $status): bool
+    {
+        $valor = $status instanceof self ? $status->value : $status;
+
+        return in_array($valor, [
+            self::SUBSTITUIDO->value,
+            self::NAO_CONFIRMADO->value,
+            self::AUSENTE->value,
+            self::CANCELADO->value,
+        ]);
+    }
 }
