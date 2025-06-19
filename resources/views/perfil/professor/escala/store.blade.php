@@ -4,6 +4,7 @@
 
 @php
     use App\Enums\StatusEscala;
+    use Carbon\Carbon;
 @endphp
 
 @section('conteudo')
@@ -35,7 +36,7 @@
             <div><strong>Classe:</strong> {{ $escala->classe->nome }}</div>
             <div><strong>Status:</strong> {{ $escala->status_label }}</div>
 
-            @if ($escala->status === StatusEscala::ESCALADO && \Carbon\Carbon::parse($escala->dt_escala)->isToday() || (\Carbon\Carbon::parse($escala->dt_escala)->isFuture() && $escala->status != StatusEscala::CONFIRMADO))
+            @if ($escala->status === StatusEscala::ESCALADO && ($escala->dt_escala->isToday() || $escala->dt_escala->isFuture()))
                 <div class="flex justify-center p-2">
                     <strong class="p-2 rounded text-white" style='background-color: #FFA832;'>Você precisa confirmar sua escala desta data.</strong>
                 </div>
@@ -53,17 +54,13 @@
             <legend class="text-lg font-semibold mb-2">Ações</legend>
 
             {{-- Mostrar botão somente se status for ESCALADO --}}
-            @if ($escala->status === StatusEscala::ESCALADO && \Carbon\Carbon::parse($escala->dt_escala)->isToday() || \Carbon\Carbon::parse($escala->dt_escala)->isFuture())
+            @if ($escala->status === StatusEscala::ESCALADO && ($escala->dt_escala->isToday() || $escala->dt_escala->isFuture()))
                 <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="mt-4">
                     @csrf
                     @method('PATCH')
                     <button type="submit" class="botao_azul">Confirmar escala</button>
                 </form>
-            @endif
-
             
-            {{-- Mostrar botão somente se status for ESCALADO --}}
-            @if ($escala->status === StatusEscala::ESCALADO && \Carbon\Carbon::parse($escala->dt_escala)->isToday() || \Carbon\Carbon::parse($escala->dt_escala)->isFuture())
                 <form action="{{ route('perfil.professor.escala.naoconfirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="inline">
                     @csrf
                     @method('PATCH')
