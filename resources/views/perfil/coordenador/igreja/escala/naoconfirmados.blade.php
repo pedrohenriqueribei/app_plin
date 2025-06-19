@@ -38,10 +38,12 @@
                             </div>
                         @endif
                     </td>
-                    <td class="py-2 px-4 border-b">{{ $escala->dt_escala_formatado }}</td>
+                    <td class="py-2 px-4 border-b font-semibold">{{ $escala->dt_escala_formatado }}
+                        <p><small>{{$escala->culto->dia_semana_enum}}</small></p>
+                    </td>
                     <td class="py-2 px-4 border-b">{{ $escala->culto->nome }}</td>
                     <td class="py-2 px-4 border-b">{{ $escala->classe->nome }}</td>
-                    <td class="py-2 px-4 border-b">{{ $escala->professor->nome }}</td>
+                    <td class="py-2 px-4 border-b font-semibold">{{ $escala->professor->nome }}</td>
                     <td class="py-2 px-4 border-b">{{ $escala->status_label }}</td>
                     <td class="py-2 px-4 border-b">
 
@@ -74,7 +76,21 @@
         <tbody>
             @forelse($escalas_evento as $escala)
                 <tr class="hover:bg-gray-100">
-                    <td class="py-2 px-4 border-b"></td>
+                    <td class="py-2 px-4 border-b">
+                        @if($escala->evento->banner)
+                            <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
+                                <img src="{{ asset('storage/' . $escala->evento->banner) }}" alt="banner" class="w-full h-full object-cover">
+                            </div>
+                        @endif
+                    </td>
+                    <td class="py-2 px-4 border-b font-semibold">{{ $escala->dt_evento_formatado }}</td>
+                    <td class="py-2 px-4 border-b">{{ $escala->evento->nome }}</td>
+                    <td class="py-2 px-4 border-b">{{ $escala->classe->nome }}</td>
+                    <td class="py-2 px-4 border-b font-semibold">{{ $escala->professor->nome }}</td>
+                    <td class="py-2 px-4 border-b">{{ $escala->status_label }}</td>
+                    <td class="py-2 px-4 border-b">
+
+                    </td>
                 </tr>
             @empty
                 <tr>
