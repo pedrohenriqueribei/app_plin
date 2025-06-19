@@ -86,9 +86,9 @@
                     @php
                         // Filtrar os check-ins da idade correspondente à classe
                         $checkinsClasse = $culto->checkins->filter(function ($checkin) use ($classe) {
-                            $idade = $checkin->crianca->idade;
-                            return $idade >= $classe->idade_min && $idade <= $classe->idade_max;
+                            return $checkin->classe_id === $classe->id;
                         });
+
                     @endphp
                     
                     @if ($checkinsClasse->isNotEmpty())
@@ -101,6 +101,7 @@
                                     <th class="py-2 px-4">Nome</th>
                                     <th class="py-2 px-4">Idade</th>
                                     <th class="py-2 px-4">Sexo</th>
+                                    <th class="py-2 px-4">Data</th>
                                     <th class="py-2 px-4">Responsável</th>
                                 </tr>
                             </thead>
@@ -121,6 +122,7 @@
                                         </td>
                                         <td class="py-2 px-4 border-b">{{ $checkin->crianca->idade }}</td>
                                         <td class="py-2 px-4 border-b">{{ $checkin->crianca->sexo_enum }}</td>
+                                        <td class="py-2 px-4 border-b">{{ $checkin->created_at_formatado }}</td>
                                         <td class="py-2 px-4 border-b">{{ $checkin->mae->nome ?? $checkin->pai->nome }}</td>
                                     </tr>
                                 @endforeach

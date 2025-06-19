@@ -6,6 +6,7 @@ use App\Http\Requests\CultoRequest;
 use App\Models\Coordenador;
 use App\Models\Culto;
 use App\Models\Igreja;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -116,7 +117,15 @@ class CultoController extends Controller
 
     //exibir check-ins do culto
     public function checkins(Coordenador $coordenador, Igreja $igreja, Culto $culto){
-        $culto->load('checkins.crianca', 'checkins.mae', 'checkins.pai');
+        
+        $hoje = Carbon::today();
+
+        $culto->load([
+            'checkins' => function ($query) use ($hoje) {
+                $query->whereDate('created_at', $hoje)
+                    ->with(['crianca', 'mae', 'pai']);
+            }
+        ]);
         return view('perfil.coordenador.igreja.culto.checkins.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]);
     }
 }
