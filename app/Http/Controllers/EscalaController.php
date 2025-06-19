@@ -178,23 +178,6 @@ class EscalaController extends Controller
         ]);
     }
 
-    //substituir escala por outro professor
-    public function substituir (Coordenador $coordenador, Igreja $igreja, Escala $escala) {
-        //carregar os professores da igreja do coordenador logado
-        $professores = Professor::where('igreja_id', $igreja->id)->get();
-        $cultos = Culto::where('igreja_id', $igreja->id)->get();
-        $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
-
-        return view('perfil.coordenador.igreja.escala.substituir', [
-            'coordenador' => $coordenador, 
-            'igreja' => $igreja, 
-            'cultos' => $cultos,
-            'classes' => $classes,
-            'professores' => $professores,
-            'escala' => $escala
-        ]);
-    }
-
     /**
      * Update the specified resource in storage.
      */
@@ -211,27 +194,6 @@ class EscalaController extends Controller
             'coordenador' => $coordenador,
             'igreja' => $igreja
         ])->with('success','Escala atualizada com sucesso!!');
-    }
-
-    public function updateSubstituir (EscalaRequest $request, Coordenador $coordenador, Igreja $igreja, Escala $escala) {
-        $escala->status = StatusEscala::SUBSTITUIDO;
-        $escala->update();
-
-        //validação
-        $dados = $request->validated();
-
-        // nova escala para outro professor
-        $dados['status'] = StatusEscala::ESCALADO;
-        $dados['igreja_id'] = $igreja->id;
-
-        Escala::create($dados);
-
-
-        return redirect()->route('perfil.coordenador.igreja.escala.index', [
-            'coordenador' => $coordenador,
-            'igreja' => $igreja
-        ])->with('success','Professor substituído com sucesso!!');
-
     }
 
     /**
@@ -296,6 +258,47 @@ class EscalaController extends Controller
             'escalas_culto' => $escalas_culto, 
             'escalas_evento' => $escalas_evento
         ]);
+    }
+
+    //substituir escala por outro professor
+    public function substituir (Coordenador $coordenador, Igreja $igreja, Escala $escala) {
+        //carregar os professores da igreja do coordenador logado
+        $professores = Professor::where('igreja_id', $igreja->id)->get();
+        $cultos = Culto::where('igreja_id', $igreja->id)->get();
+        $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
+
+        return view('perfil.coordenador.igreja.escala.substituir', [
+            'coordenador' => $coordenador, 
+            'igreja' => $igreja, 
+            'cultos' => $cultos,
+            'classes' => $classes,
+            'professores' => $professores,
+            'escala' => $escala
+        ]);
+    }
+    //atualização de substituição de professor
+    public function updateSubstituir (EscalaRequest $request, Coordenador $coordenador, Igreja $igreja, Escala $escala) {
+        //não atualizar o status da escala se for igual a ausente para gerenciar as faltas
+        if($escala->status != StatusEscala::AUSENTE) {
+            $escala->status = StatusEscala::SUBSTITUIDO;
+            $escala->update();
+        }
+
+        //validação
+        $dados = $request->validated();
+
+        // nova escala para outro professor
+        $dados['status'] = StatusEscala::ESCALADO;
+        $dados['igreja_id'] = $igreja->id;
+
+        Escala::create($dados);
+
+
+        return redirect()->route('perfil.coordenador.igreja.escala.index', [
+            'coordenador' => $coordenador,
+            'igreja' => $igreja
+        ])->with('success','Professor substituído com sucesso!!');
+
     }
 
 }
