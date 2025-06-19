@@ -216,11 +216,11 @@ class EscalaController extends Controller
 
     //página de escalas que os professores ainda não confirmaram
     public function naoConfirmadas (Coordenador $coordenador, Igreja $igreja) {
-        $escalas_culto = Escala::where('status', StatusEscala::ESCALADO)
+        $escalas_culto = Escala::where('status', StatusEscala::NAO_CONFIRMADO)
             ->where('igreja_id', $igreja->id)
             ->get();
 
-        $escalas_evento = EscalaEvento::where('status', StatusEscala::ESCALADO)
+        $escalas_evento = EscalaEvento::where('status', StatusEscala::NAO_CONFIRMADO)
             ->where('igreja_id', $igreja->id)
             ->get();
 
