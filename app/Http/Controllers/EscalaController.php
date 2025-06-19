@@ -242,7 +242,7 @@ class EscalaController extends Controller
             ->where('igreja_id', $igreja->id)
             ->get();
 
-        return view('perfil.coordenador.igreja.escala.naoconfirmados', [
+        return view('perfil.coordenador.igreja.escala.pendente_confirmacao', [
             'coordenador' => $coordenador, 
             'igreja' => $igreja, 
             'escalas_culto' => $escalas_culto, 
