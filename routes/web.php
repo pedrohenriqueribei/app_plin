@@ -331,8 +331,10 @@ Route::prefix('perfil/coordenador')
                     Route::get('/show', [EscalaController::class, 'show'])->name('show');
                     Route::patch('{escala}/lancarPresenca/{professor}', [EscalaController::class, 'lancarPresenca'])->name('lancar.presenca');
                     Route::patch('{escala}/lancarFalta/{professor}', [EscalaController::class, 'lancarFalta'])->name('lancar.falta');
-                    Route::get('/nao/confirmadas', [EscalaController::class, 'naoConfirmadas'])->name('nao.confirmadas');
-                    Route::get('/pendente/confirmacao', [EscalaController::class, 'pendenteConfirmacao'])->name('pendente.confirmacao');
+                    Route::get  ('/nao/confirmadas', [EscalaController::class, 'naoConfirmadas'])->name('nao.confirmadas');
+                    Route::get  ('/pendente/confirmacao', [EscalaController::class, 'pendenteConfirmacao'])->name('pendente.confirmacao');
+                    Route::get  ('{escala}/substituir', [EscalaController::class, 'substituir'])->name('substituir');
+                    Route::patch('{escala}/substituir/escala', [EscalaController::class, 'updateSubstituir'])->name('update.substituir');
 
                     //escala em eventos
                     Route::prefix('/evento/{evento}')->name('evento.')->group(function () {

@@ -34,7 +34,7 @@ class EscalaRequest extends FormRequest
             'dt_escala' => ['required', 'date', 'date_format:Y-m-d'],
             'culto_id' => ['required', 'exists:cultos,id'],
             'classe_id' => ['required', 'exists:classe_alunos,id'],
-            'status' => ['nullable', 'int'],
+            'status' => ['nullable', 'integer', 'in:' . implode(',', array_column(StatusEscala::cases(), 'value'))],
             'igreja_id' => ['required', 'exists:igrejas,id'],
             'professor_id' => [
                 'required', 
@@ -80,7 +80,7 @@ class EscalaRequest extends FormRequest
             // Pega o status enviado no request
             $status = $this->input('status');
 
-            if (StatusEscala::isNegativo($status)) {
+            if ($status !== null && StatusEscala::isNegativo($status)) {
                 return;
             }
             

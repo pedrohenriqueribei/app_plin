@@ -46,7 +46,7 @@
                     <td class="py-2 px-4 border-b font-semibold">{{ $escala->professor->nome }}</td>
                     <td class="py-2 px-4 border-b">{{ $escala->status_label }}</td>
                     <td class="py-2 px-4 border-b">
-
+                        <a href="{{ route('perfil.coordenador.igreja.escala.substituir', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" class="botao_amarelo">Substituir</a>
                     </td>
                 </tr>
             @empty
