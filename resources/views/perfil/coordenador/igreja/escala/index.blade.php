@@ -12,6 +12,7 @@
     <h1 class="titulo-1">Agenda da Semana</h1>
 
     <div class="flex justify-end">
+        <a href="{{ route('perfil.coordenador.igreja.escala.pendente.confirmacao', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_amarelo">Pendentes de Confirmação</a>
         <a href="{{ route('perfil.coordenador.igreja.escala.nao.confirmadas', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_vermelho">Escalas não confirmadas</a>
         <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Escalar para culto</a>
     </div>

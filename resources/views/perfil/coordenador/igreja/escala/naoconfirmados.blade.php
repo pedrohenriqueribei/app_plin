@@ -99,6 +99,13 @@
             @endforelse
         </tbody>
     </table>
+
+    <br>
+    <br>
+    <!-- Botão voltar -->
+    <div class="flex justify-center">
+        <a href="{{ route('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Voltar</a>
+    </div>
 </main>
 
 @endsection

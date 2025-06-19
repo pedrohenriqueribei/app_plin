@@ -214,7 +214,7 @@ class EscalaController extends Controller
         return redirect()->back()->with('success', "Lançado falta para o professor $professor->nome");
     }
 
-    //página de escalas que os professores ainda não confirmaram
+    //página de escalas não confirmadas pelo professor
     public function naoConfirmadas (Coordenador $coordenador, Igreja $igreja) {
         $escalas_culto = Escala::where('status', StatusEscala::NAO_CONFIRMADO)
             ->where('igreja_id', $igreja->id)
@@ -231,4 +231,23 @@ class EscalaController extends Controller
             'escalas_evento' => $escalas_evento
         ]);
     }
+
+    //página de escala pendente de confirmação
+    public function pendenteConfirmacao(Coordenador $coordenador, Igreja $igreja) {
+        $escalas_culto = Escala::where('status', StatusEscala::ESCALADO)
+            ->where('igreja_id', $igreja->id)
+            ->get();
+
+        $escalas_evento = EscalaEvento::where('status', StatusEscala::ESCALADO)
+            ->where('igreja_id', $igreja->id)
+            ->get();
+
+        return view('perfil.coordenador.igreja.escala.naoconfirmados', [
+            'coordenador' => $coordenador, 
+            'igreja' => $igreja, 
+            'escalas_culto' => $escalas_culto, 
+            'escalas_evento' => $escalas_evento
+        ]);
+    }
+
 }
