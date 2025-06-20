@@ -56,7 +56,7 @@ class EscalaEventoRequest extends FormRequest
             $status = $this->input('status');
 
             // Se o status for "negativo", pula a validação
-            if (StatusEscala::isNegativo($status)) {
+            if ($status !== null && StatusEscala::isNegativo($status)) {
                 return;
             }
             

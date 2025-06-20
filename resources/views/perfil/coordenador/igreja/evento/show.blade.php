@@ -76,6 +76,12 @@
     </fieldset>
     <br>
 
+    <br>
+
+    <div class="flex justify-end">
+        <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="botao_azul mb-2 ">Escalar professores</a>
+    </div>
+
     <!-- Escala para este evento -->
      <fieldset class="w-full col-span-2 md:col-span-3 p-4 mt-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Escala de professores</legend>
