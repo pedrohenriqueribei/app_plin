@@ -347,6 +347,8 @@ Route::prefix('perfil/coordenador')
                         Route::patch('{escala_evento}/lancarpresenca/{professor}', [EscalaEventoController::class, 'lancarPresenca'])->name('lancar.presenca');
                         Route::patch('{escala_evento}/lancarFalta/{professor}', [EscalaEventoController::class, 'lancarFalta'])->name('lancar.falta');
                         Route::delete('{escala_evento}/cancelarescala/{professor}', [EscalaEventoController::class, 'destroy'])->name('cancelar');
+                        Route::get   ('/{escala_evento}/substituir/escala/evento', [EscalaEventoController::class, 'formSubstituir'])->name('form.substituir');
+                        Route::patch ('/{escala_evento}/substituir/escala/evento', [EscalaEventoController::class, 'updadeSubstituir'])->name('update.substituir');
                     });
                 });
 

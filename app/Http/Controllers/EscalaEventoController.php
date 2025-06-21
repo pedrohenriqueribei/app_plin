@@ -134,4 +134,43 @@ class EscalaEventoController extends Controller
 
         return redirect()->back()->with('success', "Lançado FALTA para o professor $professor->nome");
     }
+
+    //substituir escala por outro professor
+    public function formSubstituir (Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escala_evento) {
+        //carregar os professores da igreja do coordenador logado
+        $professores = Professor::where('igreja_id', $igreja->id)->get();
+        //$eventos = Evento::where('igreja_id', $igreja->id)->get();
+        $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
+
+        return view('perfil.coordenador.igreja.escala.evento.form-substituir', [
+            'coordenador' => $coordenador, 
+            'igreja' => $igreja, 
+            'evento' => $evento,
+            'classes' => $classes,
+            'professores' => $professores,
+            'escala_evento' => $escala_evento
+        ]);
+    }
+
+    //update para substituir escala evento
+    public function updadeSubstituir (EscalaEventoRequest $request, Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escala_evento) {
+
+        //não atualizar o status da escala se for igual a ausente para gerenciar as faltas
+        if($escala_evento->status != StatusEscala::AUSENTE) {
+            $escala_evento->status = StatusEscala::SUBSTITUIDO;
+            $escala_evento->update();
+        }
+
+        //validação
+        $dados = $request->validated();
+
+        // nova escala para outro professor
+        $dados['status'] = StatusEscala::ESCALADO;
+        $dados['igreja_id'] = $igreja->id;
+
+        EscalaEvento::create($dados);
+
+
+        return redirect()->back()->with('success','Professor substituído com sucesso!!');
+    } 
 }

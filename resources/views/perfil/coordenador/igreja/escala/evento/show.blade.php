@@ -4,6 +4,10 @@
 
 @section('conteudo')
 
+@php
+    use App\Enums\StatusEscala;
+@endphp
+
 <main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
 
     @component('msg_feedback_session')
@@ -132,16 +136,19 @@
                                 </button>
                             </form>
 
-                            <a href="{{ route('perfil.coordenador.igreja.escala.evento.edit', [
-                                    'coordenador' => $coordenador, 
-                                    'igreja' => $igreja, 
-                                    'evento' => $evento, 
-                                    'escala_evento' => $escala_evento, 
-                                    'professor' => $escala_evento->professor
-                                    ]) }}" class="link-yellow">
-                                Editar
-                            </a>
-                            
+                            @if($escala_evento->status != StatusEscala::AUSENTE)
+                                <a href="{{ route('perfil.coordenador.igreja.escala.evento.edit', [
+                                        'coordenador' => $coordenador, 
+                                        'igreja' => $igreja, 
+                                        'evento' => $evento, 
+                                        'escala_evento' => $escala_evento, 
+                                        'professor' => $escala_evento->professor
+                                        ]) }}" class="link-yellow">
+                                    Editar
+                                </a>
+                            @else
+                                <a href="{{ route('perfil.coordenador.igreja.escala.evento.form.substituir', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento]) }}" class="link-yellow">Substituir</a>
+                            @endif
                         </td>
                     </tr>
                 @endforeach
