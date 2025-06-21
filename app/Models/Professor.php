@@ -122,6 +122,12 @@ class Professor extends Authenticatable
             : $nome;
     }
 
+    //total de escalas
+    public function getTotalEscalasAttribute(): int 
+    {
+        return $this->getTotalEscalasPositivasAttribute() + $this->getTotalFaltasAttribute();
+    }
+
     //total de escalas positivas
     public function getTotalEscalasPositivasAttribute(): int
     {
@@ -135,10 +141,7 @@ class Professor extends Authenticatable
     {
         return $this->escalas()
             ->whereIn('status', [
-                StatusEscala::AUSENTE->value,
-                StatusEscala::NAO_CONFIRMADO->value,
-                StatusEscala::CANCELADO->value,
-                StatusEscala::SUBSTITUIDO->value,
+                StatusEscala::AUSENTE->value
             ])
             ->count();
     }
@@ -146,14 +149,14 @@ class Professor extends Authenticatable
     //percentual de presença
     public function getPercentualPresencaAttribute(): float
     {
-        $totalPositivas = $this->getTotalEscalasPositivasAttribute();
+        $totalEscalas = $this->getTotalEscalasAttribute();
 
-        $presentes = $totalPositivas - $this->getTotalFaltasAttribute();
+        $presentes = $totalEscalas - $this->getTotalFaltasAttribute();
 
-        if ($totalPositivas === 0) {
+        if ($totalEscalas === 0) {
             return 0;
         }
 
-        return round(($presentes / $totalPositivas) * 100, 2);
+        return round(($presentes / $totalEscalas) * 100, 2);
     }
 }

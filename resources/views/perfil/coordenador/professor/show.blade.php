@@ -35,7 +35,7 @@
                 <div><strong>Estado Civil:</strong> {{ $professor->estado_civil_enum }}</div>
                 <div><strong>Data de entrada:</strong> {{ $professor->dt_entrada ? $professor->dt_entrada_formatado : 'Não informado' }}</div>
                 <div><strong>Data de saída:</strong> {{ $professor->dt_saida ? $professor->dt_saida_formatado : 'Não informado' }}</div>
-                <div><strong>Escalas: </strong>{{ $professor->total_escalas_positivas }}</div>
+                <div><strong>Escalas: </strong>{{ $professor->total_escalas }}</div>
                 <div><strong>Faltas: </strong>{{ $professor->total_faltas }}</div>
                 <br>
                 @php
@@ -43,8 +43,8 @@
 
                     [$corTexto, $corFundo] = match (true) {
                         $percentual >= 70 => ['text-green-700', 'bg-green-100'],
-                        $percentual >= 50 => ['text-yellow-700', 'bg-yellow-100'],
-                        $percentual >= 25 => ['text-orange-700', 'bg-orange-100'],
+                        $percentual >= 50 => ['text-yellow-600', 'bg-yellow-100'],
+                        $percentual >= 25 => ['text-orange-600', 'bg-orange-100'],
                         default => ['text-red-700', 'bg-red-100'],
                     };
                 @endphp
