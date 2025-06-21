@@ -31,7 +31,25 @@
         <div><strong>Data da saída:</strong> {{ $professor->dt_saida ? $professor->dt_saida_formatado : 'Não informado' }}</div>
         @endif
         <div><strong>Vinculado a: </strong>{{ $professor->igreja->nome }}</div>
-        <div class="titulo-3"><strong>Percentual de presença: </strong> <span class="text-4xl text-gray-800">{{ $professor->percentual_presenca }}%</span></div>
+        <br>
+        @php
+            $percentual = $professor->percentual_presenca;
+
+            [$corTexto, $corFundo] = match (true) {
+                $percentual >= 70 => ['text-green-700', 'bg-green-100'],
+                $percentual >= 50 => ['text-yellow-700', 'bg-yellow-100'],
+                $percentual >= 25 => ['text-orange-700', 'bg-orange-100'],
+                default => ['text-red-700', 'bg-red-100'],
+            };
+        @endphp
+
+        <div class="titulo-3 flex flex-col gap-2">
+            <strong class="text-gray-500">Percentual de presença:</strong>
+            <span class="inline-block text-4xl font-bold px-6 py-3 rounded-md {{ $corTexto }} {{ $corFundo }} text-center">
+                {{ $percentual }}%
+            </span>
+        </div>
+
     </div>
     <br>
 
