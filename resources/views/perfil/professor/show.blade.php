@@ -31,6 +31,7 @@
         <div><strong>Data da saída:</strong> {{ $professor->dt_saida ? $professor->dt_saida_formatado : 'Não informado' }}</div>
         @endif
         <div><strong>Vinculado a: </strong>{{ $professor->igreja->nome }}</div>
+        <div class="titulo-3"><strong>Percentual de presença: </strong> <span class="text-4xl text-gray-800">{{ $professor->percentual_presenca }}%</span></div>
     </div>
     <br>
 
