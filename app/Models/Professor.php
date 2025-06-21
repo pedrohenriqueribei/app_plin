@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\EstadoCivil;
+use App\Enums\StatusEscala;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -121,4 +122,38 @@ class Professor extends Authenticatable
             : $nome;
     }
 
+    //total de escalas positivas
+    public function getTotalEscalasPositivasAttribute(): int
+    {
+        return $this->escalas()
+            ->whereIn('status', StatusEscala::positivos())
+            ->count();
+    }
+
+    //total de faltas
+    public function getTotalFaltasAttribute(): int
+    {
+        return $this->escalas()
+            ->whereIn('status', [
+                StatusEscala::AUSENTE->value,
+                StatusEscala::NAO_CONFIRMADO->value,
+                StatusEscala::CANCELADO->value,
+                StatusEscala::SUBSTITUIDO->value,
+            ])
+            ->count();
+    }
+
+    //percentual de presença
+    public function getPercentualPresencaAttribute(): float
+    {
+        $totalPositivas = $this->getTotalEscalasPositivasAttribute();
+
+        $presentes = $totalPositivas - $this->getTotalFaltasAttribute();
+
+        if ($totalPositivas === 0) {
+            return 0;
+        }
+
+        return round(($presentes / $totalPositivas) * 100, 2);
+    }
 }

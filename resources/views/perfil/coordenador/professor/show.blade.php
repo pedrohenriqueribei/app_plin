@@ -35,6 +35,9 @@
                 <div><strong>Estado Civil:</strong> {{ $professor->estado_civil_enum }}</div>
                 <div><strong>Data de entrada:</strong> {{ $professor->dt_entrada ? $professor->dt_entrada_formatado : 'Não informado' }}</div>
                 <div><strong>Data de saída:</strong> {{ $professor->dt_saida ? $professor->dt_saida_formatado : 'Não informado' }}</div>
+                <div><strong>Escalas: </strong>{{ $professor->total_escalas_positivas }}</div>
+                <div><strong>Faltas: </strong>{{ $professor->total_faltas }}</div>
+                <div class="titulo-3"><strong>Percentual de presença: </strong> <span class="text-4xl text-gray-800">{{ $professor->percentual_presenca }}%</span></div>
             </div>
         </div>
     </fieldset>

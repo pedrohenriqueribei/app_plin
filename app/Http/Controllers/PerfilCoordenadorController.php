@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\StatusEscala;
 use App\Http\Requests\ProfessorRequest;
 use App\Models\CheckIn;
 use App\Models\ClasseAluno;
