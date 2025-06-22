@@ -63,7 +63,8 @@
                                 <td class="border px-2 py-1 text-center align-top">
                                     @forelse ($escalasOrdenadas as $escala)
                                         <div class="mb-1 text-center">
-                                            <a href="{{ route('perfil.coordenador.igreja.escala.show', [$coordenador, $igreja, $escala]) }}"
+                                            <!-- aqui tem que enviar a data e o id do culto-->
+                                            <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador'=> $coordenador, 'igreja' => $igreja, 'escala' => $escala,  'data' => $dia, 'culto_id' => $escala->culto->id]) }}"
                                             class="text-yellow-700 hover:font-semibold block">
                                                 {{ $escala->professor->nome ?? '-' }}
                                             </a>
