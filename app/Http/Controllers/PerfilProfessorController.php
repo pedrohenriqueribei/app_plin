@@ -9,6 +9,7 @@ use App\Models\Professor;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class PerfilProfessorController extends Controller
@@ -85,6 +86,11 @@ class PerfilProfessorController extends Controller
     public function destroy(Professor $professor)
     {
         //
+        $professor->dt_saida = now();
+        $professor->update();
+        Auth::guard('professor')->logout(); // Desloga
+
+        return redirect()->back()->with('success', 'Conta desativada');
     }
 
 }

@@ -12,6 +12,7 @@ use App\Models\Igreja;
 use App\Models\Professor;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -87,10 +88,12 @@ class PerfilCoordenadorController extends Controller
      */
     public function destroy(Coordenador $coordenador)
     {
-        //excluir conta de coordenador
-        $coordenador->delete();
+        //desativar conta de coordenador
+        $coordenador->dt_saida = now();
+        $coordenador->update();
+        Auth::guard('coordenador')->logout(); // Desloga
 
-        return redirect()->route('/');
+        return redirect()->route('/')->with('success', 'Conta desativada com sucesso!!');
     }
 
     //formulário para cadastrar professor
