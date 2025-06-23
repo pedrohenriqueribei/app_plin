@@ -111,7 +111,7 @@ class EventoController extends Controller
      */
     public function destroy(Coordenador $coordenador, Igreja $igreja, Evento $evento)
     {
-        //excluir evento
+        //excluir evento (cancelar)
         try {
             $evento->delete();
             return redirect()->route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja ])->with('success', 'Evento excluído com sucesso!!');
