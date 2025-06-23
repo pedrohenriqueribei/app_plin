@@ -41,6 +41,10 @@ class Professor extends Authenticatable
         'password', 'remember_token',
     ];
 
+    protected $casts = [
+        'dt_saida' => 'date',
+    ];
+
     //relacionamento com igreja
     public function igreja() {
         return $this->belongsTo(Igreja::class);
