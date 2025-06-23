@@ -29,6 +29,14 @@ class CoordenadorLoginController extends Controller
             $request->session()->regenerate();
             $coordenador = Auth::guard('coordenador')->user();
 
+            // Verifica se está ativo (usando o método do model)
+            if (!$coordenador->perfil_ativo) {
+                Auth::guard('professor')->logout(); // Desloga
+                return back()->withErrors([
+                    'email' => 'Este professor está inativo e não pode acessar o sistema.',
+                ]);
+            }
+
             return redirect()->intended(route('perfil.coordenador.show', ['coordenador' => $coordenador]))->with('success', 'Usuário logado com sucesso!');
         }
 

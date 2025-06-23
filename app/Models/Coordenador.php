@@ -88,4 +88,14 @@ class Coordenador extends Authenticatable
     public function getDtSaidaFormatadoAttribute() {
         return Carbon::parse($this->dt_entrada)->format('d/m/Y');
     }
+
+    protected $casts = [
+        'dt_saida' => 'date',
+    ];
+
+    //perfil ativo
+    public function getPerfilAtivoAttribute(): bool
+    {
+        return is_null($this->dt_saida) || Carbon::parse($this->dt_saida)->isFuture();
+    }
 }
