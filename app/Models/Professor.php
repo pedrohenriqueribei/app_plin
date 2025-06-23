@@ -159,4 +159,10 @@ class Professor extends Authenticatable
 
         return round(($presentes / $totalEscalas) * 100, 2);
     }
+
+    //perfil ativo
+    public function getPerfilAtivoAttribute(): bool
+    {
+        return is_null($this->dt_saida) || Carbon::parse($this->dt_saida)->isFuture();
+    }
 }
