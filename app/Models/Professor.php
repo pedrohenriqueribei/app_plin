@@ -109,7 +109,7 @@ class Professor extends Authenticatable
 
     //data inicio formatado
     public function getDtSaidaFormatadoAttribute() {
-        return Carbon::parse($this->dt_entrada)->format('d/m/Y');
+        return Carbon::parse($this->dt_saida)->format('d/m/Y');
     }
 
     //nome do professor com as classes
