@@ -8,7 +8,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Routing\Controller;
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class PerfilMaeController extends Controller
 {
@@ -50,6 +51,28 @@ class PerfilMaeController extends Controller
 
         // Redireciona com uma mensagem de sucesso
         return redirect()->route('home')->with('success', 'Mãe removida com sucesso!');
+    }
+
+    //form atualizar senha
+    public function formPassword(Mae $mae) {
+        return view ('perfil.mae.password', ['mae' => $mae]);
+    }
+
+    //atualizar nova senha
+    public function updatePassword (Request $request, Mae $mae) {
+        // Validação
+        $validated = $request->validate([
+            'password'     => 'required|string|min:8|confirmed'
+        ]);
+
+        //criptografar a senha
+        $mae->password = Hash::make($validated['password']);
+
+        $mae->update();
+
+        Auth::guard('mae')->logout(); // Desloga
+
+        return redirect()->route('perfil.mae.login')->with('success', 'Senha alterada sucesso!!');
     }
 
     //vincular filhos

@@ -22,6 +22,10 @@
     @apply p-2 m-2 bg-red-500 text-red-100 text-2xl font-medium rounded-md hover:bg-red-600 hover:text-white duration-200
 }
 
+.botao_laranja {
+    @apply  p-2 m-2 bg-orange-300 text-orange-800 text-2xl font-medium rounded-md hover:bg-orange-400 hover:text-white duration-200
+}
+
 .titulo-1 {
     @apply font-[Poppins] text-4xl font-bold mb-4 text-center text-sky-500
 }

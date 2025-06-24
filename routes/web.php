@@ -156,6 +156,9 @@ Route::middleware(['web', RedirectOnSessionTimeout::class])
         Route::get('edit/{mae}', [PerfilMaeController::class, 'edit'])->name('edit');
         Route::put('update/{mae}', [PerfilMaeController::class, 'update'])->name('update');
         Route::delete('destroy/{mae}', [PerfilMaeController::class, 'destroy'])->name('destroy');
+        Route::get('{mae}/alterar/senha', [PerfilMaeController::class, 'formPassword'])->name('form.password');
+        Route::patch('{mae}/alterar/senha', [PerfilMaeController::class, 'updatePassword'])->name('update.password');
+
         Route::patch('prole', [PerfilMaeController::class, 'prole'])->name('prole');
         Route::get('prole/create', [PerfilMaeController::class, 'proleCreate'])->name('prole.create');
         Route::post('prole/store', [PerfilMaeController::class, 'proleStore'])->name('prole.store');

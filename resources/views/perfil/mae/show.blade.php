@@ -237,12 +237,13 @@
     @endif
 
     <div class="mt-6 flex justify-center  gap-4">
-        <a href="{{ route('perfil.mae.edit', $mae) }}" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-yellow-400">Editar</a>
+        <a href="{{ route('perfil.mae.form.password', ['mae' => $mae]) }}" class="botao_laranja">Alterar senha</a>
+        <a href="{{ route('perfil.mae.edit', $mae) }}" class="botao_amarelo">Editar</a>
 
         <form action="{{ route('perfil.mae.destroy', ['mae' => $mae]) }}" method="POST" class="inline content-center">
             @csrf
             @method('DELETE')
-            <button type="submit" class="ml-2 text-red-600 hover:bg-red-600 hover:text-white" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir minha conta</button>
+            <button type="submit" class="botao_vermelho" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir minha conta</button>
         </form>
     </div>
 </div>
