@@ -138,6 +138,8 @@
     <br>
     
     <div class="mt-6 flex justify-center  gap-4">
+
+        <a href="{{ route('perfil.coordenador.form.password', ['coordenador' => $coordenador]) }}" class="link-orange">Alterar senha</a>
         
         <a href="{{ route('perfil.coordenador.edit', ['coordenador' => $coordenador]) }}" class="botao_alegre p-3">Editar</a>
 

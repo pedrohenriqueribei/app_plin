@@ -24,7 +24,6 @@
                 Atualizar
             </button>
             
-        </div>
         <div class="mt-6 flex gap-4">
             <a href="{{ route('perfil.coordenador.show', ['coordenador' => $coordenador]) }}" class="bg-green-400 text-black p-3 rounded hover:bg-green-500 duration-200 px-4 py-2  ">Voltar</a>
         </div>

@@ -250,6 +250,8 @@ Route::prefix('perfil/coordenador')
             Route::get('edit', [PerfilCoordenadorController::class, 'edit'])->name('edit');
             Route::put('update', [PerfilCoordenadorController::class, 'update'])->name('update');
             Route::delete('destroy', [PerfilCoordenadorController::class, 'destroy'])->name('destroy');
+            Route::get('/alterar/senha', [PerfilCoordenadorController::class, 'formPassword'])->name('form.password');
+            Route::patch('/alterar/senha', [PerfilCoordenadorController::class, 'updatePassword'])->name('update.password');
 
             // Professor
             Route::prefix('professor')->name('professor.')->group(function () {

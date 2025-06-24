@@ -96,6 +96,27 @@ class PerfilCoordenadorController extends Controller
         return redirect()->route('/')->with('success', 'Conta desativada com sucesso!!');
     }
 
+    //form atualizar senha
+    public function formPassword(Coordenador $coordenador) {
+        return view ('perfil.coordenador.password', ['coordenador' => $coordenador]);
+    }
+
+    //atualizar nova senha
+    public function updatePassword (Request $request, Coordenador $coordenador) {
+        // Validação
+        $validated = $request->validate([
+            'password'     => 'required|string|min:8|confirmed'
+        ]);
+
+        $coordenador->password = $validated['password'];
+
+        $coordenador->update();
+
+        Auth::guard('coordenador')->logout(); // Desloga
+
+        return redirect()->route('perfil.coordenador.login')->with('success', 'Senha alterada sucesso!!');
+    }
+
     //formulário para cadastrar professor
     public function professorCreate(Coordenador $coordenador) : View {
         $igrejas = Igreja::all();
