@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Crianca;
 use App\Models\Pai;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -47,6 +49,29 @@ class PerfilPaiController extends Controller
         //redireciona
         return redirect()->route('home')->with('success', 'Conta de Pai removido com sucesso!!');
     }
+
+    //form atualizar senha
+    public function formPassword(Pai $pai) {
+        return view ('perfil.pai.password', ['pai' => $pai]);
+    }
+
+    //atualizar nova senha
+    public function updatePassword (Request $request, Pai $pai) {
+        // Validação
+        $validated = $request->validate([
+            'password'     => 'required|string|min:8|confirmed'
+        ]);
+
+        //criptografar a senha
+        $pai->password = $validated['password'];
+
+        $pai->update();
+
+        Auth::guard('pai')->logout(); // Desloga
+
+        return redirect()->route('perfil.pai.login')->with('success', 'Senha alterada sucesso!!');
+    }
+
 
     //envia para o formulário para a pai cadastrar seu filho(a)
     public function proleCreate() : View {

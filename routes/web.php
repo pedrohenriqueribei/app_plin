@@ -202,6 +202,8 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
         Route::get('edit/{pai}', 'edit')->name('edit');
         Route::put('update/{pai}', 'update')->name('update');
         Route::delete('destroy/{pai}', 'destroy')->name('destroy');
+        Route::get('{pai}/alterar/senha', 'formPassword')->name('form.password');
+        Route::patch('{pai}/alterar/senha', 'updatePassword')->name('update.password');
         
         //rotas de filhos
         Route::patch('prole', 'prole')->name('prole');
