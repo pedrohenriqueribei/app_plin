@@ -96,6 +96,8 @@
     <br>
 
     <div class="mt-6 flex justify-center  gap-4">
+        <a href="{{ route('perfil.professor.form.password', ['professor' => $professor]) }}" class="link-orange">Alterar senha</a>
+
         <a href="{{ route('perfil.professor.edit', ['professor' => $professor]) }}" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-yellow-400">Editar</a>
 
         <form action="{{ route('perfil.professor.destroy', ['professor' => $professor]) }}" method="POST" class="inline content-center">
