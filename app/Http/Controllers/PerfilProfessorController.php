@@ -93,4 +93,25 @@ class PerfilProfessorController extends Controller
         return redirect()->back()->with('success', 'Conta desativada');
     }
 
+    //form atualizar senha
+    public function formPassword(Professor $professor) {
+        return view ('perfil.professor.password', ['professor' => $professor]);
+    }
+
+    //atualizar nova senha
+    public function updatePassword (Request $request, Professor $professor) {
+        // Validação
+        $validated = $request->validate([
+            'password'     => 'required|string|min:8|confirmed'
+        ]);
+
+        $professor->password = $validated['password'];
+
+        $professor->update();
+
+        Auth::guard('professor')->logout(); // Desloga
+
+        return redirect()->route('perfil.professor.login')->with('success', 'Senha alterada sucesso!!');
+    }
+
 }

@@ -380,6 +380,8 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
             Route::get('edit', [PerfilProfessorController::class, 'edit'])->name('edit');
             Route::put('update', [PerfilProfessorController::class, 'update'])->name('update');
             Route::delete('destroy', [PerfilProfessorController::class, 'destroy'])->name('destroy');
+            Route::get('/alterar/senha', [PerfilProfessorController::class, 'formPassword'])->name('form.password');
+            Route::patch('/alterar/senha', [PerfilProfessorController::class, 'updatePassword'])->name('update.password');
 
             Route::prefix('/escala')->name('escala.')->group(function () {
                 Route::get('/', [EscalaProfessorController::class, 'index'])->name('index');
