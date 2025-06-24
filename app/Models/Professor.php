@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\EstadoCivil;
 use App\Enums\StatusEscala;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -168,5 +169,13 @@ class Professor extends Authenticatable
     public function getPerfilAtivoAttribute(): bool
     {
         return is_null($this->dt_saida) || Carbon::parse($this->dt_saida)->isFuture();
+    }
+
+    public function scopeAtivos(Builder $query): Builder
+    {
+        return $query->where(function ($q) {
+            $q->whereNull('dt_saida')
+            ->orWhere('dt_saida', '>', now());
+        });
     }
 }

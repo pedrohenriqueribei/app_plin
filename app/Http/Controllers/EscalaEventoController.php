@@ -29,7 +29,10 @@ class EscalaEventoController extends Controller
      */
     public function create(Coordenador $coordenador, Igreja $igreja, Evento $evento)
     {
-        $professores = Professor::where('igreja_id', $igreja->id)->get();
+        $professores = Professor::ativos()
+            ->where('igreja_id', $igreja->id)
+            ->get();
+
         $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
 
         //view
@@ -82,7 +85,10 @@ class EscalaEventoController extends Controller
      */
     public function edit( Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escalaEvento, Professor $professor)
     {
-        $professores = Professor::where('igreja_id', $igreja->id)->get();
+        $professores = Professor::ativos()
+            ->where('igreja_id', $igreja->id)
+            ->get();
+
         $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
 
         //view
@@ -138,7 +144,10 @@ class EscalaEventoController extends Controller
     //substituir escala por outro professor
     public function formSubstituir (Coordenador $coordenador, Igreja $igreja, Evento $evento, EscalaEvento $escala_evento) {
         //carregar os professores da igreja do coordenador logado
-        $professores = Professor::where('igreja_id', $igreja->id)->get();
+        $professores = Professor::ativos()
+            ->where('igreja_id', $igreja->id)
+            ->get();
+            
         //$eventos = Evento::where('igreja_id', $igreja->id)->get();
         $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
 

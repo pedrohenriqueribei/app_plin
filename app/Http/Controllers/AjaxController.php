@@ -10,7 +10,13 @@ class AjaxController extends Controller
     //
     public function professoresPorClasse($classeId)
     {
-        $classe = ClasseAluno::with('professores')->find($classeId);
+        //para filtrar apenas professores ativos
+        $classe = ClasseAluno::with(['professores' => function($query){
+            $query->where(function ($q){
+                $q->whereNull('dt_saida')
+                  ->orWhere('dt_saida', '>', now());
+            });
+        }])->find($classeId);
 
         if (!$classe) {
             return response()->json([]);

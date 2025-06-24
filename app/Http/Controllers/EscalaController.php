@@ -87,7 +87,11 @@ class EscalaController extends Controller
     public function create(Coordenador $coordenador, Igreja $igreja, Request $request)
     {
         //carregar os professores da igreja do coordenador logado
-        $professores = Professor::where('igreja_id', $igreja->id)->get();
+        $professores = Professor::ativos()
+            ->where('igreja_id', $igreja->id)
+            ->get();
+
+                
         $cultos = Culto::where('igreja_id', $igreja->id)->get();
         $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
 
@@ -164,7 +168,10 @@ class EscalaController extends Controller
     public function edit(Coordenador $coordenador, Igreja $igreja, Escala $escala)
     {
         //carregar os professores da igreja do coordenador logado
-        $professores = Professor::where('igreja_id', $igreja->id)->get();
+        $professores = Professor::ativos()
+            ->where('igreja_id', $igreja->id)
+            ->get();
+
         $cultos = Culto::where('igreja_id', $igreja->id)->get();
         $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
 
@@ -263,7 +270,10 @@ class EscalaController extends Controller
     //substituir escala por outro professor
     public function substituir (Coordenador $coordenador, Igreja $igreja, Escala $escala) {
         //carregar os professores da igreja do coordenador logado
-        $professores = Professor::where('igreja_id', $igreja->id)->get();
+        $professores = Professor::ativos()
+            ->where('igreja_id', $igreja->id)
+            ->get();
+
         $cultos = Culto::where('igreja_id', $igreja->id)->get();
         $classes = ClasseAluno::where('igreja_id', $igreja->id)->get();
 
