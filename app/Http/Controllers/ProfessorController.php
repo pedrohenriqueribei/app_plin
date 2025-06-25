@@ -16,7 +16,7 @@ class ProfessorController extends Controller
     public function index()
     {
         //buscar professores do banco
-        $professores = Professor::ativos();
+        $professores = Professor::all();
 
         //redireciona para
         return view('admin.professor.index', ['professores' => $professores]);
