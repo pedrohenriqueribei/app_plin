@@ -11,9 +11,24 @@ use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Routing\Controller;
 
 class PerfilProfessorController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            $professor = $request->route('professor');
+
+            if ($professor && Auth::guard('professor')->id() !== $professor->id) {
+                abort(403, 'Acesso não autorizado.');
+            }
+
+            return $next($request);
+        })->only(['index','show', 'edit', 'update', 'destroy', 'formPassword', 'updatePassword']); 
+    }
+
     /**
      * Display a listing of the resource.
      */
