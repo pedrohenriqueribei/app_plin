@@ -15,9 +15,24 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Illuminate\Routing\Controller;
 
 class PerfilCoordenadorController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            $coordenador = $request->route('coordenador');
+
+            if ($coordenador && Auth::guard('coordenador')->id() !== $coordenador->id) {
+                abort(403, 'Acesso não autorizado.');
+            }
+
+            return $next($request);
+        })->only(['index','show', 'edit', 'update', 'destroy', 'formPassword', 'updatePassword', 'professorCreate', 'professorStore', 'professorEdit', 'professorUpdate', 'professorShow', 'igrejaShow', 'classeShow', 'checkinsHoje']); 
+    }
+
     /**
      * Display a listing of the resource.
      */
