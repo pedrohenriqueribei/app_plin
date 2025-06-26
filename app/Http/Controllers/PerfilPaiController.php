@@ -8,10 +8,25 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Routing\Controller;
 use Illuminate\View\View;
 
 class PerfilPaiController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            $pai = $request->route('pai');
+
+            if ($pai && Auth::guard('pai')->id() !== $pai->id) {
+                abort(403, 'Acesso não autorizado.');
+            }
+
+            return $next($request);
+        })->only(['show', 'edit', 'update', 'destroy', 'formPassword', 'updatePassword', 'prole', 'proleCreate', 'proleShow', 'proleStore', 'proleEdit', 'proleUpdate']); 
+    }
+
     //após logar
     public function show(Pai $pai){
         $pai->load(['filhos', 'checkIns' => function($query){
@@ -124,7 +139,7 @@ class PerfilPaiController extends Controller
     //exibir dados da criança
     public function proleShow(Crianca $crianca) : View {
         //carregar check-ins da criaça
-        $crianca->load(['checkIns.culto', 'checkIns.evento', 'checkIns.mae', 'checkIns.pai']);
+        $crianca->load(['checkIns.culto', 'checkIns.evento', 'checkIns.pai', 'checkIns.pai']);
         return view('perfil.pai.prole_show', ['crianca' => $crianca]);
     }
 
