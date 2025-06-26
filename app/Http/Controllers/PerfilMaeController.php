@@ -13,6 +13,18 @@ use Illuminate\Support\Facades\Hash;
 
 class PerfilMaeController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            $mae = $request->route('mae');
+
+            if ($mae && Auth::guard('mae')->id() !== $mae->id) {
+                abort(403, 'Acesso não autorizado.');
+            }
+
+            return $next($request);
+        })->only(['show', 'edit', 'update', 'destroy', 'formPassword', 'updatePassword', 'prole', 'proleCreate', 'proleShow', 'proleStore', 'proleEdit', 'proleUpdate']); 
+    }
         
     //index após logar
     public function show (Mae $mae){
