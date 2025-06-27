@@ -185,7 +185,7 @@
                 <tbody>
                     @forelse ($mae->checkIns as $checkin)
                         <tr>
-                            <td colspan="5"><p class="text-sm text-sky-600 text-center">{{ $inscricao->igreja->nome ?? '-' }}</p></td>
+                            <td colspan="5"><p class="text-sm text-sky-600 text-center font-semibold">{{ $checkin->igreja->nome ?? '-' }}</p></td>
                         </tr>
                         <tr class="hover:bg-gray-100">
                             <td class="py-2 px-4 border-b">
