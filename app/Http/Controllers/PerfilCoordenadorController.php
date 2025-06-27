@@ -25,6 +25,11 @@ class PerfilCoordenadorController extends Controller
         $this->middleware(function ($request, $next) {
             $coordenador = $request->route('coordenador');
 
+            // Se vier como string (ID), converte manualmente para modelo
+            if (is_string($coordenador)) {
+                $coordenador = Coordenador::find($coordenador);
+            }
+
             if ($coordenador && Auth::guard('coordenador')->id() !== $coordenador->id) {
                 abort(403, 'Acesso não autorizado.');
             }

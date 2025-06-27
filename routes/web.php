@@ -136,10 +136,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
 
 //rotas para login de mãe
-Route::middleware(['web', RedirectOnSessionTimeout::class])
-    ->prefix('perfil/mae')
-    ->name('perfil.mae.')
-    ->group(function() {
+Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
 
     Route::get('login', [MaeLoginController::class, 'showLoginForm'])->name('login');
     Route::post('login', [MaeLoginController::class, 'login'])->name('login.submit');

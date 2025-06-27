@@ -34,10 +34,10 @@ class CultoController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, Coordenador $coordenador, Igreja $igreja)
+    public function store(CultoRequest $request, Coordenador $coordenador, Igreja $igreja)
     {
-        //$dados = $request->validated();
-        $dados = $request->all();
+        $dados = $request->validated();
+        //$dados = $request->all();
 
         //criar um culto
         $culto = new Culto($dados);
