@@ -135,7 +135,8 @@ class PerfilCoordenadorController extends Controller
     //formulário para cadastrar professor
     public function professorCreate(Coordenador $coordenador) : View {
         $igrejas = Igreja::all();
-        $classeAlunos = ClasseAluno::all();
+        $classeAlunos = ClasseAluno::where('igreja_id', $coordenador->igreja->id)->get();
+
         return view('perfil.coordenador.professor.create', [
             'coordenador' => $coordenador, 
             'igrejas' => $igrejas, 
