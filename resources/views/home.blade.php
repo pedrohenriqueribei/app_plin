@@ -6,9 +6,6 @@
 
 @section('conteudo')
 
-
-
-
 <div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-24 mb-3">
     @component('msg_feedback_session')
     @endcomponent
@@ -22,7 +19,7 @@
                     Login
                 </a>
             </button>
-            
+
             <button class="bg-cyan-400 text-white font-[Poppins] duration-500 px-6 py-2 mx-4 hover:bg-cyan-500 rounded">
                 <a href="{{ route('registrar') }}">
                     Registrar
