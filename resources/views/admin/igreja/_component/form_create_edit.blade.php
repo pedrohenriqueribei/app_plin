@@ -96,7 +96,7 @@
         <div>
             <label for="numero" class="block font-medium text-sm text-gray-700">Número</label>
             <input type="text" name="endereco[numero]" id="numero" value="{{ old('endereco.numero', $igreja->endereco->numero ?? '') }}"
-                class="ww-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
             <span class="text-yellow-600">{{ $errors->has('endereco.numero') ? $errors->first('endereco.numero') : '' }}</span>
         </div>
 

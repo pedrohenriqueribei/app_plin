@@ -1,156 +1,161 @@
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+    <legend class="text-lg font-semibold mb-2">Dados Pessoais</legend>
 
-    <!-- Nome -->
-    <div class="col-span-1 md:col-span-2 mb-8">
-        <label for="nome" class="block font-medium text-sm text-gray-700">Nome</label>
-        <input type="text" name="nome" id="nome" value="{{ $mae->nome ?? old('nome') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
-        <span class="text-yellow-600 text-1xl">{{ $errors->has('nome') ? $errors->first('nome') : '' }}</span>
-    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-    <!-- Foto -->
-    <div class="mb-4">
-        <label for="foto" class="block text-sm font-medium text-gray-700">Foto</label>
-
-        @if(isset($mae) && $mae->foto)
-            <img src="{{ asset('storage/' . $mae->foto) }}" alt="Foto da Mãe atual" class="w-32 h-32 object-cover rounded-md mt-2">
-        @endif
-
-        <div class="mt-2 rounded-md shadow-sm border border-gray-300 overflow-hidden">
-            <input type="file" name="foto" id="foto" accept="image/*"  value="{{ old('foto') }}"
-            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+        <!-- Nome -->
+        <div>
+            <label for="nome" class="block font-medium text-sm text-gray-700">Nome</label>
+            <input type="text" name="nome" id="nome" value="{{ $mae->nome ?? old('nome') }}" class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
+            <span class="text-yellow-600 text-1xl">{{ $errors->has('nome') ? $errors->first('nome') : '' }}</span>
         </div>
-        <span class="text-yellow-600">{{ $errors->has('foto') ? $errors->first('foto') : '' }}</span>
-    </div>
 
-    <!-- CPF -->
-    <div>
-        <label for="cpf" class="block font-medium text-sm text-gray-700">CPF</label>
-        <input type="text" name="cpf" id="cpf" value="{{ $mae->cpf ?? old('cpf') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($mae) ? 'bg-gray-200' : ''}}" {{ isset($mae) ? 'readonly' : '' }}>
-        <span class="text-yellow-600">{{ $errors->has('cpf') ? $errors->first('cpf') : '' }}</span>
-    </div>
+        <!-- Foto -->
+        <div>
+            <label for="foto" class="block text-sm font-medium text-gray-700">Foto</label>
 
-    <!-- Telefone -->
-    <div>
-        <label for="telefone" class="block font-medium text-sm text-gray-700">Telefone</label>
-        <input type="text" name="telefone" id="telefone" value="{{ $mae->telefone ?? old('telefone') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
-        <span class="text-yellow-600">{{ $errors->has('telefone') ? $errors->first('telefone') : '' }}</span>
-    </div>
+            @if(isset($mae) && $mae->foto)
+                <img src="{{ asset('storage/' . $mae->foto) }}" alt="Foto da Mãe atual" class="w-32 h-32 object-cover rounded-md mt-2">
+            @endif
 
-    <!-- Email -->
-    <div>
-        <label for="email" class="block font-medium text-sm text-gray-700">Email</label>
-        <input type="email" name="email" id="email" value="{{ $mae->email ?? old('email') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600">{{ $errors->has('email') ? $errors->first('email') : '' }}</span>
-    </div>
-
-    <!-- Data de Nascimento -->
-    <div>
-        <label for="data_nasc" class="block font-medium text-sm text-gray-700">Data de Nascimento</label>
-        <input type="date" name="data_nasc" id="data_nasc"  value="{{ $mae->data_nasc ?? old('data_nasc') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600">{{ $errors->has('data_nasc') ? $errors->first('data_nasc') : '' }}</span>
-    </div>
-
-    <!-- Estado Civil -->
-    <div>
-        <label for="estado_civil" class="block font-medium text-sm text-gray-700">Estado Civil</label>
-        <select name="estado_civil" id="estado_civil" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="" disabled>Selecione</option>
-    
-            @foreach(App\Enums\EstadoCivil::cases() as $estado_civil)
-                <option value="{{ $estado_civil->value }}" {{ old('estado_civil', $mae->estado_civil ?? '') == $estado_civil->value ? 'selected' : '' }}> {{ $estado_civil->label() }} </option>
-            @endforeach
-        </select>
-        <span class="text-yellow-600">{{ $errors->has('estado_civil') ? $errors->first('estado_civil') : '' }}</span>
-    </div>
-    
-    <!-- Membro -->
-    <div>
-        <label class="block font-medium text-sm text-gray-700">É Membro?</label>
-        <select name="membro" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="0" {{ old('membro', isset($mae) ? $mae->membro : '') == '0' ? 'selected' : '' }}>
-                Não, sou visitante nesta igreja
-            </option>
-            <option value="1" {{ old('membro', isset($mae) ? $mae->membro : '') == '1' ? 'selected' : '' }}>
-                Sim, sou membro nesta igreja
-            </option>
-        </select>
-        <span class="text-yellow-600">{{ $errors->has('membro') ? $errors->first('membro') : '' }}</span>
-    </div>
-
-    <!-- Batizada -->
-    <div>
-        <label class="block font-medium text-sm text-gray-700">Batizada?</label>
-        <select name="batizada" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="1" {{ old('batizada', isset($mae) ? $mae->batizada : '') == '1' ? 'selected' : '' }}>
-                Sim, sou batizada nas águas
-            </option>
-            <option value="0" {{ old('batizada', isset($mae) ? $mae->batizada : '') == '0' ? 'selected' : '' }}>
-                Não sou batizada nas águas
-            </option>
-        </select>
-        <span class="text-yellow-600">{{ $errors->has('batizada') ? $errors->first('batizada') : '' }}</span>
-    </div>
-
-    <!-- Obreira -->
-    <div>
-        <label class="block font-medium text-sm text-gray-700">É Obreira?</label>
-        <select name="obreira" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="0" {{ old('obreira', isset($mae) ? $mae->obreira : '') == '0' ? 'selected' : '' }}>Não</option>
-            <option value="1" {{ old('obreira', isset($mae) ? $mae->obreira : '') == '1' ? 'selected' : '' }}>Sim</option>
-        </select>
-        <span class="text-yellow-600">{{ $errors->has('obreira') ? $errors->first('obreira') : '' }}</span>
-    </div>
-
-    <!-- Líder -->
-    <div>
-        <label class="block font-medium text-sm text-gray-700">É Líder?</label>
-        <select name="lider" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="0" {{ old('lider', isset($mae) ? $mae->lider : null) == '0' ? 'selected' : '' }}>Não</option>
-            <option value="1" {{ old('lider', isset($mae) ? $mae->lider : null) == '1' ? 'selected' : '' }}>Sim</option>
-        </select>
-        <span class="text-yellow-600">{{ $errors->has('lider') ? $errors->first('lider') : '' }}</span>
-    </div>
-
-    <!-- Membro Desde -->
-    <div class="">
-        <label for="membro_at" class="block font-medium text-sm text-gray-700">Membro desde</label>
-        <input type="date" name="membro_at" id="membro_at" 
-            value="{{ old('membro_at', isset($mae) && $mae->membro_at ? \Carbon\Carbon::parse($mae->membro_at)->format('Y-m-d') : '') }}" 
-            class="form-input mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" 
-            placeholder="Ex: 2020">
-        <span class="text-yellow-600">{{ $errors->has('membro_at') ? $errors->first('membro_at') : '' }}</span>
-    </div>
-    
-    <br>
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Definir senha</legend>
-    
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <!-- SENHA -->
-            <div>
-                <label for="password" class="block font-medium text-sm text-gray-700">Senha</label>
-                <input type="password" name="password" id="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
-                autocomplete="new-password">
-
-                @error('password')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+            <div class="mt-2 rounded-md shadow-sm border border-gray-300 overflow-hidden">
+                <input type="file" name="foto" id="foto" accept="image/*"  value="{{ old('foto') }}"
+                class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
             </div>
-
-            <!-- CONFIRMAÇÃO DE SENHA-->
-            <div>
-                <label for="password_confirmation" class="block font-medium text-sm text-gray-700">Confirmar Senha</label>
-                <input type="password" name="password_confirmation" id="password_confirmation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
-                autocomplete="new-password">
-
-                @error('password_confirmation')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <span class="text-yellow-600">{{ $errors->has('foto') ? $errors->first('foto') : '' }}</span>
         </div>
-    </fieldset>
-</div>
+
+        <!-- CPF -->
+        <div>
+            <label for="cpf" class="block font-medium text-sm text-gray-700">CPF</label>
+            <input type="text" name="cpf" id="cpf" value="{{ $mae->cpf ?? old('cpf') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($mae) ? 'bg-gray-200' : ''}}" {{ isset($mae) ? 'readonly' : '' }}>
+            <span class="text-yellow-600">{{ $errors->has('cpf') ? $errors->first('cpf') : '' }}</span>
+        </div>
+
+        <!-- Telefone -->
+        <div>
+            <label for="telefone" class="block font-medium text-sm text-gray-700">Telefone</label>
+            <input type="text" name="telefone" id="telefone" value="{{ $mae->telefone ?? old('telefone') }}" class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
+            <span class="text-yellow-600">{{ $errors->has('telefone') ? $errors->first('telefone') : '' }}</span>
+        </div>
+
+        <!-- Email -->
+        <div>
+            <label for="email" class="block font-medium text-sm text-gray-700">Email</label>
+            <input type="email" name="email" id="email" value="{{ $mae->email ?? old('email') }}" class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <span class="text-yellow-600">{{ $errors->has('email') ? $errors->first('email') : '' }}</span>
+        </div>
+
+        <!-- Data de Nascimento -->
+        <div>
+            <label for="data_nasc" class="block font-medium text-sm text-gray-700">Data de Nascimento</label>
+            <input type="date" name="data_nasc" id="data_nasc"  value="{{ $mae->data_nasc ?? old('data_nasc') }}" class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <span class="text-yellow-600">{{ $errors->has('data_nasc') ? $errors->first('data_nasc') : '' }}</span>
+        </div>
+
+        <!-- Estado Civil -->
+        <div>
+            <label for="estado_civil" class="block font-medium text-sm text-gray-700">Estado Civil</label>
+            <select name="estado_civil" id="estado_civil" class="form-select w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="" disabled>Selecione</option>
+        
+                @foreach(App\Enums\EstadoCivil::cases() as $estado_civil)
+                    <option value="{{ $estado_civil->value }}" {{ old('estado_civil', $mae->estado_civil ?? '') == $estado_civil->value ? 'selected' : '' }}> {{ $estado_civil->label() }} </option>
+                @endforeach
+            </select>
+            <span class="text-yellow-600">{{ $errors->has('estado_civil') ? $errors->first('estado_civil') : '' }}</span>
+        </div>
+    
+        <!-- Membro -->
+        <div>
+            <label class="block font-medium text-sm text-gray-700">É Membro?</label>
+            <select name="membro" class="form-select w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="0" {{ old('membro', isset($mae) ? $mae->membro : '') == '0' ? 'selected' : '' }}>
+                    Não, sou visitante nesta igreja
+                </option>
+                <option value="1" {{ old('membro', isset($mae) ? $mae->membro : '') == '1' ? 'selected' : '' }}>
+                    Sim, sou membro nesta igreja
+                </option>
+            </select>
+            <span class="text-yellow-600">{{ $errors->has('membro') ? $errors->first('membro') : '' }}</span>
+        </div>
+
+        <!-- Batizada -->
+        <div>
+            <label class="block font-medium text-sm text-gray-700">Batizada?</label>
+            <select name="batizada" class="form-select w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="1" {{ old('batizada', isset($mae) ? $mae->batizada : '') == '1' ? 'selected' : '' }}>
+                    Sim, sou batizada nas águas
+                </option>
+                <option value="0" {{ old('batizada', isset($mae) ? $mae->batizada : '') == '0' ? 'selected' : '' }}>
+                    Não sou batizada nas águas
+                </option>
+            </select>
+            <span class="text-yellow-600">{{ $errors->has('batizada') ? $errors->first('batizada') : '' }}</span>
+        </div>
+
+        <!-- Obreira -->
+        <div>
+            <label class="block font-medium text-sm text-gray-700">É Obreira?</label>
+            <select name="obreira" class="form-select w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="0" {{ old('obreira', isset($mae) ? $mae->obreira : '') == '0' ? 'selected' : '' }}>Não</option>
+                <option value="1" {{ old('obreira', isset($mae) ? $mae->obreira : '') == '1' ? 'selected' : '' }}>Sim</option>
+            </select>
+            <span class="text-yellow-600">{{ $errors->has('obreira') ? $errors->first('obreira') : '' }}</span>
+        </div>
+
+        <!-- Líder -->
+        <div>
+            <label class="block font-medium text-sm text-gray-700">É Líder?</label>
+            <select name="lider" class="form-select w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="0" {{ old('lider', isset($mae) ? $mae->lider : null) == '0' ? 'selected' : '' }}>Não</option>
+                <option value="1" {{ old('lider', isset($mae) ? $mae->lider : null) == '1' ? 'selected' : '' }}>Sim</option>
+            </select>
+            <span class="text-yellow-600">{{ $errors->has('lider') ? $errors->first('lider') : '' }}</span>
+        </div>
+
+        <!-- Membro Desde -->
+        <div class="">
+            <label for="membro_at" class="block font-medium text-sm text-gray-700">Membro desde</label>
+            <input type="date" name="membro_at" id="membro_at" 
+                value="{{ old('membro_at', isset($mae) && $mae->membro_at ? \Carbon\Carbon::parse($mae->membro_at)->format('Y-m-d') : '') }}" 
+                class="form-date w-full p-2 border rounded-md mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" 
+                placeholder="Ex: 2020">
+            <span class="text-yellow-600">{{ $errors->has('membro_at') ? $errors->first('membro_at') : '' }}</span>
+        </div>
+    </div>
+</fieldset>
+
+<br>
+<fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
+    <legend class="text-lg font-semibold mb-2">Definir senha</legend>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <!-- SENHA -->
+        <div>
+            <label for="password" class="block font-medium text-sm text-gray-700">Senha</label>
+            <input type="password" name="password" id="password" class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+            autocomplete="new-password">
+
+            @error('password')
+                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <!-- CONFIRMAÇÃO DE SENHA-->
+        <div>
+            <label for="password_confirmation" class="block font-medium text-sm text-gray-700">Confirmar Senha</label>
+            <input type="password" name="password_confirmation" id="password_confirmation" class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+            autocomplete="new-password">
+
+            @error('password_confirmation')
+                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+    </div>
+</fieldset>
+
 
 <br><br>
 
@@ -177,7 +182,7 @@
         <div>
             <label for="numero" class="block font-medium text-sm text-gray-700">Número</label>
             <input type="text" name="endereco[numero]" id="numero" value="{{ old('endereco.numero', $mae->endereco->numero ?? '') }}"
-                class="ww-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                class="w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
             <span class="text-yellow-600">{{ $errors->has('endereco.numero') ? $errors->first('endereco.numero') : '' }}</span>
         </div>
 
