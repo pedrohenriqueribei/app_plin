@@ -27,6 +27,14 @@
                 <span><ion-icon name="chevron-forward-sharp" class="float-right"></ion-icon></span>
             </a>
         </li>
+        <li class="w-full h-full py-3 px-2 border-b border-light-border">
+            <a href="{{ route('admin.contratos.index') }}"
+                class="font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
+                <ion-icon name="accessibility-outline"></ion-icon>
+                Contratos
+                <span><ion-icon name="chevron-forward-sharp" class="float-right"></ion-icon></span>
+            </a>
+        </li>
     <!--
         <li class="w-full h-full py-3 px-2 border-b border-light-border">
             <a href="ui.html"

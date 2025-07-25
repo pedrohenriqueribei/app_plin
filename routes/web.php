@@ -15,6 +15,7 @@ use App\Http\Controllers\ProfessorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VincularFilhosController;
 use App\Http\Controllers\ClasseAlunoController;
+use App\Http\Controllers\ContratosAdminController;
 use App\Http\Controllers\CoordenacaoController;
 use App\Http\Controllers\CoordenadorCheckinController;
 use App\Http\Controllers\CuidadosEmCheckins;
@@ -129,6 +130,9 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::patch('vincular-filhos/{crianca}', [VincularFilhosController::class, 'update'])->name('vincular-filhos.update');
         
         Route::resource('classe-aluno', ClasseAlunoController::class);
+
+        //contratos
+        Route::resource('contratos', ContratosAdminController::class);
     });
 });
 
