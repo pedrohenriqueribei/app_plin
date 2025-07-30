@@ -64,6 +64,7 @@
                                 <th class="px-3 py-2">Pagamento</th>
                                 <th class="px-3 py-2">Forma</th>
                                 <th class="px-3 py-2">Status</th>
+                                <th class="px-3 py-2">Ações</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -75,6 +76,20 @@
                                     <td class="px-3 py-2">{{ $parcela->dt_pagemento ? \Carbon\Carbon::parse($parcela->dt_pagemento)->format('d/m/Y') : '—' }}</td>
                                     <td class="px-3 py-2">{{ $parcela->forma_pagamento ?? '—' }}</td>
                                     <td class="px-3 py-2">{{ ucfirst($parcela->status) }}</td>
+                                    <td class="px-3 py-2">
+                                        <form action="{{ route('admin.parcela.pagar', ['parcela_contrato' => $parcela]) }}" method="POST" class="space-y-6">
+                                            @csrf
+                                            @method('PATCH')    
+                                            
+                                            <!-- Botão de submit -->
+                                            <div>
+                                                <button type="submit"
+                                                        class="rounded-md bg-green-600 py-1 px-2.5 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow focus:bg-green-500 focus:shadow-none active:bg-green-500 hover:bg-green-500 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"">
+                                                    Pagar
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>

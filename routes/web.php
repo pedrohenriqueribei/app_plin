@@ -36,6 +36,7 @@ use App\Http\Controllers\MaeInscricaoController;
 use App\Http\Controllers\PaiCheckInController;
 use App\Http\Controllers\PaiEventoController;
 use App\Http\Controllers\PaiInscricaoController;
+use App\Http\Controllers\ParcelaContratosController;
 use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
@@ -133,6 +134,9 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         //contratos
         Route::resource('contratos', ContratosAdminController::class);
+
+        //parcelas de contratos
+        Route::patch('parcela/{parcela_contrato}/pagar', [ParcelaContratosController::class, 'pagar'])->name('parcela.pagar');
     });
 });
 

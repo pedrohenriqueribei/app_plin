@@ -79,4 +79,10 @@ class Contrato extends Model
             ? 'R$ ' . number_format($this->vl_contrato, 2, ',', '.')
             : null;
     }
+
+    //verifica se todas as parcelas estão pagas
+    public function todasParcelasPagas(): bool
+    {
+        return $this->parcelas->every(fn($parcela) => $parcela->status === 'pago');
+    }
 }
