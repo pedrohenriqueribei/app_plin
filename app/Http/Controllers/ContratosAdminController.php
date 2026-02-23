@@ -42,9 +42,17 @@ class ContratosAdminController extends Controller
         //validação
         $dados = $request->validated();
 
+        
+        //caso vl_parcela esteja em branco
+        if($dados['vl_parcela'] == null) {
+            $dados['vl_parcela'] = $dados['vl_contrato'] / $dados['quantidade_parcelas'];
+        }
+
+        
         //salva o contrato
         $contrato = Contrato::create($dados);
-
+        //dd($contrato);
+        
         //gere parcelas do contrato
         $inicio = Carbon::parse($contrato->dt_pagamento ?? $contrato->inicio_contrato);
         $quantidade = $contrato->quantidade_parcelas ?? 1;

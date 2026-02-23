@@ -22,4 +22,13 @@ class ParcelaContrato extends Model
     public function contrato(): BelongsTo {
         return $this->belongsTo(Contrato::class);
     }
+
+
+    //verifica se tem parcela pendente
+    public function existeParcelaPendente(int $contratoId): bool
+    {
+        return self::where('contrato_id', $contratoId)
+            ->where('status', 'pendente')
+            ->exists();
+    }
 }
