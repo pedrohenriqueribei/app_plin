@@ -19,7 +19,7 @@
                 @component('msg_feedback_session')
                 @endcomponent
 
-                <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Igrejas</h1>
+                <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Igrejas ( <span class="text-orange-500 font-bold text-7xl"> {{ $igrejas->count() }}</span> )</h1>
 
                 <div class="mb-4 text-right">
                     <a href="{{ route('admin.igreja.create') }}"

@@ -1,6 +1,6 @@
 @extends('layouts.simples')
 
-@section('titulo', 'Vincular Filhos')
+@section('titulo', 'Crianças')
 
 @section('conteudo')
 
@@ -19,7 +19,7 @@
                 @component('msg_feedback_session')
                 @endcomponent
     
-                <h1 class="titulo-1">Crianças Cadastradas</h1>
+                <h1 class="titulo-1">Crianças Cadastradas ( <span class="text-orange-500 font-bold text-7xl"> {{ $criancas->count() }}</span> ) </h1>
 
                 <div class="mb-4 text-right">
                     <a href="{{ route('admin.crianca.create') }}"

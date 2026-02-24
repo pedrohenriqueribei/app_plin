@@ -18,7 +18,10 @@
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
                 @component('msg_feedback_session')
                 @endcomponent
-                <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Pais Cadastrados</h1>
+                <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">
+                    Pais Cadastrados
+                    ( <span class="text-orange-500 font-bold text-7xl"> {{ $pais->count() }}</span> )
+                </h1>
 
                 <div class="mb-4 text-right">
                     <a href="{{ route('admin.pai.create') }}"

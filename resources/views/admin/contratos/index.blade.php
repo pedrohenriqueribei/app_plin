@@ -18,7 +18,7 @@
                 @component('msg_feedback_session')
                 @endcomponent
     
-                <h2 class="titulo-1">Contratos </h2>
+                <h2 class="titulo-1">Contratos ( <span class="text-orange-500 font-bold text-7xl"> {{ $contratos->count() }}</span> )</h2>
 
                 <div class="mb-4 flex justify-end">
                     <a href="{{ route('admin.contratos.create') }}" class="botao_verde mb-2">Novo Contrato</a><br>

@@ -19,7 +19,9 @@
                 @component('msg_feedback_session')
                 @endcomponent
 
-                <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Professores</h1>
+                <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Professores
+                    ( <span class="text-orange-500 font-bold text-7xl"> {{ $professores->count() }}</span> )
+                </h1>
 
                 <div class="mb-4 text-right">
                     <a href="{{ route('admin.professor.create') }}"
