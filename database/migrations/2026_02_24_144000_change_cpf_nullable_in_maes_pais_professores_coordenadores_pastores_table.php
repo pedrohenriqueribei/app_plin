@@ -27,12 +27,14 @@ return new class extends Migration
         Schema::table('professores', function (Blueprint $table) {
             //alterar para nullable
             $table->string('cpf', 14)->nullable()->change();
+            $table->date('dt_nasc')->nullable()->change();
         });
 
         //coordenadores
         Schema::table('coordenadores', function (Blueprint $table) {
             //alterar para nullable
             $table->string('cpf', 14)->nullable()->change();
+            $table->date('dt_nasc')->nullable()->change();
         });
 
         //pastores
@@ -66,6 +68,7 @@ return new class extends Migration
             // Para reverter, voltamos para NOT NULL
             // Certifique-se de que não haja nulos antes de rodar o rollback!
             $table->string('cpf', 14)->nullable(false)->change();
+            $table->date('dt_nasc')->nullable(false)->change();
         });
 
         //coordenadores
@@ -73,6 +76,7 @@ return new class extends Migration
             // Para reverter, voltamos para NOT NULL
             // Certifique-se de que não haja nulos antes de rodar o rollback!
             $table->string('cpf', 14)->nullable(false)->change();
+            $table->date('dt_nasc')->nullable(false)->change();
         });
 
         //pastores

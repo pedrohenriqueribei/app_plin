@@ -1,14 +1,15 @@
+@if($errors->any())
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+        <ul class="list-disc pl-5">
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-    @if($errors->any())
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-            <ul class="list-disc pl-5">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
 
     <!-- Nome -->
     <div class="mb-8">
@@ -58,7 +59,7 @@
     <div>
         <label for="dt_nasc" class="block font-medium text-sm text-gray-700">Data de Nascimento</label>
         <input type="date" name="dt_nasc" id="dt_nasc"  value="{{ $coordenador->dt_nasc ?? old('dt_nasc') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600">{{ $errors->has('dt_nasc') ? $errors->first('cpf') : '' }}</span>
+        <span class="text-yellow-600">{{ $errors->has('dt_nasc') ? $errors->first('dt_nasc') : '' }}</span>
     </div>
 
     <!-- Estado Civil -->

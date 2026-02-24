@@ -127,7 +127,7 @@ class ProfessorController extends Controller
             'cpf'          => ['nullable', 'string', 'size:14', Rule::unique('professores', 'cpf')],
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('professores', 'email')],
-            'dt_nasc'      => 'required|date|before:today',
+            'dt_nasc'      => 'nullable|date|before:today',
             'estado_civil' => 'required|in:solteiro,casado,divorciado,viuvo,uniao_estavel',
             'dt_entrada'   => 'required|date',
             'dt_saida'     => 'nullable|date|after_or_equal:dt_entrada',

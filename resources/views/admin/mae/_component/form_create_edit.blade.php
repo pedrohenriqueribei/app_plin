@@ -1,6 +1,16 @@
 
 <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-    <legend class="text-lg font-semibold mb-2">Dados Pessoais</legend>
+    <legend class="text-lg font-semibold mb-2">Dados Pessoais da mãe</legend>
+
+    @if($errors->any())
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            <ul class="list-disc pl-5">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
@@ -68,7 +78,7 @@
             <span class="text-yellow-600">{{ $errors->has('estado_civil') ? $errors->first('estado_civil') : '' }}</span>
         </div>
     
-        <!-- Membro -->
+        <!-- Membro 
         <div>
             <label class="block font-medium text-sm text-gray-700">É Membro?</label>
             <select name="membro" class="form-select w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
@@ -81,8 +91,9 @@
             </select>
             <span class="text-yellow-600">{{ $errors->has('membro') ? $errors->first('membro') : '' }}</span>
         </div>
+        -->
 
-        <!-- Batizada -->
+        <!-- Batizada 
         <div>
             <label class="block font-medium text-sm text-gray-700">Batizada?</label>
             <select name="batizada" class="form-select w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
@@ -95,8 +106,9 @@
             </select>
             <span class="text-yellow-600">{{ $errors->has('batizada') ? $errors->first('batizada') : '' }}</span>
         </div>
+        -->
 
-        <!-- Obreira -->
+        <!-- Obreira 
         <div>
             <label class="block font-medium text-sm text-gray-700">É Obreira?</label>
             <select name="obreira" class="form-select w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
@@ -105,8 +117,9 @@
             </select>
             <span class="text-yellow-600">{{ $errors->has('obreira') ? $errors->first('obreira') : '' }}</span>
         </div>
+        -->
 
-        <!-- Líder -->
+        <!-- Líder 
         <div>
             <label class="block font-medium text-sm text-gray-700">É Líder?</label>
             <select name="lider" class="form-select w-full p-2 border rounded-md form-input mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
@@ -115,16 +128,18 @@
             </select>
             <span class="text-yellow-600">{{ $errors->has('lider') ? $errors->first('lider') : '' }}</span>
         </div>
+        -->
 
-        <!-- Membro Desde -->
+        <!-- Membro Desde 
         <div class="">
             <label for="membro_at" class="block font-medium text-sm text-gray-700">Membro desde</label>
             <input type="date" name="membro_at" id="membro_at" 
-                value="{{ old('membro_at', isset($mae) && $mae->membro_at ? \Carbon\Carbon::parse($mae->membro_at)->format('Y-m-d') : '') }}" 
-                class="form-date w-full p-2 border rounded-md mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" 
-                placeholder="Ex: 2020">
+            value="{{ old('membro_at', isset($mae) && $mae->membro_at ? \Carbon\Carbon::parse($mae->membro_at)->format('Y-m-d') : '') }}" 
+            class="form-date w-full p-2 border rounded-md mt-1 block border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" 
+            placeholder="Ex: 2020">
             <span class="text-yellow-600">{{ $errors->has('membro_at') ? $errors->first('membro_at') : '' }}</span>
         </div>
+        -->
     </div>
 </fieldset>
 

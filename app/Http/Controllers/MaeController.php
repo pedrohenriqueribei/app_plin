@@ -155,10 +155,10 @@ class MaeController extends Controller
         $regras = [
             'nome' => ['required', 'string', 'min:3', 'max:100'],
             'telefone' => ['required', 'string', 'regex:/^\(\d{2}\)\s\d{5}-\d{4}$/'],
-            'email' => ['nullable', 'email', 'max:100'],
+            'email' => ['required', 'email', 'max:100'],
             'data_nasc' => ['required', 'date', 'before:today'],
             'estado_civil' => ['required', new Enum(EstadoCivil::class)],
-            'membro' => ['required', 'boolean'],
+            'membro' => ['nullable', 'boolean'],
             'batizada' => ['nullable', 'boolean'],
             'obreira' => ['nullable', 'boolean'],
             'lider' => ['nullable', 'boolean'],
