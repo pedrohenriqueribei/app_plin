@@ -22,12 +22,13 @@
         <span class="text-yellow-600">{{ $errors->has('foto') ? $errors->first('foto') : '' }}</span>
     </div>
 
-    <!-- CPF -->
+    <!-- CPF 
     <div>
         <label for="cpf" class="block font-medium text-sm text-gray-700">CPF</label>
         <input type="text" name="cpf" id="cpf" value="{{ $pastor->cpf ?? old('cpf') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($pastor) ? 'bg-gray-200' : ''}}" {{ isset($pastor) ? 'readonly' : '' }}>
         <span class="text-yellow-600">{{ $errors->has('cpf') ? $errors->first('cpf') : '' }}</span>
     </div>
+    -->
 
     <!-- Telefone -->
     <div>

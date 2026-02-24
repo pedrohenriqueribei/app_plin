@@ -134,7 +134,7 @@ class CoordenadorController extends Controller
         $regras = [
             'nome'         => 'required|string|max:255',
             'foto'         => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'cpf'          => ['required', 'string', 'size:14', Rule::unique('coordenadores', 'cpf')],
+            'cpf'          => ['nullable', 'string', 'size:14', Rule::unique('coordenadores', 'cpf')],
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('coordenadores', 'email')],
             'dt_nasc'      => 'required|date|before:today',
@@ -147,7 +147,7 @@ class CoordenadorController extends Controller
 
         if (isset($coordenador)) {
             $regras['cpf'] = [
-                'required', 'string', 'size:14',
+                'nullable', 'string', 'size:14',
                 Rule::unique('coordenadores', 'cpf')->ignore($coordenador->id)
             ];
 

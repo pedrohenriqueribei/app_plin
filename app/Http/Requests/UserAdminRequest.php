@@ -25,7 +25,7 @@ class UserAdminRequest extends FormRequest
         return [
             'nome' => 'required|string|max:255',
             'cpf' => [
-                'required',
+                'nullable',
                 'string',
                 'size:14',
                 Rule::unique('user_admins', 'cpf'), // Garante que o CPF seja único na tabela user_admins

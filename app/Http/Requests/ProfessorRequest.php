@@ -33,7 +33,7 @@ class ProfessorRequest extends FormRequest
             'nome' => ['required', 'string', 'min:10', 'max:255'],
             'foto' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
             'cpf' => [
-                'required',
+                'nullable',
                 'string',
                 'size:14',
                 Rule::unique('professores', 'cpf')->ignore($professorId),

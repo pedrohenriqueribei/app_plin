@@ -124,7 +124,7 @@ class ProfessorController extends Controller
         $regras = [
             'nome'         => 'required|string|max:255',
             'foto'         => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'cpf'          => ['required', 'string', 'size:14', Rule::unique('professores', 'cpf')],
+            'cpf'          => ['nullable', 'string', 'size:14', Rule::unique('professores', 'cpf')],
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('professores', 'email')],
             'dt_nasc'      => 'required|date|before:today',
@@ -137,7 +137,7 @@ class ProfessorController extends Controller
 
         if (isset($professor)) {
             $regras['cpf'] = [
-                'required', 'string', 'size:14',
+                'nullable', 'string', 'size:14',
                 Rule::unique('professores', 'cpf')->ignore($professor->id)
             ];
 

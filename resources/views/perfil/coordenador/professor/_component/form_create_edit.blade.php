@@ -22,12 +22,13 @@
         <span class="text-yellow-600">{{ $errors->first('foto') }}</span>
     </div>
 
-    <!-- CPF -->
+    <!-- CPF 
     <div class="mb-4 w-full">
         <label for="cpf" class="block font-medium text-sm text-gray-700">CPF</label>
         <input type="text" name="cpf" id="cpf" value="{{ old('cpf', $professor->cpf ?? '') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($professor->id) ? 'bg-gray-200' : '' }}" {{ isset($professor->id) ? 'readonly' : '' }}>
         <span class="text-yellow-600">{{ $errors->first('cpf') }}</span>
     </div>
+    -->
 
     <!-- Telefone -->
     <div class="mb-4 w-full">

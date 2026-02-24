@@ -1,6 +1,16 @@
 <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
     <legend class="text-lg font-semibold mb-2">Dados Pessoais</legend>
 
+    @if($errors->any())
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            <ul class="list-disc pl-5">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
         <!-- Nome -->
@@ -25,12 +35,13 @@
             <span class="text-yellow-600">{{ $errors->has('foto') ? $errors->first('foto') : '' }}</span>
         </div>
 
-        <!-- CPF -->
+        <!-- CPF 
         <div>
             <label for="cpf" class="block font-medium text-sm text-gray-700">CPF</label>
             <input type="text" name="cpf" id="cpf" value="{{ $pai->cpf ?? old('cpf') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($pai) ? 'bg-gray-200' : ''}}" {{ isset($pai) ? 'readonly' : '' }}>
             <span class="text-yellow-600">{{ $errors->has('cpf') ? $errors->first('cpf') : '' }}</span>
         </div>
+        -->
 
         <!-- Telefone -->
         <div>
