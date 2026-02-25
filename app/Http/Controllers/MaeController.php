@@ -68,47 +68,13 @@ class MaeController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(MaeUpdateRequest $request, Mae $mae)
+    public function update(MaeUpdateRequest $request, Mae $mae, MaeService $maeService)
     {
-        $dados = $request->validated();
+        $maeService->update($mae, $request);
 
-        //criptografar a senha
-        if($request->filled('password')) {
-            $mae->password = Hash::make($request->password);
-        }
-
-        // Atualiza a foto, se for enviada uma nova
-        if ($request->hasFile('foto')) {
-            $path = $request->file('foto')->store('fotos_maes', 'public');
-            $dados['foto'] = $path;
-        }
-
-        // Atualiza os dados da mãe
-        $mae->update([
-            'nome' => $dados['nome'],
-            //'cpf' => $dados['cpf'],  não atualiza CPF
-            'telefone' => $dados['telefone'],
-            'email' => $dados['email'],
-            'data_nasc' => $dados['data_nasc'],
-            'estado_civil' => $dados['estado_civil'],
-            'membro' => $dados['membro'],
-            'batizada' => $dados['batizada'],
-            'obreira' => $dados['obreira'],
-            'lider' => $dados['lider'],
-            'membro_at' => $dados['membro_at'],
-            'foto' => $dados['foto'] ?? $mae->foto,
-        ]);
-
-        // Atualiza ou cria o endereço relacionado
-        if ($request->has('endereco')) {
-            if ($mae->endereco) {
-                $mae->endereco()->update($dados['endereco']);
-            } else {
-                $mae->endereco()->create($dados['endereco']);
-            }
-        }
-
-        return redirect()->route('admin.mae.index')->with('success', 'Dados atualizados com sucesso!');
+        return redirect()
+            ->route('admin.mae.index')
+            ->with('success', 'Dados atualizados com sucesso!');
     }
 
 

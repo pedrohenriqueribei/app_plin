@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\MaeUpdateRequest;
 use App\Models\Crianca;
 use App\Models\Mae;
+use App\Services\MaeService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -42,27 +44,21 @@ class PerfilMaeController extends Controller
     }
 
     //atualizar
-    public function update(Request $request, Mae $mae){
-
-        $maeCtrl = new MaeController();
-
-        $maeCtrl->update($request, $mae, true);
+    public function update(MaeUpdateRequest $request, MaeService $maeService, Mae $mae)
+    {
+        //atualizar
+        $maeService->update($mae, $request);
 
         return redirect()->route('perfil.mae.show', ['mae' => $mae])->with('success', 'Dados atualizados com sucesso!');
     }
 
     //deletar conta
-    public function destroy(Mae $mae){
-        // Verifica se há uma foto associada e remove do storage
-        if ($mae->foto && Storage::disk('public')->exists($mae->foto)) {
-            Storage::disk('public')->delete($mae->foto);
-        }
+    public function destroy(Mae $mae, MaeService $maeService){
+        $maeService->destroy($mae);
 
-        // Exclui a mãe do banco de dados
-        $mae->delete();
-
-        // Redireciona com uma mensagem de sucesso
-        return redirect()->route('home')->with('success', 'Mãe removida com sucesso!');
+        return redirect()
+            ->route('home')
+            ->with('success', 'Perfil de Mãe removido com sucesso!');
     }
 
     //form atualizar senha
