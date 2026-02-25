@@ -12,7 +12,7 @@
     
     <h1 class="titulo-1">{{ $evento->nome }}</h1>
 
-    <form action="{{ route('perfil.pai.inscricao.anexar.comprovante', ['pai' => $pai, 'igreja' => $igreja, 'evento' => $evento, 'inscricao' => $inscricao ]) }}" method="post" enctype="multipart/form-data">
+    <form action="{{ route('perfil.pai.inscricao.anexar.comprovante.store', ['pai' => $pai, 'igreja' => $igreja, 'evento' => $evento, 'inscricao' => $inscricao ]) }}" method="post" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
