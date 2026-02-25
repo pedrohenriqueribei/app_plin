@@ -29,17 +29,8 @@
                         </div>
                     @endif
 
-                    <div><strong>Nome:</strong> {{ $mae->nome }}</div>
-                    <div><strong>CPF:</strong> {{ $mae->cpf }}</div>
-                    <div><strong>Telefone:</strong> {{ $mae->telefone }}</div>
-                    <div><strong>Email:</strong> {{ $mae->email }}</div>
-                    <div><strong>Data de Nascimento:</strong> {{ $mae->dt_nascimento_formatado }}</div>
-                    <div><strong>Estado Civil:</strong> {{ $mae->estado_civil_enum }}</div>
-                    <div><strong>É Membro?</strong> {{ $mae->membro ? 'Sim' : 'Não' }}</div>
-                    <div><strong>Batizada?</strong> {{ $mae->batizada ? 'Sim' : 'Não' }}</div>
-                    <div><strong>Obreira?</strong> {{ $mae->obreira ? 'Sim' : 'Não' }}</div>
-                    <div><strong>Líder?</strong> {{ $mae->lider ? 'Sim' : 'Não' }}</div>
-                    <div><strong>Membro desde:</strong> {{ $mae->membro_at ? $mae->membro_at_formatado : 'Não informado' }}</div>
+                    @include('perfil.mae._components.dados_pessoais', ['mae' => $mae])
+                    
                 </div>
 
                 <br>

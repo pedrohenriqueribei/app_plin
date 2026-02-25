@@ -104,7 +104,7 @@
                             <td class="py-2 px-4 border-b">{{ $inscricao->status_pagamento_label }}</td>
                             <td class="py-2 px-4 border-b">
                                 <a href="{{ route('perfil.mae.inscricao.show', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento]) }}" class="link">Ver inscrição</a>
-                                <a href="{{ route('perfil.mae.inscricao.anexar.comprovante', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao ]) }}" class="link-yellow">Enviar Comprovante</a>
+                                <a href="{{ route('perfil.mae.inscricao.anexar.comprovante.form', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao ]) }}" class="link-yellow">Enviar Comprovante</a>
                                 
                                 <form action="{{ route('perfil.mae.inscricao.cancelar', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" method="post" >
                                     @csrf

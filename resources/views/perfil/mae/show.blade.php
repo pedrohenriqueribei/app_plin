@@ -20,17 +20,8 @@
             </div>
         @endif
 
-        <div><strong>Nome:</strong> {{ $mae->nome }}</div>
-        <div><strong>CPF:</strong> {{ $mae->cpf }}</div>
-        <div><strong>Telefone:</strong> {{ $mae->telefone }}</div>
-        <div><strong>Email:</strong> {{ $mae->email }}</div>
-        <div><strong>Data de Nascimento:</strong> {{ $mae->dt_nascimento_formatado }}</div>
-        <div><strong>Estado Civil:</strong> {{ $mae->estado_civil_enum }}</div>
-        <div><strong>É Membro?</strong> {{ $mae->membro ? 'Sim' : 'Não' }}</div>
-        <div><strong>Batizada?</strong> {{ $mae->batizada ? 'Sim' : 'Não' }}</div>
-        <div><strong>Obreira?</strong> {{ $mae->obreira ? 'Sim' : 'Não' }}</div>
-        <div><strong>Líder?</strong> {{ $mae->lider ? 'Sim' : 'Não' }}</div>
-        <div><strong>Membro desde:</strong> {{ $mae->membro_at ? $mae->membro_at_formatado : 'Não informado' }}</div>
+        @include('perfil.mae._components.dados_pessoais', ['mae' => $mae])
+        
     </div>
 
     <br>
@@ -146,7 +137,7 @@
                             <td class="py-2 px-4 border-b">{{ $inscricao->status_pagamento_label }}</td>
                             <td class="py-2 px-4 border-b">
                                 <a href="{{ route('perfil.mae.inscricao.show', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento]) }}" class="link">Ver inscrição</a>
-                                <a href="{{ route('perfil.mae.inscricao.anexar.comprovante', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="link-yellow">Enviar Comprovante</a>
+                                <a href="{{ route('perfil.mae.inscricao.anexar.comprovante.form', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="link-yellow">Enviar Comprovante</a>
                                 
                                 <form action="{{ route('perfil.mae.inscricao.cancelar', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" method="post" >
                                     @csrf
