@@ -74,11 +74,11 @@ class Mae extends Authenticatable
      * @param  string  $value
      * @return void
      */
-    /*public function setPasswordAttribute($value)
+    public function setPasswordAttribute($value)
     {
         $this->attributes['password'] = Hash::make($value);
     }
-    */
+    
     public function getPrimeiroNomeAttribute(): ?string
     {
         $nomes = explode(' ', trim($this->attributes['nome']));
