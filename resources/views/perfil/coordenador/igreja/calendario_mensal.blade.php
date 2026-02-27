@@ -48,15 +48,26 @@
                     $nomeDiaSemana = strtolower($dia->translatedFormat('l'));
                     $cultosDoDia = $cultos->filter(fn($culto) => strtolower($culto->dia_da_semana) === $nomeDiaSemana);
                     $eventosDoDia = $eventos->filter(fn($evento) => $evento->dt_inicio->isSameDay($dia));
+
+                    $isHoje = $dia->isToday();
                 @endphp
 
-                <div class="border p-2 rounded shadow-sm bg-white min-h-[6rem]">
-                    <div class="font-bold text-sm text-gray-800">{{ $dia->format('d') }}</div>
+                <div class="border p-2 rounded shadow-sm min-h-[6rem]
+                    {{ $isHoje ? 'bg-yellow-100 border-yellow-400' : 'bg-white' }}">
+
+                    <div class="font-bold text-sm {{ $isHoje ? 'text-yellow-800' : 'text-gray-800' }}">
+                        {{ $dia->format('d') }}
+                    </div>
 
                     {{-- Cultos --}}
                     @foreach ($cultosDoDia as $culto)
                         <div class="text-xs text-blue-700">
-                            <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'data' => $dia->format('Y-m-d'), 'culto_id' => $culto->id]) }}" class="text-blue-600 hover:font-semibold">
+                            <a href="{{ route('perfil.coordenador.igreja.escala.show', [
+                                'coordenador' => $coordenador,
+                                'igreja' => $igreja,
+                                'data' => $dia->format('Y-m-d'),
+                                'culto_id' => $culto->id
+                            ]) }}" class="text-blue-600 hover:font-semibold">
                                 {{ $culto->nome }}
                             </a>
                             <span class="text-gray-500">({{ $culto->hr_inicio }})</span>
@@ -66,7 +77,11 @@
                     {{-- Eventos --}}
                     @foreach ($eventosDoDia as $evento)
                         <div class="text-xs text-green-600 font-semibold mt-1">
-                            <a href="{{ route('perfil.coordenador.igreja.escala.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}">
+                            <a href="{{ route('perfil.coordenador.igreja.escala.evento.show', [
+                                'coordenador' => $coordenador,
+                                'igreja' => $igreja,
+                                'evento' => $evento
+                            ]) }}">
                                 {{ $evento->nome }}
                             </a>
                         </div>
