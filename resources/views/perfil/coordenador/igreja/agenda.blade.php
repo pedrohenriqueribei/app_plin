@@ -88,6 +88,18 @@
 
     </div>
 
+    <!-- Legenda para culto e evento-->
+    <div class="w-full flex justify-center gap-4 mb-6 text-lg">
+        <div class="flex items-center gap-2">
+            <span class="w-4 h-4 bg-blue-700 rounded"></span>
+            <span class="text-gray-700">Culto</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="w-4 h-4 bg-green-600 rounded"></span>
+            <span class="text-gray-700">Evento</span>
+        </div>
+    </div>
+
     @include('perfil.coordenador._component.menu_entre_meses')
 
 
