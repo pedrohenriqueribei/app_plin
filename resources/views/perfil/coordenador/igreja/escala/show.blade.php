@@ -179,7 +179,7 @@
     <!-- Botão voltar -->
     <div class="flex justify-center">
         
-        <a href="{{ route('perfil.coordenador.igreja.calendario.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">← Voltar</a>
+        <a href="{{ route('perfil.coordenador.igreja.agenda.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">← Voltar</a>
     </div>
 </main>
 

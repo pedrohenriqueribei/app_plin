@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class CoordenacaoController extends Controller
 {
-    public function calendarioMensal(Request $request, Coordenador $coordenador, Igreja $igreja)
+    public function agenda(Request $request, Coordenador $coordenador, Igreja $igreja)
     {
         $month = $request->month ?? now()->month;
         $year  = $request->year ?? now()->year;
@@ -85,7 +85,7 @@ class CoordenacaoController extends Controller
             $agendaPorDia[$dia->format('Y-m-d')] = $itens->sortBy('hora')->values();
         }
 
-        return view('perfil.coordenador.igreja.calendario_mensal', [
+        return view('perfil.coordenador.igreja.agenda', [
             'coordenador' => $coordenador,
             'igreja' => $igreja,
             'diasDoMes' => $diasDoMes,

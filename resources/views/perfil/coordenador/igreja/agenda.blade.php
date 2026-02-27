@@ -3,14 +3,14 @@
 
 @extends('perfil.layouts.base')
 
-@section('titulo', 'Calendário Mensal')
+@section('titulo', 'Agenda')
 
 @section('conteudo')
 
 <!--Main-->
 <main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
 
-    <h1 class="titulo-1">Calendário Mensal  </h1>
+    <h1 class="titulo-1">Agenda </h1>
 
     @component('msg_feedback_session')
     @endcomponent

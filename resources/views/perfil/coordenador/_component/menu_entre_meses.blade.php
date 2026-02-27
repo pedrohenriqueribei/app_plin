@@ -2,7 +2,7 @@
     <div class="flex items-center justify-between mt-6 mb-6">
 
         {{-- Mês anterior --}}
-        <a href="{{ route('perfil.coordenador.igreja.calendario.index', [
+        <a href="{{ route('perfil.coordenador.igreja.agenda.index', [
             'coordenador' => $coordenador,
             'igreja' => $igreja,
             'month' => $mesAtual->copy()->subMonth()->month,
@@ -18,7 +18,7 @@
         </h2>
 
         {{-- Próximo mês --}}
-        <a href="{{ route('perfil.coordenador.igreja.calendario.index', [
+        <a href="{{ route('perfil.coordenador.igreja.agenda.index', [
             'coordenador' => $coordenador,
             'igreja' => $igreja,
             'month' => $mesAtual->copy()->addMonth()->month,

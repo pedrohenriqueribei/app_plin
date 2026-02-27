@@ -330,7 +330,7 @@ Route::prefix('perfil/coordenador')
                 Route::get('{igreja}/checkins_hoje', [PerfilCoordenadorController::class, 'checkinsHoje'])->name('checkins.hoje');
 
                 //coordenação de ensino
-                Route::get('{igreja}/calendario', [CoordenacaoController::class, 'calendarioMensal'])->name('calendario.index');
+                Route::get('{igreja}/agenda', [CoordenacaoController::class, 'agenda'])->name('agenda.index');
 
                 //escala de professores
                 Route::prefix('{igreja}/escala')->name('escala.')->group(function () {
