@@ -58,7 +58,7 @@ class PerfilMaeController extends Controller
 
         return redirect()
             ->route('home')
-            ->with('success', 'Perfil de Mãe removido com sucesso!');
+            ->with('success', 'Mãe removida com sucesso!');
     }
 
     //form atualizar senha

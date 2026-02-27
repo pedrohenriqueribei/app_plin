@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Storage;
 class MaeService
 {
     /**
-     * Cria um perfil de mãe
+     * Cria um mãe
      */
     public function store($request): Mae
     {
@@ -34,7 +34,7 @@ class MaeService
     }
 
     /**
-     * Atualiza perfil de mãe
+     * Atualiza mãe
      */
     public function update(Mae $mae, $request): Mae
     {
