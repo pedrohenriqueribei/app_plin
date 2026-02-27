@@ -7,7 +7,7 @@ use App\Models\Mae;
 use App\Models\Pai;
 use Illuminate\Http\Request;
 
-class vincularFilhosController extends Controller
+class VincularFilhosController extends Controller
 {
     //objetivo mostrar todas as crianças e seus pais
     public function index(){
