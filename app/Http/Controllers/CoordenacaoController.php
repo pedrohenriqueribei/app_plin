@@ -11,32 +11,86 @@ class CoordenacaoController extends Controller
 {
     public function calendarioMensal(Request $request, Coordenador $coordenador, Igreja $igreja)
     {
-        $mes = $request->input('mes', now()->month);
-        $ano = $request->input('ano', now()->year);
-        $dataAtual = Carbon::create($ano, $mes, 1);
-        
-        $diasDoMes = collect();
-        $totalDias = $dataAtual->daysInMonth;
+        $month = $request->month ?? now()->month;
+        $year  = $request->year ?? now()->year;
 
-        for ($i = 1; $i <= $totalDias; $i++) {
-            $diasDoMes->push(Carbon::create($ano, $mes, $i));
+        $dataBase = Carbon::create($year, $month, 1);
+
+        $inicioMes = $dataBase->copy()->startOfMonth();
+        $fimMes    = $dataBase->copy()->endOfMonth();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Dias do mês
+        |--------------------------------------------------------------------------
+        */
+        $diasDoMes = collect();
+
+        $diaAtual = $inicioMes->copy();
+        while ($diaAtual <= $fimMes) {
+            $diasDoMes->push($diaAtual->copy());
+            $diaAtual->addDay();
         }
 
-        //$igreja = auth()->guard('coordenador')->igreja; // ou passe como parâmetro
-        
-        // ou ->cultos se plural
-        $cultos = collect($igreja?->cultos);
-        $eventos = collect($igreja?->eventos);
+        /*
+        |--------------------------------------------------------------------------
+        | Buscar apenas eventos do mês
+        |--------------------------------------------------------------------------
+        */
+        $eventos = $igreja->eventos()
+            ->whereBetween('dt_inicio', [$inicioMes, $fimMes])
+            ->get();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Cultos (fixos por dia da semana)
+        |--------------------------------------------------------------------------
+        */
+        $cultos = $igreja->cultos()->get();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Montar agenda organizada
+        |--------------------------------------------------------------------------
+        */
+        $agendaPorDia = [];
+
+        foreach ($diasDoMes as $dia) {
+
+            $itens = collect();
+            $nomeDiaSemana = strtolower($dia->translatedFormat('l'));
+
+            foreach ($cultos as $culto) {
+                if (strtolower($culto->dia_da_semana) === $nomeDiaSemana) {
+                    $itens->push([
+                        'tipo' => 'culto',
+                        'nome' => $culto->nome,
+                        'hora' => $culto->hr_inicio,
+                        'model' => $culto,
+                    ]);
+                }
+            }
+
+            foreach ($eventos as $evento) {
+                if ($evento->dt_inicio->isSameDay($dia)) {
+                    $itens->push([
+                        'tipo' => 'evento',
+                        'nome' => $evento->nome,
+                        'hora' => $evento->dt_inicio->format('H:i'),
+                        'model' => $evento,
+                    ]);
+                }
+            }
+
+            $agendaPorDia[$dia->format('Y-m-d')] = $itens->sortBy('hora')->values();
+        }
 
         return view('perfil.coordenador.igreja.calendario_mensal', [
             'coordenador' => $coordenador,
             'igreja' => $igreja,
-            'dataAtual' => $dataAtual,
             'diasDoMes' => $diasDoMes,
-            'cultos' => $cultos,
-            'eventos' => $eventos,
-            'mesAnterior' => $dataAtual->copy()->subMonth(),
-            'mesSeguinte' => $dataAtual->copy()->addMonth(),
+            'agendaPorDia' => $agendaPorDia,
+            'mesAtual' => $dataBase,
         ]);
     }
 

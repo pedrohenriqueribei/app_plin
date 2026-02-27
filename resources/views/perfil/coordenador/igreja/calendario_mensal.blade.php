@@ -1,5 +1,6 @@
 
 
+
 @extends('perfil.layouts.base')
 
 @section('titulo', 'Calendário Mensal')
@@ -9,113 +10,86 @@
 <!--Main-->
 <main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
 
+    <h1 class="titulo-1">Calendário Mensal  </h1>
+
     @component('msg_feedback_session')
     @endcomponent
 
-    <h1 class="titulo-1">Calendário Mensal  </h1>
+    @include('perfil.coordenador._component.menu_entre_meses')
 
-    <div class="max-w-6xl mx-auto px-4 py-6">
-        <h2 class="titulo-2">Calendário do Mês</h2>
+    {{-- Dias da semana --}}
+    <div class="grid grid-cols-7 gap-2 text-center font-semibold text-gray-700 mb-2">
+        <div>Dom</div>
+        <div>Seg</div>
+        <div>Ter</div>
+        <div>Qua</div>
+        <div>Qui</div>
+        <div>Sex</div>
+        <div>Sáb</div>
+    </div>
 
-        {{-- Navegação entre meses --}}
-        <div class="flex justify-between items-center mb-4">
-            <a href="{{ route('perfil.coordenador.igreja.calendario.index', ['coordenador' => $coordenador, 'igreja' => $igreja,'mes' => $mesAnterior->month, 'ano' => $mesAnterior->year]) }}" class="text-blue-600 hover:underline">← Mês anterior</a>
-            <span class="text-xl font-semibold">{{ $dataAtual->translatedFormat('F \d\e Y') }}</span>
-            <a href="{{ route('perfil.coordenador.igreja.calendario.index', ['coordenador' => $coordenador, 'igreja' => $igreja,'mes' => $mesSeguinte->month, 'ano' => $mesSeguinte->year]) }}" class="text-blue-600 hover:underline">Próximo mês →</a>
-        </div>
+    {{-- Grade do calendário --}}
+    <div class="grid grid-cols-7 gap-2">
 
-        {{-- Cabeçalho dos dias da semana --}}
-        <div class="grid grid-cols-7 bg-gray-200 text-center font-medium py-2 rounded">
-            @foreach (['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'] as $dia)
-                <div>{{ $dia }}</div>
-            @endforeach
-        </div>
+        @foreach ($diasDoMes as $dia)
 
-        {{-- Dias do mês --}}
-        <div class="grid grid-cols-7 gap-2 mt-2">
             @php
-                $primeiroDia = $diasDoMes->first();
-                $diasPreencher = $primeiroDia->dayOfWeekIso % 7;
+                $dataKey = $dia->format('Y-m-d');
+                $itens = $agendaPorDia[$dataKey] ?? collect();
             @endphp
 
-            {{-- Espaços em branco antes do primeiro dia --}}
-            @for ($i = 0; $i < $diasPreencher; $i++)
-                <div></div>
-            @endfor
+            <div class="border rounded p-2 min-h-[120px] shadow-sm
+                {{ $dia->isToday() ? 'bg-yellow-100 border-yellow-400' : 'bg-white' }}">
 
-            @foreach ($diasDoMes as $dia)
-                @php
-                    $nomeDiaSemana = strtolower($dia->translatedFormat('l'));
-                    $cultosDoDia = $cultos->filter(fn($culto) => strtolower($culto->dia_da_semana) === $nomeDiaSemana);
-                    $eventosDoDia = $eventos->filter(fn($evento) => $evento->dt_inicio->isSameDay($dia));
+                {{-- Número do dia --}}
+                <div class="text-sm font-bold mb-1
+                    {{ $dia->isToday() ? 'text-yellow-800' : 'text-gray-800' }}">
+                    {{ $dia->format('d') }}
+                </div>
 
-                    $isHoje = $dia->isToday();
-                @endphp
+                {{-- Eventos e Cultos --}}
+                @foreach ($itens as $item)
 
-                <div class="border p-2 rounded shadow-sm min-h-[6rem]
-                    {{ $isHoje ? 'bg-yellow-100 border-yellow-400' : 'bg-white' }}">
+                    <div class="text-xs mb-1
+                        {{ $item['tipo'] === 'culto' ? 'text-blue-700' : 'text-green-600 font-semibold' }}">
 
-                    <div class="font-bold text-sm {{ $isHoje ? 'text-yellow-800' : 'text-gray-800' }}">
-                        {{ $dia->format('d') }}
-                    </div>
+                        @if ($item['tipo'] === 'culto')
 
-                    {{-- Cultos --}}
-                    @foreach ($cultosDoDia as $culto)
-                        <div class="text-xs text-blue-700">
                             <a href="{{ route('perfil.coordenador.igreja.escala.show', [
                                 'coordenador' => $coordenador,
                                 'igreja' => $igreja,
-                                'data' => $dia->format('Y-m-d'),
-                                'culto_id' => $culto->id
-                            ]) }}" class="text-blue-600 hover:font-semibold">
-                                {{ $culto->nome }}
+                                'data' => $dataKey,
+                                'culto_id' => $item['model']->id
+                            ]) }}"
+                               class="hover:underline">
+                                {{ $item['hora'] }} - {{ $item['nome'] }}
                             </a>
-                            <span class="text-gray-500">({{ $culto->hr_inicio }})</span>
-                        </div>
-                    @endforeach
 
-                    {{-- Eventos --}}
-                    @foreach ($eventosDoDia as $evento)
-                        <div class="text-xs text-green-600 font-semibold mt-1">
+                        @else
+
                             <a href="{{ route('perfil.coordenador.igreja.escala.evento.show', [
                                 'coordenador' => $coordenador,
                                 'igreja' => $igreja,
-                                'evento' => $evento
-                            ]) }}">
-                                {{ $evento->nome }}
+                                'evento' => $item['model']
+                            ]) }}"
+                               class="hover:underline">
+                                {{ $item['hora'] }} - {{ $item['nome'] }}
                             </a>
-                        </div>
-                    @endforeach
-                </div>
-            @endforeach
-        </div>
 
-        {{-- Navegação entre meses --}}
-        <div class="flex justify-between items-center mb-4">
-            <a href="{{ route('perfil.coordenador.igreja.calendario.index', ['coordenador' => $coordenador, 'igreja' => $igreja,'mes' => $mesAnterior->month, 'ano' => $mesAnterior->year]) }}" class="text-blue-600 hover:underline">← Mês anterior</a>
-            <span class="text-xl font-semibold">{{ $dataAtual->translatedFormat('F \d\e Y') }}</span>
-            <a href="{{ route('perfil.coordenador.igreja.calendario.index', ['coordenador' => $coordenador, 'igreja' => $igreja,'mes' => $mesSeguinte->month, 'ano' => $mesSeguinte->year]) }}" class="text-blue-600 hover:underline">Próximo mês →</a>
-        </div>
+                        @endif
 
-        <div class="flex items-center justify-center gap-4 mb-6 text-sm">
-            <div class="flex items-center gap-2">
-                <span class="w-4 h-4 bg-blue-700 rounded"></span>
-                <span class="text-gray-700">Culto</span>
+                    </div>
+
+                @endforeach
+
             </div>
-            <div class="flex items-center gap-2">
-                <span class="w-4 h-4 bg-green-600 rounded"></span>
-                <span class="text-gray-700">Evento</span>
-            </div>
-        </div>
+
+        @endforeach
+
     </div>
 
-    <br>
-    <br>
-    <!-- Botão voltar -->
-    <div class="flex justify-center">
-        
-        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Voltar</a>
-        
-    </div>
+    @include('perfil.coordenador._component.menu_entre_meses')
+    
 </main>
+
 @endsection
