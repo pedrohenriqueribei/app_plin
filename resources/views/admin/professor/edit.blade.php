@@ -24,7 +24,7 @@
                     @csrf
                     @method('PUT')
 
-                    @component('admin.professor._component.form_create_edit',  ['professor' => $professor])
+                    @component('perfil.professor._component.form_create_edit',  ['professor' => $professor, 'igrejas' => $igrejas])
                     
                     @endcomponent
 

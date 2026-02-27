@@ -46,6 +46,7 @@
                             <div><strong>Líder?</strong> {{ $professor->lider ? 'Sim' : 'Não' }}</div>
                             <div><strong>Data de entrada:</strong> {{ $professor->dt_entrada ? $professor->dt_entrada_formatado : 'Não informado' }}</div>
                             <div><strong>Data de saída:</strong> {{ $professor->dt_saida ? $professor->dt_saida_formatado : 'Não informado' }}</div>
+                            <div><strong class="text-blue-700">{{ $professor->igreja->nome }}</strong>
                         </div>
                     </div>
                 </fieldset>

@@ -23,7 +23,7 @@
                 <form action="{{ route('admin.professor.store') }}" method="POST" enctype="multipart/form-data" class="">
                     @csrf
 
-                    @component('admin.professor._component.form_create_edit')
+                    @component('perfil.professor._component.form_create_edit', ['igrejas' => $igrejas])
                     
                     @endcomponent
 

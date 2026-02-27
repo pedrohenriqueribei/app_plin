@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Igreja;
 use App\Models\Pai;
 use App\Models\Professor;
 use Illuminate\Http\Request;
@@ -27,8 +28,15 @@ class ProfessorController extends Controller
      */
     public function create()
     {
+        $igrejas = Igreja::all();
+        
+
+        /**tem que passar as classes de alunos da qual foi selecionado a igreja
+         * ou seja, apenas as classas da igreja selecionada
+         */
+
         //direciona para a view
-        return view('admin.professor.create');
+        return view('admin.professor.create', ['igrejas' => $igrejas]);
     }
 
     /**
@@ -36,12 +44,12 @@ class ProfessorController extends Controller
      */
     public function store(Request $request)
     {
+        
         //validação
         $request->validate($this->regras(), $this->mensagens() );
 
         //pega todos os dados do request
         $dados = $request->all();
-
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
             $path = $request->file('foto')->store('fotos_professores', 'public');
@@ -67,8 +75,10 @@ class ProfessorController extends Controller
      */
     public function edit(Professor $professor)
     {
-        //
-        return view('admin.professor.edit', ['professor' => $professor]);
+        //igrejas
+        $igrejas = Igreja::all();
+
+        return view('admin.professor.edit', ['professor' => $professor, 'igrejas' => $igrejas]);
     }
 
     /**
@@ -131,6 +141,7 @@ class ProfessorController extends Controller
             'estado_civil' => 'required|in:solteiro,casado,divorciado,viuvo,uniao_estavel',
             'dt_entrada'   => 'required|date',
             'dt_saida'     => 'nullable|date|after_or_equal:dt_entrada',
+            'igreja_id'    => ['required', 'exists:igrejas,id'],
             'password'              => 'required|string|min:8|confirmed', // Mínimo de 8 caracteres e confirmação do campo password_confirmation
             'password_confirmation' => 'required|string|min:8',
         ];
@@ -148,6 +159,9 @@ class ProfessorController extends Controller
             $regras['password'] = [
                 'nullable', 'string', 'min:8', 'confirmed',
                 Rule::unique('professores', 'password')->ignore($professor->id)
+            ];
+            $regras['password_confirmation'] = [
+                'nullable', 'string', 'min:8'
             ];
         }
 
@@ -192,6 +206,10 @@ class ProfessorController extends Controller
 
             'dt_saida.date'          => 'Informe uma data de saída válida.',
             'dt_saida.after_or_equal'=> 'A data de saída não pode ser anterior à data de entrada.',
+
+            'igreja_id.required'     => 'Igreja é obrigatório',
+            'igreja_id.integer'      => 'É preciso ser inteiro',
+            'igreja_id.min'          => 'Igreja selecionada precisa ser positivo',
         ];
     }
 
