@@ -13,7 +13,7 @@
     @component('msg_feedback_session')
     @endcomponent
     
-    <h2 class="titulo-1">Perfil de {{ $coordenador->nome }} </h2>
+    <h1 class="text-red-500">Joaquim</h1>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
