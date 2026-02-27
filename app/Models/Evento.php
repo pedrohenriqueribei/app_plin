@@ -80,6 +80,7 @@ class Evento extends Model
     protected $casts = [
         'dt_inicio' => 'date',
         'dt_fim'    => 'date',
+        'hr_inicio' => 'datetime:H:i',
         'dt_inicio_inscricoes'    => 'date',
         'dt_limite_inscricoes'    => 'date',
     ];

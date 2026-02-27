@@ -76,7 +76,7 @@ class CoordenacaoController extends Controller
                     $itens->push([
                         'tipo' => 'evento',
                         'nome' => $evento->nome,
-                        'hora' => $evento->dt_inicio->format('H:i'),
+                        'hora' => $evento->hr_inicio->format('H:i'),
                         'model' => $evento,
                     ]);
                 }
