@@ -251,12 +251,19 @@ class EscalaController extends Controller
 
     //página de escala pendente de confirmação
     public function pendenteConfirmacao(Coordenador $coordenador, Igreja $igreja) {
+
+        $hoje = Carbon::today();
+
         $escalas_culto = Escala::where('status', StatusEscala::ESCALADO)
             ->where('igreja_id', $igreja->id)
+            ->whereDate('dt_escala', '>=', $hoje)
+            ->orderBy('dt_escala')
             ->get();
 
         $escalas_evento = EscalaEvento::where('status', StatusEscala::ESCALADO)
             ->where('igreja_id', $igreja->id)
+            ->whereDate('dt_escala', '>=', $hoje)
+            ->orderBy('dt_escala')
             ->get();
 
         return view('perfil.coordenador.igreja.escala.pendente_confirmacao', [
