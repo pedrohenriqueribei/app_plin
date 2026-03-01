@@ -30,10 +30,10 @@
 
                 <div class="flex gap-2">
                     <a href="{{ route('perfil.mae.edit', $mae) }}" class="p-3 bg-gray-100 hover:bg-gray-200 rounded-2xl text-gray-600 transition-colors" title="Editar Perfil">
-                        <ion-icon name="create-outline" class="text-xl"></ion-icon>
+                        Atualizar cadastro
                     </a>
                     <a href="{{ route('perfil.mae.form.password', ['mae' => $mae]) }}" class="p-3 bg-orange-50 hover:bg-orange-100 rounded-2xl text-orange-600 transition-colors" title="Senha">
-                        <ion-icon name="lock-closed-outline" class="text-xl"></ion-icon>
+                        Alterar Senha
                     </a>
                 </div>
             </div>
