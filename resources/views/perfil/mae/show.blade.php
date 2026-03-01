@@ -1,241 +1,185 @@
 @extends('perfil.layouts.base')
 
-@section('titulo', 'Perfil Pessoal')
+@section('titulo', 'Meu Perfil')
 
 @section('conteudo')
 
-<div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
-
+<div class="max-w-6xl mx-auto space-y-6 pb-12">
+    
     @component('msg_feedback_session')
     @endcomponent
-    
-    <h2 class="titulo-1">{{ $mae->nome }} </h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="h-32 bg-gradient-to-r from-rose-400 to-orange-300"></div>
+        <div class="px-8 pb-8">
+            <div class="relative flex flex-col md:flex-row items-center md:items-end -mt-16 gap-6">
+                <div class="relative">
+                    @if($mae->foto)
+                        <img src="{{ asset('storage/' . $mae->foto) }}" alt="Foto" class="w-40 h-40 rounded-3xl object-cover border-4 border-white shadow-lg">
+                    @else
+                        <div class="w-40 h-40 rounded-3xl bg-gray-100 border-4 border-white shadow-lg flex items-center justify-center text-gray-400">
+                            <ion-icon name="person" class="text-6xl"></ion-icon>
+                        </div>
+                    @endif
+                </div>
 
-        <!-- Foto -->
-        @if($mae->foto)
-            <div class="mb-4 md:col-span-2 text-center">
-                <img src="{{ asset('storage/' . $mae->foto) }}" alt="Foto da Mãe" class="w-40 h-40 object-cover  mx-auto shadow">
+                <div class="flex-1 text-center md:text-left pb-2">
+                    <h1 class="text-3xl font-bold text-gray-900 font-[Poppins]">{{ $mae->nome }}</h1>
+                    <p class="text-rose-500 font-medium italic">Perfil Familiar</p>
+                </div>
+
+                <div class="flex gap-2">
+                    <a href="{{ route('perfil.mae.edit', $mae) }}" class="p-3 bg-gray-100 hover:bg-gray-200 rounded-2xl text-gray-600 transition-colors" title="Editar Perfil">
+                        <ion-icon name="create-outline" class="text-xl"></ion-icon>
+                    </a>
+                    <a href="{{ route('perfil.mae.form.password', ['mae' => $mae]) }}" class="p-3 bg-orange-50 hover:bg-orange-100 rounded-2xl text-orange-600 transition-colors" title="Senha">
+                        <ion-icon name="lock-closed-outline" class="text-xl"></ion-icon>
+                    </a>
+                </div>
             </div>
-        @endif
-
-        @include('perfil.mae._components.dados_pessoais', ['mae' => $mae])
-        
+        </div>
     </div>
 
-    <br>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <div class="lg:col-span-1 space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-sm font-black text-gray-400 uppercase tracking-widest mb-4">Dados Pessoais</h3>
+                @include('perfil.mae._components.dados_pessoais', ['mae' => $mae])
+            </div>
 
-    <!-- Filhos -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Filhos(as)</legend>
-        <div class="mt-8">
-            @if($mae->filhos)
+            @if($mae->endereco)
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-sm font-black text-gray-400 uppercase tracking-widest mb-4 italic">Endereço</h3>
+                <div class="text-sm text-gray-600 space-y-2">
+                    <p><strong class="text-gray-900">Logradouro:</strong> {{ $mae->endereco->logradouro }}, {{ $mae->endereco->numero }}</p>
+                    <p><strong>Bairro:</strong> {{ $mae->endereco->bairro }}</p>
+                    <p><strong>Cidade/UF:</strong> {{ $mae->endereco->cidade }} - {{ $mae->endereco->estado }}</p>
+                    <p><strong>CEP:</strong> {{ $mae->endereco->cep }}</p>
+                </div>
+            </div>
+            @endif
+
+            <form action="{{ route('perfil.mae.destroy', ['mae' => $mae]) }}" method="POST" class="px-2">
+                @csrf @method('DELETE')
+                <button type="submit" onclick="return confirm('Excluir conta?')" class="text-xs text-red-400 hover:text-red-600 transition-colors font-medium">
+                    Desejo encerrar minha conta e apagar meus dados
+                </button>
+            </form>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-bold text-gray-800">Meus Filhos(as)</h3>
+                    <a href="{{ route('perfil.mae.prole.create') }}" class="text-xs font-bold bg-rose-500 text-white px-4 py-2 rounded-xl hover:bg-rose-600 transition-all flex items-center gap-2">
+                        <ion-icon name="add-circle"></ion-icon> CADASTRAR FILHO
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    @forelse ($mae->filhos as $filho)
+                        <div class="flex items-center gap-4 p-4 rounded-2xl border border-gray-50 hover:border-rose-100 hover:bg-rose-50/30 transition-all group">
+                            <div class="relative w-16 h-16 shrink-0">
+                                @if($filho->foto)
+                                    <img src="{{ asset('storage/' . $filho->foto) }}" class="w-full h-full rounded-2xl object-cover shadow-sm">
+                                @else
+                                    <div class="w-full h-full rounded-2xl bg-gray-100 flex items-center justify-center text-gray-400">
+                                        <ion-icon name="happy-outline" class="text-2xl"></ion-icon>
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-bold text-gray-800 truncate">{{ $filho->nome }}</h4>
+                                <p class="text-xs text-gray-500">{{ $filho->idade }} anos • {{ $filho->sexo_enum }}</p>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <a href="{{ route('perfil.mae.prole.show', ['crianca' => $filho->id]) }}" class="p-2 text-blue-500 hover:bg-blue-100 rounded-lg transition-colors" title="Ver"><ion-icon name="eye"></ion-icon></a>
+                                <a href="{{ route('perfil.mae.prole.edit', ['crianca' => $filho->id]) }}" class="p-2 text-amber-500 hover:bg-amber-100 rounded-lg transition-colors" title="Editar"><ion-icon name="create"></ion-icon></a>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="col-span-2 text-center py-8 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-100">
+                            <p class="text-gray-400 text-sm italic font-medium">Nenhum filho cadastrado.</p>
+                        </div>
+                    @endforelse
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-gray-50">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 italic">Já possui cadastro? Vincule aqui:</p>
+                    <form action="{{ route('perfil.mae.prole') }}" method="post" class="flex gap-2">
+                        @csrf @method('PATCH')
+                        <input type="text" name="nome" placeholder="Nome completo da criança" class="flex-1 text-sm rounded-xl border-gray-200 focus:ring-rose-500 focus:border-rose-500">
+                        <button type="submit" class="px-6 py-2 bg-gray-800 text-white text-sm font-bold rounded-xl hover:bg-black transition-colors">Vincular</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Inscrições em Eventos</h3>
                 <div class="overflow-x-auto">
-                    <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+                    <table class="min-w-full divide-y divide-gray-100 text-sm">
                         <thead>
-                            <tr class="bg-gray-100 text-left">
-                                <th class="py-2 px-4 border-b"></th>
-                                <th class="py-2 px-4 border-b">Nome</th>
-                                <th class="py-2 px-4 border-b">Sexo</th>
-                                <th class="py-2 px-4 border-b">Idade</th>
-                                <th class="py-2 px-4 border-b">Ações</th>
+                            <tr class="text-left text-[10px] uppercase text-gray-400 font-bold tracking-widest">
+                                <th class="pb-3">Criança</th>
+                                <th class="pb-3">Evento</th>
+                                <th class="pb-3">Status</th>
+                                <th class="pb-3 text-right">Ações</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            @forelse ($mae->filhos as $filho)
-                                <tr class="hover:bg-gray-100">
-                                    <td class="py-2 px-4 border-b">
-                                        @if($filho->foto)
-                                            <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                <img src="{{ asset('storage/' . $filho->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
-                                            </div>
-                                        @endif
+                        <tbody class="divide-y divide-gray-50">
+                            @forelse ($mae->inscricoes as $inscricao)
+                                <tr>
+                                    <td class="py-4 font-bold text-gray-700">{{ $inscricao->crianca->nome }}</td>
+                                    <td class="py-4">
+                                        <div class="text-gray-800 font-medium">{{ $inscricao->evento->nome }}</div>
+                                        <div class="text-[10px] text-sky-600 font-bold">{{ $inscricao->igreja->nome }}</div>
                                     </td>
-                                    <td class="py-2 px-4 border-b">{{ $filho->nome }}</td>
-                    
-                                    <td class="py-2 px-4 border-b">{{ $filho->sexo_enum }}</td>
-                                    <td class="py-2 px-4 border-b">{{ $filho->idade }} anos</td>
-                                    <td class="py-2 px-4 border-b">
-                                        <a href="{{ route('perfil.mae.prole.show', ['crianca' => $filho->id]) }}" class="text-blue-600 hover:underline">Ver</a>
-                                        <a href="{{ route('perfil.mae.prole.edit', ['crianca' => $filho->id]) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
+                                    <td class="py-4">
+                                        <span class="px-2 py-1 rounded-md text-[10px] font-black uppercase {{ $inscricao->status_pagamento == 'pago' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700' }}">
+                                            {{ $inscricao->status_pagamento_label }}
+                                        </span>
+                                    </td>
+                                    <td class="py-4 text-right space-x-1">
+                                        <a href="{{ route('perfil.mae.inscricao.show', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento]) }}" class="text-blue-500 hover:underline font-bold text-xs uppercase tracking-tighter">Ver</a>
+                                        <a href="{{ route('perfil.mae.inscricao.anexar.comprovante.form', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="text-amber-500 hover:underline font-bold text-xs uppercase tracking-tighter">Comprovante</a>
                                     </td>
                                 </tr>
                             @empty
-                                <tr>
-                                    <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma criança cadastrada.</td>
-                                </tr>
+                                <tr><td colspan="4" class="py-6 text-center text-gray-400 italic">Nenhuma inscrição recente.</td></tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
-
-            @else
-                Nenhum(a) filho(a) cadastrado(a)
-            @endif
-        </div>
-    </fieldset>
-
-    <br>
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Vincular filho</legend>
-        <div class="text-right">
-            <a href="{{  route('perfil.mae.prole.create') }}" class="botao_alegre p-1">Cadastrar filho(a)</a>
-        </div>
-    
-        <form action="{{ route('perfil.mae.prole') }}" method="post" class="flex items-center">
-            @csrf
-            @method('PATCH')
-            <div class="mb-0 mr-4 flex-grow">
-                <label for="nome" class="block text-sm font-medium text-gray-700">Nome Completo da Criança</label>
-                <input type="text" name="nome" id="nome" value="{{ $crianca->nome ?? old('nome') }}"
-                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"/>
-                <span class="text-yellow-600">{{ $errors->has('nome') ? $errors->first('nome') : '' }}</span>
             </div>
-    
-            <input type="hidden" name="mae_id" value="{{ $mae->id }}">
-            
-            <div class="mt-7 md:mt-0 md:pt-5">
-                <button type="submit"
-                        class="px-4 py-2 rounded-md bg-green-400 text-white font-bold hover:bg-green-600 duration-700">
-                    Buscar
-                </button>
-            </div>
-        </form>
-    </fieldset>
-    
-    <br>
 
-    <!-- Inscrição em eventos-->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Inscrição em eventos</legend>
-        <div class="overflow-x-auto">
-            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                <thead>
-                    <tr class="bg-gray-100 text-left">
-                        <th class="py-2 px-4 border-b">Filho(a)</th>
-                        <th class="py-2 px-4 border-b">Evento</th>
-                        <th class="py-2 px-4 border-b">Classe</th>
-                        <th class="py-2 px-4 border-b">Data</th>
-                        <th class="py-2 px-4 border-b">Valor</th>
-                        <th class="py-2 px-4 border-b">Status</th>
-                        <th class="py-2 px-4 border-b">Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($mae->inscricoes as $inscricao)
-                        <tr>
-                            <td colspan="7"><p class="text-sm text-sky-600 text-center">{{ $inscricao->igreja->nome }}</p></td>
-                        </tr>
-                        <tr class="hover:bg-gray-100">
-
-                            <td class="py-2 px-4 border-b">{{ $inscricao->crianca->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->classe->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->dtInicioFormatado }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->taxa_inscricao_formatado }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->status_pagamento_label }}</td>
-                            <td class="py-2 px-4 border-b">
-                                <a href="{{ route('perfil.mae.inscricao.show', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento]) }}" class="link">Ver inscrição</a>
-                                <a href="{{ route('perfil.mae.inscricao.anexar.comprovante.form', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="link-yellow">Enviar Comprovante</a>
-                                
-                                <form action="{{ route('perfil.mae.inscricao.cancelar', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" method="post" >
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="link-red">Cancelar</button>
-                                </form>
-                                
-                            </td>
-                        </tr>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <ion-icon name="checkmark-circle" class="text-green-500"></ion-icon>
+                    Últimos Check-ins
+                </h3>
+                <div class="space-y-3">
+                    @forelse ($mae->checkIns->take(5) as $checkin)
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 bg-green-400 h-8 rounded-full"></div>
+                                <div>
+                                    <p class="text-sm font-bold text-gray-700">{{ $checkin->crianca->nome }}</p>
+                                    <p class="text-[10px] text-gray-500 italic uppercase">{{ $checkin->culto->nome ?? $checkin->evento->nome }}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs font-medium text-gray-600">{{ $checkin->created_at_formatado }}</p>
+                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{{ $checkin->igreja->nome ?? '-' }}</p>
+                            </div>
+                        </div>
                     @empty
-                        <tr>
-                            <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma inscrição exibida.</td>
-                        </tr>
+                        <p class="text-center text-gray-400 text-sm py-4 italic">Nenhum check-in realizado até agora.</p>
                     @endforelse
-                </tbody>
-            </table>
+                </div>
+            </div>
         </div>
-    </fieldset>
-
-    <br>
-    <!-- Check-ins realizados-->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Meus últimos check-ins realizados</legend>
-
-        <div class="overflow-x-auto">
-            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                <thead>
-                    <tr class="bg-gray-100 text-left">
-                        <th class="py-2 px-4 border-b">Filho(a)</th>
-                        <th class="py-2 px-4 border-b">Atividade</th>
-                        <th class="py-2 px-4 border-b">Classe</th>
-                        <th class="py-2 px-4 border-b">Professor</th>
-                        <th class="py-2 px-4 border-b">Data</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($mae->checkIns as $checkin)
-                        <tr>
-                            <td colspan="5"><p class="text-sm text-sky-600 text-center font-semibold">{{ $checkin->igreja->nome ?? '-' }}</p></td>
-                        </tr>
-                        <tr class="hover:bg-gray-100">
-                            <td class="py-2 px-4 border-b">
-                                {{ $checkin->crianca->nome }}
-                            </td>
-
-                            <td class="py-2 px-4 border-b">
-                                {{ $checkin->culto->nome ??  $checkin->evento->nome ?? '-' }}
-                            </td>
-
-                            <td class="py-2 px-4 border-b">
-                                {{ $checkin->classe->nome ?? '-' }}
-                            </td>
-
-                            <td class="py-2 px-4 border-b">
-                                {{ $checkin->professor->nome ?? '-' }}
-                            </td>
-
-                            <td class="py-2 px-4 border-b">
-                                {{ $checkin->created_at_formatado }}
-                            </td>
-                        </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhum check-in realizado.</td>
-                            </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </fieldset>
-
-    <br>
-    
-    @if($mae->endereco)
-    <div class="mt-8">
-        <h3 class="text-xl font-semibold mb-4">Endereço</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><strong>CEP:</strong> {{ $mae->endereco->cep }}</div>
-            <div><strong>Logradouro:</strong> {{ $mae->endereco->logradouro }}</div>
-            <div><strong>Número:</strong> {{ $mae->endereco->numero }}</div>
-            <div><strong>Complemento:</strong> {{ $mae->endereco->complemento }}</div>
-            <div><strong>Bairro:</strong> {{ $mae->endereco->bairro }}</div>
-            <div><strong>Cidade:</strong> {{ $mae->endereco->cidade }}</div>
-            <div><strong>Estado:</strong> {{ $mae->endereco->estado }}</div>
-            <div><strong>País:</strong> {{ $mae->endereco->pais }}</div>
-        </div>
-    </div>
-    @endif
-
-    <div class="mt-6 flex justify-center  gap-4">
-        <a href="{{ route('perfil.mae.form.password', ['mae' => $mae]) }}" class="botao_laranja">Alterar senha</a>
-        <a href="{{ route('perfil.mae.edit', $mae) }}" class="botao_amarelo">Editar</a>
-
-        <form action="{{ route('perfil.mae.destroy', ['mae' => $mae]) }}" method="POST" class="inline content-center">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="botao_vermelho" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir minha conta</button>
-        </form>
     </div>
 </div>
 
