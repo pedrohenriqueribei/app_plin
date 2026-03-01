@@ -15,7 +15,9 @@
     
     @include('perfil.layouts._components.topo')
     
-    @yield('conteudo')
+    <main class="pt-20 md:pt-32 px-4">
+        @yield('conteudo')
+    </main>
     
 </body>
 </html>
