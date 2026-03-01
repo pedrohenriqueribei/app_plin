@@ -63,7 +63,7 @@
                         {{-- Escalas de Cultos --}}
                         @forelse ($cultosDoDia as $escala)
                             <div class="mb-2">
-                                <a href="{{ route('perfil.professor.escala.store', ['professor' => $professor, 'escala' => $escala]) }}"
+                                <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala]) }}"
                                 class="link-blue">
                                 {{ $escala->classe->nome ?? '-' }}
                                 </a><br>

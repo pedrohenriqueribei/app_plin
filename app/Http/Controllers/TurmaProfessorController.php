@@ -26,7 +26,23 @@ class TurmaProfessorController extends Controller
             ->with('crianca') // carrega os dados da criança
             ->get();
 
-        return view('perfil.professor.turma.show', ['professor' => $professor, 'escala' => $escala, 'checkinCriancas' => $checkinCriancas]);
+        $totalPresentes = $checkinCriancas->where('presenca', true)->count();
+        $totalFaltas = $checkinCriancas->where('presenca', false)->count();
+        
+        $totalComRestricaoAlimentar = $checkinCriancas->whereNotNull('crianca.restricao_alimentar')->count();
+        $totalComAlergia = $checkinCriancas->whereNotNull('crianca.alergias')->count();
+        $totalPne = $checkinCriancas->where('pne', true)->count();
+
+        return view('perfil.professor.turma.show', [
+            'professor' => $professor, 
+            'escala' => $escala, 
+            'checkinCriancas' => $checkinCriancas, 
+            'totalPresentes' => $totalPresentes,
+            'totalFaltas' => $totalFaltas,
+            'totalComRestricaoAlimentar' => $totalComRestricaoAlimentar,
+            'totalComAlergia' => $totalComAlergia,
+            'totalPne' => $totalPne
+            ]);
     }
 
     //exibir informações da criança
