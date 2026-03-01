@@ -4,148 +4,158 @@
 
 @section('conteudo')
 
-<div class="max-w-3xl mx-auto bg-white p-6 rounded shadow ">
-
+<div class="max-w-5xl mx-auto space-y-6 pb-12">
+    
     @component('msg_feedback_session')
     @endcomponent
-    
-    <h2 class="titulo-1 font-[Poppins]">{{ $professor->nome }} </h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="h-32 bg-gradient-to-r from-blue-600 to-blue-400"></div>
+        <div class="px-8 pb-8">
+            <div class="relative flex flex-col md:flex-row items-center md:items-end -mt-16 gap-6">
+                <div class="relative">
+                    @if($professor->foto)
+                        <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto" class="w-40 h-40 rounded-3xl object-cover border-4 border-white shadow-lg">
+                    @else
+                        <div class="w-40 h-40 rounded-3xl bg-gray-200 border-4 border-white shadow-lg flex items-center justify-center">
+                            <ion-icon name="person" class="text-6xl text-gray-400"></ion-icon>
+                        </div>
+                    @endif
+                </div>
 
-        <!-- Foto -->
-        @if($professor->foto)
-            <div class="mb-4 md:col-span-2 text-center">
-                <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto do professor" class="w-40 h-40 object-cover  mx-auto shadow">
+                <div class="flex-1 text-center md:text-left pb-2">
+                    <h1 class="text-3xl font-bold text-gray-900 font-[Poppins]">{{ $professor->nome }}</h1>
+                    <p class="text-blue-600 font-medium">Professor • {{ $professor->igreja->nome }}</p>
+                </div>
+
+                @php
+                    $percentual = $professor->percentual_presenca;
+                    $cores = match (true) {
+                        $percentual >= 70 => 'bg-green-100 text-green-700 border-green-200',
+                        $percentual >= 50 => 'bg-yellow-100 text-yellow-700 border-yellow-200',
+                        default => 'bg-red-100 text-red-700 border-red-200',
+                    };
+                @endphp
+                <div class="flex flex-col items-center p-4 rounded-2xl border {{ $cores }}">
+                    <span class="text-xs uppercase font-bold tracking-wider">Presença</span>
+                    <span class="text-3xl font-black">{{ $percentual }}%</span>
+                </div>
             </div>
-        @endif
-
-        <div><strong>Nome:</strong> {{ $professor->nome }}</div>
-        <div><strong>CPF:</strong> {{ $professor->cpf }}</div>
-        <div><strong>Telefone:</strong> {{ $professor->telefone }}</div>
-        <div><strong>Email:</strong> {{ $professor->email }}</div>
-        <div><strong>Data de Nascimento:</strong> {{ $professor->dt_nascimento_formatado }}</div>
-        <div><strong>Estado Civil:</strong> {{ $professor->estado_civil_enum }}</div>
-        <div><strong>Data de entrada:</strong> {{ $professor->dt_entrada ? $professor->dt_entrada_formatado : 'Não informado' }}</div>
-        @if($professor->dt_saida)
-        <div><strong>Data da saída:</strong> {{ $professor->dt_saida ? $professor->dt_saida_formatado : 'Não informado' }}</div>
-        @endif
-        <div><strong>Vinculado a: </strong>{{ $professor->igreja->nome }}</div>
-        <br>
-        @php
-            $percentual = $professor->percentual_presenca;
-
-            [$corTexto, $corFundo] = match (true) {
-                $percentual >= 70 => ['text-green-700', 'bg-green-100'],
-                $percentual >= 50 => ['text-yellow-700', 'bg-yellow-100'],
-                $percentual >= 25 => ['text-orange-700', 'bg-orange-100'],
-                default => ['text-red-700', 'bg-red-100'],
-            };
-        @endphp
-
-        <div class="titulo-3 flex flex-col gap-2">
-            <strong class="text-gray-500">Percentual de presença:</strong>
-            <span class="inline-block text-4xl font-bold px-6 py-3 rounded-md {{ $corTexto }} {{ $corFundo }} text-center">
-                {{ $percentual }}%
-            </span>
         </div>
-
     </div>
-    <br>
 
-    <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor]) }}" class="botao_alegre p-2 m-5">Minhas escalas</a>
-    <br>
-    <br>
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Minhas Classes</legend>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-1 space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <ion-icon name="information-circle-outline" class="text-blue-500"></ion-icon>
+                    Dados Pessoais
+                </h3>
+                <div class="space-y-4 text-sm">
+                    <div>
+                        <p class="text-gray-400 font-medium uppercase text-[10px]">CPF</p>
+                        <p class="text-gray-700 font-semibold">{{ $professor->cpf }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 font-medium uppercase text-[10px]">E-mail</p>
+                        <p class="text-gray-700 font-semibold">{{ $professor->email }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 font-medium uppercase text-[10px]">Telefone</p>
+                        <p class="text-gray-700 font-semibold">{{ $professor->telefone }}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-gray-400 font-medium uppercase text-[10px]">Estado Civil</p>
+                            <p class="text-gray-700 font-semibold">{{ $professor->estado_civil_enum }}</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 font-medium uppercase text-[10px]">Nascimento</p>
+                            <p class="text-gray-700 font-semibold">{{ $professor->dt_nascimento_formatado }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        <div class="bg-white shadow-md rounded-xl overflow-hidden border border-gray-200">
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                Foto
-                            </th>
-                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                Turma
-                            </th>
-                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                Faixa Etária
-                            </th>
-                            <th scope="col" class="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                Ações
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @forelse($professor->classeAlunos as $classe)
-                            <tr class="hover:bg-blue-50/50 transition-colors duration-200">
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    @if($classe->foto)
-                                        <div class="relative w-16 h-16 sm:w-20 sm:h-20 group">
-                                            <img src="{{ asset('storage/' . $classe->foto) }}" 
-                                                alt="Foto da classe" 
-                                                class="w-full h-full object-cover rounded-lg shadow-sm ring-1 ring-gray-200 group-hover:ring-blue-400 transition-all">
-                                        </div>
-                                    @else
-                                        <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
-                                            <ion-icon name="images-outline" class="text-2xl"></ion-icon>
-                                        </div>
-                                    @endif
-                                </td>
+            <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor]) }}" 
+               class="flex items-center justify-between w-full p-4 bg-blue-600 text-white rounded-2xl shadow-blue-200 shadow-lg hover:bg-blue-700 transition-all group">
+                <span class="font-bold">Minhas Escalas</span>
+                <ion-icon name="arrow-forward" class="text-xl group-hover:translate-x-1 transition-transform"></ion-icon>
+            </a>
+        </div>
 
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="text-sm font-bold text-gray-900">{{ $classe->nome }}</div>
-                                    <div class="text-xs text-gray-500 md:hidden">Faixa: {{ $classe->idade_min }} a {{ $classe->idade_max }} anos</div>
-                                </td>
-
-                                <td class="px-6 py-4 whitespace-nowrap hidden md:table-cell">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                        {{ $classe->idade_min }} a {{ $classe->idade_max }} anos
-                                    </span>
-                                </td>
-
-                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                    <div class="flex justify-end gap-2">
-                                        <a href="#" class="p-2 text-blue-600 hover:bg-blue-100 rounded-full transition-colors" title="Ver Turma">
-                                            <ion-icon name="eye" class="text-xl"></ion-icon>
-                                        </a>
-                                        <a href="#" class="p-2 text-gray-600 hover:bg-gray-100 rounded-full transition-colors" title="Editar">
-                                            <ion-icon name="create" class="text-xl"></ion-icon>
-                                        </a>
-                                    </div>
-                                </td>
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <ion-icon name="school-outline" class="text-blue-500"></ion-icon>
+                    Minhas Classes
+                </h3>
+                
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-100">
+                        <thead>
+                            <tr class="text-left text-[10px] uppercase tracking-widest text-gray-400">
+                                <th class="pb-3 font-semibold">Turma</th>
+                                <th class="pb-3 font-semibold">Faixa Etária</th>
+                                <th class="pb-3 text-right font-semibold">Ações</th>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="4" class="px-6 py-10 text-center text-gray-500 italic">
-                                    <div class="flex flex-col items-center gap-2">
-                                        <ion-icon name="search-outline" class="text-4xl text-gray-300"></ion-icon>
-                                        <span>Não está cadastrado em nenhuma classe no momento.</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody class="divide-y divide-gray-50">
+                            @forelse($professor->classeAlunos as $classe)
+                                <tr class="group">
+                                    <td class="py-4">
+                                        <div class="flex items-center gap-3">
+                                            @if($classe->foto)
+                                                <img src="{{ asset('storage/' . $classe->foto) }}" class="w-10 h-10 rounded-lg object-cover">
+                                            @else
+                                                <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
+                                                    <ion-icon name="images-outline"></ion-icon>
+                                                </div>
+                                            @endif
+                                            <span class="text-sm font-bold text-gray-700 group-hover:text-blue-600 transition-colors">{{ $classe->nome }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4">
+                                        <span class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-md font-medium">
+                                            {{ $classe->idade_min }} a {{ $classe->idade_max }} anos
+                                        </span>
+                                    </td>
+                                    <td class="py-4 text-right">
+                                        <div class="flex justify-end gap-2">
+                                            <a href="#" class="text-gray-400 hover:text-blue-600 transition-colors"><ion-icon name="eye" class="text-lg"></ion-icon></a>
+                                            <a href="#" class="text-gray-400 hover:text-gray-600 transition-colors"><ion-icon name="create" class="text-lg"></ion-icon></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="3" class="py-8 text-center text-gray-400 text-sm">Nenhuma classe vinculada.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 p-4 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                <div class="flex gap-4">
+                    <a href="{{ route('perfil.professor.form.password', ['professor' => $professor]) }}" class="text-sm font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1">
+                        <ion-icon name="key-outline"></ion-icon> Alterar Senha
+                    </a>
+                    <a href="{{ route('perfil.professor.edit', ['professor' => $professor]) }}" class="text-sm font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                        <ion-icon name="create-outline"></ion-icon> Editar Perfil
+                    </a>
+                </div>
+                
+                <form action="{{ route('perfil.professor.destroy', ['professor' => $professor]) }}" method="POST">
+                    @csrf @method('DELETE')
+                    <button type="submit" onclick="return confirm('Excluir conta permanentemente?')" class="text-xs font-medium text-red-400 hover:text-red-600 transition-colors">
+                        Desativar Conta
+                    </button>
+                </form>
             </div>
         </div>
-    </fieldset>
-    <br>
-
-    <div class="mt-6 flex justify-center  gap-4">
-        <a href="{{ route('perfil.professor.form.password', ['professor' => $professor]) }}" class="link-orange">Alterar senha</a>
-
-        <a href="{{ route('perfil.professor.edit', ['professor' => $professor]) }}" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-yellow-400">Editar</a>
-
-        <form action="{{ route('perfil.professor.destroy', ['professor' => $professor]) }}" method="POST" class="inline content-center">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="ml-2 text-red-600 hover:bg-red-600 hover:text-white" onclick="return confirm('Tem certeza que deseja excluir?')">Desativar minha conta</button>
-        </form>
     </div>
 </div>
-
 
 @endsection
