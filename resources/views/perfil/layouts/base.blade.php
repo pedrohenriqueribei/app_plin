@@ -14,7 +14,7 @@
 <body class="bg-blue-50">
     
     @include('perfil.layouts._components.topo')
-        
+    
     @yield('conteudo')
     
 </body>

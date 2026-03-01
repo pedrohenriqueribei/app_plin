@@ -66,8 +66,6 @@
     </ul>
 </nav>
 
-<div class="h-16 md:h-2"></div>
-
 <script>
     function Menu(e) {
         let list = document.querySelector('ul');
