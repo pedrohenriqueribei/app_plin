@@ -4,7 +4,7 @@
 
 @section('conteudo')
 
-<div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded shadow ">
 
     @component('msg_feedback_session')
     @endcomponent
@@ -59,38 +59,77 @@
     <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
         <legend class="text-lg font-semibold mb-2">Minhas Classes</legend>
 
-        <div class="overflow-x-auto">
-            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                <thead>
-                    <tr class="bg-gray-100 text-left">
-                        <th class="py-2 px-4 border-b"></th>
-                        <th class="py-2 px-4 border-b">Turma</th>
-                        <th class="py-2 px-4 border-b">Faixa etária</th>
-                        
-                        <th class="py-2 px-4 border-b">Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($professor->classeAlunos as $classe)
-                        <tr class="hover:bg-gray-100">
-                            <td class="py-2 px-4 border-b">
-                                @if($classe->foto)
-                                    <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                        <img src="{{ asset('storage/' . $classe->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
+        <div class="bg-white shadow-md rounded-xl overflow-hidden border border-gray-200">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                Foto
+                            </th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                Turma
+                            </th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                Faixa Etária
+                            </th>
+                            <th scope="col" class="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                Ações
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @forelse($professor->classeAlunos as $classe)
+                            <tr class="hover:bg-blue-50/50 transition-colors duration-200">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @if($classe->foto)
+                                        <div class="relative w-16 h-16 sm:w-20 sm:h-20 group">
+                                            <img src="{{ asset('storage/' . $classe->foto) }}" 
+                                                alt="Foto da classe" 
+                                                class="w-full h-full object-cover rounded-lg shadow-sm ring-1 ring-gray-200 group-hover:ring-blue-400 transition-all">
+                                        </div>
+                                    @else
+                                        <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
+                                            <ion-icon name="images-outline" class="text-2xl"></ion-icon>
+                                        </div>
+                                    @endif
+                                </td>
+
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-bold text-gray-900">{{ $classe->nome }}</div>
+                                    <div class="text-xs text-gray-500 md:hidden">Faixa: {{ $classe->idade_min }} a {{ $classe->idade_max }} anos</div>
+                                </td>
+
+                                <td class="px-6 py-4 whitespace-nowrap hidden md:table-cell">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        {{ $classe->idade_min }} a {{ $classe->idade_max }} anos
+                                    </span>
+                                </td>
+
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <div class="flex justify-end gap-2">
+                                        <a href="#" class="p-2 text-blue-600 hover:bg-blue-100 rounded-full transition-colors" title="Ver Turma">
+                                            <ion-icon name="eye" class="text-xl"></ion-icon>
+                                        </a>
+                                        <a href="#" class="p-2 text-gray-600 hover:bg-gray-100 rounded-full transition-colors" title="Editar">
+                                            <ion-icon name="create" class="text-xl"></ion-icon>
+                                        </a>
                                     </div>
-                                @endif
-                            </td>
-                            <td class="py-2 px-4 border-b">{{ $classe->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $classe->idade_min }} a {{ $classe->idade_max }} anos</td>
-                            <td class="py-2 px-4 border-b"></td>
-                        </tr>
+                                </td>
+                            </tr>
                         @empty
-                        <tr class="hover-gray-100">
-                            <td class="py-2 border-b">Não está cadastrado em nenhuma classe.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                            <tr>
+                                <td colspan="4" class="px-6 py-10 text-center text-gray-500 italic">
+                                    <div class="flex flex-col items-center gap-2">
+                                        <ion-icon name="search-outline" class="text-4xl text-gray-300"></ion-icon>
+                                        <span>Não está cadastrado em nenhuma classe no momento.</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
     </fieldset>
     <br>

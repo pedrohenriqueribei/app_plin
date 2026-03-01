@@ -173,6 +173,8 @@
         @if($checkinCriancas->isEmpty())
             <p class="text-gray-600">Nenhuma criança realizou o check-in ainda.</p>
         @else
+            <div class="bg-white shadow-md rounded-xl overflow-hidden border border-gray-200">
+            <div class="overflow-x-auto">
             <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
                 <thead>
                     <tr class="bg-gray-100 text-left">
@@ -248,6 +250,8 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
+            </div>
         @endif
     </fieldset>
 
