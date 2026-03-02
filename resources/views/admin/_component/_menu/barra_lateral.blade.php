@@ -1,89 +1,125 @@
-<!--Sidebar-->
-<aside id="sidebar" class="bg-side-nav w-1/2 md:w-1/6 lg:w-1/6 border-r border-side-nav hidden md:block lg:block">
+<aside id="sidebar" class="w-full md:w-64 bg-white md:min-h-screen">
+    <div class="px-4 py-6">
+        <ul class="space-y-1 font-medium">
+            
+            {{-- Início: Dashboard --}}
+            <li>
+                <a href="{{ route('admin.dashboard') }}" 
+                   class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <ion-icon name="grid-outline" class="text-xl"></ion-icon>
+                    <span class="ml-3 text-sm">Dashboard</span>
+                </a>
+            </li>
 
-    <ul class="list-reset flex flex-col">
-        <li class=" w-full h-full py-3 px-2 border-b border-light-border bg-white">
-            <a href="{{ route('admin.dashboard') }}"
-                class="font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
-                <ion-icon name="bar-chart-sharp"></ion-icon>
-                Dashboard
-                <span><ion-icon name="chevron-forward-sharp" class="float-right"></ion-icon></span>
-            </a>
-        </li>
-        
-        <li class="w-full h-full py-3 px-2 border-b border-light-border">
-            <a href="{{ route('admin.vincular-filhos.index') }}"
-                class="font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
-                <ion-icon name="code-download-outline"></ion-icon>
-                Vincular filhos
-                <span><ion-icon name="chevron-forward-sharp" class="float-right"></ion-icon></span>
-            </a>
-        </li>
-        <li class="w-full h-full py-3 px-2 border-b border-light-border">
-            <a href="{{ route('admin.classe-aluno.index') }}"
-                class="font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
-                <ion-icon name="accessibility-outline"></ion-icon>
-                Classe de Alunos
-                <span><ion-icon name="chevron-forward-sharp" class="float-right"></ion-icon></span>
-            </a>
-        </li>
-        <li class="w-full h-full py-3 px-2 border-b border-light-border">
-            <a href="{{ route('admin.contratos.index') }}"
-                class="font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
-                <ion-icon name="accessibility-outline"></ion-icon>
-                Contratos
-                <span><ion-icon name="chevron-forward-sharp" class="float-right"></ion-icon></span>
-            </a>
-        </li>
-    <!--
-        <li class="w-full h-full py-3 px-2 border-b border-light-border">
-            <a href="ui.html"
-            class="font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
-            <i class="fab fa-uikit float-left mx-2"></i>
-            Ui components
-            <span><i class="fa fa-angle-right float-right"></i></span>
-            </a>
-        </li>
-        <li class="w-full h-full py-3 px-2 border-b border-300-border">
-            <a href="modals.html" class="font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
-                <i class="fas fa-square-full float-left mx-2"></i>
-                Modals
-                <span><i class="fa fa-angle-right float-right"></i></span>
-            </a>
-        </li>
-        <li class="w-full h-full py-3 px-2">
-            <a href="#"
-            class="font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
-            <i class="far fa-file float-left mx-2"></i>
-            Pages
-            <span><i class="fa fa-angle-down float-right"></i></span>
-        </a>
-        <ul class="list-reset -mx-2 bg-white-medium-dark">
-            <li class="border-t mt-2 border-light-border w-full h-full px-2 py-3">
-                <a href="login.html"
-                class="mx-4 font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
-                Login Page
-                <span><i class="fa fa-angle-right float-right"></i></span>
-            </a>
-        </li>
-        <li class="border-t border-light-border w-full h-full px-2 py-3">
-            <a href="register.html"
-            class="mx-4 font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
-            Register Page
-            <span><i class="fa fa-angle-right float-right"></i></span>
-        </a>
-    </li>
-    <li class="border-t border-light-border w-full h-full px-2 py-3">
-        <a href="404.html"
-        class="mx-4 font-sans font-hairline hover:font-normal text-sm text-nav-item no-underline">
-        404 Page
-        <span><i class="fa fa-angle-right float-right"></i></span>
-    </a>
-    </li>
-    </ul>
-    </li>
-    -->
-    </ul>
+            {{-- GRUPO 1: GESTÃO DE PESSOAS --}}
+            <li class="pt-4 pb-2">
+                <span class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Gestão de Pessoas</span>
+            </li>
 
+            <li>
+                <a href="{{ route('admin.crianca.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.crianca.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <ion-icon name="happy-outline" class="text-xl"></ion-icon>
+                    <span class="ml-3 text-sm">Crianças</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.mae.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.mae.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <ion-icon name="woman-outline" class="text-xl"></ion-icon>
+                    <span class="ml-3 text-sm">Mães</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.pai.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.pai.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <ion-icon name="man-outline" class="text-xl"></ion-icon>
+                    <span class="ml-3 text-sm">Pais</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.professor.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.professor.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <ion-icon name="school-outline" class="text-xl"></ion-icon>
+                    <span class="ml-3 text-sm">Professores</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.coordenador.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.coordenador.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <ion-icon name="briefcase-outline" class="text-xl"></ion-icon>
+                    <span class="ml-3 text-sm">Coordenadores</span>
+                </a>
+            </li>
+
+            {{-- GRUPO 2: INSTITUCIONAL --}}
+            <li class="pt-4 pb-2">
+                <span class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Institucional</span>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.igreja.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.igreja.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <ion-icon name="business-outline" class="text-xl"></ion-icon>
+                    <span class="ml-3 text-sm">Igrejas</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.pastor.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.pastor.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <ion-icon name="people-circle-outline" class="text-xl"></ion-icon>
+                    <span class="ml-3 text-sm">Pastores</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.vincular-filhos.index') }}" 
+                   class="flex items-center justify-between p-3 rounded-lg group transition-colors 
+                   {{ request()->routeIs('admin.vincular-filhos.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <div class="flex items-center">
+                        <ion-icon name="people-outline" class="text-xl"></ion-icon>
+                        <span class="ml-3 text-sm">Vincular Filhos</span>
+                    </div>
+                    <ion-icon name="chevron-forward-outline" class="text-xs opacity-0 group-hover:opacity-100 transition-opacity"></ion-icon>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.classe-aluno.index') }}" 
+                   class="flex items-center justify-between p-3 rounded-lg group transition-colors 
+                   {{ request()->routeIs('admin.classe-aluno.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <div class="flex items-center">
+                        <ion-icon name="school-outline" class="text-xl"></ion-icon>
+                        <span class="ml-3 text-sm">Classe de Alunos</span>
+                    </div>
+                    <ion-icon name="chevron-forward-outline" class="text-xs opacity-0 group-hover:opacity-100 transition-opacity"></ion-icon>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.contratos.index') }}" 
+                   class="flex items-center justify-between p-3 rounded-lg group transition-colors 
+                   {{ request()->routeIs('admin.contratos.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <div class="flex items-center">
+                        <ion-icon name="document-text-outline" class="text-xl"></ion-icon>
+                        <span class="ml-3 text-sm">Contratos</span>
+                    </div>
+                    <ion-icon name="chevron-forward-outline" class="text-xs opacity-0 group-hover:opacity-100 transition-opacity"></ion-icon>
+                </a>
+            </li>
+
+            <li class="pt-4 pb-2">
+                <span class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Configurações</span>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.show', auth('user_admin')->id()) }}" 
+                   class="flex items-center justify-between p-3 rounded-lg group transition-colors 
+                   {{ request()->routeIs('admin.show') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                    <div class="flex items-center">
+                        <ion-icon name="person-circle-outline" class="text-xl"></ion-icon>
+                        <span class="ml-3 text-sm">Meu Perfil</span>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </div>
 </aside>
-<!--/Sidebar-->

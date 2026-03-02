@@ -1,65 +1,92 @@
 @extends('layouts.simples')
 
-@section('titulo', 'Perfil Admin')
+@section('titulo', 'Perfil do Administrador')
 
 @section('conteudo')
-
-<div class="mx-auto bg-grey-400 mt-24">
-    
-    <!--Screen-->
-    <div class="min-h-screen flex flex-col"> 
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="flex flex-col lg:flex-row gap-6">
         
-        <div class="flex flex-1">
-            @component('admin._component._menu.barra_lateral')
-            @endcomponent
-            
-            <!--Main-->
-            <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
-                @component('msg_feedback_session')
-                @endcomponent
-    
-                <h2 class="titulo-1">Admin {{ $user_admin->nome }} </h2>
+        {{-- Barra Lateral (Menu Admin) --}}
+        <aside class="w-full lg:w-64">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                @component('admin._component._menu.barra_lateral') @endcomponent
+            </div>
+        </aside>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {{-- Área de Conteúdo --}}
+        <main class="flex-1">
+            @component('msg_feedback_session') @endcomponent
 
-                    <!-- Foto -->
-                    @if($user_admin->foto)
-                        <div class="mb-4 md:col-span-2 text-center">
-                            <img src="{{ asset('storage/' . $user_admin->foto) }}" alt="Foto do Admin" class="w-40 h-40 object-cover  mx-auto shadow">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                {{-- Header do Perfil --}}
+                <div class="h-32 bg-gradient-to-r from-sky-600 to-indigo-600"></div>
+                
+                <div class="px-8 pb-8">
+                    <div class="relative flex justify-between items-end -mt-12 mb-6">
+                        <div class="p-1 bg-white rounded-2xl shadow-lg">
+                            @if($user_admin->foto)
+                                <img src="{{ asset('storage/' . $user_admin->foto) }}" class="w-32 h-32 rounded-xl object-cover">
+                            @else
+                                <div class="w-32 h-32 rounded-xl bg-slate-200 flex items-center justify-center text-slate-400">
+                                    <ion-icon name="person" size="large"></ion-icon>
+                                </div>
+                            @endif
                         </div>
-                    @endif
+                        
+                        <div class="flex gap-2">
+                            <a href="{{ route('admin.edit', $user_admin) }}" class="flex items-center gap-2 px-4 py-2 bg-sky-50 text-sky-700 font-semibold rounded-lg hover:bg-sky-100 transition">
+                                <ion-icon name="create-outline"></ion-icon> Editar Perfil
+                            </a>
+                        </div>
+                    </div>
 
-                    <div><strong>Nome:</strong> {{ $user_admin->nome }}</div>
-                    <div><strong>CPF:</strong> {{ $user_admin->cpf }}</div>
-                    <div><strong>Telefone:</strong> {{ $user_admin->telefone }}</div>
-                    <div><strong>Email:</strong> {{ $user_admin->email }}</div>
-                    <div><strong>Data de Nascimento:</strong> {{ $user_admin->dt_nascimento_formatado }}</div>
-                    <div><strong>Estado Civil:</strong> {{ $user_admin->estado_civil_enum }}</div>
-                    <div><strong>Função: </strong> {{$user_admin->funcao_enum }} </div>
-                    <div><strong>Data de ativação: </strong> {{ $user_admin->dt_ativacao_formatado }} </div>
-                    @if(!is_null($user_admin->desativacao))
-                        <div><strong>Data de Desativação: </strong> {{ $user_admin->dt_desativacao_formatado }} </div>
-                    @endif
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-800">{{ $user_admin->nome }}</h1>
+                        <p class="text-slate-500">{{ $user_admin->funcao_enum }}</p>
+                    </div>
+
+                    <hr class="my-6 border-slate-100">
+
+                    {{-- Grid de Informações --}}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
+                        <div class="space-y-1">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">CPF</p>
+                            <p class="text-slate-700 font-medium">{{ $user_admin->cpf }}</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">E-mail</p>
+                            <p class="text-slate-700 font-medium">{{ $user_admin->email }}</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Telefone</p>
+                            <p class="text-slate-700 font-medium">{{ $user_admin->telefone }}</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Nascimento</p>
+                            <p class="text-slate-700 font-medium">{{ $user_admin->dt_nascimento_formatado }}</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Ativação</p>
+                            <p class="text-slate-700 font-medium">{{ $user_admin->dt_ativacao_formatado }}</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Estado Civil</p>
+                            <p class="text-slate-700 font-medium">{{ $user_admin->estado_civil_enum }}</p>
+                        </div>
+                    </div>
+
+                    {{-- Ações Destrutivas --}}
+                    <div class="mt-12 pt-6 border-t border-slate-100 flex justify-end">
+                        <form action="{{ route('admin.destroy', $user_admin) }}" method="POST" onsubmit="return confirm('Excluir permanentemente?')">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="text-sm font-semibold text-red-400 hover:text-red-600 transition">
+                                Excluir minha conta
+                            </button>
+                        </form>
+                    </div>
                 </div>
-
-                <br>
-                
-                
-
-                
-
-                <div class="mt-6 flex justify-center  gap-4">
-                    <a href="{{ route('admin.edit', ['user_admin' => $user_admin]) }}" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-yellow-400">Editar</a>
-                    <form action="{{ route('admin.destroy', ['user_admin' => $user_admin]) }}" method="POST" class="inline content-center">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="ml-2 text-red-600 hover:bg-red-600 hover:text-white" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir minha conta</button>
-                    </form>
-                </div>
-            </main>
-        </div>
+            </div>
+        </main>
     </div>
 </div>
-
 @endsection
-

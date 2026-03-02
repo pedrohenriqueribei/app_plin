@@ -1,38 +1,63 @@
 @extends('layouts.simples')
 
-@section('titulo', 'Criança')
+@section('titulo', 'Detalhes da Criança')
 
 @section('conteudo')
-
-<div class="mx-auto bg-grey-400 mt-24">
-
-    <!--Screen-->
-    <div class="min-h-screen flex flex-col">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="flex flex-col lg:flex-row gap-6">
         
-        <div class="flex flex-1">
-            
-            @component('admin._component._menu.barra_lateral')
-            @endcomponent
-            
-            <!--Main-->
-            <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
-                @component('msg_feedback_session')
-                @endcomponent
-    
-                <h1 class="titulo-1">{{ $crianca->nome }}</h1>
+        {{-- Barra Lateral (Menu Admin) --}}
+        <aside class="w-full lg:w-64">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                @component('admin._component._menu.barra_lateral') @endcomponent
+            </div>
+        </aside>
 
-                @component('admin.crianca._component.grid_show', ['crianca' => $crianca])
-                @endcomponent
+        {{-- Área de Conteúdo Principal --}}
+        <main class="flex-1">
+            {{-- Feedback de Mensagens (Sucesso/Erro) --}}
+            @component('msg_feedback_session') @endcomponent
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                 
-                <div class="mt-6 flex gap-4">
-                    <a href="{{ route('admin.crianca.edit', $crianca) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
-                    <a href="{{ route('admin.crianca.index') }}" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Voltar</a>
+                {{-- Cabeçalho com Gradiente Suave --}}
+                <div class="h-24 bg-gradient-to-r flex items-center px-8 
+                    {{ $crianca->sexo === 'M' ? 'from-sky-400 to-blue-500' : 'from-pink-400 to-rose-500' }}">
+                    
+                    <h1 class="text-2xl font-bold text-white drop-shadow-sm">
+                        <ion-icon name="{{ $crianca->sexo === 'M' ? 'happy-outline' : 'rose-outline' }}" class="align-middle mr-2"></ion-icon>
+                        Ficha da Criança: {{ $crianca->nome }}
+                    </h1>
                 </div>
 
-            </main>
-        </div>
+                <div class="p-8">
+                    {{-- O seu Componente de Grid (Ajuste as classes internas dele se necessário) --}}
+                    <div class="bg-slate-50 rounded-lg border border-slate-100 p-6">
+                        @component('admin.crianca._component.grid_show', ['crianca' => $crianca])
+                        @endcomponent
+                    </div>
+
+                    {{-- Ações --}}
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100 pt-6">
+                        <a href="{{ route('admin.crianca.index') }}" 
+                           class="flex items-center gap-2 px-6 py-2.5 text-slate-600 font-semibold hover:text-sky-600 transition">
+                            <ion-icon name="arrow-back-outline"></ion-icon>
+                            Voltar para a lista
+                        </a>
+
+                        <div class="flex gap-3">
+                            <a href="{{ route('admin.crianca.edit', $crianca) }}" 
+                               class="flex items-center gap-2 px-6 py-2.5 bg-sky-600 text-white font-bold rounded-lg shadow-md shadow-sky-200 hover:bg-sky-700 hover:shadow-none transition-all">
+                                <ion-icon name="create-outline"></ion-icon>
+                                Editar Dados
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Dica: Se quiser adicionar seções extras (como "Responsáveis" ou "Histórico"), pode criar novos cards abaixo --}}
+        </main>
     </div>
 </div>
-
-
 @endsection

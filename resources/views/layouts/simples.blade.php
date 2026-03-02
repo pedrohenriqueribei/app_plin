@@ -1,25 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons.js"></script>
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-    <title>@yield('titulo')</title>
+    <title>Yeled - @yield('titulo')</title>
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @vite(['resources/css/inicial/styles.css', 'resources/css/inicial/all.css', 'resources/js/main.js'])
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    
+    <link rel="icon" type="image/png" href="{{ asset('images/logo_Yeled.png') }}">
 </head>
-<body class="bg-sky-50">
-    @include('layouts._menus.topo')   
+<body class="bg-slate-50 font-sans antialiased h-full">
 
-    <!--Conteúdo centralizado com largura máxima responsiva. -->
-    @yield('conteudo')
-    
-    
+    {{-- Menu Superior --}}
+    @include('layouts._menus.topo') 
+
+    {{-- Container Principal --}}
+    <div class="pt-20 min-h-screen">
+        @yield('conteudo')
+    </div>
+
+    <footer class="py-6 text-center text-slate-400 text-sm">
+        &copy; {{ date('Year') }} Yeled - Gestão Administrativa
+    </footer>
 </body>
-<footer>
-</footer>
 </html>
