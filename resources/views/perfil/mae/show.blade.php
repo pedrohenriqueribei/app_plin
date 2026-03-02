@@ -10,7 +10,7 @@
     @endcomponent
 
     <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
-        <div class="h-32 bg-gradient-to-r from-rose-400 to-orange-300"></div>
+        <div class="h-32 bg-gradient-to-r from-rose-600 to-pink-400"></div>
         <div class="px-8 pb-8">
             <div class="relative flex flex-col md:flex-row items-center md:items-end -mt-16 gap-6">
                 <div class="relative">
@@ -164,6 +164,7 @@
                         <div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
                             <div class="flex items-center gap-3">
                                 <div class="w-2 bg-green-400 h-8 rounded-full"></div>
+                                <img src="{{ asset('storage/' . $checkin->culto->banner) }}" alt="Banner" class="w-16 h-16 object-cover  mx-auto shadow">
                                 <div>
                                     <p class="text-sm font-bold text-gray-700">{{ $checkin->crianca->nome }}</p>
                                     <p class="text-[10px] text-gray-500 italic uppercase">{{ $checkin->culto->nome ?? $checkin->evento->nome }}</p>

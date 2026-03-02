@@ -174,27 +174,28 @@
             </div>
 
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                <h3 class="text-lg font-bold text-gray-800 mb-6 flex items-center gap-2">
-                    <ion-icon name="time-outline" class="text-blue-500"></ion-icon>
-                    Atividade Recente (Check-ins)
+                <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <ion-icon name="checkmark-circle" class="text-green-500"></ion-icon>
+                    Últimos Check-ins
                 </h3>
-                <div class="relative border-l-2 border-slate-100 ml-3 space-y-6">
-                    @forelse ($pai->checkIns->take(6) as $checkin)
-                        <div class="relative pl-8">
-                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-white border-4 border-blue-500 shadow-sm"></div>
-                            <div class="flex flex-col md:flex-row md:justify-between md:items-center p-3 bg-gray-50 rounded-xl hover:shadow-md hover:shadow-slate-100 transition-all">
+                <div class="space-y-3">
+                    @forelse ($pai->checkIns->take(5) as $checkin)
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 bg-green-400 h-8 rounded-full"></div>
+                                <img src="{{ asset('storage/' . $checkin->culto->banner) }}" alt="Banner" class="w-16 h-16 object-cover  mx-auto shadow">
                                 <div>
-                                    <p class="text-sm font-bold text-gray-800">{{ $checkin->crianca->nome }}</p>
-                                    <p class="text-xs text-slate-500">{{ $checkin->culto->nome ?? $checkin->evento->nome }}</p>
+                                    <p class="text-sm font-bold text-gray-700">{{ $checkin->crianca->nome }}</p>
+                                    <p class="text-[10px] text-gray-500 italic uppercase">{{ $checkin->culto->nome ?? $checkin->evento->nome }}</p>
                                 </div>
-                                <div class="text-left md:text-right mt-2 md:mt-0">
-                                    <p class="text-[10px] font-bold text-blue-600 uppercase">{{ $checkin->igreja->nome }}</p>
-                                    <p class="text-[10px] text-gray-400 font-medium italic">{{ $checkin->created_at_formatado }}</p>
-                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs font-medium text-gray-600">{{ $checkin->created_at_formatado }}</p>
+                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{{ $checkin->igreja->nome ?? '-' }}</p>
                             </div>
                         </div>
                     @empty
-                        <div class="pl-8 text-gray-400 text-sm italic">Nenhum registro de entrada.</div>
+                        <p class="text-center text-gray-400 text-sm py-4 italic">Nenhum check-in realizado até agora.</p>
                     @endforelse
                 </div>
             </div>

@@ -1,60 +1,86 @@
 @extends('perfil.layouts.base')
 
-@section('titulo', 'professor alterar senha')
+@section('titulo', 'Segurança: Alterar Senha')
 
 @section('conteudo')
 
-<div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
-
-    @component('msg_feedback_session')
-    @endcomponent
+<div class="max-w-2xl mx-auto space-y-6 pb-12">
     
-    <h1 class="titulo-1"> Atualizar senha </h1>
+    <div class="flex items-center justify-between">
+        <a href="{{ route('perfil.professor.show', ['professor' => $professor]) }}" class="flex items-center gap-2 text-sm font-bold text-slate-400 hover:text-green-500 transition-colors uppercase tracking-tight">
+            <ion-icon name="arrow-back-outline" class="text-lg"></ion-icon>
+            Voltar ao Perfil
+        </a>
+    </div>
 
-
-    <form action="{{ route('perfil.professor.update.password' , ['professor' => $professor]) }}" method="POST" enctype="multipart/form-data" class="mt-28">
-        @csrf
-        @method('PATCH')
-
-        <!-- Senha -->
-        <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-            <legend class="text-lg font-semibold mb-2">Definir nova senha</legend>
+    <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
         
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <!-- SENHA -->
-                <div>
-                    <label for="password" class="block font-medium text-sm text-gray-700">Senha</label>
-                    <input type="password" name="password" id="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
-                    autocomplete="new-password">
-
-                    @error('password')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+        <div class="px-8 py-8 bg-green-50/50 border-b border-green-100">
+            <div class="flex items-center gap-4">
+                <div class="p-3 bg-white text-green-500 rounded-2xl shadow-sm">
+                    <ion-icon name="lock-open-outline" class="text-3xl"></ion-icon>
                 </div>
-
-                <!-- CONFIRMAÇÃO DE SENHA-->
                 <div>
-                    <label for="password_confirmation" class="block font-medium text-sm text-gray-700">Confirmar Senha</label>
-                    <input type="password" name="password_confirmation" id="password_confirmation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
-                    autocomplete="new-password">
-
-                    @error('password_confirmation')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                    <h1 class="text-2xl font-bold text-slate-800 font-[Poppins]">Atualizar Senha</h1>
+                    <p class="text-slate-400 text-xs uppercase tracking-widest font-medium">Segurança da sua conta</p>
                 </div>
             </div>
-        </fieldset>
+        </div>
 
-        <div class="mt-6 flex justify-center">
-            <button type="submit" class="bg-yellow-300 text-white text-sm font-medium font-[Poppins] hover:bg-red-500 duration-200 px-4 py-2 rounded botao_alegre">
-                Atualizar
-            </button>
-            
+        <div class="p-8">
+            @component('msg_feedback_session')
+            @endcomponent
+
+            <form action="{{ route('perfil.professor.update.password' , ['professor' => $professor]) }}" method="POST" class="space-y-6">
+                @csrf
+                @method('PATCH')
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-1">
+                        <label for="password" class="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Nova Senha</label>
+                        <input type="password" name="password" id="password" 
+                            class="w-full rounded-2xl bg-gray-50 border-gray-200 text-slate-700 focus:ring-green-500 focus:border-green-500 py-3 px-4 transition-all"
+                            placeholder="••••••••" autocomplete="new-password">
+                        @error('password')
+                            <p class="mt-2 text-xs text-red-500 font-medium italic">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="space-y-1">
+                        <label for="password_confirmation" class="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Confirmar Senha</label>
+                        <input type="password" name="password_confirmation" id="password_confirmation" 
+                            class="w-full rounded-2xl bg-gray-50 border-gray-200 text-slate-700 focus:ring-green-500 focus:border-green-500 py-3 px-4 transition-all"
+                            placeholder="••••••••" autocomplete="new-password">
+                    </div>
+                </div>
+
+                <div class="bg-blue-50/30 rounded-2xl p-4 border border-blue-100/50">
+                    <h4 class="text-[10px] font-black text-blue-500 uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <ion-icon name="shield-checkmark-outline"></ion-icon>
+                        Dicas de Segurança
+                    </h4>
+                    <ul class="text-[11px] text-slate-500 space-y-1">
+                        <li>• Mínimo de 8 caracteres para sua proteção.</li>
+                        <li>• Recomendamos usar letras e números.</li>
+                    </ul>
+                </div>
+
+                <div class="pt-6 flex flex-col md:flex-row gap-4">
+                    <button type="submit" class="flex-1 px-8 py-4 rounded-2xl bg-green-500 text-white font-bold text-sm hover:bg-green-600 shadow-lg shadow-green-100 transition-all flex items-center justify-center gap-2 uppercase tracking-widest">
+                        Confirmar Nova Senha
+                    </button>
+                    
+                    <a href="{{ route('perfil.professor.show', ['professor' => $professor]) }}" class="flex-1 px-8 py-4 rounded-2xl bg-slate-100 text-slate-500 font-bold text-sm hover:bg-slate-200 transition-all text-center uppercase tracking-widest">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
         </div>
-        <div class="mt-6 flex gap-4">
-            <a href="{{ route('perfil.professor.show', ['professor' => $professor]) }}" class="bg-green-400 text-black p-3 rounded hover:bg-green-500 duration-200 px-4 py-2  ">Voltar</a>
-        </div>
-    </form>
+    </div>
+
+    <p class="text-center text-slate-300 text-[10px] uppercase tracking-[0.2em] font-medium">
+        Seus dados estão protegidos por criptografia de ponta.
+    </p>
 </div>
 
 @endsection
