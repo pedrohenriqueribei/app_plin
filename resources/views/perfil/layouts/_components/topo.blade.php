@@ -15,18 +15,7 @@
 
     <ul class="md:flex md:items-center md:gap-2 z-[-1] md:z-auto md:static absolute bg-white/95 md:bg-transparent w-full left-0 md:w-auto md:py-0 py-6 md:pl-0 pl-7 md:opacity-100 opacity-0 top-[-400px] transition-all ease-in duration-500 border-b md:border-none border-gray-100">
 
-        @guest
-            <li class="my-4 md:my-0">
-                <a href="{{ route('tipoLogin') }}" class="inline-block text-center w-[90%] md:w-auto bg-transparent border-2 border-blue-600 text-blue-600 font-semibold px-6 py-2 rounded-lg hover:bg-blue-600 hover:text-white duration-300">
-                    Login
-                </a>
-            </li>
-            <li class="my-4 md:my-0">
-                <a href="{{ route('registrar') }}" class="inline-block text-center w-[90%] md:w-auto bg-blue-600 text-white font-semibold px-6 py-2 rounded-lg hover:bg-blue-700 shadow-md shadow-blue-200 duration-300">
-                    Registrar
-                </a>
-            </li>
-        @endguest
+       
 
         {{-- Loop simplificado para os tipos de usuários Logados --}}
         @php
