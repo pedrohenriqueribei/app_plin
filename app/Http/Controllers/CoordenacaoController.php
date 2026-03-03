@@ -51,6 +51,15 @@ class CoordenacaoController extends Controller
 
         /*
         |--------------------------------------------------------------------------
+        | Reuniões do mês
+        |--------------------------------------------------------------------------
+        */
+        $reunioes = $igreja->reunioes()
+            ->whereBetween('data', [$inicioMes, $fimMes])
+            ->get();
+        
+        /*
+        |--------------------------------------------------------------------------
         | Montar agenda organizada
         |--------------------------------------------------------------------------
         */
@@ -61,6 +70,7 @@ class CoordenacaoController extends Controller
             $itens = collect();
             $nomeDiaSemana = strtolower($dia->translatedFormat('l'));
 
+            //CULTOS
             foreach ($cultos as $culto) {
                 if (strtolower($culto->dia_da_semana) === $nomeDiaSemana) {
                     $itens->push([
@@ -72,6 +82,7 @@ class CoordenacaoController extends Controller
                 }
             }
 
+            //EVENTOS
             foreach ($eventos as $evento) {
                 if ($evento->dt_inicio->isSameDay($dia)) {
                     $itens->push([
@@ -79,6 +90,18 @@ class CoordenacaoController extends Controller
                         'nome' => $evento->nome,
                         'hora' => $evento->hr_inicio->format('H:i'),
                         'model' => $evento,
+                    ]);
+                }
+            }
+
+            //REUNIÕES
+            foreach ($reunioes as $reuniao) {
+                if ($reuniao->data->isSameDay($dia)) {
+                    $itens->push([
+                        'tipo' => 'reuniao',
+                        'nome' => $reuniao->titulo,
+                        'hora' => $reuniao->hora_inicio->format('H:i'),
+                        'model' => $reuniao,
                     ]);
                 }
             }

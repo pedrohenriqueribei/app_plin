@@ -61,4 +61,10 @@ class Igreja extends Model
         return $this->hasMany(Evento::class);
     }
 
+    //reuniões
+    public function reunioes()
+    {
+        return $this->hasMany(Reuniao::class);
+    }
+    
 }

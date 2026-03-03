@@ -15,6 +15,21 @@
             <p class="text-gray-500 text-sm">Gerencie os cultos e eventos da sua unidade.</p>
         </div>
 
+        <div class="flex gap-3">
+            <a href="{{ route('perfil.coordenador.igreja.reuniao.create', [
+                'coordenador' => $coordenador,
+                'igreja' => $igreja
+            ]) }}"
+            class="inline-flex items-center gap-2 px-5 py-3 bg-orange-600 text-white rounded-xl font-bold hover:bg-orange-700 transition shadow-lg shadow-orange-200">
+            
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                        d="M12 4v16m8-8H4"/>
+                </svg>
+                Nova Reunião
+            </a>
+        </div>
+
         <div class="mt-8 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
             @include('perfil.coordenador._component.menu_entre_meses')
         </div>
@@ -56,13 +71,37 @@
                         @foreach ($itens as $item)
                             @php
                                 $isCulto = $item['tipo'] === 'culto';
-                                $colorClass = $isCulto 
-                                    ? 'bg-blue-50 text-blue-700 border-blue-200' 
-                                    : 'bg-emerald-50 text-emerald-700 border-emerald-200';
-                                
-                                $route = $isCulto 
-                                    ? route('perfil.coordenador.igreja.escala.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'data' => $dataKey, 'culto_id' => $item['model']->id])
-                                    : route('perfil.coordenador.igreja.escala.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $item['model']]);
+                                $isEvento = $item['tipo'] === 'evento';
+                                $isReuniao = $item['tipo'] === 'reuniao';
+
+                                if ($isCulto) {
+                                    $colorClass = 'bg-blue-50 text-blue-700 border-blue-200';
+                                } elseif ($isEvento) {
+                                    $colorClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                                } else {
+                                    $colorClass = 'bg-orange-50 text-orange-700 border-orange-200';
+                                }
+
+                                if ($isCulto) {
+                                    $route = route('perfil.coordenador.igreja.escala.show', [
+                                        'coordenador' => $coordenador,
+                                        'igreja' => $igreja,
+                                        'data' => $dataKey,
+                                        'culto_id' => $item['model']->id
+                                    ]);
+                                } elseif ($isEvento) {
+                                    $route = route('perfil.coordenador.igreja.escala.evento.show', [
+                                        'coordenador' => $coordenador,
+                                        'igreja' => $igreja,
+                                        'evento' => $item['model']
+                                    ]);
+                                } else {
+                                    $route = route('perfil.coordenador.igreja.reuniao.show', [
+                                        'coordenador' => $coordenador,
+                                        'igreja' => $igreja,
+                                        'reuniao' => $item['model']
+                                    ]);
+                                }
                             @endphp
 
                             <a href="{{ $route }}" 
@@ -92,6 +131,10 @@
             <div class="flex items-center gap-2 border-l pl-4 border-gray-100">
                 <span class="w-3 h-3 bg-emerald-500 rounded-full"></span>
                 <span class="text-xs font-bold text-gray-600 uppercase">Eventos</span>
+            </div>
+            <div class="flex items-center gap-2 border-l pl-4 border-gray-100">
+                <span class="w-3 h-3 bg-orange-500 rounded-full"></span>
+                <span class="text-xs font-bold text-gray-600 uppercase">Reuniões</span>
             </div>
         </div>
 

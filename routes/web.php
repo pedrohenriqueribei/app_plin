@@ -41,6 +41,7 @@ use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\PerfilProfessorController;
+use App\Http\Controllers\ReuniaoController;
 use App\Http\Controllers\TurmaEventoDeProfessorController;
 use App\Http\Controllers\TurmaProfessorController;
 use App\Http\Controllers\UserAdminController;
@@ -362,6 +363,25 @@ Route::prefix('perfil/coordenador')
                         Route::get   ('/{escala_evento}/substituir/escala/evento', [EscalaEventoController::class, 'formSubstituir'])->name('form.substituir');
                         Route::patch ('/{escala_evento}/substituir/escala/evento', [EscalaEventoController::class, 'updadeSubstituir'])->name('update.substituir');
                     });
+
+                });
+
+                Route::prefix('{igreja}/reuniao')->name('reuniao.')->group(function () {
+                    Route::get('/', [ReuniaoController::class, 'index'])->name('index');
+                    Route::get('/create', [ReuniaoController::class, 'create'])->name('create');
+                    Route::post('/', [ReuniaoController::class, 'store'])->name('store');
+                    Route::get('/{reuniao}', [ReuniaoController::class, 'show'])->name('show');
+                    Route::get('/edit/{reuniao}', [ReuniaoController::class, 'edit'])->name('edit');
+                    Route::put('/update/{reuniao}',    [ReuniaoController::class, 'update'])->name('update');
+                    Route::delete('/{reuniao}', [ReuniaoController::class, 'destroy'])->name('destroy');
+
+                    Route::patch('/confirmar/{participante}', 
+                        [ReuniaoController::class, 'confirmarPresenca']
+                    )->name('confirmar');
+
+                    Route::patch('/presente/{participante}', 
+                        [ReuniaoController::class, 'marcarPresente']
+                    )->name('presente');
                 });
 
             });

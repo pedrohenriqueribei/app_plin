@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Reuniao extends Model
+{
+    use HasFactory;
+
+    protected $table = 'reunioes';
+
+    protected $fillable = [
+        'igreja_id',
+        'coordenador_id',
+        'titulo',
+        'descricao',
+        'data',
+        'hora_inicio',
+        'hora_fim',
+        'local',
+        'online',
+        'link_reuniao',
+        'status',
+        'tipo',
+    ];
+
+    protected $casts = [
+        'data' => 'date',
+        'hora_inicio' => 'datetime:H:i',
+        'hora_fim' => 'datetime:H:i',
+        'online' => 'boolean',
+    ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | RELACIONAMENTOS
+    |--------------------------------------------------------------------------
+    */
+
+    public function igreja()
+    {
+        return $this->belongsTo(Igreja::class);
+    }
+
+    public function coordenador()
+    {
+        return $this->belongsTo(Coordenador::class);
+    }
+
+    public function participantes()
+    {
+        return $this->hasMany(ReuniaoParticipante::class);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | SCOPES ÚTEIS
+    |--------------------------------------------------------------------------
+    */
+
+    public function scopeAgendadas($query)
+    {
+        return $query->where('status', 'agendada');
+    }
+
+    public function scopeHoje($query)
+    {
+        return $query->whereDate('data', now()->toDateString());
+    }
+
+    public function scopeDaIgreja($query, $igrejaId)
+    {
+        return $query->where('igreja_id', $igrejaId);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | HELPERS
+    |--------------------------------------------------------------------------
+    */
+
+    public function getDataFormatadaAttribute()
+    {
+        return $this->data->format('d/m/Y');
+    }
+
+    public function getHorarioCompletoAttribute()
+    {
+        if ($this->hora_fim) {
+            return $this->hora_inicio . ' - ' . $this->hora_fim;
+        }
+
+        return $this->hora_inicio;
+    }
+}
