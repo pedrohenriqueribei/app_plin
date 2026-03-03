@@ -1,42 +1,73 @@
 @extends('layouts.simples')
 
-@section('titulo', 'Classe de Alunos')
+@section('titulo', 'Nova Classe')
 
 @section('conteudo')
-
-<div class="mx-auto bg-grey-400 mt-24">
-
-    <!--Screen-->
-    <div class="min-h-screen flex flex-col">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="flex flex-col lg:flex-row gap-6">
         
-        <div class="flex flex-1">
-            
-            @component('admin._component._menu.barra_lateral')
-            @endcomponent
-            
-            <!--Main-->
-            <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
-                @component('msg_feedback_session')
-                @endcomponent
+        {{-- Barra Lateral --}}
+        <aside class="w-full lg:w-64 flex-shrink-0">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sticky top-24">
+                @component('admin._component._menu.barra_lateral') @endcomponent
+            </div>
+        </aside>
 
-                <h1 class="text-3xl font-bold mb-4 text-center text-cyan-700 font-[Poppins]">Criar Classes de Alunos</h1>
+        {{-- Conteúdo Principal --}}
+        <main class="flex-1 min-w-0">
+            @component('msg_feedback_session') @endcomponent
 
-                <form action="{{ route('admin.classe-aluno.store') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
+            <div class="max-w-3xl mx-auto">
+                {{-- Navegação --}}
+                <div class="mb-4">
+                    <a href="{{ route('admin.classe-aluno.index') }}" class="inline-flex items-center text-sm text-slate-500 hover:text-orange-600 transition-colors">
+                        <ion-icon name="arrow-back-outline" class="mr-1"></ion-icon>
+                        Voltar para a listagem
+                    </a>
+                </div>
 
-                    @include('admin.classe-aluno.partials.form', [
-                        'classeAluno' => $classeAluno,
-                        'method' => 'POST'
-                    ])
-
-                    <div class="mt-6 flex justify-center">
-                        <button type="submit" class="bg-yellow-300 text-white text-sm font-medium font-[Poppins] hover:bg-red-500 duration-200 px-4 py-2 rounded botao_alegre">
-                            Salvar
-                        </button>
+                {{-- Card do Formulário --}}
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    {{-- Cabeçalho do Card --}}
+                    <div class="bg-slate-50 border-b border-slate-200 p-6 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600">
+                                <ion-icon name="school-outline" class="text-3xl"></ion-icon>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-slate-800 uppercase tracking-tight">Criar Nova Classe</h1>
+                                <p class="text-slate-500 text-sm italic">Defina o nome e a faixa etária dos alunos.</p>
+                            </div>
+                        </div>
                     </div>
-                </form>
-            </main>
-        </div>
+
+                    {{-- Formulário --}}
+                    <form action="{{ route('admin.classe-aluno.store') }}" method="POST" enctype="multipart/form-data" class="p-8">
+                        @csrf
+
+                        <div class="space-y-6">
+                            @include('admin.classe-aluno.partials.form', [
+                                'classeAluno' => $classeAluno,
+                                'method' => 'POST'
+                            ])
+                        </div>
+
+                        {{-- Footer com Ações --}}
+                        <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-end gap-4">
+                            <a href="{{ route('admin.classe-aluno.index') }}" 
+                               class="px-6 py-2 text-sm font-bold text-slate-400 hover:text-slate-600 transition-colors">
+                                Cancelar
+                            </a>
+                            <button type="submit" 
+                                    class="inline-flex items-center gap-2 px-10 py-3 bg-orange-500 text-white font-bold rounded-xl shadow-lg shadow-orange-100 hover:bg-orange-600 hover:-translate-y-0.5 transition-all">
+                                <ion-icon name="cloud-upload-outline" class="text-lg"></ion-icon>
+                                Salvar Classe
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
     </div>
 </div>
 @endsection
