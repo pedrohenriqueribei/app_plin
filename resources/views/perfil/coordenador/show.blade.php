@@ -78,6 +78,7 @@
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <h3 class="text-lg font-bold text-gray-800 mb-4">Igreja Vinculada</h3>
                 @if($coordenador->igreja)
+                    <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" >
                     <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl">
                         @if(isset($igreja->logo))
                             <img src="{{ asset('storage/' . $igreja->logo) }}" class="w-12 h-12 rounded-lg object-cover shadow-sm">
@@ -88,10 +89,9 @@
                         @endif
                         <div>
                             <p class="text-sm font-bold text-gray-800">{{ $igreja->nome }}</p>
-                            <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
-                               class="text-xs text-indigo-600 hover:underline font-medium">Ver detalhes da sede</a>
                         </div>
                     </div>
+                    </a>
                 @else
                     <p class="text-sm text-gray-400 italic text-center py-4">Nenhuma igreja vinculada.</p>
                 @endif

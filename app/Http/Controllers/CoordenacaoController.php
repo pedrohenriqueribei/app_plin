@@ -15,6 +15,7 @@ class CoordenacaoController extends Controller
         $year  = $request->year ?? now()->year;
 
         $dataBase = Carbon::create($year, $month, 1);
+        $dataAtual = $dataBase;
 
         $inicioMes = $dataBase->copy()->startOfMonth();
         $fimMes    = $dataBase->copy()->endOfMonth();
@@ -86,6 +87,7 @@ class CoordenacaoController extends Controller
         }
 
         return view('perfil.coordenador.igreja.agenda', [
+            'dataAtual' => $dataAtual,
             'coordenador' => $coordenador,
             'igreja' => $igreja,
             'diasDoMes' => $diasDoMes,

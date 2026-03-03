@@ -1,387 +1,312 @@
-<div>
-    <!-- Because you are alive, everything is possible. - Thich Nhat Hanh -->
-</div>
-
-
 @extends('perfil.layouts.base')
 
-@section('titulo', 'Painel da igreja')
+@section('titulo', 'Painel da Igreja')
 
 @section('conteudo')
-
-<div class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
-
-    @component('msg_feedback_session')
-    @endcomponent
+<div class="max-w-5xl mx-auto my-12 px-4">
     
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <div class="mt-8">
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+        <div>
+            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Painel da Igreja</h1>
+            <p class="text-gray-500">Gerenciamento de atividades, equipes e programações.</p>
+        </div>
+        <a href="{{ route('perfil.coordenador.show', ['coordenador' => $coordenador]) }}" 
+           class="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            Voltar ao Perfil
+        </a>
+    </div>
 
-                <!-- LOGO -->
+    @component('msg_feedback_session') @endcomponent
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8">
+        <div class="p-8">
+            <div class="flex flex-col md:flex-row gap-8 items-center md:items-start">
                 @if($igreja->logo)
-                    <div class="mb-4 md:col-span-2 text-center">
-                        <img src="{{ asset('storage/' . $igreja->logo) }}" alt="logo da igreja" class="w-40 h-40 object-cover  mx-auto shadow">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                        <img src="{{ asset('storage/' . $igreja->logo) }}" alt="logo" class="relative w-44 h-44 object-cover rounded-2xl shadow-lg border-4 border-white">
                     </div>
                 @endif
 
-                <div><strong>Nome:</strong> {{ $igreja->nome }}</div>
-                <div><strong>CNPJ:</strong> {{ $igreja->cnpj }}</div>
-                <div><strong>Razão Social:</strong> {{ $igreja->razao_social }}</div>
-                <div><strong>Telefone:</strong> {{ $igreja->telefone }}</div>
-                <div><strong>Tipo:</strong> {{ $igreja->tipo_formatado }} </div>
-                <div><strong>Ativo:</strong> {{ $igreja->ativo == 0 ? 'Inativa' : 'Ativa'}} </div>
-                
+                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-8">
+                    <div class="md:col-span-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $igreja->ativo ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
+                            {{ $igreja->ativo ? 'Ativa' : 'Inativa' }}
+                        </span>
+                        <h2 class="text-2xl font-bold text-gray-800 mt-2">{{ $igreja->nome }}</h2>
+                    </div>
+                    
+                    <div class="text-sm"><p class="text-gray-500 uppercase text-xs font-semibold">CNPJ</p><p class="text-gray-900 font-medium">{{ $igreja->cnpj }}</p></div>
+                    <div class="text-sm"><p class="text-gray-500 uppercase text-xs font-semibold">Razão Social</p><p class="text-gray-900 font-medium">{{ $igreja->razao_social }}</p></div>
+                    <div class="text-sm"><p class="text-gray-500 uppercase text-xs font-semibold">Telefone</p><p class="text-gray-900 font-medium">{{ $igreja->telefone }}</p></div>
+                    <div class="text-sm"><p class="text-gray-500 uppercase text-xs font-semibold">Tipo de Unidade</p><p class="text-gray-900 font-medium">{{ $igreja->tipo_formatado }}</p></div>
+                </div>
             </div>
         </div>
-    </fieldset>
+    </div>
 
-    <nav class="w-full grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-        <!-- Link: Check-ins -->
-        <a href="{{ route('perfil.coordenador.igreja.checkins.hoje', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
-        class="group p-4 border-l-4 border-green-600 bg-white shadow-sm border rounded-r-lg hover:shadow-md hover:bg-green-50 transition-all">
-            <div class="flex items-center gap-3">
-                <span class="p-2 bg-green-100 text-green-600 rounded-lg group-hover:bg-green-600 group-hover:text-white transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                </span>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        @php
+            $actions = [
+                ['route' => 'perfil.coordenador.igreja.checkins.hoje', 'color' => 'emerald', 'icon' => 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z', 'title' => 'Check-ins', 'desc' => 'Monitoração de hoje'],
+                ['route' => 'perfil.coordenador.igreja.agenda.index', 'color' => 'blue', 'icon' => 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z', 'title' => 'Agenda', 'desc' => 'Planejamento semanal'],
+                ['route' => 'perfil.coordenador.igreja.escala.index', 'color' => 'rose', 'icon' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z', 'title' => 'Escala', 'desc' => 'Gestão de equipe']
+            ];
+        @endphp
+
+        @foreach($actions as $action)
+        <a href="{{ route($action['route'], ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+           class="group p-6 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center gap-4">
+                <div class="p-3 bg-{{ $action['color'] }}-50 text-{{ $action['color'] }}-600 rounded-xl group-hover:bg-{{ $action['color'] }}-600 group-hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $action['icon'] }}"></path></svg>
+                </div>
                 <div>
-                    <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Monitoração</p>
-                    <h3 class="text-lg font-bold text-gray-800">Check-ins de Hoje</h3>
+                    <h3 class="font-bold text-gray-900">{{ $action['title'] }}</h3>
+                    <p class="text-sm text-gray-500">{{ $action['desc'] }}</p>
                 </div>
             </div>
         </a>
-
-        <!-- Link: Agenda -->
-        <a href="{{ route('perfil.coordenador.igreja.agenda.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
-        class="group p-4 border-l-4 border-blue-700 bg-white shadow-sm border rounded-r-lg hover:shadow-md hover:bg-blue-50 transition-all">
-            <div class="flex items-center gap-3">
-                <span class="p-2 bg-blue-100 text-blue-700 rounded-lg group-hover:bg-blue-700 group-hover:text-white transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                </span>
-                <div>
-                    <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Planeamento</p>
-                    <h3 class="text-lg font-bold text-gray-800">Agenda</h3>
-                </div>
-            </div>
-        </a>
-
-        <!-- Link: Escala -->
-        <a href="{{ route('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
-        class="group p-4 border-l-4 border-red-600 bg-white shadow-sm border rounded-r-lg hover:shadow-md hover:bg-red-50 transition-all">
-            <div class="flex items-center gap-3">
-                <span class="p-2 bg-red-100 text-red-600 rounded-lg group-hover:bg-red-600 group-hover:text-white transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                </span>
-                <div>
-                    <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Equipe</p>
-                    <h3 class="text-lg font-bold text-gray-800">Escala Semanal</h3>
-                </div>
-            </div>
-        </a>
-    </nav>
-
+        @endforeach
+    </div>
 
     <!-- PASTORES -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Pastores</legend>
-        <div class="mt-8">
-            @if($igreja->pastores)
-                <div class="overflow-x-auto">
-                    <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                        <thead>
-                            <tr class="bg-gray-100 text-left">
-                                <th class="py-2 px-4 border-b"></th>
-                                <th class="py-2 px-4 border-b">Pastor</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($igreja->pastores as $pastor)
-                                <tr class="hover:bg-gray-100">
-                                    <td class="py-2 px-4 border-b">
-                                        @if($pastor->foto)
-                                            <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                <img src="{{ asset('storage/' . $pastor->foto) }}" alt="Foto do pastor" class="w-full h-full object-cover">
-                                            </div>
-                                        @endif
-                                    </td>
-                                    <td class="py-2 px-4 border-b">{{ $pastor->nome }}</td>
-                                </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="7" class="py-4 text-center text-gray-500">Nenhum pastor cadastrado.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        
+        <section class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+            <h3 class="text-lg font-bold text-gray-800 mb-6 flex items-center gap-2">
+                <span class="w-2 h-6 bg-indigo-600 rounded-full"></span> Pastores
+            </h3>
+            <div class="space-y-4">
+                @forelse($igreja->pastores as $pastor)
+                <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition">
+                    <img src="{{ $pastor->foto ? asset('storage/' . $pastor->foto) : asset('img/default-user.png') }}" class="w-12 h-12 rounded-full object-cover border-2 border-indigo-100">
+                    <span class="font-medium text-gray-700">{{ $pastor->nome }}</span>
                 </div>
-            @endif
-        </div>
-    </fieldset>
+                @empty
+                    <p class="text-sm text-gray-400 italic">Nenhum pastor cadastrado.</p>
+                @endforelse
+            </div>
+        </section>
 
-    <br>
-
-    <!-- COORDENADORES -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Coordenadores de Ensino</legend>
-        <div class="mt-8">
-            
-            @if($igreja->coordenadores)
-                <div class="overflow-x-auto">
-                    <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                        <thead>
-                            <tr class="bg-gray-100 text-left">
-                                <th class="py-2 px-4 border-b"></th>
-                                <th class="py-2 px-4 border-b">Coordenador</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($igreja->coordenadores as $coordenador)
-                                <tr class="hover:bg-gray-100">
-                                    <td class="py-2 px-4 border-b">
-                                        @if($coordenador->foto)
-                                            <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                <img src="{{ asset('storage/' . $coordenador->foto) }}" alt="Foto do coordenador" class="w-full h-full object-cover">
-                                            </div>
-                                        @endif
-                                    </td>
-                                    <td class="py-2 px-4 border-b">{{ $coordenador->nome }}</td>
-                                </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="7" class="py-4 text-center text-gray-500">Nenhum coordenador cadastrado.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            @endif
-        </div>
-    </fieldset>
-
-    <br>
-
-    <!-- CLASSES (TURMAS) -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Classes de ensino - Turmas</legend>
-        <div class="mt-8">
-            @if($igreja->classeAlunos)
-                <div class="overflow-x-auto">
-                    <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                        <thead>
-                            <tr class="bg-gray-100 text-left">
-                                <th class="py-2 px-4 border-b"></th>
-                                <th class="py-2 px-4 border-b">Turmas</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($igreja->classeAlunos as $turma)
-                                <tr class="hover:bg-gray-100">
-                                    <td class="py-2 px-4 border-b">
-                                        @if($turma->foto)
-                                            <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                <img src="{{ asset('storage/' . $turma->foto) }}" alt="Foto da classe" class="w-full h-full object-cover">
-                                            </div>
-                                        @endif
-                                    </td>
-                                    <td class="py-2 px-4 border-b">
-                                        <a href="{{ route('perfil.coordenador.igreja.classe.show', ['coordenador' => $coordenador, 'classeAluno' => $turma , 'igreja' => $igreja]) }}" class="link-blue">
-                                            {{ $turma->nome }}
-                                        </a>
-                                    </td>
-                                </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma turma cadastrada para esta igreja.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            @endif
-        </div>
-    </fieldset>
-
-    <br>
+        <section class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+            <h3 class="text-lg font-bold text-gray-800 mb-6 flex items-center gap-2">
+                <span class="w-2 h-6 bg-blue-600 rounded-full"></span> Classes & Turmas
+            </h3>
+            <div class="grid grid-cols-1 gap-3">
+                @forelse($igreja->classeAlunos as $turma)
+                <a href="{{ route('perfil.coordenador.igreja.classe.show', ['coordenador' => $coordenador, 'classeAluno' => $turma , 'igreja' => $igreja]) }}" 
+                   class="flex items-center justify-between p-4 border border-gray-100 rounded-xl hover:bg-blue-50 hover:border-blue-200 transition group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 font-bold">
+                            {{ substr($turma->nome, 0, 1) }}
+                        </div>
+                        <span class="font-semibold text-gray-700 group-hover:text-blue-700">{{ $turma->nome }}</span>
+                    </div>
+                    <svg class="w-5 h-5 text-gray-300 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </a>
+                @empty
+                    <p class="text-sm text-gray-400 italic">Nenhuma turma cadastrada.</p>
+                @endforelse
+            </div>
+        </section>
+    </div>
 
     <!-- PROFESSORES -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Professores</legend>
-        <div class="mt-8">
-            @if($igreja->professores)
-                <div class="overflow-x-auto">
-                    <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                        <thead>
-                            <tr class="bg-gray-100 text-left">
-                                <th class="py-2 px-4 border-b"></th>
-                                <th class="py-2 px-4 border-b">Professores</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($igreja->professores as $professor)
-                                <tr class="hover:bg-gray-100">
-                                    <td class="py-2 px-4 border-b">
-                                        @if($professor->foto)
-                                            <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto do professor" class="w-full h-full object-cover">
-                                            </div>
-                                        @endif
-                                    </td>
-                                    <td class="py-2 px-4 border-b">
-                                        <a href="{{ route('perfil.coordenador.professor.show',[$coordenador, $professor]) }}"  class="link-yellow">
-                                            {{ $professor->nome }}
-                                        </a>
-                                    </td>
-                                </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="7" class="py-4 text-center text-gray-500">Nenhum professor cadastrado.</td>
-                                </tr>
+    <section class="mb-12">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                <span class="w-2 h-6 bg-yellow-500 rounded-full"></span> 
+                Professores
+            </h3>
+            <span class="text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                {{ count($igreja->professores) }} Professores
+            </span>
+        </div>
+
+        @if($igreja->professores && count($igreja->professores) > 0)
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                @foreach($igreja->professores as $professor)
+                    <a href="{{ route('perfil.coordenador.professor.show', [$coordenador, $professor]) }}" 
+                    class="group bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center">
+                        
+                        <div class="relative w-24 h-24 mb-4">
+                            <div class="absolute inset-0 bg-yellow-400 rounded-full scale-110 opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                            <img src="{{ $professor->foto ? asset('storage/' . $professor->foto) : asset('img/default-avatar.png') }}" 
+                                alt="{{ $professor->nome }}" 
+                                class="w-full h-full object-cover rounded-full border-4 border-white shadow-md relative z-10">
+                        </div>
+
+                        <h4 class="font-bold text-gray-800 group-hover:text-yellow-600 transition-colors line-clamp-1">
+                            {{ $professor->nome }}
+                        </h4>
+                        
+                        <div class="mt-2 flex flex-wrap justify-center gap-1">
+                            @forelse($professor->classeAlunos as $classe) 
+                                <span class="inline-block px-2 py-0.5 bg-yellow-50 text-yellow-600 text-[10px] font-bold uppercase rounded-md border border-yellow-100">
+                                    {{ $classe->nome }}
+                                </span>
+                            @empty
+                                <span class="text-[10px] text-gray-400 italic">Sem turma alocada</span>
                             @endforelse
-                        </tbody>
-                    </table>
-                </div>
+                        </div>
+                        
+                        <div class="mt-auto pt-4 w-full border-t border-gray-50 flex justify-center">
+                            <span class="text-xs font-semibold text-gray-400 group-hover:text-yellow-600 flex items-center gap-1 transition-colors">
+                                Ver perfil completo
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        @else
+            <div class="bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl p-10 text-center text-gray-400">
+                <p>Nenhum professor cadastrado nesta unidade.</p>
+            </div>
+        @endif
+    </section>
+
+    <!-- CULTOS -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8">
+        <div class="border-b border-gray-100 p-6 flex justify-between items-center">
+            <h3 class="text-xl font-bold text-gray-800">Programação de Cultos</h3>
+            <a href="{{ route('perfil.coordenador.igreja.culto.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+               class="inline-flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-semibold hover:bg-emerald-700 transition shadow-sm">
+                + Novo Culto
+            </a>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold">Culto</th>
+                        <th class="px-6 py-4 font-semibold">Dia</th>
+                        <th class="px-6 py-4 font-semibold">Horário</th>
+                        <th class="px-6 py-4 font-semibold"></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @forelse($igreja->cultos as $culto)
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                @if($culto->banner)
+                                    <img src="{{ asset('storage/' . $culto->banner) }}" class="w-10 h-10 rounded object-cover shadow-sm">
+                                @endif
+                                <span class="font-bold text-gray-700">{{ $culto->nome }}</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-600 text-sm font-medium">{{ $culto->dia_semana_enum }}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs font-mono">{{ $culto->hr_inicio }} - {{ $culto->hr_fim }}</span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <a href="{{ route('perfil.coordenador.igreja.culto.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" class="text-indigo-600 hover:text-indigo-900 font-semibold text-sm">Detalhes</a>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr><td colspan="4" class="px-6 py-8 text-center text-gray-400 italic">Nenhum culto agendado.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- EVENTOS -->
+    <section class="mb-12">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+            <div>
+                <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                    <span class="w-2 h-6 bg-purple-600 rounded-full"></span> 
+                    Próximos Eventos
+                </h3>
+                <p class="text-sm text-gray-500">Gestão de congressos e inscrições.</p>
+            </div>
+            <a href="{{ route('perfil.coordenador.igreja.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+            class="inline-flex items-center justify-center px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold rounded-xl transition shadow-lg shadow-purple-100 group">
+                <svg class="w-4 h-4 mr-2 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                Cadastrar Evento
+            </a>
+        </div>
+
+        @if($igreja->eventos && count($igreja->eventos) > 0)
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach($igreja->eventos as $evento)
+                    <div class="group bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col">
+                        
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="{{ $evento->banner ? asset('storage/' . $evento->banner) : asset('img/default-event.png') }}" 
+                                alt="{{ $evento->nome }}" 
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            
+                            <div class="absolute bottom-4 right-4">
+                                <span class="px-3 py-1.5 bg-purple-500 text-white text-sm font-bold rounded-lg shadow-lg">
+                                    {{ $evento->taxa_inscricao > 0 ? $evento->taxa_inscricao_formatado : 'Gratuito' }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-purple-600 text-xs font-bold uppercase tracking-tighter mb-2">
+                                <span class="px-2 py-0.5 bg-purple-50 rounded">{{ $evento->tipo_evento_enum }}</span>
+                                <span>•</span>
+                                <span>{{ $evento->dt_inicio_formatado }}</span>
+                            </div>
+
+                            <h4 class="text-xl font-extrabold text-gray-800 leading-tight mb-4 group-hover:text-purple-600 transition-colors">
+                                {{ $evento->nome }}
+                            </h4>
+
+                            <div class="bg-gray-50 rounded-2xl p-3 mb-4">
+                                <p class="text-[10px] text-gray-400 uppercase font-bold mb-1">Período de Inscrições</p>
+                                <div class="flex items-center gap-2 text-gray-700 text-xs font-semibold">
+                                    <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    <span>{{ $evento->dt_inicio_inscricoes_formatado }} até {{ $evento->dt_limite_inscricoes_formatado }}</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto pt-4 border-t border-gray-50 flex items-center justify-between">
+                                <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
+                                class="text-sm font-bold text-gray-900 flex items-center gap-1 hover:gap-2 transition-all">
+                                    Gerenciar Inscrições
+                                    <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @else
             @endif
-        </div>
-    </fieldset>
-
-    <br>
-
-    <!-- CULTOS DA IGREJA -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Cultos</legend>
-        <div class="mt-8">
-            <div class="flex justify-end">
-                <a href="{{ route('perfil.coordenador.igreja.culto.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde mb-2">Cadastrar Culto</a>
-            </div>
-
-            <div class="overflow-x-auto mt-3">
-                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                    <thead>
-                        <tr class="bg-gray-100 text-left">
-                            <th class="py-2 px-4 border-b"></th>
-                            <th class="py-2 px-4 border-b">Nome</th>
-                            <th class="py-2 px-4 border-b">Dia da Semana</th>
-                            <th class="py-2 px-4 border-b">Hora Início</th>
-                            <th class="py-2 px-4 border-b">Hora Término</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($igreja->cultos as $culto)
-                            <tr class="hover:bg-gray-100">
-                                <td class="py-2 px-4 border-b">
-                                    @if($culto->banner)
-                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                            <img src="{{ asset('storage/' . $culto->banner) }}" alt="Banner do Culto" class="w-full h-full object-cover">
-                                        </div>
-                                    @endif
-                                </td>
-                                <td class="py-2 px-4 border-b"> 
-                                    <a href="{{ route('perfil.coordenador.igreja.culto.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" class="link-red">
-                                        {{ $culto->nome }} 
-                                    </a>
-                                </td>
-                                <td class="py-2 px-4 border-b"> {{ $culto->dia_semana_enum }} </td>
-                                <td class="py-2 px-4 border-b"> {{ $culto->hr_inicio }} </td>
-                                <td class="py-2 px-4 border-b"> {{ $culto->hr_fim }} </td>
-                            </tr>
-                            @empty
-                            <tr>
-                                <td colspan="7" class="py-4 text-center text-gray-500">
-                                    Nenhum culto cadastrado.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </fieldset>
-
-    <br>
-
-    <!-- EVENTOS DA IGREJA -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Eventos</legend>
-        <div class="mt-8">
-            
-            <div class="flex justify-end">
-                <a href="{{ route('perfil.coordenador.igreja.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
-                    class="botao_verde mb-2">Cadastrar Evento</a>
-            </div>
-
-            <div class="overflow-x-auto mt-3">
-                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                    <thead>
-                        <tr class="bg-gray-100 text-left">
-                            <th class="py-2 px-4 border-b"></th>
-                            <th class="py-2 px-4 border-b">Nome</th>
-                            <th class="py-2 px-4 border-b">Tipo</th>
-                            <th class="py-2 px-4 border-b">Data</th>
-                            <th class="py-2 px-4 border-b">Hora </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($igreja->eventos as $evento)
-                            <tr class="hover:bg-gray-100">
-                                <td class="py-2 px-4 border-b">
-                                    @if($evento->banner)
-                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                            <img src="{{ asset('storage/' . $evento->banner) }}" alt="Banner do evento" class="w-full h-full object-cover">
-                                        </div>
-                                    @endif
-                                </td>
-                                <td class="py-2 px-4 border-b">
-                                    <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="link"> 
-                                        {{ $evento->nome }} 
-                                    </a>
-                                </td>
-                                <td class="py-2 px-4 border-b"> {{ $evento->tipo_evento_enum }} </td>
-                                <td class="py-2 px-4 border-b"> {{ $evento->dt_inicio_formatado }} </td>
-                                <td class="py-2 px-4 border-b"> {{ $evento->hora_inicio_formatado }} </td>
-                            </tr>
-                            @empty
-                            <tr>
-                                <td colspan="7" class="py-4 text-center text-gray-500">
-                                    Nenhum evento cadastrado.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </fieldset>
-
-    <br>
+    </section>
 
     <!-- ENDEREÇO -->
     @if($igreja->endereco)
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Endereço</legend>
-        <div class="mt-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div><strong>CEP:</strong> {{ $igreja->endereco->cep }}</div>
-                <div><strong>Logradouro:</strong> {{ $igreja->endereco->logradouro }}</div>
-                <div><strong>Número:</strong> {{ $igreja->endereco->numero }}</div>
-                <div><strong>Complemento:</strong> {{ $igreja->endereco->complemento }}</div>
-                <div><strong>Bairro:</strong> {{ $igreja->endereco->bairro }}</div>
-                <div><strong>Cidade:</strong> {{ $igreja->endereco->cidade }}</div>
-                <div><strong>Estado:</strong> {{ $igreja->endereco->estado }}</div>
-                <div><strong>País:</strong> {{ $igreja->endereco->igrejas }}</div>
+    <div class="bg-gray-900 rounded-2xl p-8 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-8 opacity-10">
+            <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold mb-6 flex items-center gap-2"> Localização </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+            <div>
+                <p class="text-gray-400 uppercase text-xs font-bold tracking-widest mb-1">Endereço</p>
+                <p>{{ $igreja->endereco->logradouro }}, {{ $igreja->endereco->numero }}</p>
+                <p>{{ $igreja->endereco->bairro }}</p>
+            </div>
+            <div>
+                <p class="text-gray-400 uppercase text-xs font-bold tracking-widest mb-1">Cidade</p>
+                <p>{{ $igreja->endereco->cidade }} - {{ $igreja->endereco->estado }}</p>
+                <p>CEP: {{ $igreja->endereco->cep }}</p>
+            </div>
+            <div>
+                <p class="text-gray-400 uppercase text-xs font-bold tracking-widest mb-1">Complemento</p>
+                <p>{{ $igreja->endereco->complemento ?: 'Sem observações' }}</p>
             </div>
         </div>
-    </fieldset>
+    </div>
     @endif
 
-    <br>
-    <br>
-    <!-- Botão voltar -->
-    <div class="flex justify-center">
-        
-        <a href="{{ route('perfil.coordenador.show', ['coordenador' => $coordenador]) }}" class="botao_verde">Voltar</a>
-        
-    </div>
 </div>
-
 @endsection

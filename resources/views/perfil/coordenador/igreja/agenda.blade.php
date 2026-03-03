@@ -1,117 +1,106 @@
-
-
-
 @extends('perfil.layouts.base')
 
 @section('titulo', 'Agenda')
 
 @section('conteudo')
 
-<!--Main-->
-<main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+<main class="max-w-6xl mx-auto mt-12 mb-12 px-4">
+    
+    <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <div>
+            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight flex items-center gap-3">
+                <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Agenda Mensal
+            </h1>
+            <p class="text-gray-500 text-sm">Gerencie os cultos e eventos da sua unidade.</p>
+        </div>
 
-    <h1 class="titulo-1">Agenda </h1>
-
-    @component('msg_feedback_session')
-    @endcomponent
-
-    @include('perfil.coordenador._component.menu_entre_meses')
-
-    {{-- Dias da semana --}}
-    <div class="grid grid-cols-7 gap-2 text-center font-semibold text-gray-700 mb-2">
-        <div>Dom</div>
-        <div>Seg</div>
-        <div>Ter</div>
-        <div>Qua</div>
-        <div>Qui</div>
-        <div>Sex</div>
-        <div>Sáb</div>
+        <div class="mt-8 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
+            @include('perfil.coordenador._component.menu_entre_meses')
+        </div>
     </div>
 
-    {{-- Grade do calendário --}}
-    <div class="grid grid-cols-7 gap-2">
+    @component('msg_feedback_session') @endcomponent
 
-        @foreach ($diasDoMes as $dia)
-
-            @php
-                $dataKey = $dia->format('Y-m-d');
-                $itens = $agendaPorDia[$dataKey] ?? collect();
-            @endphp
-
-            <div class="border rounded p-2 min-h-[120px] shadow-sm
-                {{ $dia->isToday() ? 'bg-yellow-100 border-yellow-400' : 'bg-white' }}">
-
-                {{-- Número do dia --}}
-                <div class="text-sm font-bold mb-1
-                    {{ $dia->isToday() ? 'text-yellow-800' : 'text-gray-800' }}">
-                    {{ $dia->format('d') }}
+    <div class="bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden">
+        
+        <div class="grid grid-cols-7 border-b border-gray-100 bg-gray-50/50">
+            @foreach(['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'] as $diaNome)
+                <div class="py-4 text-center">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gray-400">{{ $diaNome }}</span>
                 </div>
+            @endforeach
+        </div>
 
-                {{-- Eventos e Cultos --}}
-                @foreach ($itens as $item)
+        <div class="grid grid-cols-7 gap-px bg-gray-200">
+            @foreach ($diasDoMes as $dia)
+                @php
+                    $dataKey = $dia->format('Y-m-d');
+                    $itens = $agendaPorDia[$dataKey] ?? collect();
+                    $isToday = $dia->isToday();
+                    $isCurrentMonth = $dia->format('m') == $dataAtual->format('m');
+                @endphp
 
-                    <div class="text-xs mb-1
-                        {{ $item['tipo'] === 'culto' ? 'text-blue-700' : 'text-green-600 font-semibold' }}">
-
-                        @if ($item['tipo'] === 'culto')
-
-                            <a href="{{ route('perfil.coordenador.igreja.escala.show', [
-                                'coordenador' => $coordenador,
-                                'igreja' => $igreja,
-                                'data' => $dataKey,
-                                'culto_id' => $item['model']->id
-                            ]) }}"
-                               class="hover:underline">
-                                {{ $item['hora'] }} - {{ $item['nome'] }}
-                            </a>
-
-                        @else
-
-                            <a href="{{ route('perfil.coordenador.igreja.escala.evento.show', [
-                                'coordenador' => $coordenador,
-                                'igreja' => $igreja,
-                                'evento' => $item['model']
-                            ]) }}"
-                               class="hover:underline">
-                                {{ $item['hora'] }} - {{ $item['nome'] }}
-                            </a>
-
-                        @endif
-
+                <div class="min-h-[140px] p-3 transition-colors relative 
+                    {{ $isCurrentMonth ? 'bg-white' : 'bg-gray-50 opacity-60' }} 
+                    {{ $isToday ? 'ring-2 ring-inset ring-indigo-500 z-10' : '' }}">
+                    
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-sm font-bold flex items-center justify-center w-7 h-7 rounded-full 
+                            {{ $isToday ? 'bg-indigo-600 text-white shadow-md' : 'text-gray-500' }}">
+                            {{ $dia->format('d') }}
+                        </span>
                     </div>
 
-                @endforeach
+                    <div class="space-y-2">
+                        @foreach ($itens as $item)
+                            @php
+                                $isCulto = $item['tipo'] === 'culto';
+                                $colorClass = $isCulto 
+                                    ? 'bg-blue-50 text-blue-700 border-blue-200' 
+                                    : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                                
+                                $route = $isCulto 
+                                    ? route('perfil.coordenador.igreja.escala.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'data' => $dataKey, 'culto_id' => $item['model']->id])
+                                    : route('perfil.coordenador.igreja.escala.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $item['model']]);
+                            @endphp
 
+                            <a href="{{ $route }}" 
+                               class="block p-1.5 rounded-lg border text-[10px] font-bold leading-tight hover:shadow-md hover:scale-[1.02] transition-all {{ $colorClass }}">
+                                <div class="flex flex-col">
+                                    <span class="opacity-75">{{ $item['hora'] }}</span>
+                                    <span class="truncate">{{ $item['nome'] }}</span>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    <div class="mt-8 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
+        @include('perfil.coordenador._component.menu_entre_meses')
+    </div>
+
+    <div class="mt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex gap-4 p-4 bg-white rounded-2xl border border-gray-100 shadow-sm">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-blue-500 rounded-full"></span>
+                <span class="text-xs font-bold text-gray-600 uppercase">Cultos</span>
             </div>
-
-        @endforeach
-
-    </div>
-
-    <!-- Legenda para culto e evento-->
-    <div class="w-full flex justify-center gap-4 mb-6 text-lg">
-        <div class="flex items-center gap-2">
-            <span class="w-4 h-4 bg-blue-700 rounded"></span>
-            <span class="text-gray-700">Culto</span>
+            <div class="flex items-center gap-2 border-l pl-4 border-gray-100">
+                <span class="w-3 h-3 bg-emerald-500 rounded-full"></span>
+                <span class="text-xs font-bold text-gray-600 uppercase">Eventos</span>
+            </div>
         </div>
-        <div class="flex items-center gap-2">
-            <span class="w-4 h-4 bg-green-600 rounded"></span>
-            <span class="text-gray-700">Evento</span>
-        </div>
+
+        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+           class="flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-xl font-bold hover:bg-gray-800 transition shadow-lg shadow-gray-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            Voltar ao Painel
+        </a>
     </div>
-
-    @include('perfil.coordenador._component.menu_entre_meses')
-
-
-    <br>
-    <br>
-    <!-- Botão voltar -->
-    <div class="flex justify-center">
-        
-        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Voltar</a>
-        
-    </div>
-    
 </main>
 
 @endsection

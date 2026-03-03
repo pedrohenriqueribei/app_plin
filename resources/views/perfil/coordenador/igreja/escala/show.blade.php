@@ -4,184 +4,172 @@
 
 @section('conteudo')
 
-<main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
+<main class="max-w-5xl mx-auto mt-12 px-4 pb-20">
 
-    @component('msg_feedback_session')
-    @endcomponent
+    @component('msg_feedback_session') @endcomponent
 
-    <h1 class="titulo-1">Escala de professores do dia {{ \Carbon\Carbon::parse($data)->format('d/m/Y') }}</h1>
+    <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 mb-8 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-4 w-full md:w-auto">
+            
+            @if($culto->banner)
+                <div class="w-20 h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden shadow-md flex-shrink-0 border-2 border-white ring-1 ring-gray-100">
+                    <img src="{{ asset('storage/' . $culto->banner) }}" 
+                        alt="Banner do Culto" 
+                        class="w-full h-full object-cover">
+                </div>
+            @else
+                <div class="bg-indigo-100 p-4 rounded-2xl text-indigo-600 flex-shrink-0">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+            @endif
 
-    <div class="bg-white shadow rounded p-4 mb-6">
-        <p><strong>Data:</strong> {{ \Carbon\Carbon::parse($data)->format('d/m/Y') }}</p>
-        <p><strong>Culto:</strong> {{ $culto->nome }} ({{ ucfirst($culto->dia_da_semana) }})</p>
-    </div>
-
-    <div class="flex justify-end">
-        <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto, 'dt_escala' => $data]) }}" class="botao_verde mb-2 ">Escalar professores</a>
-    </div>
-
-    <h2 class="titulo-2 mt-2">Escala de professores</h2>
-
-    @if($escalas->count())
-        <table class="w-full bg-white shadow rounded overflow-hidden">
-            <thead class="bg-gray-100">
-                <tr>
-                    <th></th>
-                    <th class="px-4 py-2 text-left">Classe</th>
-                    <th class="px-4 py-2 text-left">Professor</th>
-                    <th class="px-4 py-2 text-left">Data</th>
-                    <th class="px-4 py-2 text-left">Presença</th>
-                    <th class="px-4 py-2 text-left">Ação</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($escalas as $escala)
-                    <tr class="border-t">
-                        <td class="py-2 px-4 border-b">
-                            @if($escala->classe->foto)
-                                <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                    <img src="{{ asset('storage/' . $escala->classe->foto) }}" alt="logo da classe" class="w-full h-full object-cover">
-                                </div>
-                            @endif
-                        </td>
-                        <td class="px-4 py-2">{{ $escala->classe->nome }}</td>
-                        <td class="px-4 py-2">{{ $escala->professor->nome }}</td>
-                        <td class="px-4 py-2">{{ $escala->dt_escala_formatado}}</td>
-                        <td class="px-4 py-2 font-bold text-center text-blue-800">
-                            {{ $escala->status_label }}
-                        </td>
-                        <td class="px-4 py-2">
-                            <form action="{{ route('perfil.coordenador.igreja.escala.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex items-center">
-                                @csrf
-                                @method('PATCH')
-                                <button type="submit" class="text-blue-600 hover:font-semibold">
-                                    Professor Presente
-                                </button>
-                            </form>
-                            <form action="{{ route('perfil.coordenador.igreja.escala.lancar.falta', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex items-center">
-                                @csrf
-                                @method('PATCH')
-                                <button type="submit" class="text-red-600 hover:font-semibold">
-                                    Professor faltou
-                                </button>
-                            </form>
-                            <a href="{{ route('perfil.coordenador.igreja.escala.substituir', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" class="link-yellow">Substituir</a>
-                            
-                        </td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    @else
-        <p class="text-gray-600">Nenhuma escala cadastrada para esta data e culto.</p>
-    @endif
-
-    <br>
-    
-
-    <!-- CULTO -->
-    @if(isset($culto->checkins))
-        <div class="overflow-x-auto">
-           <h2 class="titulo-2">Classes (turmas) </h2>
-
-           @forelse ($culto->igreja->classeAlunos as $classe)
-                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <legend class="text-lg font-semibold mb-2">{{ $classe->nome }} (Idades de: {{$classe->idade_min}} a {{$classe->idade_max}} anos)</legend>
-                
-                    
-                    @php
-                        // Filtrar os check-ins da idade correspondente à classe
-                        $checkinsClasse = $culto->checkins->filter(function ($checkin) use ($classe) {
-                            $idade = $checkin->crianca->idade;
-                            return $idade >= $classe->idade_min && $idade <= $classe->idade_max;
-                        });
-                    @endphp
-                    
-                    @if ($checkinsClasse->isNotEmpty())
-
-                        <h5 class="text-1xl font-medium text-gray-500 text-right">Total de {{ $checkinsClasse->count() }} crianças</h5>
-                        <table class="w-full border">
-                            <thead class="bg-gray-200 text-left">
-                                <tr>
-                                    <th></th>
-                                    <th class="py-2 px-4">Nome</th>
-                                    <th class="py-2 px-4">Idade</th>
-                                    <th class="py-2 px-4">Sexo</th>
-                                    <th class="py-2 px-4">Responsável</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($checkinsClasse as $checkin)
-                                    <tr class="hover:bg-gray-100">
-                                        <td class="py-2 px-4 border-b">
-                                            @if($checkin->crianca->foto)
-                                                <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                    <img src="{{ asset('storage/' . $checkin->crianca->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
-                                                </div>
-                                            @endif
-                                        </td>
-                                        <td class="py-2 px-4 border-b">{{ $checkin->crianca->nome }}</td>
-                                        <td class="py-2 px-4 border-b">{{ $checkin->crianca->idade }}</td>
-                                        <td class="py-2 px-4 border-b">{{ $checkin->crianca->sexo_enum }}</td>
-                                        <td class="py-2 px-4 border-b">{{ $checkin->mae->nome ?? $checkin->pai->nome }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    @else
-                        <p class="text-gray-500 italic text-center">Nenhum check-in para esta faixa etária.</p>
-                    @endif
-                </fieldset>
-                <br><br>
-           @empty
-                <h4>Não há classes cadastradas para a igreja $igreja->nome </h4>
-           @endforelse
-
-           <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                <legend class="text-lg font-semibold mb-2">Total</legend>
-                <h3 class="titulo-3 text-end">{{ $culto->checkins->count() }} Check-ins de crianças no total</h3>
-                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                    <thead>
-                        <tr class="bg-gray-100 text-left">
-                            <th class="py-2 px-4 border-b"></th>
-                            <th class="py-2 px-4 border-b">Criança</th>
-                            <th class="py-2 px-4 border-b">Idade</th>
-                            <th class="py-2 px-4 border-b">Sexo</th>
-                            <th class="py-2 px-4 border-b">Responsável</th>
-                            <th class="py-2 px-4 border-b">Culto</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($culto->checkins as $checkin)
-                            <tr class="hover:bg-gray-100">
-                                <td class="py-2 px-4 border-b"></td>
-                                <td class="py-2 px-4 border-b">{{ $checkin->crianca->nome }}</td>
-                                <td class="py-2 px-4 border-b">{{ $checkin->crianca->idade }}</td>
-                                <td class="py-2 px-4 border-b">{{ $checkin->crianca->sexo_enum }}</td>
-                                <td class="py-2 px-4 border-b">{{ $checkin->mae->nome ?? $checkin->pai->nome }}</td>
-                                <td class="py-2 px-4 border-b">{{ $checkin->culto->nome }}</td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="py-4 text-center text-gray-500">
-                                    Nenhum check-in para hoje
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-           </fieldset>
+            <div>
+                <h1 class="text-2xl font-extrabold text-gray-900 leading-tight">Painel do Culto</h1>
+                <p class="text-gray-500 font-medium">
+                    {{ \Carbon\Carbon::parse($data)->translatedFormat('d \d\e F \d\e Y') }} • 
+                    <span class="text-indigo-600 font-bold">{{ $culto->nome }}</span> • 
+                    {{ $culto->hr_inicio }}
+                </p>
+            </div>
         </div>
-    @endif
-
-    <br>
-    <br>
-    <!-- Botão voltar -->
-    <div class="flex justify-center">
         
-        <a href="{{ route('perfil.coordenador.igreja.agenda.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">← Voltar</a>
+        <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto, 'dt_escala' => $data]) }}" 
+        class="w-full md:w-auto flex items-center justify-center px-6 py-3 bg-indigo-600 text-white font-bold rounded-2xl hover:bg-indigo-700 transition shadow-lg shadow-indigo-100">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+            </svg>
+            Escalar Professores
+        </a>
     </div>
-</main>
 
+    <section class="mb-12">
+        <div class="flex items-center gap-2 mb-6">
+            <span class="w-2 h-6 bg-yellow-500 rounded-full"></span>
+            <h2 class="text-xl font-bold text-gray-800">Escala de Professores</h2>
+        </div>
+
+        @if($escalas->count())
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                @foreach($escalas as $escala)
+                    <div class="bg-white border border-gray-100 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-inner bg-gray-50">
+                                @if($escala->classe->foto)
+                                    <img src="{{ asset('storage/' . $escala->classe->foto) }}" class="w-full h-full object-cover">
+                                @else
+                                    <div class="w-full h-full flex items-center justify-center text-gray-300"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2 .712V17a1 1 0 001 1z"/></svg></div>
+                                @endif
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-gray-800 leading-tight">{{ $escala->professor->nome }}</h4>
+                                <p class="text-xs font-bold text-indigo-500 uppercase tracking-widest">{{ $escala->classe->nome }}</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <span class="px-3 py-1 rounded-full text-xs font-black uppercase
+                                {{ $escala->status_label == 'Presente' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-500' }}">
+                                {{ $escala->status_label }}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2 border-t border-gray-50 pt-4">
+                            <form action="{{ route('perfil.coordenador.igreja.escala.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
+                                @csrf @method('PATCH')
+                                <button class="w-full py-2 bg-emerald-50 text-emerald-600 text-xs font-bold rounded-xl hover:bg-emerald-600 hover:text-white transition-colors">Presente</button>
+                            </form>
+                            <form action="{{ route('perfil.coordenador.igreja.escala.lancar.falta', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
+                                @csrf @method('PATCH')
+                                <button class="w-full py-2 bg-rose-50 text-rose-600 text-xs font-bold rounded-xl hover:bg-rose-600 hover:text-white transition-colors">Faltou</button>
+                            </form>
+                            <a href="{{ route('perfil.coordenador.igreja.escala.substituir', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" 
+                               class="p-2 bg-gray-50 text-gray-400 rounded-xl hover:text-yellow-600 transition-colors" title="Substituir">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="bg-gray-50 border-2 border-dashed border-gray-200 rounded-3xl p-8 text-center">
+                <p class="text-gray-400 font-medium">Nenhuma escala definida para este período.</p>
+            </div>
+        @endif
+    </section>
+
+    <section>
+        <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-6 bg-indigo-500 rounded-full"></span>
+                <h2 class="text-xl font-bold text-gray-800">Check-in de Alunos</h2>
+            </div>
+            <div class="bg-indigo-600 text-white px-4 py-1 rounded-full text-sm font-black">
+                TOTAL: {{ $culto->checkins->count() }}
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            @forelse ($culto->igreja->classeAlunos as $classe)
+                <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-gray-50 p-4 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="font-black text-gray-800 uppercase text-sm tracking-tight">{{ $classe->nome }}</h3>
+                            <p class="text-[10px] text-gray-400 font-bold uppercase">{{ $classe->idade_min }} a {{ $classe->idade_max }} ANOS</p>
+                        </div>
+                        @php
+                            $checkinsClasse = $culto->checkins->filter(function ($checkin) use ($classe) {
+                                $idade = $checkin->crianca->idade;
+                                return $idade >= $classe->idade_min && $idade <= $classe->idade_max;
+                            });
+                        @endphp
+                        <span class="bg-white px-3 py-1 rounded-lg border border-gray-200 text-xs font-bold text-gray-600">
+                            {{ $checkinsClasse->count() }} crianças
+                        </span>
+                    </div>
+
+                    <div class="p-4 flex-1">
+                        @if ($checkinsClasse->isNotEmpty())
+                            <ul class="divide-y divide-gray-50">
+                                @foreach ($checkinsClasse as $checkin)
+                                    <li class="py-3 flex items-center justify-between group">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm ring-2 ring-gray-50">
+                                                <img src="{{ $checkin->crianca->foto ? asset('storage/' . $checkin->crianca->foto) : asset('img/default-avatar.png') }}" class="w-full h-full object-cover">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-bold text-gray-800">{{ $checkin->crianca->nome }}</p>
+                                                <p class="text-[10px] text-gray-400 font-medium">Resp: {{ $checkin->mae->nome ?? $checkin->pai->nome ?? 'N/A' }}</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md {{ $checkin->crianca->sexo_enum == 'Masculino' ? 'bg-blue-50 text-blue-500' : 'bg-pink-50 text-pink-500' }}">
+                                            {{ substr($checkin->crianca->sexo_enum, 0, 1) }}
+                                        </span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @else
+                            <div class="h-full flex items-center justify-center py-6">
+                                <p class="text-xs text-gray-300 italic">Nenhum aluno nesta classe ainda.</p>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <p class="col-span-full text-center text-gray-400">Nenhuma classe cadastrada.</p>
+            @endforelse
+        </div>
+    </section>
+
+    <div class="botao_centralizado">
+        <a href="{{ route('perfil.coordenador.igreja.agenda.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+           class="botao_escuro">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            Voltar para Agenda
+        </a>
+    </div>
+
+</main>
 
 @endsection

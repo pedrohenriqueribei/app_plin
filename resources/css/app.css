@@ -61,3 +61,11 @@
 .link-orange {
     @apply font-semibold text-orange-400 hover:font-semibold hover:text-orange-600 duration-200
 }
+
+.botao_escuro {
+    @apply flex items-center gap-2 px-8 py-3 bg-gray-900 text-white font-bold rounded-2xl hover:bg-gray-800 transition shadow-xl
+}
+
+.botao_centralizado {
+    @apply mt-12 flex justify-center
+}
