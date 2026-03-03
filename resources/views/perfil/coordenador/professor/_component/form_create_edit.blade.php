@@ -1,60 +1,54 @@
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
 
-    <!-- Nome -->
-    <div class="mb-4 w-full">
-        <label for="nome" class="block font-medium text-sm text-gray-700">Nome</label>
-        <input type="text" name="nome" id="nome" value="{{ old('nome', $professor->nome ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600 text-1xl">{{ $errors->first('nome') }}</span>
+    {{-- Nome Completo --}}
+    <div class="space-y-1">
+        <label for="nome" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Nome do Professor</label>
+        <input type="text" name="nome" id="nome" value="{{ old('nome', $professor->nome ?? '') }}" 
+            class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500 outline-none transition-all text-slate-600 font-medium"
+            placeholder="Ex: Maria Silva">
+        @error('nome') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
     </div>
 
-    <!-- Foto -->
-    <div class="mb-4 w-full">
-        <label for="foto" class="block text-sm font-medium text-gray-700">Foto</label>
-
-        @if(isset($professor) && $professor->foto)
-            <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto do professor atual" class="w-32 h-32 object-cover rounded-md mt-2">
-        @endif
-
-        <div class="mt-2 rounded-md shadow-sm border border-gray-300 overflow-hidden">
-            <input type="file" name="foto" id="foto" accept="image/*" 
-            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+    {{-- Foto --}}
+    <div class="space-y-1">
+        <label for="foto" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Foto</label>
+        <div class="flex items-center gap-4">
+            @if(isset($professor) && $professor->foto)
+                <img src="{{ asset('storage/' . $professor->foto) }}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shadow-sm">
+            @endif
+            <input type="file" name="foto" id="foto" accept="image/*"
+                class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-cyan-50 file:text-cyan-700 hover:file:bg-cyan-100 transition-all cursor-pointer">
         </div>
-        <span class="text-yellow-600">{{ $errors->first('foto') }}</span>
+        @error('foto') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
     </div>
 
-    <!-- CPF 
-    <div class="mb-4 w-full">
-        <label for="cpf" class="block font-medium text-sm text-gray-700">CPF</label>
-        <input type="text" name="cpf" id="cpf" value="{{ old('cpf', $professor->cpf ?? '') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($professor->id) ? 'bg-gray-200' : '' }}" {{ isset($professor->id) ? 'readonly' : '' }}>
-        <span class="text-yellow-600">{{ $errors->first('cpf') }}</span>
-    </div>
-    -->
-
-    <!-- Telefone -->
-    <div class="mb-4 w-full">
-        <label for="telefone" class="block font-medium text-sm text-gray-700">Telefone</label>
-        <input type="text" name="telefone" id="telefone" value="{{ old('telefone', $professor->telefone ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600">{{ $errors->first('telefone') }}</span>
+    {{-- Telefone --}}
+    <div class="space-y-1">
+        <label for="telefone" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Telefone</label>
+        <input type="text" name="telefone" id="telefone" value="{{ old('telefone', $professor->telefone ?? '') }}" 
+            class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500 outline-none transition-all text-slate-600 font-medium">
+        @error('telefone') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
     </div>
 
-    <!-- Email -->
-    <div class="mb-4 w-full">
-        <label for="email" class="block font-medium text-sm text-gray-700">Email</label>
-        <input type="email" name="email" id="email" value="{{ old('email', $professor->email ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600">{{ $errors->first('email') }}</span>
+    {{-- Email --}}
+    <div class="space-y-1">
+        <label for="email" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Email</label>
+        <input type="email" name="email" id="email" value="{{ old('email', $professor->email ?? '') }}" 
+            class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500 outline-none transition-all text-slate-600 font-medium">
+        @error('email') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
     </div>
 
-    <!-- Data de Nascimento -->
-    <div class="mb-4 w-full">
-        <label for="dt_nasc" class="block font-medium text-sm text-gray-700">Data de Nascimento</label>
-        <input type="date" name="dt_nasc" id="dt_nasc" value="{{ old('dt_nasc', $professor->dt_nasc ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600">{{ $errors->first('dt_nasc') }}</span>
+    {{-- Data de Nascimento --}}
+    <div class="space-y-1">
+        <label for="dt_nasc" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Nascimento</label>
+        <input type="date" name="dt_nasc" id="dt_nasc" value="{{ old('dt_nasc', $professor->dt_nasc ?? '') }}" 
+            class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500 outline-none transition-all text-slate-600 font-medium">
     </div>
 
-    <!-- Estado Civil -->
-    <div class="mb-4 w-full">
-        <label for="estado_civil" class="block font-medium text-sm text-gray-700">Estado Civil</label>
-        <select name="estado_civil" id="estado_civil" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+    {{-- Estado Civil --}}
+    <div class="space-y-1">
+        <label for="estado_civil" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Estado Civil</label>
+        <select name="estado_civil" id="estado_civil" class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500 outline-none text-slate-600 font-medium cursor-pointer">
             <option value="" disabled>Selecione</option>
             @foreach(App\Enums\EstadoCivil::cases() as $estado_civil)
                 <option value="{{ $estado_civil->value }}" {{ old('estado_civil', $professor->estado_civil ?? '') == $estado_civil->value ? 'selected' : '' }}>
@@ -62,84 +56,71 @@
                 </option>
             @endforeach
         </select>
-        <span class="text-yellow-600">{{ $errors->first('estado_civil') }}</span>
     </div>
 
-    <!-- Igreja -->
-    <div class="mb-4 w-full">
-        <label for="igreja_id" class="block font-medium text-sm text-gray-700">Igreja</label>
-        <select disabled name="igreja_id" id="igreja_id" class="bg-gray-200 form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="" selected>Selecione uma Igreja</option>
-            @foreach ($igrejas as $igreja)
-                <option value="{{ $igreja->id }}" {{ old('igreja_id', $coordenador->igreja_id ?? '') == $igreja->id ? 'selected' : '' }}>
-                    {{ $igreja->nome }}
-                </option>
-            @endforeach
-        </select>
-
-         <input type="hidden" name="igreja_id" value="{{ $coordenador->igreja_id ?? '' }}">
+    {{-- Igreja (Vinculada ao Coordenador) --}}
+    <div class="space-y-1 md:col-span-2">
+        <label class="block text-sm font-bold text-slate-400 uppercase tracking-widest">Unidade / Igreja</label>
+        <div class="flex items-center gap-2 px-4 py-3 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 select-none">
+            <ion-icon name="business-outline" class="text-lg"></ion-icon>
+            <span class="font-bold">
+                @foreach ($igrejas as $igreja)
+                    @if((old('igreja_id', $coordenador->igreja_id ?? '')) == $igreja->id) {{ $igreja->nome }} @endif
+                @endforeach
+            </span>
+            <input type="hidden" name="igreja_id" value="{{ $coordenador->igreja_id ?? '' }}">
+        </div>
     </div>
 
-    <!-- Período no Ministério -->
-    <fieldset class="col-span-full p-4 border border-gray-300 rounded-md shadow-sm mb-4">
-        <legend class="text-lg font-semibold text-gray-700 mb-4">Período Ativo no Ministério</legend>
+    {{-- Período no Ministério --}}
+    <fieldset class="md:col-span-2 p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-4">
+        <legend class="px-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Histórico de Atividade</legend>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Entrada -->
-            <div class="w-full">
-                <label for="dt_entrada" class="block font-medium text-sm text-gray-700">Data de Entrada</label>
-                <input type="date" name="dt_entrada" id="dt_entrada" value="{{ old('dt_entrada', $professor->dt_entrada ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                @error('dt_entrada')
-                    <span class="text-red-500 text-sm">{{ $message }}</span>
-                @enderror
+            <div class="space-y-1">
+                <label for="dt_entrada" class="text-xs font-bold text-green-600 uppercase">Data de Entrada</label>
+                <input type="date" name="dt_entrada" id="dt_entrada" value="{{ old('dt_entrada', $professor->dt_entrada ?? '') }}" 
+                    class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-cyan-500 outline-none text-slate-600 font-medium">
             </div>
-
-            <!-- Saída -->
-            <div class="w-full">
-                <label for="dt_saida" class="block font-medium text-sm text-gray-700">Data de Saída</label>
-                <input type="date" name="dt_saida" id="dt_saida" value="{{ old('dt_saida', $professor->dt_saida ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                @error('dt_saida')
-                    <span class="text-red-500 text-sm">{{ $message }}</span>
-                @enderror
+            <div class="space-y-1">
+                <label for="dt_saida" class="text-xs font-bold uppercase text-red-400">Data de Saída</label>
+                <input type="date" name="dt_saida" id="dt_saida" value="{{ old('dt_saida', $professor->dt_saida ?? '') }}" 
+                    class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-cyan-500 outline-none text-slate-600 font-medium">
             </div>
         </div>
     </fieldset>
 
-    <!-- Classes Aluno -->
-    <fieldset class="col-span-full p-4 border border-gray-300 rounded-md shadow-sm mb-4">
-        <legend class="text-lg font-semibold text-gray-700 mb-4">Classes disponíveis</legend>
-        <select name="classe_alunos[]" id="classe_alunos" multiple class="block w-full rounded-md border-gray-300 shadow focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 min-h-[10rem] bg-white p-2">
-            @foreach($classeAlunos as $classe)
-                <option value="{{ $classe->id }}" {{ collect(old('classe_alunos', optional($professor)->classeAlunos->pluck('id') ?? []))->contains($classe->id) ? 'selected' : '' }}>
-                    {{ $classe->nome }}
-                </option>
-            @endforeach
-        </select>
-        <p class="text-gray-500 text-xs mt-1">Segure <kbd class="px-1 bg-gray-100 border text-sm rounded">Ctrl</kbd> (Windows) ou <kbd class="px-1 bg-gray-100 border text-sm rounded">Cmd</kbd> (Mac) para selecionar múltiplas opções.</p>
-        @error('classe_alunos')
-            <span class="text-red-500 text-sm">{{ $message }}</span>
-        @enderror
+    {{-- Seleção de Classes --}}
+    <fieldset class="md:col-span-2 p-6 bg-cyan-50/30 rounded-2xl border border-cyan-100 space-y-4">
+        <legend class="px-4 text-[10px] font-black text-cyan-600 uppercase tracking-[0.3em]">Atribuição de Classes</legend>
+        <div class="space-y-2">
+            <p class="text-[11px] text-cyan-700 font-medium mb-3 italic">Mantenha pressionado Ctrl/Cmd para selecionar mais de uma classe.</p>
+            <select name="classe_alunos[]" id="classe_alunos" multiple 
+                class="block w-full rounded-xl border border-cyan-200 shadow-sm focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500 min-h-[12rem] bg-white p-3 text-slate-600 font-medium scrollbar-thin scrollbar-thumb-cyan-200">
+                @foreach($classeAlunos as $classe)
+                    <option value="{{ $classe->id }}" class="p-2 rounded-lg checked:bg-cyan-600 checked:text-white mb-1 transition-all"
+                        {{ collect(old('classe_alunos', optional($professor)->classeAlunos?->pluck('id') ?? []))->contains($classe->id) ? 'selected' : '' }}>
+                        {{ $classe->nome }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+        @error('classe_alunos') <span class="text-red-500 text-xs font-medium">{{ $message }}</span> @enderror
     </fieldset>
 
-    <!-- Senha -->
-    <fieldset class="col-span-full w-full p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Definir senha</legend>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="w-full">
-                <label for="password" class="block font-medium text-sm text-gray-700">Senha</label>
-                <input type="password" name="password" id="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" autocomplete="new-password">
-                @error('password')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+    {{-- Senha --}}
+    <fieldset class="md:col-span-2 p-6 border-2 border-dashed border-slate-200 rounded-2xl space-y-4">
+        <legend class="px-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Credenciais de Acesso</legend>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-1">
+                <label for="password" class="text-xs font-bold text-slate-600 uppercase">Senha</label>
+                <input type="password" name="password" id="password" autocomplete="new-password"
+                    class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-cyan-500 outline-none text-slate-600">
             </div>
-
-            <div class="w-full">
-                <label for="password_confirmation" class="block font-medium text-sm text-gray-700">Confirmar Senha</label>
-                <input type="password" name="password_confirmation" id="password_confirmation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" autocomplete="new-password">
-                @error('password_confirmation')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+            <div class="space-y-1">
+                <label for="password_confirmation" class="text-xs font-bold text-slate-600 uppercase">Confirmar Senha</label>
+                <input type="password" name="password_confirmation" id="password_confirmation" autocomplete="new-password"
+                    class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-cyan-500 outline-none text-slate-600">
             </div>
         </div>
     </fieldset>
-
 </div>
