@@ -91,7 +91,7 @@
                                 {{ $escala->classe->nome }}
                              </a>
                              <p class="text-[10px] text-slate-500 font-medium">
-                                <ion-icon name="time-outline" class="inline text-xs"></ion-icon> {{ $escala->culto->hr_inicio }}
+                                {{ $escala->culto->nome }} {{ $escala->culto->hr_inicio }}
                              </p>
                         </div>
                     @empty
