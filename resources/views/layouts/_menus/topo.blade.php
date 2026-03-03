@@ -10,7 +10,7 @@
                 <span class="hidden md:block text-sm text-slate-600">
                     Olá, <strong>{{ auth('user_admin')->user()->nome ?? 'Admin' }}</strong>
                 </span>
-                <form action="{{ route('admin.logout') }}" method="POST">
+                <form action="{{ route('admin.logout') }}" method="GET">
                     @csrf
                     <button type="submit" class="text-slate-500 hover:text-red-600 transition">
                         <ion-icon name="log-out-outline" class="text-2xl"></ion-icon>

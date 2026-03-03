@@ -31,7 +31,9 @@ class Crianca extends Model
         'restricao_alimentar',
         'pne',
         'medicamentos',
-        'foto'
+        'foto',
+        'autoriza_imagem',
+        'termo_responsabilidade'
     ];
 
     //mãe da criança

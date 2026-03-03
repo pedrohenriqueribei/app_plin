@@ -1,89 +1,153 @@
 @extends('perfil.layouts.base')
 
-@section('titulo', 'Criança')
+@section('titulo', 'Perfil da Criança')
 
 @section('conteudo')
-
-
-
-
-
-<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-24 mb-3">
-    @component('msg_feedback_session')
-    @endcomponent
+<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-24 mb-6">
+    @component('msg_feedback_session') @endcomponent
     
-    <h1 class="titulo-1">{{ $crianca->nome }}</h1>
+   
+    @component('msg_feedback_session') @endcomponent
+    
+    <div class="flex flex-col md:flex-row items-center md:items-start gap-6 mb-8 border-b border-slate-100 pb-8">
+        
+        {{-- Foto da Criança --}}
+        <div class="relative">
+            <div class="w-32 h-32 rounded-2xl overflow-hidden shadow-lg border-4 border-white ring-1 ring-slate-200 bg-slate-50">
+                @if($crianca->foto)
+                    <img src="{{ asset('storage/' . $crianca->foto) }}" alt="{{ $crianca->nome }}" class="w-full h-full object-cover">
+                @else
+                    <div class="w-full h-full flex flex-col items-center justify-center text-slate-300 bg-slate-50">
+                        <ion-icon name="person" class="text-5xl"></ion-icon>
+                        <span class="text-[10px] font-bold uppercase tracking-tighter">Sem Foto</span>
+                    </div>
+                @endif
+            </div>
+            
+            {{-- Indicador Flutuante de Idade (Opcional) --}}
+            <div class="absolute -bottom-2 -right-2 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded-lg shadow-md">
+                {{ $crianca->idade }} anos
+            </div>
+        </div>
 
-    @component('admin.crianca._component.grid_show', ['crianca' => $crianca])
-    @endcomponent
+        {{-- Informações e Badges --}}
+        <div class="flex-1 text-center md:text-left">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-800 tracking-tight">{{ $crianca->nome }}</h1>
+                    <p class="text-slate-500 flex items-center justify-center md:justify-start gap-1">
+                        <ion-icon name="finger-print-outline"></ion-icon>
+                        ID: #{{ str_pad($crianca->id, 5, '0', STR_PAD_LEFT) }}
+                    </p>
+                </div>
 
-    <!--Check-ins-->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Últimos check-ins</legend>
+                {{-- Seção de Badges de Autorização --}}
+                <div class="flex flex-wrap justify-center md:justify-end gap-2">
+                    @if($crianca->autoriza_imagem)
+                        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-200 shadow-sm">
+                            <ion-icon name="camera" class="text-sm"></ion-icon> Imagem OK
+                        </span>
+                    @else
+                        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200">
+                            <ion-icon name="camera-reverse-outline" class="text-sm"></ion-icon> Privado
+                        </span>
+                    @endif
+
+                    @if($crianca->termo_responsabilidade)
+                        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700 border border-blue-200 shadow-sm">
+                            <ion-icon name="shield-checkmark" class="text-sm"></ion-icon> Termo Aceito
+                        </span>
+                    @else
+                        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700 border border-amber-200 animate-pulse">
+                            <ion-icon name="warning" class="text-sm"></ion-icon> Pendente
+                        </span>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Grid de Informações Básicas --}}
+    <div class="mb-8">
+        @component('admin.crianca._component.grid_show', ['crianca' => $crianca])
+        @endcomponent
+    </div>
+
+    {{-- Seção de Check-ins --}}
+    <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <div class="bg-slate-50 px-4 py-3 border-b border-slate-200">
+            <h3 class="text-lg font-bold text-slate-700 flex items-center gap-2">
+                <ion-icon name="calendar-outline" class="text-orange-500"></ion-icon>
+                Últimos Check-ins
+            </h3>
+        </div>
 
         <div class="overflow-x-auto">
-            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+            <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-gray-100 text-left">
-                        <th class="py-2 px-4 border-b"></th>
-                        <th class="py-2 px-4 border-b">Evento</th>
-                        <th class="py-2 px-4 border-b">Igreja</th>
-                        <th class="py-2 px-4 border-b">Data do evento</th>
-                        <th class="py-2 px-4 border-b">Data e hora do check-in</th>
-                        <th class="py-2 px-4 border-b">Nome do responsável</th>
+                    <tr class="bg-white text-slate-500 uppercase text-[10px] font-bold tracking-widest border-b">
+                        <th class="py-4 px-4">Banner</th>
+                        <th class="py-4 px-4">Evento/Culto</th>
+                        <th class="py-4 px-4 text-center">Data Evento</th>
+                        <th class="py-4 px-4 text-center">Data Check-in</th>
+                        <th class="py-4 px-4">Responsável</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="divide-y divide-slate-100 text-sm">
                     @forelse ($crianca->checkIns as $checkin)
-                        <tr class="hover:bg-gray-100">
-                            <td class="py-2 px-4 border-b">
-                                @if(isset($checkin->culto->banner))
-                                    <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                        <img src="{{ asset('storage/' . $checkin->culto->banner) }}" alt="Banner" class="w-full h-full object-cover">
-                                    </div>
-                                @elseif(isset($checkin->evento->banner))
-                                    <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                        <img src="{{ asset('storage/' . $checkin->evento->banner) }}" alt="Banner" class="w-full h-full object-cover">
-                                    </div>
-                                @endif
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3 px-4">
+                                @php
+                                    $banner = $checkin->culto->banner ?? $checkin->evento->banner ?? null;
+                                @endphp
+                                <div class="w-16 h-12 overflow-hidden rounded-lg bg-slate-100 border border-slate-200">
+                                    @if($banner)
+                                        <img src="{{ asset('storage/' . $banner) }}" class="w-full h-full object-cover">
+                                    @else
+                                        <div class="w-full h-full flex items-center justify-center text-slate-300">
+                                            <ion-icon name="image-outline"></ion-icon>
+                                        </div>
+                                    @endif
+                                </div>
                             </td>
-                            <td class="py-2 px-4 border-b">
-                                @if ($checkin->culto)
-                                    {{ $checkin->culto->nome }}
-                                @elseif ($checkin->evento)
-                                    {{ $checkin->evento->nome }}
-                                @endif
+                            <td class="py-3 px-4 font-medium text-slate-700">
+                                {{ $checkin->culto->nome ?? $checkin->evento->nome ?? 'N/A' }}
+                                <div class="text-[10px] text-slate-400">{{ $checkin->culto ? $checkin->culto->igreja->nome : $checkin->evento->igreja->nome }}</div>
                             </td>
-                            
-                            <td class="py-2 px-4 border-b">
-                                {{ $checkin->culto ? $checkin->culto->igreja->nome : $checkin->evento->igreja->nome}}
+                            <td class="py-3 px-4 text-center text-slate-600">
+                                {{ \Carbon\Carbon::parse($checkin->culto ? $checkin->culto->dt_inicio : $checkin->evento->dt_inicio)->format('d/m/Y') }}
                             </td>
-
-                            <td class="py-2 px-4 border-b">
-                                {{ $checkin->culto ? $checkin->culto->dt_inicio :$checkin->evento->dt_inicio }}
+                            <td class="py-3 px-4 text-center text-slate-600 font-bold">
+                                {{ $checkin->created_at->format('d/m/Y') }}
+                                <span class="block text-[10px] font-normal text-slate-400">{{ $checkin->created_at->format('H:i') }}h</span>
                             </td>
-
-                            <td class="py-2 px-4 border-b">
-                                {{ $checkin->culto ? $checkin->created_at->format('d/M/Y') : $checkin->created_at->format('d/M/Y') }}
-                            </td>
-
-                            <td class="py-2 px-4 border-b">
-                                {{ $checkin->mae ? $checkin->mae->nome : $checkin->pai->nome }}
+                            <td class="py-3 px-4">
+                                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold uppercase">
+                                    <ion-icon name="person-outline"></ion-icon>
+                                    {{ $checkin->mae ? $checkin->mae->nome : $checkin->pai->nome }}
+                                </span>
                             </td>
                         </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhum check-in encontrado.</td>
-                            </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="py-8 text-center text-slate-400 italic">Nenhum histórico encontrado.</td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-    </fieldset>
+    </div>
     
-    <br>
-    <a href="{{ route('perfil.pai.show', ['pai' => $crianca->pai]) }}" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-yellow-400">Voltar</a>
+    <div class="mt-8">
+        <a href="{{ route('perfil.pai.show', ['pai' => $crianca->pai]) }}" 
+           class="inline-flex items-center gap-2 px-6 py-2.5 bg-slate-100 text-slate-600 font-bold rounded-lg hover:bg-slate-200 transition-all text-sm uppercase">
+            <ion-icon name="arrow-back-outline"></ion-icon> Voltar
+        </a>
+
+        <a href="{{ route('perfil.pai.prole.edit', ['crianca' => $crianca->id]) }}" 
+            class="inline-flex items-center gap-2 px-6 py-2.5 bg-yellow-100 text-yellow-600 font-bold rounded-lg hover:bg-yellow-200 transition-all text-sm uppercase">
+            {{ $crianca->sexo == 'M' ? 'Atualizar cadastro do meu filho' : 'Atualizar cadastro da minha filha' }}
+        </a>
+    </div>
 </div>
-
-
 @endsection

@@ -164,7 +164,9 @@
                         <div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
                             <div class="flex items-center gap-3">
                                 <div class="w-2 bg-green-400 h-8 rounded-full"></div>
-                                <img src="{{ asset('storage/' . $checkin->culto->banner) }}" alt="Banner" class="w-16 h-16 object-cover  mx-auto shadow">
+                                @if($checkin->culto?->banner)
+                                    <img src="{{ asset('storage/' . $checkin->culto->banner) }}" alt="Banner" class="w-16 h-16 object-cover  mx-auto shadow">
+                                @endif
                                 <div>
                                     <p class="text-sm font-bold text-gray-700">{{ $checkin->crianca->nome }}</p>
                                     <p class="text-[10px] text-gray-500 italic uppercase">{{ $checkin->culto->nome ?? $checkin->evento->nome }}</p>
