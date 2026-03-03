@@ -77,8 +77,16 @@
                 </div>
             </div>
 
+            <!-- AGENDA -->
+            <a href="{{ route('perfil.professor.igreja.agenda.index', ['professor' => $professor, 'igreja' => $professor->igreja->id ]) }}" 
+               class="flex items-center justify-between w-full p-4 bg-yellow-500 text-white rounded-2xl shadow-blue-200 shadow-lg hover:bg-blue-700 transition-all group">
+                <span class="font-bold">Agenda Ministerial</span>
+                <ion-icon name="arrow-forward" class="text-xl group-hover:translate-x-1 transition-transform"></ion-icon>
+            </a>
+
+            <!--MINHAS ESCALAS-->
             <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor]) }}" 
-               class="flex items-center justify-between w-full p-4 bg-blue-600 text-white rounded-2xl shadow-blue-200 shadow-lg hover:bg-blue-700 transition-all group">
+               class="flex items-center justify-between w-full p-4 bg-blue-600 text-white rounded-2xl shadow-blue-200 shadow-lg hover:bg-green-700 transition-all group">
                 <span class="font-bold">Minhas Escalas</span>
                 <ion-icon name="arrow-forward" class="text-xl group-hover:translate-x-1 transition-transform"></ion-icon>
             </a>

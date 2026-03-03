@@ -445,6 +445,8 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
                 });
             });
 
+            Route::get('/igreja/{igreja}/agenda', [PerfilProfessorController::class, 'agenda'])->name('igreja.agenda.index');
+
         });
     });
 });

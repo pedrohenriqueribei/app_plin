@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Enums\DiaSemana;
 use App\Http\Requests\ProfessorRequest;
 use App\Models\Escala;
+use App\Models\Igreja;
 use App\Models\Professor;
+use App\Models\Reuniao;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
@@ -128,5 +130,117 @@ class PerfilProfessorController extends Controller
 
         return redirect()->route('perfil.professor.login')->with('success', 'Senha alterada sucesso!!');
     }
+
+    //agenda
+    public function agenda(Request $request, Professor $professor, Igreja $igreja)
+    {
+        $month = $request->mes ?? now()->month;
+        $year  = $request->ano ?? now()->year;
+
+        $dataBase = Carbon::create($year, $month, 1);
+        $dataAtual = $dataBase;
+
+        $inicioMes = $dataBase->copy()->startOfMonth();
+        $fimMes    = $dataBase->copy()->endOfMonth();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Dias do mês
+        |--------------------------------------------------------------------------
+        */
+        $diasDoMes = collect();
+
+        $diaAtual = $inicioMes->copy();
+        while ($diaAtual <= $fimMes) {
+            $diasDoMes->push($diaAtual->copy());
+            $diaAtual->addDay();
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Buscar apenas eventos do mês
+        |--------------------------------------------------------------------------
+        */
+        $eventos = $igreja->eventos()
+            ->whereBetween('dt_inicio', [$inicioMes, $fimMes])
+            ->get();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Cultos (fixos por dia da semana)
+        |--------------------------------------------------------------------------
+        */
+        $cultos = $igreja->cultos()->get();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Reuniões do mês
+        |--------------------------------------------------------------------------
+        */
+        $reunioes = $igreja->reunioes()
+            ->whereBetween('data', [$inicioMes, $fimMes])
+            ->get();
+        
+        /*
+        |--------------------------------------------------------------------------
+        | Montar agenda organizada
+        |--------------------------------------------------------------------------
+        */
+        $agendaPorDia = [];
+
+        foreach ($diasDoMes as $dia) {
+
+            $itens = collect();
+            $nomeDiaSemana = strtolower($dia->translatedFormat('l'));
+
+            //CULTOS
+            foreach ($cultos as $culto) {
+                if (strtolower($culto->dia_da_semana) === $nomeDiaSemana) {
+                    $itens->push([
+                        'tipo' => 'culto',
+                        'nome' => $culto->nome,
+                        'hora' => $culto->hr_inicio,
+                        'model' => $culto,
+                    ]);
+                }
+            }
+
+            //EVENTOS
+            foreach ($eventos as $evento) {
+                if ($evento->dt_inicio->isSameDay($dia)) {
+                    $itens->push([
+                        'tipo' => 'evento',
+                        'nome' => $evento->nome,
+                        'hora' => $evento->hr_inicio->format('H:i'),
+                        'model' => $evento,
+                    ]);
+                }
+            }
+
+            //REUNIÕES
+            foreach ($reunioes as $reuniao) {
+                if ($reuniao->data->isSameDay($dia)) {
+                    $itens->push([
+                        'tipo' => 'reuniao',
+                        'nome' => $reuniao->titulo,
+                        'hora' => $reuniao->hora_inicio->format('H:i'),
+                        'model' => $reuniao,
+                    ]);
+                }
+            }
+
+            $agendaPorDia[$dia->format('Y-m-d')] = $itens->sortBy('hora')->values();
+        }
+
+        return view('perfil.professor.igreja.agenda', [
+            'dataAtual' => $dataAtual,
+            'professor' => $professor,
+            'igreja' => $igreja,
+            'diasDoMes' => $diasDoMes,
+            'agendaPorDia' => $agendaPorDia,
+            'mesAtual' => $dataBase,
+        ]);
+    }
+    
 
 }

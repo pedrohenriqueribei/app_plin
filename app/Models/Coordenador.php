@@ -38,6 +38,11 @@ class Coordenador extends Authenticatable
         'password', 'remember_token',
     ];
 
+    public function isCoordenador(): bool
+    {
+        return true; 
+    }
+
     //relacionamentos
     public function igreja() {
         return $this->belongsTo(Igreja::class);

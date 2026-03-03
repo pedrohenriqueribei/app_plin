@@ -16,6 +16,7 @@
         </div>
 
         <div class="flex gap-3">
+            @if(auth()->guard('coordenador')->check())
             <a href="{{ route('perfil.coordenador.igreja.reuniao.create', [
                 'coordenador' => $coordenador,
                 'igreja' => $igreja
@@ -28,6 +29,7 @@
                 </svg>
                 Nova Reunião
             </a>
+            @endif
         </div>
 
         <div class="mt-8 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
