@@ -14,7 +14,7 @@
                 Dados da Responsável
             </h2>
         </div>
-        
+
         <div class="p-6 flex flex-col md:flex-row items-center gap-6">
             @if($mae->foto)
                 <img src="{{ asset('storage/' . $mae->foto) }}" alt="Foto" class="w-24 h-24 rounded-2xl object-cover shadow-md border-4 border-gray-50">
@@ -30,8 +30,8 @@
                     <p class="text-gray-800 font-medium">{{ $mae->nome }}</p>
                 </div>
                 <div>
-                    <p class="text-xs uppercase tracking-wider text-gray-400 font-bold">Documento (CPF)</p>
-                    <p class="text-gray-800 font-medium">{{ $mae->cpf }}</p>
+                    <p class="text-xs uppercase tracking-wider text-gray-400 font-bold">Local</p>
+                    <p class="text-gray-800 font-medium">{{ $mae->endereco->cidade }}</p>
                 </div>
                 <div class="md:col-span-2">
                     <p class="text-xs uppercase tracking-wider text-gray-400 font-bold">Telefone de Contato</p>
@@ -60,8 +60,8 @@
                     </div>
                 @elseif($evento)
                     <div class="relative">
-                        <span class="absolute -top-2 left-3 bg-white px-1 text-xs font-bold text-emerald-600">Evento Identificado</span>
-                        <input type="text" value="{{ $evento->nome }}" readonly class="w-full bg-emerald-50 border-2 border-emerald-100 rounded-xl px-4 py-3 text-emerald-900 font-bold outline-none">
+                        <span class="absolute -top-2 left-3 bg-white px-1 text-xs font-bold text-green-600">Evento Identificado</span>
+                        <input type="text" value="{{ $evento->nome }}" readonly class="w-full bg-green-50 border-2 border-green-100 rounded-xl px-4 py-3 text-green-900 font-bold outline-none">
                         <input type="hidden" name="evento_id" value="{{ $evento->id }}">
                     </div>
                 @else

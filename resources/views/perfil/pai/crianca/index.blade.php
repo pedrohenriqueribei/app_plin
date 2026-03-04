@@ -30,8 +30,8 @@
                     <p class="text-slate-800 font-bold">{{ $pai->nome }}</p>
                 </div>
                 <div>
-                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">CPF</p>
-                    <p class="text-slate-800 font-medium">{{ $pai->cpf }}</p>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Local</p>
+                    <p class="text-slate-800 font-medium">{{ $pai->endereco->bairro }}</p>
                 </div>
                 <div class="md:col-span-2">
                     <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Telefone</p>
@@ -60,8 +60,8 @@
                     </div>
                 @elseif($evento)
                     <div class="relative">
-                        <span class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-black text-emerald-600 uppercase tracking-tighter">Evento Ativo</span>
-                        <input type="text" value="{{ $evento->nome }}" readonly class="w-full bg-emerald-50 border-2 border-emerald-100 rounded-xl px-4 py-3 text-emerald-900 font-bold outline-none">
+                        <span class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-black text-green-600 uppercase tracking-tighter">Evento Ativo</span>
+                        <input type="text" value="{{ $evento->nome }}" readonly class="w-full bg-green-50 border-2 border-green-100 rounded-xl px-4 py-3 text-green-900 font-bold outline-none">
                         <input type="hidden" name="evento_id" value="{{ $evento->id }}">
                     </div>
                 @else
