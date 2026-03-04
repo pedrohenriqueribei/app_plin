@@ -36,7 +36,7 @@ class ProfessorLoginController extends Controller
                 ]);
             }
 
-            return redirect()->intended(route('perfil.professor.show', ['professor' => $professor]))->with('success', 'Usuário logado com sucesso.');
+            return $this->redirectAposLoginProfessor($professor);
         }
 
         return back()->withErrors([
@@ -53,5 +53,28 @@ class ProfessorLoginController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('home');
+    }
+
+    /**
+     * Define para onde redirecionar, evitando loops em rotas de login.
+     */
+    private function redirectAposLoginprofessor($professor)
+    {
+        $urlPretendida = session()->get('url.intended');
+
+        if ($urlPretendida && str_contains($urlPretendida, route('tipoLogin'))) {
+            session()->forget('url.intended');
+        }
+
+
+        if($professor->sexo == 'M') {
+            // O redirecionamento acontece aqui dentro agora
+            return redirect()->intended(route('perfil.professor.show', ['professor' => $professor->id]))
+                            ->with('success', 'Usuário logado com sucesso!');
+        } else {
+            // O redirecionamento acontece aqui dentro agora
+            return redirect()->intended(route('perfil.professor.show', ['professor' => $professor->id]))
+                            ->with('success', 'Usuária logada com sucesso!');
+        }
     }
 }

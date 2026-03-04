@@ -40,11 +40,11 @@ class PaiLoginController extends Controller
 
         $credenciais = $request->only('email', 'password');
 
-        if(Auth::guard('pai')->attempt($credenciais)){
+        if (Auth::guard('pai')->attempt($credenciais)) {
             $request->session()->regenerate();
-            $pai = Auth::guard('pai')->user();
-
-            return redirect()->intended(route('perfil.pai.show', ['pai' => $pai]))->with('success', 'Usuário logado com sucesso!');
+            $pai = Auth::guard('pai')->user(); 
+            
+            return $this->redirectAposLoginPai($pai);
         }
 
         return back()->withErrors([
@@ -61,5 +61,22 @@ class PaiLoginController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('home');
+    }
+
+
+    /**
+     * Define para onde redirecionar, evitando loops em rotas de login.
+     */
+    private function redirectAposLoginPai($pai)
+    {
+        $urlPretendida = session()->get('url.intended');
+
+        if ($urlPretendida && str_contains($urlPretendida, route('tipoLogin'))) {
+            session()->forget('url.intended');
+        }
+
+        // O redirecionamento acontece aqui dentro agora
+        return redirect()->intended(route('perfil.pai.show', ['pai' => $pai->id]))
+                        ->with('success', 'Usuário logado com sucesso!');
     }
 }

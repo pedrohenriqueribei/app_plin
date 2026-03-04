@@ -28,12 +28,11 @@ class MaeLoginController extends Controller
 
         $credenciais = $request->only('email', 'password');
 
-        if(Auth::guard('mae')->attempt($credenciais)) {
+        if (Auth::guard('mae')->attempt($credenciais)) {
             $request->session()->regenerate();
-            $mae = Auth::guard('mae')->user(); // Obtém a mãe autenticada
+            $mae = Auth::guard('mae')->user(); 
             
-
-            return redirect()->intended(route('perfil.mae.show', ['mae' => $mae->id ]))->with('success', 'Usuário logado com sucesso!');
+            return $this->redirectAposLoginMae($mae);
         }
 
         return back()->withErrors([
@@ -63,5 +62,21 @@ class MaeLoginController extends Controller
         $maeService->store($request);
 
         return redirect()->route('perfil.mae.login');
+    }
+
+    /**
+     * Define para onde redirecionar, evitando loops em rotas de login.
+     */
+    private function redirectAposLoginMae($mae)
+    {
+        $urlPretendida = session()->get('url.intended');
+
+        if ($urlPretendida && str_contains($urlPretendida, route('tipoLogin'))) {
+            session()->forget('url.intended');
+        }
+
+        // O redirecionamento acontece aqui dentro agora
+        return redirect()->intended(route('perfil.mae.show', ['mae' => $mae->id]))
+                        ->with('success', 'Usuária logada com sucesso!');
     }
 }

@@ -31,13 +31,13 @@ class CoordenadorLoginController extends Controller
 
             // Verifica se está ativo (usando o método do model)
             if (!$coordenador->perfil_ativo) {
-                Auth::guard('professor')->logout(); // Desloga
+                Auth::guard('coordenador')->logout(); // Desloga
                 return back()->withErrors([
-                    'email' => 'Este professor está inativo e não pode acessar o sistema.',
+                    'email' => 'Este coordenador está inativo e não pode acessar o sistema.',
                 ]);
             }
 
-            return redirect()->intended(route('perfil.coordenador.show', ['coordenador' => $coordenador]))->with('success', 'Usuário logado com sucesso!');
+            return $this->redirectAposLoginCoordenador($coordenador);
         }
 
         return back()->withErrors([
@@ -54,5 +54,28 @@ class CoordenadorLoginController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('home');
+    }
+
+    /**
+     * Define para onde redirecionar, evitando loops em rotas de login.
+     */
+    private function redirectAposLoginCoordenador($coordenador)
+    {
+        $urlPretendida = session()->get('url.intended');
+
+        if ($urlPretendida && str_contains($urlPretendida, route('tipoLogin'))) {
+            session()->forget('url.intended');
+        }
+
+
+        if($coordenador->sexo == 'M') {
+            // O redirecionamento acontece aqui dentro agora
+            return redirect()->intended(route('perfil.coordenador.show', ['coordenador' => $coordenador->id]))
+                            ->with('success', 'Usuário logado com sucesso!');
+        } else {
+            // O redirecionamento acontece aqui dentro agora
+            return redirect()->intended(route('perfil.coordenador.show', ['coordenador' => $coordenador->id]))
+                            ->with('success', 'Usuária logada com sucesso!');
+        }
     }
 }
