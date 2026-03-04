@@ -8,12 +8,13 @@
     @component('msg_feedback_session') @endcomponent
 
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-6">
-        <div class="bg-slate-800 px-6 py-4">
+        <div class="bg-gradient-to-r from-blue-300 via-blue-600 to-blue-900 px-6 py-4 rounded-t-2xl">
             <h2 class="text-white font-bold text-lg flex items-center gap-2">
-                <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                Dados do Responsável (Pai)
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                Dados do Responsável
             </h2>
         </div>
+
         <div class="p-6 flex flex-col md:flex-row items-center gap-6">
             @if($pai->foto)
                 <img src="{{ asset('storage/' . $pai->foto) }}" alt="Foto" class="w-24 h-24 rounded-2xl object-cover shadow-md border-4 border-gray-50">
