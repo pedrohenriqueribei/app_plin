@@ -52,10 +52,11 @@
                     Dados Pessoais
                 </h3>
                 <div class="space-y-4 text-sm">
-                    <div>
+                    {{-- <div>
                         <p class="text-gray-400 font-medium uppercase text-[10px]">CPF</p>
                         <p class="text-gray-700 font-semibold">{{ $professor->cpf }}</p>
                     </div>
+                     --}}
                     <div>
                         <p class="text-gray-400 font-medium uppercase text-[10px]">E-mail</p>
                         <p class="text-gray-700 font-semibold">{{ $professor->email }}</p>
@@ -65,10 +66,12 @@
                         <p class="text-gray-700 font-semibold">{{ $professor->telefone }}</p>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <p class="text-gray-400 font-medium uppercase text-[10px]">Estado Civil</p>
-                            <p class="text-gray-700 font-semibold">{{ $professor->estado_civil_enum }}</p>
-                        </div>
+                        {{--  
+                            <div>
+                                <p class="text-gray-400 font-medium uppercase text-[10px]">Estado Civil</p>
+                                <p class="text-gray-700 font-semibold">{{ $professor->estado_civil_enum }}</p>
+                            </div>
+                            --}}
                         <div>
                             <p class="text-gray-400 font-medium uppercase text-[10px]">Nascimento</p>
                             <p class="text-gray-700 font-semibold">{{ $professor->dt_nascimento_formatado }}</p>

@@ -46,10 +46,10 @@
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <h3 class="text-sm font-black text-gray-400 uppercase tracking-widest mb-4">Informações Cadastrais</h3>
                 <div class="space-y-3 text-sm">
-                    <p><span class="text-gray-400 block text-[10px] uppercase font-bold">CPF</span> <span class="text-gray-700 font-medium">{{ $pai->cpf }}</span></p>
                     <p><span class="text-gray-400 block text-[10px] uppercase font-bold">Telefone</span> <span class="text-gray-700 font-medium">{{ $pai->telefone }}</span></p>
                     <p><span class="text-gray-400 block text-[10px] uppercase font-bold">Email</span> <span class="text-gray-700 font-medium">{{ $pai->email }}</span></p>
                     <p><span class="text-gray-400 block text-[10px] uppercase font-bold">Estado Civil</span> <span class="text-gray-700 font-medium">{{ $pai->estado_civil_enum }}</span></p>
+                    <p><span class="text-gray-400 block text-[10px] uppercase font-bold">Data de Nascimento</span> <span class="text-gray-700 font-medium">{{ $pai->dt_nascimento_formatado }}</span></p>
                     
                     <div class="pt-3 border-t border-gray-50 grid grid-cols-2 gap-2">
                         <div class="p-2 rounded-xl {{ $pai->membro ? 'bg-green-50 text-green-700' : 'bg-gray-50 text-gray-400' }} text-[10px] font-bold text-center uppercase">
@@ -86,7 +86,7 @@
             
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-lg font-bold text-gray-800">Dependentes / Filhos</h3>
+                    <h3 class="text-lg font-bold text-gray-800">Filhos(as)</h3>
                     <a href="{{ route('perfil.pai.prole.create') }}" class="text-xs font-bold bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition-all flex items-center gap-2 shadow-md shadow-blue-100">
                         <ion-icon name="person-add"></ion-icon> NOVO CADASTRO
                     </a>

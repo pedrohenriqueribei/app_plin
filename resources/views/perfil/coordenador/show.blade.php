@@ -10,7 +10,7 @@
     @endcomponent
 
     <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
-        <div class="h-32 bg-gradient-to-r from-indigo-700 to-blue-500"></div>
+        <div class="h-32 bg-gradient-to-r from-green-700 to-green-500"></div>
         <div class="px-8 pb-8">
             <div class="relative flex flex-col md:flex-row items-center md:items-end -mt-16 gap-6">
                 <div class="relative">
@@ -26,7 +26,7 @@
                 <div class="flex-1 text-center md:text-left pb-2">
                     <h1 class="text-3xl font-bold text-gray-900 font-[Poppins]">{{ $coordenador->nome }}</h1>
                     <div class="flex items-center justify-center md:justify-start gap-2">
-                        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-bold rounded-full uppercase tracking-wider">
+                        <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full uppercase tracking-wider">
                             Coordenador de Ensino
                         </span>
                         @if($coordenador->igreja)
@@ -35,10 +35,10 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col items-center p-4 rounded-2xl border border-indigo-100 bg-indigo-50">
-                    <span class="text-[10px] uppercase font-bold text-indigo-400 tracking-widest">Equipe</span>
-                    <span class="text-3xl font-black text-indigo-700">{{ $igreja->professores->count() }}</span>
-                    <span class="text-[10px] text-indigo-400 font-medium">Professores</span>
+                <div class="flex flex-col items-center p-4 rounded-2xl border border-green-100 bg-green-50">
+                    <span class="text-[10px] uppercase font-bold text-green-400 tracking-widest">Equipe</span>
+                    <span class="text-3xl font-black text-green-700">{{ $igreja->professores->count() }}</span>
+                    <span class="text-[10px] text-green-400 font-medium">Professores</span>
                 </div>
             </div>
         </div>
@@ -50,14 +50,16 @@
             
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-                    <ion-icon name="information-circle-outline" class="text-indigo-500"></ion-icon>
+                    <ion-icon name="information-circle-outline" class="text-green-500"></ion-icon>
                     Informações Pessoais
                 </h3>
                 <div class="space-y-4 text-sm">
-                    <div>
-                        <p class="text-gray-400 font-medium uppercase text-[10px]">CPF</p>
-                        <p class="text-gray-700 font-semibold">{{ $coordenador->cpf }}</p>
-                    </div>
+                    {{-- 
+                        <div>
+                            <p class="text-gray-400 font-medium uppercase text-[10px]">CPF</p>
+                            <p class="text-gray-700 font-semibold">{{ $coordenador->cpf }}</p>
+                        </div>
+                    --}}
                     <div>
                         <p class="text-gray-400 font-medium uppercase text-[10px]">E-mail</p>
                         <p class="text-gray-700 font-semibold italic">{{ $coordenador->email }}</p>
@@ -83,7 +85,7 @@
                         @if(isset($igreja->logo))
                             <img src="{{ asset('storage/' . $igreja->logo) }}" class="w-12 h-12 rounded-lg object-cover shadow-sm">
                         @else
-                            <div class="w-12 h-12 bg-indigo-200 rounded-lg flex items-center justify-center text-indigo-600 font-bold">
+                            <div class="w-12 h-12 bg-green-200 rounded-lg flex items-center justify-center text-green-600 font-bold">
                                 {{ substr($igreja->nome, 0, 1) }}
                             </div>
                         @endif
@@ -103,7 +105,7 @@
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <div class="flex justify-between items-center mb-6">
                     <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                        <ion-icon name="people-outline" class="text-indigo-500"></ion-icon>
+                        <ion-icon name="people-outline" class="text-green-500"></ion-icon>
                         Professores sob Supervisão
                     </h3>
                     <a href="{{ route('perfil.coordenador.professor.create', ['coordenador' => $coordenador]) }}" 
@@ -135,7 +137,7 @@
                                             @endif
                                             <div>
                                                 <a href="{{ route('perfil.coordenador.professor.show', ['coordenador' => $coordenador, 'professor' => $professor]) }}" 
-                                                   class="text-sm font-bold text-gray-700 group-hover:text-indigo-600 transition-colors leading-none block">
+                                                   class="text-sm font-bold text-gray-700 group-hover:text-green-600 transition-colors leading-none block">
                                                     {{ $professor->nome }}
                                                 </a>
                                                 <span class="text-[10px] text-gray-400">{{ $professor->email }}</span>
@@ -171,7 +173,7 @@
                     <a href="{{ route('perfil.coordenador.form.password', ['coordenador' => $coordenador]) }}" class="text-sm font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1">
                         <ion-icon name="lock-closed-outline"></ion-icon> Alterar Senha
                     </a>
-                    <a href="{{ route('perfil.coordenador.edit', ['coordenador' => $coordenador]) }}" class="text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+                    <a href="{{ route('perfil.coordenador.edit', ['coordenador' => $coordenador]) }}" class="text-sm font-bold text-green-600 hover:text-green-700 flex items-center gap-1">
                         <ion-icon name="create-outline"></ion-icon> Editar Perfil
                     </a>
                 </div>
