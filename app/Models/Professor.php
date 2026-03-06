@@ -160,7 +160,7 @@ class Professor extends Authenticatable
 
         //verifica se o professor não tem falta, se não tiver falta a presença é 100%
         if($this->getTotalFaltasAttribute() === 0){
-            return 101;
+            return 100;
         }
 
         if ($totalEscalas === 0) {
