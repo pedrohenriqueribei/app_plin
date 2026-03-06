@@ -86,6 +86,17 @@
                                    class="text-base font-bold text-slate-800 hover:text-blue-600 truncate block">
                                     {{ $checkin->crianca->nome }}
                                 </a>
+
+                                @if($checkin->crianca->sexo == 'F' || $checkin->crianca->sexo_enum == 'Feminino')
+                                    <span class="px-2 py-0.5 bg-rose-100 text-rose-600 text-[9px] font-black uppercase rounded-full tracking-tighter shadow-sm border border-rose-200">
+                                        Menina
+                                    </span>
+                                @else
+                                    <span class="px-2 py-0.5 bg-blue-100 text-blue-600 text-[9px] font-black uppercase rounded-full tracking-tighter shadow-sm border border-blue-200">
+                                        Menino
+                                    </span>
+                                @endif
+                                
                                 <p class="text-xs text-slate-500 mb-2">
                                     Resp: <span class="font-semibold">{{ $checkin->mae->nome ?? $checkin->pai->nome ?? '-' }}</span>
                                 </p>
