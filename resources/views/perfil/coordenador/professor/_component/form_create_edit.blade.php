@@ -1,3 +1,8 @@
+@php
+    use App\Enums\Sexo;
+    $sexoSelecionado = old('sexo', $professor->sexo ?? '');
+@endphp
+
 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
 
     {{-- Nome Completo --}}
@@ -62,7 +67,18 @@
     --}}
 
     {{-- SEXO --}}
-
+    <div class="space-y-1">
+        <label for="sexo" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Sexo</label>
+        <select name="sexo" id="sexo" class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-green-500/10 focus:border-green-500 outline-none text-slate-600 font-medium cursor-pointer">
+            <option value="">Selecione</option>
+            @foreach (Sexo::cases() as $sexo)
+                <option value="{{ $sexo->value }}" {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>
+                    {{ $sexo->label() }}
+                </option>
+            @endforeach
+        </select>
+        @error('sexo') <span class="text-xs text-red-500 mt-1 font-medium">{{ $message }}</span> @enderror
+    </div>
     
     {{-- Igreja (Vinculada ao Coordenador) --}}
     <div class="space-y-1 md:col-span-2">

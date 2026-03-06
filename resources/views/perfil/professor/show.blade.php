@@ -73,6 +73,10 @@
                             </div>
                             --}}
                         <div>
+                            <p class="text-gray-400 font-medium uppercase text-[10px]">Sexo</p>
+                            <p class="text-gray-700 font-semibold">{{ $professor->sexo_enum }}</p>
+                        </div>
+                        <div>
                             <p class="text-gray-400 font-medium uppercase text-[10px]">Nascimento</p>
                             <p class="text-gray-700 font-semibold">{{ $professor->dt_nascimento_formatado }}</p>
                         </div>

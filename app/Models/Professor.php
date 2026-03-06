@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\EstadoCivil;
+use App\Enums\Sexo;
 use App\Enums\StatusEscala;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -28,6 +29,7 @@ class Professor extends Authenticatable
         'cpf',
         'email',
         'dt_nasc',
+        'sexo',
         'estado_civil',
         'telefone',
         'dt_entrada',
@@ -71,6 +73,11 @@ class Professor extends Authenticatable
     public function getIdadeAttribute()
     {
         return Carbon::parse($this->data_nasc)->age;
+    }
+
+    //Enum Sexo
+    public function getSexoEnumAttribute(){
+        return $this->sexo != null ? Sexo::from($this->attributes['sexo'])->label() : ' Não informado ';
     }
 
     /**

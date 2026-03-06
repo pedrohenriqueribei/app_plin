@@ -3,8 +3,10 @@
 namespace App\Http\Requests;
 
 use App\Enums\EstadoCivil;
+use App\Enums\Sexo;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 
 class ProfessorRequest extends FormRequest
 {
@@ -46,7 +48,8 @@ class ProfessorRequest extends FormRequest
                 Rule::unique('professores', 'email')->ignore($professorId),
             ],
             'dt_nasc' => ['required', 'date', 'before:today'],
-            'estado_civil' => ['required', Rule::in(array_column(EstadoCivil::cases(), 'value'))],
+            'estado_civil' => ['nullable', Rule::in(array_column(EstadoCivil::cases(), 'value'))],
+            'sexo' => ['nullable', new Enum(Sexo::class)],
             'dt_entrada' => ['required', 'date'],
             'dt_saida' => ['nullable', 'date', 'after_or_equal:dt_entrada'],
             'password' => array_filter([

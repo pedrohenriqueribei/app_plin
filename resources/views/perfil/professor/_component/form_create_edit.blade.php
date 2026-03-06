@@ -52,6 +52,7 @@
     </div>
 
     <!-- Estado Civil -->
+     {{--  
     <div class="mb-4 w-full">
         <label for="estado_civil" class="block font-medium text-sm text-gray-700">Estado Civil</label>
         <select name="estado_civil" id="estado_civil" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
@@ -64,7 +65,22 @@
         </select>
         <span class="text-yellow-600">{{ $errors->first('estado_civil') }}</span>
     </div>
+    --}}
 
+    {{-- SEXO --}}
+    <div class="space-y-1">
+        <label for="sexo" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Sexo</label>
+        <select name="sexo" id="sexo" class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-green-500/10 focus:border-green-500 outline-none text-slate-600 font-medium cursor-pointer">
+            <option value="">Selecione</option>
+            @foreach (Sexo::cases() as $sexo)
+                <option value="{{ $sexo->value }}" {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>
+                    {{ $sexo->label() }}
+                </option>
+            @endforeach
+        </select>
+        @error('sexo') <span class="text-xs text-red-500 mt-1 font-medium">{{ $message }}</span> @enderror
+    </div>
+    
     <!-- Igreja -->
     <div class="mb-4 w-full">
         <label for="igreja_id" class="block font-medium text-sm text-gray-700">Igreja</label>

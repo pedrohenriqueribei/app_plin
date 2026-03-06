@@ -60,6 +60,7 @@
                 <p class="flex justify-between border-b border-gray-50 pb-2"><span class="text-slate-400">Telefone:</span> <span class="font-medium text-slate-700">{{ $professor->telefone }}</span></p>
                 <p class="flex justify-between border-b border-gray-50 pb-2"><span class="text-slate-400">Nascimento:</span> <span class="font-medium text-slate-700">{{ $professor->dt_nascimento_formatado }}</span></p>
                 <p class="flex justify-between border-b border-gray-50 pb-2"><span class="text-slate-400">Data Entrada:</span> <span class="font-medium text-slate-700">{{ $professor->dt_entrada_formatado ?? '—' }}</span></p>
+                <p class="flex justify-between border-b border-gray-50 pb-2"><span class="text-slate-400">Sexo:</span> <span class="font-medium text-slate-700">{{ $professor->sexo_enum ?? '—' }}</span></p>
             </div>
         </div>
 
