@@ -10,7 +10,7 @@
     @endcomponent
 
     <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
-        <div class="h-32 bg-gradient-to-r from-blue-600 to-blue-400"></div>
+        <div class="h-32 bg-gradient-to-r from-purple-600 to-purple-400"></div>
         <div class="px-8 pb-8">
             <div class="relative flex flex-col md:flex-row items-center md:items-end -mt-16 gap-6">
                 <div class="relative">
@@ -25,7 +25,7 @@
 
                 <div class="flex-1 text-center md:text-left pb-2">
                     <h1 class="text-3xl font-bold text-gray-900 font-[Poppins]">{{ $professor->nome }}</h1>
-                    <p class="text-blue-600 font-medium">Professor • {{ $professor->igreja->nome }}</p>
+                    <p class="text-purple-600 font-medium">Professor • {{ $professor->igreja->nome }}</p>
                 </div>
 
                 @php
@@ -48,7 +48,7 @@
         <div class="lg:col-span-1 space-y-6">
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-                    <ion-icon name="information-circle-outline" class="text-blue-500"></ion-icon>
+                    <ion-icon name="information-circle-outline" class="text-purple-500"></ion-icon>
                     Dados Pessoais
                 </h3>
                 <div class="space-y-4 text-sm">
@@ -86,14 +86,14 @@
 
             <!-- AGENDA -->
             <a href="{{ route('perfil.professor.igreja.agenda.index', ['professor' => $professor, 'igreja' => $professor->igreja->id ]) }}" 
-               class="flex items-center justify-between w-full p-4 bg-yellow-500 text-white rounded-2xl shadow-blue-200 shadow-lg hover:bg-blue-700 transition-all group">
+               class="flex items-center justify-between w-full p-4 bg-yellow-500 text-white rounded-2xl shadow-purple-200 shadow-lg hover:bg-blue-700 transition-all group">
                 <span class="font-bold">Agenda Ministerial</span>
                 <ion-icon name="arrow-forward" class="text-xl group-hover:translate-x-1 transition-transform"></ion-icon>
             </a>
 
             <!--MINHAS ESCALAS-->
             <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor]) }}" 
-               class="flex items-center justify-between w-full p-4 bg-blue-600 text-white rounded-2xl shadow-blue-200 shadow-lg hover:bg-green-700 transition-all group">
+               class="flex items-center justify-between w-full p-4 bg-purple-600 text-white rounded-2xl shadow-purple-200 shadow-lg hover:bg-green-400 transition-all group">
                 <span class="font-bold">Minhas Escalas</span>
                 <ion-icon name="arrow-forward" class="text-xl group-hover:translate-x-1 transition-transform"></ion-icon>
             </a>
@@ -102,7 +102,7 @@
         <div class="lg:col-span-2 space-y-6">
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-                    <ion-icon name="school-outline" class="text-blue-500"></ion-icon>
+                    <ion-icon name="school-outline" class="text-purple-500"></ion-icon>
                     Minhas Classes
                 </h3>
                 
@@ -127,17 +127,17 @@
                                                     <ion-icon name="images-outline"></ion-icon>
                                                 </div>
                                             @endif
-                                            <span class="text-sm font-bold text-gray-700 group-hover:text-blue-600 transition-colors">{{ $classe->nome }}</span>
+                                            <span class="text-sm font-bold text-gray-700 group-hover:text-purple-600 transition-colors">{{ $classe->nome }}</span>
                                         </div>
                                     </td>
                                     <td class="py-4">
-                                        <span class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-md font-medium">
+                                        <span class="text-xs bg-purple-50 text-purple-600 px-2 py-1 rounded-md font-medium">
                                             {{ $classe->idade_min }} a {{ $classe->idade_max }} anos
                                         </span>
                                     </td>
                                     <td class="py-4 text-right">
                                         <div class="flex justify-end gap-2">
-                                            <a href="#" class="text-gray-400 hover:text-blue-600 transition-colors"><ion-icon name="eye" class="text-lg"></ion-icon></a>
+                                            <a href="#" class="text-gray-400 hover:text-purple-600 transition-colors"><ion-icon name="eye" class="text-lg"></ion-icon></a>
                                             <a href="#" class="text-gray-400 hover:text-gray-600 transition-colors"><ion-icon name="create" class="text-lg"></ion-icon></a>
                                         </div>
                                     </td>
@@ -157,7 +157,7 @@
                     <a href="{{ route('perfil.professor.form.password', ['professor' => $professor]) }}" class="text-sm font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1">
                         <ion-icon name="key-outline"></ion-icon> Alterar Senha
                     </a>
-                    <a href="{{ route('perfil.professor.edit', ['professor' => $professor]) }}" class="text-sm font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                    <a href="{{ route('perfil.professor.edit', ['professor' => $professor]) }}" class="text-sm font-bold text-purple-600 hover:text-purple-700 flex items-center gap-1">
                         <ion-icon name="create-outline"></ion-icon> Editar Perfil
                     </a>
                 </div>
