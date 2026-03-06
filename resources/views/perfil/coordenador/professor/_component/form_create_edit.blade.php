@@ -43,21 +43,27 @@
         <label for="dt_nasc" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Nascimento</label>
         <input type="date" name="dt_nasc" id="dt_nasc" value="{{ old('dt_nasc', $professor->dt_nasc ?? '') }}" 
             class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500 outline-none transition-all text-slate-600 font-medium">
+        @error('dt_nasc') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
     </div>
 
-    {{-- Estado Civil --}}
+    {{-- Estado Civil 
     <div class="space-y-1">
         <label for="estado_civil" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Estado Civil</label>
         <select name="estado_civil" id="estado_civil" class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500 outline-none text-slate-600 font-medium cursor-pointer">
-            <option value="" disabled>Selecione</option>
+            <option value=""  selected>Selecione</option>
             @foreach(App\Enums\EstadoCivil::cases() as $estado_civil)
                 <option value="{{ $estado_civil->value }}" {{ old('estado_civil', $professor->estado_civil ?? '') == $estado_civil->value ? 'selected' : '' }}>
                     {{ $estado_civil->label() }}
                 </option>
             @endforeach
         </select>
+        @error('estado_civil') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
     </div>
+    --}}
 
+    {{-- SEXO --}}
+
+    
     {{-- Igreja (Vinculada ao Coordenador) --}}
     <div class="space-y-1 md:col-span-2">
         <label class="block text-sm font-bold text-slate-400 uppercase tracking-widest">Unidade / Igreja</label>
@@ -81,11 +87,13 @@
                 <input type="date" name="dt_entrada" id="dt_entrada" value="{{ old('dt_entrada', $professor->dt_entrada ?? '') }}" 
                     class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-cyan-500 outline-none text-slate-600 font-medium">
             </div>
+            @error('dt_entrada') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
             <div class="space-y-1">
                 <label for="dt_saida" class="text-xs font-bold uppercase text-red-400">Data de Saída</label>
                 <input type="date" name="dt_saida" id="dt_saida" value="{{ old('dt_saida', $professor->dt_saida ?? '') }}" 
                     class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-cyan-500 outline-none text-slate-600 font-medium">
             </div>
+            @error('dt_saida') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
         </div>
     </fieldset>
 
@@ -116,11 +124,13 @@
                 <input type="password" name="password" id="password" autocomplete="new-password"
                     class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-cyan-500 outline-none text-slate-600">
             </div>
+            @error('password') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
             <div class="space-y-1">
                 <label for="password_confirmation" class="text-xs font-bold text-slate-600 uppercase">Confirmar Senha</label>
                 <input type="password" name="password_confirmation" id="password_confirmation" autocomplete="new-password"
                     class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-cyan-500 outline-none text-slate-600">
             </div>
+            @error('password_confirmation') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
         </div>
     </fieldset>
 </div>
