@@ -40,7 +40,7 @@
                 <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden group">
                     <div class="absolute top-0 right-0 w-16 h-16 bg-indigo-50 rounded-bl-[2rem] flex flex-col items-center justify-center">
                         <span class="text-[10px] font-black text-indigo-400 uppercase leading-none">Dia</span>
-                        <span class="text-xl font-black text-indigo-600">{{ \Carbon\Carbon::parse($pessoa['data_nasc'])->format('d') }}</span>
+                        <span class="text-xl font-black text-indigo-600">{{ \Carbon\Carbon::parse($pessoa['data_nascimento'])->format('d') }}</span>
                     </div>
 
                     <div class="flex items-center gap-4">

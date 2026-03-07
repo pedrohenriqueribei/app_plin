@@ -281,8 +281,8 @@ Route::prefix('perfil/coordenador')
                 Route::get('{igreja}/classe/{classeAluno}', [PerfilCoordenadorController::class, 'classeShow'])->name('classe.show');
                 
                 //Aniversáriantes
-                Route::get('igreja/{igreja}/aniversariantes', [PerfilCoordenadorController::class, 'aniversariantes'])->name('aniversariantes');
-                
+                Route::get('{igreja}/aniversariantes', [PerfilCoordenadorController::class, 'aniversariantes'])->name('aniversariantes');
+
                 //cultos da igreja
                 Route::prefix('{igreja}/culto')->name('culto.')->group(function () {
                     Route::get('/', [CultoController::class, 'index'])->name('index');
