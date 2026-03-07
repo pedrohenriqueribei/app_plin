@@ -101,9 +101,13 @@
                 <a href="{{ route('perfil.coordenador.igreja.classe.show', ['coordenador' => $coordenador, 'classeAluno' => $turma , 'igreja' => $igreja]) }}" 
                    class="flex items-center justify-between p-4 border border-gray-100 rounded-xl hover:bg-blue-50 hover:border-blue-200 transition group">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 font-bold">
-                            {{ substr($turma->nome, 0, 1) }}
-                        </div>
+                        @if($turma->foto)
+                            <img src="{{ asset('storage/' . $turma->foto) }}" class="w-10 h-10 rounded-full object-cover">
+                        @else
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 font-bold">
+                                {{ substr($turma->nome, 0, 1) }}
+                            </div>
+                        @endif
                         <span class="font-semibold text-gray-700 group-hover:text-blue-700">{{ $turma->nome }}</span>
                     </div>
                     <svg class="w-5 h-5 text-gray-300 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
