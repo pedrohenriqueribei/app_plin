@@ -65,8 +65,16 @@ class Professor extends Authenticatable
     }
 
     //enum
-    public function getEstadoCivilEnumAttribute() {
-        return EstadoCivil::from($this->attributes['estado_civil'])->label();
+    public function getEstadoCivilEnumAttribute() 
+    {
+        // Pega o valor bruto do banco
+        $valor = $this->attributes['estado_civil'] ?? null;
+
+        // tryFrom tenta converter, se não conseguir (ex: valor "0"), retorna null
+        $enum = EstadoCivil::tryFrom($valor);
+
+        // Se o enum existir, retorna o label, senão retorna um padrão
+        return $enum ? $enum->label() : 'Não informado';
     }
 
     //idade do professor
