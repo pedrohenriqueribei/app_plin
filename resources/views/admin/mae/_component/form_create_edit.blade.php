@@ -2,7 +2,7 @@
     
     <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
         <div class="flex items-center gap-3 mb-6 border-b border-gray-50 pb-4">
-            <div class="p-2 bg-blue-50 text-blue-600 rounded-lg text-xl">
+            <div class="p-2 bg-pink-100 text-blue-600 rounded-lg text-xl">
                 <ion-icon name="person-outline"></ion-icon>
             </div>
             <h2 class="text-lg font-bold text-slate-800 font-[Poppins]">Dados Pessoais</h2>
@@ -33,32 +33,32 @@
                 <div class="md:col-span-2">
                     <label for="nome" class="block text-xs font-black text-gray-400 uppercase mb-1">Nome Completo</label>
                     <input type="text" name="nome" id="nome" value="{{ $mae->nome ?? old('nome') }}" 
-                        class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
                     @error('nome') <span class="text-xs text-red-500 mt-1 font-medium">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
                     <label for="telefone" class="block text-xs font-black text-gray-400 uppercase mb-1">Telefone/WhatsApp</label>
                     <input type="text" name="telefone" id="telefone" value="{{ $mae->telefone ?? old('telefone') }}" 
-                        class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500" placeholder="(00) 00000-0000">
+                        class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500" placeholder="(00) 00000-0000">
                     @error('telefone') <span class="text-xs text-red-500 mt-1 font-medium">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
                     <label for="data_nasc" class="block text-xs font-black text-gray-400 uppercase mb-1">Data de Nascimento</label>
                     <input type="date" name="data_nasc" id="data_nasc" value="{{ $mae->data_nasc ?? old('data_nasc') }}" 
-                        class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
                 </div>
 
                 <div class="md:col-span-2">
                     <label for="email" class="block text-xs font-black text-gray-400 uppercase mb-1">E-mail</label>
                     <input type="email" name="email" id="email" value="{{ $mae->email ?? old('email') }}" 
-                        class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
                 </div>
 
                 <div>
                     <label for="estado_civil" class="block text-xs font-black text-gray-400 uppercase mb-1">Estado Civil</label>
-                    <select name="estado_civil" id="estado_civil" class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    <select name="estado_civil" id="estado_civil" class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
                         <option value="" disabled>Selecione</option>
                         @foreach(App\Enums\EstadoCivil::cases() as $estado_civil)
                             <option value="{{ $estado_civil->value }}" {{ old('estado_civil', $mae->estado_civil ?? '') == $estado_civil->value ? 'selected' : '' }}> 
@@ -73,7 +73,7 @@
 
     <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
         <div class="flex items-center gap-3 mb-6 border-b border-gray-50 pb-4">
-            <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg text-xl">
+            <div class="p-2 bg-pink-50 text-pink-600 rounded-lg text-xl">
                 <ion-icon name="location-outline"></ion-icon>
             </div>
             <h2 class="text-lg font-bold text-slate-800 font-[Poppins]">Endereço</h2>
@@ -83,42 +83,42 @@
             <div class="md:col-span-1">
                 <label for="cep" class="block text-xs font-black text-gray-400 uppercase mb-1">CEP</label>
                 <input type="text" name="endereco[cep]" id="cep" value="{{ old('endereco.cep', $mae->endereco->cep ?? '') }}"
-                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
             </div>
 
             <div class="md:col-span-3">
                 <label for="logradouro" class="block text-xs font-black text-gray-400 uppercase mb-1">Logradouro</label>
                 <input type="text" name="endereco[logradouro]" id="logradouro" value="{{ old('endereco.logradouro', $mae->endereco->logradouro ?? '') }}"
-                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
             </div>
 
             <div class="md:col-span-1">
                 <label for="numero" class="block text-xs font-black text-gray-400 uppercase mb-1">Número</label>
                 <input type="text" name="endereco[numero]" id="numero" value="{{ old('endereco.numero', $mae->endereco->numero ?? '') }}"
-                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
             </div>
 
             <div class="md:col-span-1">
                 <label for="complemento" class="block text-xs font-black text-gray-400 uppercase mb-1">Complemento</label>
                 <input type="text" name="endereco[complemento]" id="complemento" value="{{ old('endereco.complemento', $mae->endereco->complemento ?? '') }}"
-                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
             </div>
 
             <div class="md:col-span-2">
                 <label for="bairro" class="block text-xs font-black text-gray-400 uppercase mb-1">Bairro</label>
                 <input type="text" name="endereco[bairro]" id="bairro" value="{{ old('endereco.bairro', $mae->endereco->bairro ?? '') }}"
-                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
             </div>
 
             <div class="md:col-span-2">
                 <label for="cidade" class="block text-xs font-black text-gray-400 uppercase mb-1">Cidade</label>
                 <input type="text" name="endereco[cidade]" id="cidade" value="{{ old('endereco.cidade', $mae->endereco->cidade ?? '') }}"
-                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
             </div>
 
             <div>
                 <label for="estado" class="block text-xs font-black text-gray-400 uppercase mb-1">UF</label>
-                <select name="endereco[estado]" id="estado" class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+                <select name="endereco[estado]" id="estado" class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
                     <option value="">Selecione</option>
                     @foreach(\App\Enums\EstadoUf::cases() as $estado)
                         <option value="{{ $estado->value }}" {{ old('endereco.estado', $mae->endereco->estado ?? '') == $estado->value ? 'selected' : '' }}>
@@ -129,16 +129,16 @@
             </div>
 
             <div>
-                <label for="maes" class="block text-xs font-black text-gray-400 uppercase mb-1">País</label>
-                <input type="text" name="endereco[maes]" id="maes" value="{{ old('endereco.maes', $mae->endereco->maes ?? 'Brasil') }}"
-                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+                <label for="pais" class="block text-xs font-black text-gray-400 uppercase mb-1">País</label>
+                <input type="text" name="endereco[pais]" id="pais" value="{{ old('endereco.pais', $mae->endereco->pais ?? 'Brasil') }}"
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500">
             </div>
         </div>
     </div>
 
-    <div class="bg-white rounded-2xl p-6 shadow-lg shadow-gray-200">
+    <div class="bg-white rounded-2xl p-6 shadow-lg shadow-pink-200">
         <div class="flex items-center gap-3 mb-6 border-b border-gray-300 pb-4 text-white">
-            <div class="p-2 bg-amber-500/20 text-amber-500 rounded-lg text-xl">
+            <div class="p-2 bg-pink-500/20 text-amber-500 rounded-lg text-xl">
                 <ion-icon name="key-outline"></ion-icon>
             </div>
             <div>
@@ -151,14 +151,14 @@
             <div>
                 <label for="password" class="block text-xs font-black text-gray-400 uppercase mb-1 ">Nova Senha</label>
                 <input type="password" name="password" id="password" autocomplete="new-password"
-                    class="w-full rounded-xl border-gray-300 bg-white text-gray-500 shadow-sm focus:ring-amber-500 focus:border-amber-500">
+                    class="w-full rounded-xl border-gray-300 bg-white text-pink-500 shadow-sm focus:ring-pink-500 focus:border-pink-500">
                 @error('password') <p class="mt-2 text-xs text-amber-500 font-medium italic">{{ $message }}</p> @enderror
             </div>
 
             <div>
                 <label for="password_confirmation" class="block text-xs font-black text-gray-400 uppercase mb-1 ">Confirmar Senha</label>
                 <input type="password" name="password_confirmation" id="password_confirmation" autocomplete="new-password"
-                    class="w-full rounded-xl border-gray-300 bg-white text-gray-500 shadow-sm focus:ring-amber-500 focus:border-amber-500">
+                    class="w-full rounded-xl border-gray-300 bg-white text-pink-500 shadow-sm focus:ring-pink-500 focus:border-pink-500">
             </div>
         </div>
     </div>

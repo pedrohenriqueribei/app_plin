@@ -129,8 +129,8 @@
             </div>
 
             <div>
-                <label for="maes" class="block text-xs font-black text-gray-400 uppercase mb-1">País</label>
-                <input type="text" name="endereco[maes]" id="maes" value="{{ old('endereco.maes', $mae->endereco->maes ?? 'Brasil') }}"
+                <label for="pais" class="block text-xs font-black text-gray-400 uppercase mb-1">País</label>
+                <input type="text" name="endereco[pais]" id="pais" value="{{ old('endereco.pais', $mae->endereco->pais ?? 'Brasil') }}"
                     class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
             </div>
         </div>
