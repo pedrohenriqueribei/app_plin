@@ -117,7 +117,7 @@ class PerfilCoordenadorController extends Controller
         $coordenador->update();
         Auth::guard('coordenador')->logout(); // Desloga
 
-        return redirect()->route('/')->with('success', 'Conta desativada com sucesso!!');
+        return redirect()->route('home')->with('success', 'Conta desativada com sucesso!!');
     }
 
     //form atualizar senha

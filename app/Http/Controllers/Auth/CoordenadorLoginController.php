@@ -63,7 +63,7 @@ class CoordenadorLoginController extends Controller
     {
         $urlPretendida = session()->get('url.intended');
 
-        if ($urlPretendida && str_contains($urlPretendida, route('/'))) {
+        if ($urlPretendida && str_contains($urlPretendida, route('home'))) {
             session()->forget('url.intended');
         }
 
