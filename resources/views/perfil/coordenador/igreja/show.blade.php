@@ -138,12 +138,15 @@
                     class="group bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center">
                         
                         <div class="relative w-24 h-24 mb-4">
-                            <div class="absolute inset-0 bg-yellow-400 rounded-full scale-110 opacity-0 group-hover:opacity-20 transition-opacity"></div>
-                            <img src="{{ $professor->foto ? asset('storage/' . $professor->foto) : asset('img/default-avatar.png') }}" 
-                                alt="{{ $professor->nome }}" 
-                                class="w-full h-full object-cover rounded-full border-4 border-white shadow-md relative z-10">
+                            @if($professor->foto)
+                                <img src="{{ asset('storage/' . $professor->foto) }}" class="w-full h-full object-cover rounded-full border-4 border-white shadow-md relative z-10">
+                            @else
+                                <div class="w-full h-full bg-gray-200 rounded-full flex items-center justify-center text-gray-500 text-xl">
+                                    {{ substr($professor->nome, 0, 1) }}
+                                </div>
+                            @endif
                         </div>
-
+                            
                         <h4 class="font-bold text-gray-800 group-hover:text-yellow-600 transition-colors line-clamp-1">
                             {{ $professor->nome }}
                         </h4>
