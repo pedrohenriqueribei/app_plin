@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+
+use App\Models\Crianca;
+use App\Models\Pai;
+use App\Models\Mae;
 use App\Enums\StatusEscala;
 use App\Http\Requests\ProfessorRequest;
 use App\Models\CheckIn;
@@ -330,6 +334,90 @@ class PerfilCoordenadorController extends Controller
             'igreja' => $igreja, 
             'checkins_culto' => $checkins_culto,
             'checkins_evento' => $checkins_evento
+        ]);
+    }
+
+    //exibir aniversariantes
+    public function aniversariantes(Request $request, Coordenador $coordenador , Igreja $igreja )
+    {
+        $mes = (int) $request->get('mes', now()->month);
+
+        $data = Carbon::create()->month($mes);
+
+        $criancas = Crianca::where('igreja_id', $igreja->id)
+            ->whereMonth('data_nasc', $mes)
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'nome' => $item->nome,
+                    'data_nasc' => $item->data_nasc,
+                    'tipo' => 'Criança'
+                ];
+            });
+
+        $professores = Professor::where('igreja_id', $igreja->id)
+            ->whereMonth('dt_nasc', $mes)
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'nome' => $item->nome,
+                    'data_nasc' => $item->data_nasc,
+                    'tipo' => 'Professor'
+                ];
+            });
+
+        $coordenadores = Coordenador::where('igreja_id', $igreja->id)
+            ->whereMonth('dt_nasc', $mes)
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'nome' => $item->nome,
+                    'data_nasc' => $item->data_nasc,
+                    'tipo' => 'Coordenador'
+                ];
+            });
+
+        $pais = Pai::where('igreja_id', $igreja->id)
+            ->whereMonth('data_nasc', $mes)
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'nome' => $item->nome,
+                    'data_nasc' => $item->data_nasc,
+                    'tipo' => 'Pai'
+                ];
+            });
+
+        $maes = Mae::where('igreja_id', $igreja->id)
+            ->whereMonth('data_nasc', $mes)
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'nome' => $item->nome,
+                    'data_nasc' => $item->data_nasc,
+                    'tipo' => 'Mãe'
+                ];
+            });
+
+        $aniversariantes = collect()
+            ->merge($criancas)
+            ->merge($professores)
+            ->merge($coordenadores)
+            ->merge($pais)
+            ->merge($maes)
+            ->sortBy(function ($item) {
+                return Carbon::parse($item['data_nasc'])->day;
+            })
+            ->values();
+
+        return view('perfil.coordenador.igreja.aniversariantes', [
+            'coordenador' => $coordenador,
+            'igreja' => $igreja,
+            'aniversariantes' => $aniversariantes,
+            'mes' => $mes,
+            'mesNome' => $data->translatedFormat('F'),
+            'mesAnterior' => $mes == 1 ? 12 : $mes - 1,
+            'proximoMes' => $mes == 12 ? 1 : $mes + 1,
         ]);
     }
 }
