@@ -8,7 +8,7 @@
             
             <div class="flex items-center gap-4">
                 <span class="hidden md:block text-sm text-slate-600">
-                    <strong>{{ auth('user_admin')->user()->primeiro_nome.' '.auth('user_admin')->user()->ultimo_nome ?? ' ' }}</strong>
+                    <strong>{{ auth('user_admin')->user()->primeiro_nome ?? ' ' }}</strong>
                 </span>
                 <form action="{{ route('admin.logout') }}" method="GET">
                     @csrf
