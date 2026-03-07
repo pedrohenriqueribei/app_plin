@@ -350,7 +350,8 @@ class PerfilCoordenadorController extends Controller
                 return [
                     'nome' => $item->nome,
                     'data_nascimento' => $item->data_nasc,
-                    'tipo' => 'Criança'
+                    'tipo' => 'Criança',
+                    'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
                 ];
             });
 
@@ -361,7 +362,8 @@ class PerfilCoordenadorController extends Controller
                 return [
                     'nome' => $item->nome,
                     'data_nascimento' => $item->data_nasc,
-                    'tipo' => 'Mãe'
+                    'tipo' => 'Mãe',
+                    'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
                 ];
             });
 
@@ -371,7 +373,8 @@ class PerfilCoordenadorController extends Controller
                 return [
                     'nome' => $item->nome,
                     'data_nascimento' => $item->data_nasc,
-                    'tipo' => 'Pai'
+                    'tipo' => 'Pai',
+                    'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
                 ];
             });
 
@@ -382,7 +385,8 @@ class PerfilCoordenadorController extends Controller
                 return [
                     'nome' => $item->nome,
                     'data_nascimento' => $item->dt_nasc,
-                    'tipo' => 'Professor'
+                    'tipo' => 'Professor',
+                    'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
                 ];
             });
 
@@ -393,7 +397,8 @@ class PerfilCoordenadorController extends Controller
                 return [
                     'nome' => $item->nome,
                     'data_nascimento' => $item->dt_nasc,
-                    'tipo' => 'Coordenador'
+                    'tipo' => 'Coordenador',
+                    'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
                 ];
             });
 

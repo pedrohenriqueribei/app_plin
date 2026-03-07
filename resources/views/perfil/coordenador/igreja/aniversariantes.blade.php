@@ -45,9 +45,13 @@
 
                     <div class="flex items-center gap-4">
                         <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-600 shadow-sm shadow-amber-50">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22a8 8 0 008-8V9a2 2 0 00-2-2H6a2 2 0 00-2 2v5a8 8 0 008 8z M12 7V2" />
-                            </svg>
+                            @if($pessoa['foto'])
+                                <img src="{{ $pessoa['foto'] }}" class="w-20 h-20 rounded-full object-cover">
+                            @else
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22a8 8 0 008-8V9a2 2 0 00-2-2H6a2 2 0 00-2 2v5a8 8 0 008 8z M12 7V2" />
+                                </svg>
+                            @endif
                         </div>
                         
                         <div class="pr-12"> <h3 class="font-black text-slate-800 text-sm uppercase tracking-tight leading-tight mb-1 group-hover:text-indigo-600 transition-colors">
