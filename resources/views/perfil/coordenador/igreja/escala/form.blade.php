@@ -5,165 +5,155 @@
 @endsection
 
 @section('conteudo')
-<main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow">
-    <h2 class="text-2xl font-bold mb-6 text-center text-cyan-700 font-[Poppins]">
-        {{ isset($escala) ? 'Atualizar Escala' : 'Nova Escala' }}
-    </h2>
+<main class="max-w-3xl mx-auto mt-12 mb-12 px-4">
+    
+    @component('msg_feedback_session')
+    @endcomponent
 
-    <form action="{{ isset($escala) 
-        ? route('perfil.coordenador.igreja.escala.update', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) 
-        : route('perfil.coordenador.igreja.escala.store', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" method="POST" class="space-y-6">
-        @csrf
-        @if(isset($escala))
-            @method('PUT')
-        @endif
+    <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
+        <div class="px-8 py-6 border-b border-gray-50 bg-gray-50/30">
+            <h2 class="text-2xl font-black text-gray-800 tracking-tight">
+                {{ isset($escala) ? 'Atualizar' : 'Nova' }} <span class="text-green-600">Escala</span>
+            </h2>
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Defina os professores para os próximos cultos</p>
+        </div>
 
-        <!-- Data da escala -->
-        @if(empty($dt_escala))
-            <div>
-                <label for="dt_escala" class="block font-semibold mb-1">Data da Escala</label>
-                <input type="date" id="dt_escala" name="dt_escala" value="{{ old('dt_escala', isset($escala) ? $escala->dt_escala->format('Y-m-d') : '') }}" required
-                    class="w-full border rounded px-3 py-2">
-                @error('data')
-                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-        @else
-            <div>
-                <label for="dt_escala" class="block font-semibold mb-1">Data da Escala</label>
-                <input type="date" id="dt_escala" name="dt_escala" value="{{ \Carbon\Carbon::parse($dt_escala)->format('Y-m-d') }}" required
-                    class="w-full border rounded px-3 py-2" readonly>
-                    @error('data')
-                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        <form action="{{ isset($escala) 
+            ? route('perfil.coordenador.igreja.escala.update', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) 
+            : route('perfil.coordenador.igreja.escala.store', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+            method="POST" class="p-8 space-y-6">
+            
+            @csrf
+            @if(isset($escala))
+                @method('PUT')
+            @endif
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label for="dt_escala" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Data da Escala</label>
+                    <input type="date" id="dt_escala" name="dt_escala" 
+                        value="{{ old('dt_escala', isset($escala) ? $escala->dt_escala->format('Y-m-d') : (isset($dt_escala) ? \Carbon\Carbon::parse($dt_escala)->format('Y-m-d') : '')) }}" 
+                        required {{ isset($dt_escala) ? 'readonly' : '' }}
+                        class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all {{ isset($dt_escala) ? 'opacity-60 cursor-not-allowed' : '' }}">
+                    @error('dt_escala')
+                        <p class="text-red-500 text-[10px] font-bold uppercase mt-1 ml-1">{{ $message }}</p>
                     @enderror
+                </div>
+
+                <div class="space-y-2">
+                    <label for="culto_id" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Culto Correspondente</label>
+                    <select id="culto_id" name="culto_id" required 
+                        class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all appearance-none">
+                        <option value="">Selecione um culto</option>
+                        @foreach($cultos as $culto)
+                            <option value="{{ $culto->id }}" data-dia="{{ strtolower($culto->dia_da_semana) }}"
+                                {{ old('culto_id', isset($escala) ? $escala->culto_id : '') == $culto->id ? 'selected' : '' }}>
+                                {{ $culto->nome }} ({{ $culto->dia_semana_enum }})
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('culto_id')
+                        <p class="text-red-500 text-[10px] font-bold uppercase mt-1 ml-1">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
 
-        @endif
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label for="classe_id" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Classe</label>
+                    <select id="classe_id" name="classe_id" required 
+                        class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all">
+                        <option value="">Selecione uma classe</option>
+                        @foreach($classes as $c)
+                            <option value="{{ $c->id }}"
+                                {{ old('classe_id', isset($escala) ? $escala->classe_id : request('classe_id')) == $c->id ? 'selected' : '' }}>
+                                {{ $c->nome }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
 
-        <!-- CULTO -->
-        <div>
-            <label for="culto_id" class="block font-semibold mb-1">Culto</label>
-            <select id="culto_id" name="culto_id" required class="w-full border rounded px-3 py-2">
-                <option value="">Selecione um culto</option>
-                @foreach($cultos as $culto)
-                    <option value="{{ $culto->id }}" data-dia="{{ strtolower($culto->dia_da_semana) }}"
-                        {{ old('culto_id', isset($escala) ? $escala->culto_id : '') == $culto->id ? 'selected' : '' }}>
-                        {{ $culto->nome }} ({{ $culto->dia_semana_enum }})
-                    </option>
+                <div class="space-y-2">
+                    <label for="professor_id" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Professor Responsável</label>
+                    <select id="professor_id" name="professor_id" required 
+                        class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all border-2 border-transparent focus:border-green-100">
+                        <option value="">Selecione um professor</option>
+                        @foreach($professores as $professor)
+                            <option value="{{ $professor->id }}" 
+                                {{ old('professor_id', isset($escala) ? $escala->professor_id : '') == $professor->id ? 'selected' : '' }}>
+                                {{ $professor->nome_com_classes }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
 
-                @endforeach
-            </select>
-            @error('culto_id')
-                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+            @if($errors->any())
+            <div class="bg-red-50 border border-red-100 p-4 rounded-2xl">
+                <div class="flex">
+                    <svg class="h-5 w-5 text-red-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                    <ul class="text-xs font-bold text-red-600 uppercase tracking-tighter">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+            @endif
 
-        <!-- Classe -->
-        <div>
-            <label for="classe_id" class="block font-semibold mb-1">Classe</label>
-            <select id="classe_id" name="classe_id" required class="w-full border rounded px-3 py-2">
-                <option value="">Selecione uma classe</option>
-                @foreach($classes as $c)
-                    <option value="{{ $c->id }}"
-                        {{ old('classe_id', isset($escala) ? $escala->classe_id : request('classe_id')) == $c->id ? 'selected' : '' }}>
-                        {{ $c->nome }}
-                    </option>
-                @endforeach
-            </select>
-            @error('classe_id')
-                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+            <div class="pt-6 border-t border-gray-50 flex items-center justify-between">
+                <a href="{{ route('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+                   class="text-xs font-black text-gray-400 uppercase tracking-widest hover:text-gray-600 transition-colors">
+                    Cancelar
+                </a>
+                
+                <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-2xl font-black uppercase tracking-widest text-xs shadow-lg shadow-green-200 transition-all active:scale-95">
+                    {{ isset($escala) ? 'Atualizar Escala' : 'Salvar Escala' }}
+                </button>
+            </div>
 
+            <input type="hidden" name="igreja_id" value="{{ $igreja->id }}">
+        </form>
+    </div>
+</main>
 
-        <!-- Professor -->
-        <div>
-            <label for="professor_id" class="block font-semibold mb-1">Professor</label>
-            <select id="professor_id" name="professor_id" required class="w-full border rounded px-3 py-2">
-                <option value="">Selecione um professor</option>
-                @foreach($professores as $professor)
-                    <option value="{{ $professor->id }}" 
-                        {{ old('professor_id', isset($escala) ? $escala->professor_id : '') == $professor->id ? 'selected' : '' }}>
-                        {{ $professor->nome_com_classes }}
-                    </option>
-                @endforeach
-            </select>
-            @error('professor_id')
-                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+{{-- Script: Carregar professores por classe --}}
+<script>
+    document.getElementById('classe_id')?.addEventListener('change', function () {
+        const classeId = this.value;
+        const professorSelect = document.getElementById('professor_id');
 
-        <!-- Botões -->
-        <div class="pt-4 flex justify-between">
-            <a href="{{ route('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="text-gray-600 hover:underline">Cancelar</a>
-            <button type="submit" class="botao_alegre p-2">
-                {{ isset($escala) ? 'Atualizar' : 'Salvar' }}
-            </button>
-        </div>
+        professorSelect.innerHTML = '<option value="">Buscando professores...</option>';
 
-        <!-- IGREJA -->
-        <input type="hidden" name="igreja_id" id="igreja_id" value="{{ $igreja->id }}">
+        const url = `{{ route('perfil.coordenador.ajax.professores.por.classe', ['coordenador' => $coordenador, 'igreja' => $igreja, 'classeId' => 'CLASSE_ID']) }}`.replace('CLASSE_ID', classeId);
 
-        @if($errors->any())
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-            <ul class="list-disc pl-5">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-    </form>
-
-    {{-- Script para carregar professores por classe --}}
-    <script>
-        document.getElementById('classe_id')?.addEventListener('change', function () {
-            const classeId = this.value;
-            const professorSelect = document.getElementById('professor_id');
-
-            professorSelect.innerHTML = '<option value="">Carregando...</option>';
-
-            const url = `{{ route('perfil.coordenador.ajax.professores.por.classe', ['coordenador' => $coordenador, 'igreja' => $igreja, 'classeId' => 'CLASSE_ID']) }}`.replace('CLASSE_ID', classeId);
-
-            fetch(url)
-                .then(response => response.json())
-                .then(data => {
-                    professorSelect.innerHTML = '<option value="">Selecione um professor</option>';
-                    data.forEach(professor => {
-                        const option = document.createElement('option');
-                        option.value = professor.id;
-                        option.textContent = professor.nome;
-                        professorSelect.appendChild(option);
-                    });
-                })
-                .catch(() => {
-                    professorSelect.innerHTML = '<option value="">Erro ao carregar</option>';
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                professorSelect.innerHTML = '<option value="">Selecione um professor</option>';
+                data.forEach(professor => {
+                    const option = document.createElement('option');
+                    option.value = professor.id;
+                    option.textContent = professor.nome;
+                    professorSelect.appendChild(option);
                 });
-        });
-    </script>
+            })
+            .catch(() => {
+                professorSelect.innerHTML = '<option value="">Erro ao carregar dados</option>';
+            });
+    });
 
-    {{-- Script para sugerir culto com base na data --}}
-    <script>
-        document.getElementById('dt_escala').addEventListener('change', function () {
-        //const dataSelecionada = new Date(this.value);
+    
+    document.getElementById('dt_escala').addEventListener('change', function () {
         const cultoSelect = document.getElementById('culto_id');
         const partes = this.value.split('-');
-        const dataSelecionada = new Date(partes[0], partes[1] - 1, partes[2]); // ano, mês (0-based), dia
+        const dataSelecionada = new Date(partes[0], partes[1] - 1, partes[2]);
 
-        if (!this.value || isNaN(dataSelecionada.getTime())) {
-            return;
-        }
+        if (!this.value || isNaN(dataSelecionada.getTime())) return;
 
+        const diasEnum = ['domingo', 'segunda-feira', 'terca-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sabado'];
+        const diaSemana = diasEnum[dataSelecionada.getDay()];
 
-
-        // Obter o dia da semana no formato do ENUM
-        const diasEnum = [
-            'domingo', 'segunda-feira', 'terca-feira',
-            'quarta-feira', 'quinta-feira', 'sexta-feira', 'sabado'
-        ];
-        const diaSemana = diasEnum[dataSelecionada.getDay()]; // 0=domingo, 1=segunda...
-
-        // Seleciona o culto correspondente
         let encontrou = false;
         for (let option of cultoSelect.options) {
             if (option.dataset.dia === diaSemana) {
@@ -173,11 +163,7 @@
             }
         }
 
-        if (!encontrou) {
-            cultoSelect.selectedIndex = 0; // volta pro "Selecione um culto"
-        }
+        if (!encontrou) cultoSelect.selectedIndex = 0;
     });
-
-    </script>
-</main>
+</script>
 @endsection
