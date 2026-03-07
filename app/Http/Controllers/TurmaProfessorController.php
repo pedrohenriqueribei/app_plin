@@ -8,6 +8,7 @@ use App\Models\Escala;
 use App\Models\Professor;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use App\Events\NovaChamadaCriada;
 
 class TurmaProfessorController extends Controller
 {
@@ -135,9 +136,13 @@ class TurmaProfessorController extends Controller
         $chamada->crianca()->associate($check_in->crianca);
         $chamada->professor()->associate($professor);
         $chamada->checkin()->associate($check_in);
+        $chamada->igreja()->associate($check_in->igreja);
         $chamada->motivo = $request->input('motivo');
 
         $chamada->save();
+
+        //realizar atualização em tempo real
+        broadcast(new NovaChamadaCriada($chamada))->toOthers();
 
         return redirect()->route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala])->with('success', 'Responsável será acionado!');
     }

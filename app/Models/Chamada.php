@@ -23,6 +23,10 @@ class Chamada extends Model
         'igreja_id',
     ];
 
+    protected $casts = [
+        'propagada' => 'boolean',
+    ];
+
     //crianca
     public function crianca() {
         return $this->belongsTo(Crianca::class);
@@ -42,5 +46,24 @@ class Chamada extends Model
     public function igreja() {
         return $this->belongsTo(Igreja::class);
     }
+
+
+    //* SCOPES
+    
+    public function scopePendentes($query)
+    {
+        return $query->where('propagada', false);
+    }
+
+    public function scopeRealizados($query)
+    {
+        return $query->where('propagada', true);
+    }
+
+    public function scopeHoje($query)
+    {
+        return $query->whereDate('created_at', today());
+    }
+
 
 }

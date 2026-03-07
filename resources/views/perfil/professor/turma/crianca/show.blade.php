@@ -1,143 +1,169 @@
-
-
 @extends('perfil.layouts.base')
 
-@section('titulo', 'Check-in da criança')
+@section('titulo', 'Check-in da Criança')
 
 @section('conteudo')
 
-<main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+<div class="max-w-5xl mx-auto pb-12 space-y-8 mt-10">
+    
+    <div class="bg-slate-800 rounded-[2.5rem] p-8 text-white shadow-lg flex flex-col md:flex-row items-center gap-8 overflow-hidden relative">
+        <div class="relative z-10">
+            @if($check_in->crianca->foto)
+                <img src="{{ asset('storage/' . $check_in->crianca->foto) }}" 
+                     class="w-32 h-32 rounded-[2rem] object-cover border-4 border-slate-700 shadow-2xl">
+            @else
+                <div class="w-32 h-32 rounded-[2rem] bg-slate-700 flex items-center justify-center text-slate-500 text-5xl">
+                    <ion-icon name="person"></ion-icon>
+                </div>
+            @endif
+        </div>
+
+        <div class="relative z-10 text-center md:text-left flex-1">
+            <span class="px-3 py-1 bg-amber-400 text-slate-900 text-[10px] font-black rounded-full uppercase tracking-widest">
+                Ficha de Check-in
+            </span>
+            <h1 class="text-3xl font-bold font-[Poppins] mt-2">{{ $check_in->crianca->nome }}</h1>
+            <p class="text-slate-400 text-sm italic">Check-in realizado em {{ $check_in->created_at_formatado }}</p>
+        </div>
+
+        <div class="relative z-10 bg-slate-700/50 p-6 rounded-[2rem] backdrop-blur-sm border border-slate-600">
+            <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Status de Presença</p>
+            <p class="text-xl font-bold {{ $check_in->presenca ? 'text-emerald-400' : 'text-amber-400' }}">
+                <ion-icon name="radio-button-on-outline" class="align-middle mr-1"></ion-icon>
+                {{ $check_in->presenca_formatada ?? 'Aguardando Chamada' }}
+            </p>
+        </div>
+        
+        <ion-icon name="qr-code-outline" class="absolute -right-10 -bottom-10 text-[15rem] text-white/5"></ion-icon>
+    </div>
 
     @component('msg_feedback_session')
     @endcomponent
 
-    
-
-    <h1 class="text-2xl font-bold mb-6 text-gray-800 titulo-1">📋 Check-in da Criança</h1>
-
-    <div class="grid md:grid-cols-3 gap-6 mb-8 items-start">
-        {{-- Foto da criança --}}
-        <div class="text-center md:col-span-1">
-            @if($check_in->crianca->foto)
-                <img src="{{ asset('storage/' . $check_in->crianca->foto) }}"
-                    alt="Foto de {{ $check_in->crianca->nome }}"
-                    class="w-40 h-40 object-cover mx-auto shadow">
-            @else
-                <div class="w-40 h-40 bg-gray-200 flex items-center justify-center text-gray-500 mx-auto">
-                    Sem foto
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="space-y-6">
+            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100">
+                <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <ion-icon name="information-circle" class="text-lg text-blue-500"></ion-icon>
+                    Informações Base
+                </h3>
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between border-b border-slate-50 pb-2">
+                        <span class="text-slate-500">Idade</span>
+                        <span class="font-bold text-slate-700">{{ $check_in->crianca->idade }} anos</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-50 pb-2">
+                        <span class="text-slate-500">Sexo</span>
+                        <span class="font-bold text-slate-700">{{ $check_in->crianca->sexo_enum }}</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-50 pb-2">
+                        <span class="text-slate-500">PNE</span>
+                        <span class="font-black {{ $check_in->crianca->pne ? 'text-rose-500' : 'text-slate-700' }}">
+                            {{ $check_in->crianca->pne ? 'Sim' : 'Não' }}
+                        </span>
+                    </div>
+                    <div class="pt-2">
+                        <span class="text-slate-500 block mb-1">Responsável:</span>
+                        <span class="font-bold text-slate-700 block">{{ $check_in->mae->nome ?? $check_in->pai->nome }}</span>
+                        <span class="text-blue-600 font-medium text-xs">{{ $check_in->mae->telefone ?? $check_in->pai->telefone }}</span>
+                    </div>
                 </div>
-            @endif
-            <p class="mt-4 font-semibold text-lg text-gray-700">{{ $check_in->crianca->nome }}</p>
-        </div>
-
-        {{-- Informações principais --}}
-        <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-700">
-            <div><strong>Idade:</strong> {{ $check_in->crianca->idade }} anos</div>
-            <div><strong>Sexo:</strong> {{ $check_in->crianca->sexo_enum }}</div>
-            <div><strong>Alergia:</strong> {{ $check_in->crianca->alergia }}</div>
-            <div><strong>Restrição Alimentar:</strong> {{ $check_in->crianca->restricao_alimentar }}</div>
-            <div><strong>Medicamentos:</strong> {{ $check_in->crianca->medicamentos }}</div>
-            <div><strong>PNE:</strong> {{ $check_in->crianca->pne ? 'Sim' : 'Não' }}</div>
-            <div><strong>Classe:</strong> {{ $check_in->classe->nome ?? '-' }}</div>
-            <div><strong>Presença:</strong> {{ $check_in->presenca==null ? 'Não registrado' : $check_in->presenca }}</div>
-            
-            @if(!empty($check_in->culto))
-                <div><strong>Culto:</strong> {{ $check_in->culto->nome ?? '-' }}</div>
-            @endif
-            
-            @if(!empty($check_in->evento))
-                <div><strong>Evento:</strong> {{ $check_in->evento->nome ?? '-' }}</div>
-            @endif
-            <div><strong>Check-in feito por:</strong>
-                {{ $check_in->mae->nome ?? $check_in->pai->nome ?? '-' }}
             </div>
 
-            <div><strong>Data do check-in:</strong> {{ $check_in->created_at_formatado }}</div>
+            <div class="bg-rose-50 rounded-[2rem] p-6 border border-rose-100">
+                <h3 class="text-xs font-black text-rose-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <ion-icon name="medkit" class="text-lg"></ion-icon>
+                    Saúde e Alergias
+                </h3>
+                <div class="space-y-4 text-xs text-rose-800">
+                    <div>
+                        <p class="font-black uppercase text-[9px] opacity-70">Alergias</p>
+                        <p class="font-bold">{{ $check_in->crianca->alergia ?: 'Nenhuma' }}</p>
+                    </div>
+                    <div>
+                        <p class="font-black uppercase text-[9px] opacity-70">Restrição Alimentar</p>
+                        <p class="font-bold">{{ $check_in->crianca->restricao_alimentar ?: 'Nenhuma' }}</p>
+                    </div>
+                    <div>
+                        <p class="font-black uppercase text-[9px] opacity-70">Medicamentos</p>
+                        <p class="font-bold">{{ $check_in->crianca->medicamentos ?: 'Nenhum' }}</p>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md mt-10">
-        <legend class="text-lg font-semibold mb-2">Responsável</legend>
-
-        <div><strong>Nome: </strong>{{ $check_in->mae->nome ?? $check_in->pai->nome }}</div>
-        <div><strong>Telefone: </strong>{{ $check_in->mae->telefone ?? $check_in->pai->telefone }}</div>
-    </fieldset>
-    <br>
-
-    {{-- Observações --}}
-    <div class="space-y-6 text-sm text-gray-800">
-        <div>
-            <h2 class="font-semibold text-gray-900">📝 Observação do Responsável</h2>
-            <p class="mt-1 bg-gray-50 p-3 rounded-md border">{{ $check_in->observacao_responsavel ?: 'Nenhuma observação.' }}</p>
-        </div>
-
-        <form action="{{ route('perfil.professor.escala.turma.checkin.observacao', ['professor' => $professor, 'escala' => $escala, 'check_in' => $check_in]) }}" method="post">
-            @csrf
-            @method('PATCH')
-            <div>
-                <h2 class="font-semibold text-gray-900">📚 Observação do Professor</h2>
-                <input type="text" name="observacao_professor" id="observacao_professor" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" value="{{ $check_in->observacao_professor ?: 'Nenhuma observação.' }}"></input>
+        <div class="lg:col-span-2 space-y-6">
+            
+            <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">📝 Nota do Responsável</h3>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-sm text-slate-600 italic">
+                            {{ $check_in->observacao_responsavel ?: 'Nenhuma observação deixada pelos pais.' }}
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">📚 Nota do Professor</h3>
+                        <form action="{{ route('perfil.professor.escala.turma.checkin.observacao', ['professor' => $professor, 'escala' => $escala, 'check_in' => $check_in]) }}" method="post" class="space-y-3">
+                            @csrf @method('PATCH')
+                            <textarea name="observacao_professor" rows="2" class="w-full rounded-2xl border-slate-200 text-sm focus:ring-amber-500 focus:border-amber-500" placeholder="Escreva aqui as notas da aula...">{{ $check_in->observacao_professor }}</textarea>
+                            
+                            @if($escala->estaNoHorarioDoCulto())
+                                <button type="submit" class="w-full py-2 bg-amber-400 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-amber-500 transition-all shadow-lg shadow-amber-100">
+                                    Atualizar Observação
+                                </button>
+                            @endif
+                        </form>
+                    </div>
+                </div>
             </div>
 
-            @if($escala->estaNoHorarioDoCulto())
-                <button type="submit" class="botao_amarelo">Atualizar observação</button>
-            @endif
-        </form>
-    </div>
-
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md mt-10">
-        <legend class="text-lg font-semibold mb-2">Responsável acionado</legend>
-        
-        @if($check_in->acionamentos->isEmpty())
-            <p class="text-gray-600">Ainda não foi acionado.</p>
-        @else
-            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                <thead>
-                    <tr class="bg-gray-100 text-left">
-                        
-                        <th class="py-2 px-4 border-b">Nome</th>
-                        <th class="py-2 px-4 border-b">Motivo</th>
-                        <th class="py-2 px-4 border-b">Data</th>
-                        <th class="py-2 px-4 border-b">Avisado</th>
-                        <th class="py-2 px-4 border-b">Pais presente</th>
-                        <th class="py-2 px-4 border-b">Ação</th>
-                    </tr>
-                </thead>
-
-                <tbody class="divide-y divide-gray-200">
-                    @foreach($check_in->acionamentos as $acionamento)
-                        <tr class="hover:bg-gray-100">
-                            <td class="py-2 px-4 border-b">{{ $acionamento->checkin->mae->nome ?? $acionamento->checkin->pai->nome }}</td>
-                            <td class="py-2 px-4 border-b text-sm">{{ $acionamento->motivo }}</td>
-                            <td class="py-2 px-4 border-b text-center">{{ $acionamento->created_at->format('d/m/Y \à\s\ H:i') }}</td>
-                            <td class="py-2 px-4 border-b text-center">{{ $acionamento->propagada === null ? 'Não' : 'Sim' }}</td>
-                            <td class="py-2 px-4 border-b text-center">{{ $acionamento->atendida === null ? 'Não' : 'Sim' }}</td>
-                            <td class="py-2 px-4 border-b">
-                                @if($escala->estaNoHorarioDoCulto())
-                                <form action="{{ route('perfil.professor.escala.turma.chamar.responsavel.confirmar', ['professor' => $professor, 'escala' => $escala, 'check_in' => $acionamento->checkin, 'chamada' => $acionamento]) }}" method="post">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="link-blue text-sm">Confirmar presença do responsável</button>
-                                </form>
+            <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-100">
+                <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-6">📢 Histórico de Chamadas (Telão)</h3>
+                
+                @if($check_in->acionamentos->isEmpty())
+                    <div class="text-center py-6 text-slate-400 italic text-sm">
+                        Nenhum acionamento registrado para este check-in.
+                    </div>
+                @else
+                    <div class="space-y-3">
+                        @foreach($check_in->acionamentos as $acionamento)
+                            <div class="flex flex-col md:flex-row items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="flex-1">
+                                    <p class="text-xs font-bold text-slate-700">{{ $acionamento->motivo }}</p>
+                                    <p class="text-[10px] text-slate-400 uppercase mt-1 font-medium">
+                                        Solicitado em: {{ $acionamento->created_at->format('H:i') }} • 
+                                        Avisado: <span class="{{ $acionamento->propagada ? 'text-emerald-500' : 'text-slate-400' }}">{{ $acionamento->propagada ? 'SIM' : 'NÃO' }}</span>
+                                    </p>
+                                </div>
+                                
+                                @if($escala->estaNoHorarioDoCulto() && !$acionamento->atendida)
+                                    <form action="{{ route('perfil.professor.escala.turma.chamar.responsavel.confirmar', ['professor' => $professor, 'escala' => $escala, 'check_in' => $acionamento->checkin, 'chamada' => $acionamento]) }}" method="post">
+                                        @csrf @method('PATCH')
+                                        <button type="submit" class="px-4 py-2 bg-white text-blue-600 border border-blue-200 rounded-xl text-[10px] font-black uppercase tracking-tighter hover:bg-blue-600 hover:text-white transition-all">
+                                            Confirmar Presença do Pai
+                                        </button>
+                                    </form>
+                                @elseif($acionamento->atendida)
+                                    <span class="px-4 py-2 bg-emerald-100 text-emerald-600 rounded-xl text-[10px] font-black uppercase">
+                                        Atendido
+                                    </span>
                                 @endif
-                            </td>
-                        </tr>
-                    @endforeach
-            </table>
-        @endif
-    </fieldset>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
 
-    <br>
-    <br>
-    <!-- Botão voltar -->
-    <div class="flex justify-center">
-        
-        <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala]) }}" class="botao_verde">Voltar</a>
-        
+            <div class="flex justify-center pt-4">
+                <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala]) }}" 
+                   class="px-10 py-4 bg-slate-200 text-slate-600 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-slate-300 transition-all flex items-center gap-2">
+                    <ion-icon name="arrow-back-outline"></ion-icon> Voltar para Turma
+                </a>
+            </div>
+        </div>
     </div>
-
-</main>
-
+</div>
 
 @endsection
-

@@ -10,12 +10,52 @@ use Illuminate\Http\Request;
 class DepartamentoMidiaController extends Controller
 {
     //exibir painel de chamada de responsáveis no telão da igreja
-    public function acionarResponsaveis(Igreja $igreja){
-        $chamadas = Chamada::whereNull('propagada')
-                    ->where('igreja_id', $igreja->id)
-                    ->get();
+    public function acionarResponsaveis ()
+    {
+        $pendentes = Chamada::with([
+                'checkin.crianca',
+                'checkin.mae',
+                'checkin.pai',
+                'igreja'
+            ])
+            ->hoje()
+            ->pendentes()
+            ->latest()
+            ->get();
+
+        $realizados = Chamada::with([
+                'checkin.crianca',
+                'checkin.mae',
+                'checkin.pai',
+                'igreja'
+            ])
+            ->hoje()
+            ->realizados()
+            ->latest('updated_at')
+            ->limit(20)
+            ->get();
+
+        // CONTADORES
+        $pendentesCount = Chamada::whereDate('created_at', today())
+            ->where('propagada', false)
+            ->count();
+
+        $noTelaoCount = Chamada::whereDate('created_at', today())
+            ->where('propagada', true)
+            ->where('atendida', false)
+            ->count();
+
+        $atendidasCount = Chamada::whereDate('created_at', today())
+            ->where('atendida', true)
+            ->count();
         
-        return view ('departamento.midia.chamadas.index', ['chamadas' => $chamadas]);
+        return view('departamento.midia.chamadas.index', compact(
+            'pendentes',
+            'realizados',
+            'pendentesCount',
+            'noTelaoCount',
+            'atendidasCount'
+        ));
     }
 
     //exibir o acionamento único no painel de chamada do departamento de mídia
