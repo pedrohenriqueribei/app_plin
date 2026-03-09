@@ -25,6 +25,23 @@
                 </div>
             </div>
 
+            <div class="flex gap-3">
+            @if($professor->isProfessor())
+                <a href="{{ route('perfil.professor.escala.create', [
+                    'professor' => $professor,
+                    
+                ]) }}"
+                class="inline-flex items-center gap-2 px-5 py-3 bg-orange-600 text-white rounded-xl font-bold hover:bg-orange-700 transition shadow-lg shadow-orange-200">
+                
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                            d="M12 4v16m8-8H4"/>
+                    </svg>
+                    Escalar-me
+                </a>
+                @endif
+            </div>
+
             {{-- BOTÕES DE NAVEGAÇÃO PRINCIPAIS --}}
             <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
                 <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor, 'data' => $inicioSemana->copy()->subWeek()->toDateString()]) }}"

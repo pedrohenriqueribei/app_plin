@@ -198,4 +198,9 @@ class Professor extends Authenticatable
             ->orWhere('dt_saida', '>', now());
         });
     }
+
+    public function isProfessor()
+    {
+        return auth()->guard('professor')->check();
+    }
 }

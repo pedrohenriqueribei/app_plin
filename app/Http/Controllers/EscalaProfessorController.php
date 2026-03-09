@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Enums\DiaSemana;
 use App\Enums\StatusEscala;
+use App\Http\Requests\EscalaRequest;
+use App\Models\Culto;
 use App\Models\Escala;
 use App\Models\EscalaEvento;
 use App\Models\Professor;
@@ -35,6 +37,36 @@ class EscalaProfessorController extends Controller
         return view('perfil.professor.escala.index', compact(
             'professor', 'dias', 'escalasCulto', 'escalasEvento', 'inicioSemana', 'fimSemana'
         ));
+    }
+
+    //PROFESSOR SE ESCALAR
+    public function create(Professor $professor) {
+        $cultos = Culto::where('igreja_id', $professor->igreja->id)->get();
+        
+        return view('perfil.professor.escala.create', ['professor' => $professor, 'cultos' => $cultos]);
+    }
+
+    //SALVAR AUTO ESCALA DE PROFESSOR
+    public function store(EscalaRequest $request, Professor $professor)
+    {
+        try {
+            // Os dados já chegam validados pelo EscalaRequest
+            $data = $request->validated();
+
+            // Criamos a escala
+            // O status 'Pendente' já vem do input hidden do formulário
+            Escala::create($data);
+
+            return redirect()
+                ->route('perfil.professor.escala.index', ['professor' => $professor])
+                ->with('success', 'Sua solicitação de escala foi enviada com sucesso! Aguarde a confirmação da coordenação.');
+
+        } catch (\Exception $e) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', 'Ops! Ocorreu um erro ao processar sua escala. Tente novamente em instantes.');
+        }
     }
 
     //exibi escala de culto
