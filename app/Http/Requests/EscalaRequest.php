@@ -69,10 +69,12 @@ class EscalaRequest extends FormRequest
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
-            $status = $this->input('status');
+            // Captura o status e garante que seja tratado como inteiro para o Enum
+            $statusRaw = $this->input('status');
+            $status = is_numeric($statusRaw) ? (int) $statusRaw : $statusRaw;
 
-            // Se o status for negativo (ex: Cancelado), não precisamos validar as regras de conflito
-            if ($status !== null && method_exists(StatusEscala::class, 'isNegativo') && StatusEscala::isNegativo($status)) {
+            // Agora o isNegativo não dará erro de tipo
+            if ($status !== null && StatusEscala::isNegativo($status)) {
                 return;
             }
             
