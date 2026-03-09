@@ -54,4 +54,17 @@ enum StatusEscala : int
             self::CANCELADO->value,
         ]);
     }
+
+    /**
+     * Cores dos Enums
+     */
+    public function color() : string {
+        return match($this) {
+            self::ESCALADO => 'blue',
+            self::CONFIRMADO => 'emerald',
+            self::PRESENTE => 'indigo',
+            self::CANCELADO, self::AUSENTE => 'red',
+            default => 'gray',
+        };
+    }
 }
