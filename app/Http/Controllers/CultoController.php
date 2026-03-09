@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CultoRequest;
 use App\Models\Coordenador;
 use App\Models\Culto;
+use App\Models\Escala;
 use App\Models\Igreja;
 use Carbon\Carbon;
 use Exception;
@@ -127,6 +128,17 @@ class CultoController extends Controller
             },
             'escalas.professor' 
         ]);
-        return view('perfil.coordenador.igreja.culto.checkins.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]);
+
+        $escalasHoje = Escala::whereDate('dt_escala', $hoje)
+            ->where('igreja_id', $igreja->id)
+            
+            ->get();
+        //dd($escalasHoje);
+        return view('perfil.coordenador.igreja.culto.checkins.index', [
+            'coordenador' => $coordenador, 
+            'igreja' => $igreja, 
+            'culto' => $culto,
+            'escalas' => $escalasHoje
+            ]);
     }
 }
