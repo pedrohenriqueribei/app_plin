@@ -140,7 +140,7 @@
                         @csrf @method('PATCH')
                         <button type="submit" 
                                 class="w-full md:w-auto px-8 py-3 bg-amber-400 text-white font-black rounded-2xl hover:bg-amber-500 transition-all shadow-lg shadow-amber-100 text-xxs uppercase tracking-widest flex items-center justify-center gap-2">
-                            <ion-icon name="swap-horizontal-outline" class="text-lg"></ion-icon> Atualizar Turma
+                            <ion-icon name="swap-horizontal-outline" class="text-lg"></ion-icon> Atualizar Turma da Criança se estiver errado
                         </button>
                     </form>
                 </div>
