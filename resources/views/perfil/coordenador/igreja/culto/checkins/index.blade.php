@@ -79,6 +79,8 @@
         </a>
     </div>
 
+    @component('perfil.coordenador._component.checkin_manual', ['coordenador' => $coordenador, 'igreja' => $igreja, 'criancasDisponiveis' => $criancasDisponiveis, 'culto' => $culto ]) @endcomponent
+    
     <div class="space-y-8">
         <h2 class="text-xl font-black text-gray-800 uppercase tracking-tight ml-2 border-l-4 border-green-500 pl-4">Turmas</h2>
 

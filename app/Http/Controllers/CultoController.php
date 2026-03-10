@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CultoRequest;
 use App\Models\Coordenador;
+use App\Models\Crianca;
 use App\Models\Culto;
 use App\Models\Escala;
 use App\Models\Igreja;
@@ -133,12 +134,19 @@ class CultoController extends Controller
             ->where('igreja_id', $igreja->id)
             ->where('culto_id', $culto->id)
             ->get();
-        //dd($escalasHoje);
+        
+        $criancasDisponiveis = Crianca::whereDoesntHave('checkins', function ($query) use ($hoje) {
+                $query->whereDate('created_at', $hoje);
+            })
+            ->orderBy('nome')
+            ->get();
+            
         return view('perfil.coordenador.igreja.culto.checkins.index', [
             'coordenador' => $coordenador, 
             'igreja' => $igreja, 
             'culto' => $culto,
-            'escalas' => $escalasHoje
+            'escalas' => $escalasHoje,
+            'criancasDisponiveis' => $criancasDisponiveis
             ]);
     }
 }
