@@ -22,7 +22,7 @@
                 <div>
                     <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-3">
                         Coordenadores
-                        <span class="bg-cyan-100 text-cyan-700 text-sm font-bold px-3 py-1 rounded-full">
+                        <span class="bg-green-100 text-green-700 text-sm font-bold px-3 py-1 rounded-full">
                             {{ $coordenadores->count() }}
                         </span>
                     </h1>
@@ -30,7 +30,7 @@
                 </div>
 
                 <a href="{{ route('admin.coordenador.create') }}"
-                   class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-cyan-600 text-white font-semibold rounded-lg shadow-md shadow-cyan-100 hover:bg-cyan-700 transition-all">
+                   class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-green-600 text-white font-semibold rounded-lg shadow-md shadow-green-100 hover:bg-green-700 transition-all">
                     <ion-icon name="add-circle-outline" class="text-xl"></ion-icon>
                     Cadastrar Coordenador
                 </a>
@@ -54,11 +54,11 @@
                                     <td class="px-6 py-4">
                                         <div class="flex items-center gap-4">
                                             {{-- Avatar Circular --}}
-                                            <div class="w-12 h-12 rounded-full overflow-hidden bg-slate-100 border-2 border-cyan-100 flex-shrink-0">
+                                            <div class="w-12 h-12 rounded-full overflow-hidden bg-slate-100 border-2 border-green-100 flex-shrink-0">
                                                 @if($coordenador->foto)
                                                     <img src="{{ asset('storage/' . $coordenador->foto) }}" class="w-full h-full object-cover">
                                                 @else
-                                                    <div class="w-full h-full flex items-center justify-center text-cyan-300">
+                                                    <div class="w-full h-full flex items-center justify-center text-green-300">
                                                         <ion-icon name="briefcase" class="text-2xl"></ion-icon>
                                                     </div>
                                                 @endif
@@ -82,7 +82,7 @@
                                     </td>
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex justify-end gap-2">
-                                            <a href="{{ route('admin.coordenador.show', $coordenador) }}" class="p-2 text-slate-400 hover:text-cyan-600 hover:bg-cyan-50 rounded-lg transition-all">
+                                            <a href="{{ route('admin.coordenador.show', $coordenador) }}" class="p-2 text-slate-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all">
                                                 <ion-icon name="eye-outline" class="text-xl"></ion-icon>
                                             </a>
                                             <a href="{{ route('admin.coordenador.edit', $coordenador) }}" class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-all">
