@@ -83,8 +83,10 @@
         </div>
     </form>
 </main>
+@endsection
 
 {{-- SELECIONAR O CULTO ATRAVÉS DA DATA ESCOLHIDA --}}
+@section('scripts')
 <script>
     document.getElementById('dt_escala').addEventListener('change', function () {
         const cultoSelect = document.getElementById('culto_id');

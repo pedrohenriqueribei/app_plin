@@ -142,6 +142,9 @@
         </form>
     </div>
 </main>
+@endsection
+
+@section('scripts')
 
 <script>
     window.onload = function() {

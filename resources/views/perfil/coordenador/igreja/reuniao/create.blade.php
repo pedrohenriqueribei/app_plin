@@ -27,14 +27,14 @@
                     <div class="md:col-span-2">
                         <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Título da Reunião</label>
                         <input type="text" name="titulo" value="{{ old('titulo') }}" placeholder="Ex: Planejamento Trimestral"
-                               class="w-full px-5 py-4 rounded-2xl border-gray-100 bg-gray-50 focus:bg-white focus:ring-4 focus:ring-orange-100 focus:border-orange-500 transition-all font-semibold @error('titulo') border-red-500 ring-4 ring-red-50 @enderror">
+                               class="w-full px-5 py-4 rounded-2xl bg-gray-50 focus:bg-white focus:ring-4 focus:ring-orange-100 focus:border-orange-500 transition-all font-semibold @error('titulo') border-red-500 ring-4 ring-red-50 @enderror">
                         @error('titulo') <span class="text-red-500 text-xs font-bold mt-2 ml-2">{{ $message }}</span> @enderror
                     </div>
 
                     <div class="md:col-span-2">
                         <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Pauta / Descrição</label>
                         <textarea name="descricao" rows="3" placeholder="O que será discutido?"
-                                  class="w-full px-5 py-4 rounded-2xl border-gray-100 bg-gray-50 focus:bg-white focus:ring-4 focus:ring-orange-100 focus:border-orange-500 transition-all font-medium @error('descricao') border-red-500 @enderror">{{ old('descricao') }}</textarea>
+                                  class="w-full px-5 py-4 rounded-2xl bg-gray-50 focus:bg-white focus:ring-4 focus:ring-orange-100 focus:border-orange-500 transition-all font-medium @error('descricao') border-red-500 @enderror">{{ old('descricao') }}</textarea>
                         @error('descricao') <span class="text-red-500 text-xs font-bold mt-2 ml-2">{{ $message }}</span> @enderror
                     </div>
 
@@ -63,15 +63,13 @@
                     <div>
                         <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Data</label>
                         <input type="date" name="data" value="{{ old('data') }}"
-                               class="w-full px-5 py-4 rounded-2xl border-gray-100 bg-gray-50 focus:bg-white focus:ring-4 focus:ring-orange-100 focus:border-orange-500 transition-all font-bold 
-                               @error('data') border-red-500 @enderror">
+                               class="w-full px-5 py-4 rounded-2xl border-gray-100 bg-gray-50 focus:bg-white focus:ring-4 focus:ring-orange-100 focus:border-orange-500 transition-all font-bold ">
                         @error('data') <span class="text-red-500 text-xs font-bold mt-2 ml-2">{{ $message }}</span> @enderror
                     </div>
                     <div>
                         <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Início</label>
                         <input type="time" name="hora_inicio" value="{{ old('hora_inicio') }}"
-                               class="w-full px-5 py-4 rounded-2xl border-gray-100 bg-gray-50 focus:bg-white focus:ring-4 focus:ring-orange-100 focus:border-orange-500 transition-all font-bold 
-                               @error('hora_inicio') border-red-500 @enderror">
+                               class="w-full px-5 py-4 rounded-2xl border-gray-100 bg-gray-50 focus:bg-white focus:ring-4 focus:ring-orange-100 focus:border-orange-500 transition-all font-bold ">
                         @error('hora_inicio') <span class="text-red-500 text-xs font-bold mt-2 ml-2">{{ $message }}</span> @enderror
                     </div>
                     <div>
@@ -121,7 +119,9 @@
         </form>
     </div>
 </main>
+@endsection
 
+@section('scripts')
 <script>
     // Executa ao carregar para manter o estado caso volte com erro de validação
     window.onload = function() {

@@ -181,6 +181,8 @@
     </div>
 </div>
 
+
+@section('scripts')
 <script>
     function previewPai(event) {
         var reader = new FileReader();
@@ -198,3 +200,4 @@
         reader.readAsDataURL(event.target.files[0]);
     }
 </script>
+@endsection

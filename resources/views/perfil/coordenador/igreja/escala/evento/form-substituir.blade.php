@@ -79,9 +79,11 @@
             </ul>
         </div>
     @endif
-
+</main>
+@endsection
 
     {{-- Script para carregar professores por classe --}}
+    @section('scripts')
     <script>
         document.getElementById('classe_id')?.addEventListener('change', function () {
             const classeId = this.value;
@@ -145,6 +147,6 @@
     });
 
     </script>
-</main>
+
 
 @endsection

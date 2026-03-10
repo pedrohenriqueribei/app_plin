@@ -55,6 +55,8 @@
     </ul>
 </nav>
 
+
+@section('scripts')
 <script>
     function Menu(e) {
         let list = document.querySelector('ul');

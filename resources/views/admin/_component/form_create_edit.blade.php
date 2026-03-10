@@ -164,6 +164,8 @@
     </div>
 </div>
 
+
+@section('scripts')
 <script>
     function previewmae(event) {
         var reader = new FileReader();
@@ -181,3 +183,4 @@
         reader.readAsDataURL(event.target.files[0]);
     }
 </script>
+@endsection

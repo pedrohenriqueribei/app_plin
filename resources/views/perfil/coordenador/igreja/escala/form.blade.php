@@ -116,8 +116,10 @@
         </form>
     </div>
 </main>
+@endsection
 
 {{-- Script: Carregar professores por classe --}}
+@section('scripts')
 <script>
     document.getElementById('classe_id')?.addEventListener('change', function () {
         const classeId = this.value;
