@@ -14,8 +14,13 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+
+            fontSize: {
+                'xxs': '0.625rem', // 10px
+            }
         },
     },
 
     plugins: [forms],
+
 };

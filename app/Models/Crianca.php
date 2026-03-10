@@ -75,6 +75,12 @@ class Crianca extends Model
         return Sexo::from($this->attributes['sexo'])->label();
     }
 
+    //data do último check-in
+    public function ultimoCheckin()
+    {
+        return $this->hasOne(Checkin::class)->latestOfMany();
+    }
+
     public function getPrimeiroNomeAttribute(): ?string
     {
         $nomes = explode(' ', trim($this->attributes['nome']));

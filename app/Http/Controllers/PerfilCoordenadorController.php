@@ -345,11 +345,13 @@ class PerfilCoordenadorController extends Controller
         $data = Carbon::create()->month($mes);
 
         $criancas = Crianca::whereMonth('data_nasc', $mes)
+            ->with('ultimoCheckin')
             ->get()
             ->map(function ($item) {
                 return [
                     'nome' => $item->nome,
                     'data_nascimento' => $item->data_nasc,
+                    'ultimo_checkin' => $item->ultimoCheckin->created_at ? Carbon::parse($item->checkins_max_created_at)->format('d/m/Y') : null,
                     'tipo' => 'Criança',
                     'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
                 ];
