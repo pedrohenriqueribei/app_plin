@@ -10,9 +10,9 @@ use Illuminate\Http\Request;
 class CoordenadorCheckinController extends Controller
 {
     //
-    public function store (Coordenador $coordenador, CheckIn $checkin){
+    public function show (Coordenador $coordenador, CheckIn $checkin){
 
-        return view('perfil.coordenador.checkin.store', ['coordenador' => $coordenador, 'checkin' => $checkin]);
+        return view('perfil.coordenador.checkin.show', ['coordenador' => $coordenador, 'checkin' => $checkin]);
     }
 
     //atualizar turma da crianca pela idade

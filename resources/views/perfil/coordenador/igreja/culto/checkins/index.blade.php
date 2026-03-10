@@ -132,7 +132,7 @@
                                                             {{ substr($checkin->crianca->nome, 0, 1) }}
                                                         </div>
                                                     @endif
-                                                    <a href="{{ route('perfil.coordenador.checkin.crianca.store', ['coordenador' => $coordenador, 'checkin' => $checkin]) }}" 
+                                                    <a href="{{ route('perfil.coordenador.checkin.crianca.show', ['coordenador' => $coordenador, 'checkin' => $checkin]) }}" 
                                                        class="text-sm font-bold text-gray-700 hover:text-green-600">
                                                         {{ $checkin->crianca->nome }}
                                                     </a>

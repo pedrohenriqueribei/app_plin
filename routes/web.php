@@ -388,7 +388,7 @@ Route::prefix('perfil/coordenador')
                 });
 
             });
-            Route::get('/checkin/{checkin}', [CoordenadorCheckinController::class, 'store'])->name('checkin.crianca.store');
+            Route::get('/checkin/{checkin}', [CoordenadorCheckinController::class, 'show'])->name('checkin.crianca.show');
             Route::patch('/checkin/{checkin}', [CoordenadorCheckinController::class, 'atualizarTurma'])->name('checkin.crianca.atualizar.turma');
         });
     });
