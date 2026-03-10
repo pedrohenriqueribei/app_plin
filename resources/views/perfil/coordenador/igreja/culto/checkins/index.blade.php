@@ -118,6 +118,7 @@
                                     <tr class="text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-50">
                                         <th class="pb-3 px-2">Criança</th>
                                         <th class="pb-3 text-center">Idade</th>
+                                        <th class="pb-3 text-center">Sexo</th>
                                         <th class="pb-3">Responsável</th>
                                         <th class="pb-3 text-right">Check-in</th>
                                     </tr>
@@ -142,6 +143,9 @@
                                             </td>
                                             <td class="py-4 text-center">
                                                 <span class="px-2 py-1 bg-gray-100 rounded-lg text-[10px] font-black text-gray-500 uppercase">{{ $checkin->crianca->idade }} anos</span>
+                                            </td>
+                                            <td class="py-4 text-center">
+                                                <span class="px-2 py-1  rounded-lg text-[10px] font-black @if($checkin->crianca->sexo == 'M') bg-blue-100 text-blue-500 @else bg-pink-200 text-pink-500 @endif uppercase">{{ $checkin->crianca->sexo_enum }}</span>
                                             </td>
                                             <td class="py-4 text-xs font-medium text-gray-500">
                                                 {{ $checkin->mae->nome ?? $checkin->pai->nome }}
