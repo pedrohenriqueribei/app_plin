@@ -1,124 +1,121 @@
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
 
-    <!-- Nome -->
-    <div class="mb-4 w-full">
-        <label for="nome" class="block font-medium text-sm text-gray-700">Nome</label>
-        <input type="text" name="nome" id="nome" placeholder="{{ $igreja->nome }}" value="{{ old('nome', $evento->nome ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600 text-1xl">{{ $errors->first('nome') }}</span>
+    <div class="md:col-span-2">
+        <label for="nome" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Nome do Evento</label>
+        <input type="text" name="nome" id="nome" 
+               placeholder="Ex: Congresso de Crianças 2026" 
+               value="{{ old('nome', $evento->nome ?? '') }}" 
+               class="block w-full px-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none">
+        @error('nome') <span class="text-rose-500 text-xs font-bold mt-1 ml-1">{{ $message }}</span> @enderror
     </div>
 
-    <div class="mb-4 w-full flex justify-center">
-        @if(isset($evento) && $evento->banner)
-            <img src="{{ asset('storage/' . $evento->banner) }}" alt="Banner" class="w-38 h-38 object-cover rounded-md mt-2">
-        @endif
-    </div>
-    
-    <!-- Descrição -->
-    <div class="mb-4 w-full">
-        <label for="descricao" class="block font-medium text-sm text-gray-700">Descrição</label>
-        <input type="text" name="descricao" id="descricao" value="{{ old('descricao', $evento->descricao ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600 text-1xl">{{ $errors->first('descricao') }}</span>
+    <div class="md:col-span-2">
+        <label for="descricao" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Descrição do Evento</label>
+        <textarea name="descricao" id="descricao" rows="2"
+                  class="block w-full px-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none">{{ old('descricao', $evento->descricao ?? '') }}</textarea>
+        @error('descricao') <span class="text-rose-500 text-xs font-bold mt-1 ml-1">{{ $message }}</span> @enderror
     </div>
 
-    <!-- Tipo do evento -->
-    <div class="mb-4 w-full">
-        <label for="tipo_evento" class="block font-medium text-sm text-gray-700">Tipo do Evento</label>
-        <select name="tipo_evento" id="tipo_evento" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="" disabled>Selecione</option>
+    <div class="w-full">
+        <label for="tipo_evento" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Tipo do Evento</label>
+        <select name="tipo_evento" id="tipo_evento" 
+                class="block w-full px-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none appearance-none">
+            <option value="" disabled {{ !isset($evento) ? 'selected' : '' }}>Selecione o tipo</option>
             @foreach(App\Enums\TipoEvento::cases() as $tipo_evento)
                 <option value="{{ $tipo_evento->value }}" {{ old('tipo_evento', $evento->tipo_evento ?? '') == $tipo_evento->value ? 'selected' : '' }}>
                     {{ $tipo_evento->label() }}
                 </option>
             @endforeach
         </select>
-        <span class="text-yellow-600">{{ $errors->first('tipo_evento') }}</span>
+        @error('tipo_evento') <span class="text-rose-500 text-xs font-bold mt-1 ml-1">{{ $message }}</span> @enderror
     </div>
 
-    <!-- Data Início -->
-    <div class="mb-4 w-full">
-        <label for="dt_inicio" class="block font-medium text-sm text-gray-700">Data de Início</label>
-        <input type="date" name="dt_inicio" id="dt_inicio"
-            value="{{ old('dt_inicio', isset($evento) && $evento->dt_inicio ? $evento->dt_inicio->format('Y-m-d') : '') }}"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-
-        <span class="text-yellow-600">{{ $errors->first('dt_inicio') }}</span>
-    </div>
-
-    <!-- Hora do Início -->
-    <div class="mb-4 w-full">
-        <label for="hr_inicio" class="block font-medium text-sm text-gray-700">Hora de Início</label>
-        <input type="time" name="hr_inicio" id="hr_inicio" value="{{ old('hr_inicio', $evento->hr_inicio ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600">{{ $errors->first('hr_inicio') }}</span>
-    </div>
-
-    <!-- Data do término -->
-    <div class="mb-4 w-full">
-        <label for="dt_fim" class="block font-medium text-sm text-gray-700">Data de Término</label>
-        <input type="date" name="dt_fim" id="dt_fim"
-            value="{{ old('dt_fim', isset($evento) && $evento->dt_fim ? $evento->dt_fim->format('Y-m-d') : '') }}"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-
-        <span class="text-yellow-600">{{ $errors->first('dt_fim') }}</span>
-    </div>
-
-    <!-- Hora do término -->
-    <div class="mb-4 w-full">
-        <label for="hr_fim" class="block font-medium text-sm text-gray-700">Hora de Início</label>
-        <input type="time" name="hr_fim" id="hr_fim" value="{{ old('hr_fim', $evento->hr_fim ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-        <span class="text-yellow-600">{{ $errors->first('hr_fim') }}</span>
-    </div>
-
-    <!-- Banner -->
-    <div class="mb-4 w-full">
-        <label for="banner" class="block text-sm font-medium text-gray-700">Banner</label>
-
-        <div class="mt-2 rounded-md shadow-sm border border-gray-300 overflow-hidden">
-            <input type="file" name="banner" id="banner" accept="image/*" 
-            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+    <div class="w-full">
+        <label for="taxa_inscricao" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Taxa de Inscrição (R$)</label>
+        <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">R$</span>
+            <input type="text" name="taxa_inscricao" id="taxa_inscricao"
+                   placeholder="0,00"
+                   value="{{ old('taxa_inscricao', isset($evento) ? number_format($evento->taxa_inscricao, 2, ',', '.') : '') }}" 
+                   class="valor-monetario block w-full pl-12 pr-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-bold focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none">
         </div>
-        <span class="text-yellow-600">{{ $errors->first('banner') }}</span>
-        <small class="text-sm text-sky-900 font-semibold">Obs. caso o banner permaneça o mesmo, não precisa ser carregado novamente.</small>
+        @error('taxa_inscricao') <span class="text-rose-500 text-xs font-bold mt-1 ml-1">{{ $message }}</span> @enderror
     </div>
 
-    <!-- Taxa da Inscrição -->
-    <div class="mb-4 w-full">
-        <label for="taxa_inscricao" class="block font-medium text-sm text-gray-700">Valor da Taxa Inscrição (R$)</label>
-        <input
-            type="text"
-            name="taxa_inscricao"
-            value="{{ old('taxa_inscricao', isset($evento) ? number_format($evento->taxa_inscricao, 2, ',', '.') : '') }}"
-            class="valor-monetario mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-
-        <span class="text-yellow-600">{{ $errors->first('taxa_inscricao') }}</span>
+    <div class="md:col-span-2 mt-4">
+        <h3 class="text-[10px] font-black uppercase text-indigo-400 tracking-[0.2em] border-b border-indigo-50 pb-2 mb-2">Cronograma do Evento</h3>
     </div>
 
-    <!-- Data Início da Inscrição -->
-    <div class="mb-4 w-full">
-        <label for="dt_inicio_inscricoes" class="block font-medium text-sm text-gray-700">Data de Início das Inscrições</label>
+    <div class="grid grid-cols-2 gap-4">
+        <div>
+            <label for="dt_inicio" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1">Data Início</label>
+            <input type="date" name="dt_inicio" id="dt_inicio"
+                   value="{{ old('dt_inicio', isset($evento) && $evento->dt_inicio ? $evento->dt_inicio->format('Y-m-d') : '') }}"
+                   class="block w-full px-3 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none">
+        </div>
+        <div>
+            <label for="hr_inicio" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1">Hora Início</label>
+            <input type="time" name="hr_inicio" id="hr_inicio" 
+                   value="{{ old('hr_inicio', $evento->hr_inicio ?? '') }}" 
+                   class="block w-full px-3 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none">
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+        <div>
+            <label for="dt_fim" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1">Data Término</label>
+            <input type="date" name="dt_fim" id="dt_fim"
+                   value="{{ old('dt_fim', isset($evento) && $evento->dt_fim ? $evento->dt_fim->format('Y-m-d') : '') }}"
+                   class="block w-full px-3 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none">
+        </div>
+        <div>
+            <label for="hr_fim" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1">Hora Término</label>
+            <input type="time" name="hr_fim" id="hr_fim" 
+                   value="{{ old('hr_fim', $evento->hr_fim ?? '') }}" 
+                   class="block w-full px-3 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none">
+        </div>
+    </div>
+
+    <div class="md:col-span-2 mt-4">
+        <h3 class="text-[10px] font-black uppercase text-emerald-400 tracking-[0.2em] border-b border-emerald-50 pb-2 mb-2">Período de Inscrição</h3>
+    </div>
+
+    <div class="w-full">
+        <label for="dt_inicio_inscricoes" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Início das Inscrições</label>
         <input type="date" name="dt_inicio_inscricoes" id="dt_inicio_inscricoes"
-            value="{{ old('dt_inicio_inscricoes', isset($evento) && $evento->dt_inicio_inscricoes ? $evento->dt_inicio_inscricoes->format('Y-m-d') : '') }}"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-
-        <span class="text-yellow-600">{{ $errors->first('dt_inicio_inscricoes') }}</span>
+               value="{{ old('dt_inicio_inscricoes', isset($evento) && $evento->dt_inicio_inscricoes ? $evento->dt_inicio_inscricoes->format('Y-m-d') : '') }}"
+               class="block w-full px-4 py-3 rounded-2xl border-slate-200 bg-emerald-50/20 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all outline-none">
     </div>
 
-    <!-- Data Limite da Inscrição -->
-    <div class="mb-4 w-full">
-        <label for="dt_limite_inscricoes" class="block font-medium text-sm text-gray-700">Data de Limite das Inscrições</label>
+    <div class="w-full">
+        <label for="dt_limite_inscricoes" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Limite de Inscrições</label>
         <input type="date" name="dt_limite_inscricoes" id="dt_limite_inscricoes"
-            value="{{ old('dt_limite_inscricoes', isset($evento) && $evento->dt_limite_inscricoes ? $evento->dt_limite_inscricoes->format('Y-m-d') : '') }}"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-
-        <span class="text-yellow-600">{{ $errors->first('dt_limite_inscricoes') }}</span>
+               value="{{ old('dt_limite_inscricoes', isset($evento) && $evento->dt_limite_inscricoes ? $evento->dt_limite_inscricoes->format('Y-m-d') : '') }}"
+               class="block w-full px-4 py-3 rounded-2xl border-slate-200 bg-rose-50/20 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-rose-500/10 focus:border-rose-500 transition-all outline-none">
     </div>
 
-    <!-- Permitir check-in somente de inscritos -->
-    <div class="mb-4 w-full">
-        <label for="checkin_somente_inscritos" class="block font-medium text-sm text-gray-700">Permitir Check-in apenas de quem estiver inscrito?</label>
-        <select name="checkin_somente_inscritos" id="checkin_somente_inscritos" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <option value="1">Sim, apenas crianças inscritas podem fazer check-in</option>
-            <option value="0">Não, qualquer criança, mesmo sem inscrição pode fazer check-in</option>
+    <div class="md:col-span-2">
+        <label for="checkin_somente_inscritos" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Regra de Check-in</label>
+        <select name="checkin_somente_inscritos" id="checkin_somente_inscritos" 
+                class="block w-full px-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none appearance-none">
+            <option value="1" {{ (old('checkin_somente_inscritos', $evento->checkin_somente_inscritos ?? '') == 1) ? 'selected' : '' }}>Bloquear: Apenas crianças inscritas</option>
+            <option value="0" {{ (old('checkin_somente_inscritos', $evento->checkin_somente_inscritos ?? '') == 0) ? 'selected' : '' }}>Livre: Qualquer criança (mesmo sem inscrição)</option>
         </select>
     </div>
 
+    <div class="md:col-span-2 mt-4">
+        <label class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-3 ml-1">Banner do Evento</label>
+        <div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50/30">
+            @if(isset($evento) && $evento->banner)
+                <div class="relative group shrink-0">
+                    <img src="{{ asset('storage/' . $evento->banner) }}" class="w-24 h-24 object-cover rounded-2xl shadow-md border-4 border-white">
+                </div>
+            @endif
+            <div class="flex-1 w-full text-center md:text-left">
+                <input type="file" name="banner" id="banner" accept="image/*" 
+                       class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-6 file:rounded-full file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 transition-all cursor-pointer">
+                <p class="mt-2 text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Não carregar para manter o atual • Máx: 2MB</p>
+            </div>
+        </div>
+    </div>
 </div>

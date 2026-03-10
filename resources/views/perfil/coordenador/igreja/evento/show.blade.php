@@ -1,309 +1,201 @@
 @extends('perfil.layouts.base')
 
-@section('titulo', 'Evento')
+@section('titulo', 'Detalhes do Evento')
 
 @section('conteudo')
+@php use App\Enums\StatusEscala; @endphp
 
-@php
-    use App\Enums\StatusEscala;
-@endphp
-<!--Main-->
-<main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow ">
+<main class="max-w-6xl mx-auto px-4 pb-16 mt-24">
+    @component('msg_feedback_session') @endcomponent
 
-    @component('msg_feedback_session')
-    @endcomponent
-
-    <h1 class="titulo-1">{{ $evento->nome }} </h1>
-
-    <!-- Informações do evento -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Informações</legend>
-    
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <!-- Banner -->
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+        <div class="flex flex-col md:flex-row">
             @if($evento->banner)
-                <div class="mb-4 md:col-span-2 text-center">
-                    <img src="{{ asset('storage/' . $evento->banner) }}" alt="Banner" class="w-40 h-40 object-cover mx-auto shadow">
+                <div class="md:w-1/3 h-64 md:h-auto overflow-hidden">
+                    <img src="{{ asset('storage/' . $evento->banner) }}" alt="Banner" class="w-full h-full object-cover">
                 </div>
             @endif
-            <div>
-                <strong>Descrição:</strong>
-                <p>{{ $evento->descricao }}</p>
-            </div>
-
-            <div>
-                <strong>Tipo do evento:</strong>
-                <p>{{ $evento->tipo_evento_enum }}</p>
-            </div>
-
-            <div>
-                <strong>Data Início:</strong>
-                <p>{{ $evento->dt_inicio_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Hora disponível para check-in</strong>
-                <p>{{ $evento->hora_inicio_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Data Término:</strong>
-                <p>{{ $evento->dt_fim_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Hora fim para check-in</strong>
-                <p>{{ $evento->hora_fim_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Taxa de Inscrição</strong>
-                <p>{{ $evento->taxa_inscricao_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Data Início das Inscrições</strong>
-                <p>{{ !is_null($evento->dt_inicio_inscricoes) ? $evento->dt_inicio_inscricoes_formatado : 'Não informado' }}</p>
-            </div>
-
-            <div>
-                <strong>Data Limite das Inscrições</strong>
-                <p>{{ !is_null($evento->dt_limite_inscricoes) ? $evento->dt_limite_inscricoes_formatado : 'Não informado'}}</p>
-            </div>
-
-            <div>
-                <strong>Permite Apenas Check-in de Inscrito</strong>
-                <p>{{ $evento->checkin_somente_inscritos_label }}</p>
+            <div class="p-8 flex-1">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-[10px] font-black uppercase tracking-widest rounded-full">
+                            {{ $evento->tipo_evento_enum }}
+                        </span>
+                        <h1 class="text-4xl font-black text-slate-800 tracking-tight mt-3">{{ $evento->nome }}</h1>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="{{ route('perfil.coordenador.igreja.evento.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
+                           class="p-3 bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200 transition-all shadow-sm flex items-center gap-2 font-bold text-sm">
+                            <ion-icon name="create"></ion-icon>
+                        </a>
+                    </div>
+                </div>
+                <p class="text-slate-500 mt-4 leading-relaxed font-medium">{{ $evento->descricao }}</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Início</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->dt_inicio_formatado }}</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Término</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->dt_fim_formatado }}</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Taxa</p>
+                        <p class="text-sm font-bold text-emerald-600">{{ $evento->taxa_inscricao_formatado }}</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl border-2 border-dashed border-indigo-100 flex items-center justify-center">
+                        <a href="{{ route('perfil.coordenador.igreja.evento.gestao.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
+                           class="text-indigo-600 font-black text-[10px] uppercase flex items-center gap-1 hover:scale-105 transition-transform">
+                            <ion-icon name="cash" class="text-lg"></ion-icon> Gestão Financeira
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
-    </fieldset>
-    <br>
-
-    <br>
-
-    <div class="flex justify-end">
-        <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="botao_azul mb-2 ">Escalar professores</a>
     </div>
 
-    <!-- Escala para este evento -->
-     <fieldset class="w-full col-span-2 md:col-span-3 p-4 mt-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Escala de professores</legend>
-
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+        <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+            <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
+                <ion-icon name="school" class="text-blue-500"></ion-icon> Escala de Professores
+            </h2>
+            <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
+               class="px-4 py-2 bg-blue-600 text-white text-[10px] font-black uppercase rounded-full shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">
+                Escalar Novo
+            </a>
+        </div>
         <div class="overflow-x-auto">
-            @if($evento->escalaEventos->count())
-                <table class="w-full bg-white shadow rounded overflow-hidden">
-                    <thead class="bg-gray-100">
-                        <tr>
-                            <th></th>
-                            <th class="px-4 py-2 text-left">Classe</th>
-                            <th class="px-4 py-2 text-left">Professor</th>
-                            <th class="px-4 py-2 text-left">Presença</th>
-                            <th class="px-4 py-2 text-left">Ação</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($evento->escalaEventos as $escala_evento)
-                            <tr class="border-t">
-                                <td class="py-2 px-4 border-b">
-                                    @if($escala_evento->classe->foto)
-                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                            <img src="{{ asset('storage/' . $escala_evento->classe->foto) }}" alt="logo da classe" class="w-full h-full object-cover">
-                                        </div>
-                                    @endif
-                                </td>
-                                <td class="px-4 py-2">{{ $escala_evento->classe->nome }}</td>
-                                <td class="px-4 py-2">{{ $escala_evento->professor->nome }}</td>
-                                <td class="px-4 py-2 font-bold text-center text-blue-800">
+            <table class="w-full text-left">
+                <tbody class="divide-y divide-slate-100">
+                    @forelse($evento->escalaEventos as $escala_evento)
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-4">
+                                    <img src="{{ $escala_evento->classe->foto ? asset('storage/' . $escala_evento->classe->foto) : asset('images/default_class.png') }}" 
+                                         class="w-12 h-12 rounded-xl object-cover shadow-sm">
+                                    <div>
+                                        <p class="font-black text-slate-700 leading-none">{{ $escala_evento->professor->nome }}</p>
+                                        <p class="text-xs text-slate-400 mt-1">{{ $escala_evento->classe->nome }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-slate-100 text-slate-600 text-[9px] font-black uppercase rounded-full">
                                     {{ $escala_evento->status_label }}
-                                </td>
-                                <td class="px-4 py-2">
-                                    
-                                    @if($escala_evento->status != StatusEscala::AUSENTE)
-                                        <a href="{{ route('perfil.coordenador.igreja.escala.evento.edit', [
-                                                'coordenador' => $coordenador, 
-                                                'igreja' => $igreja, 
-                                                'evento' => $evento, 
-                                                'escala_evento' => $escala_evento, 
-                                                'professor' => $escala_evento->professor
-                                                ]) }}" class="link-yellow">
-                                            Editar
-                                        </a>
-                                    @endif
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-2">
+                                    <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.presenca', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post">
+                                        @csrf @method('PATCH')
+                                        <button title="Presente" class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-all"><ion-icon name="checkmark"></ion-icon></button>
+                                    </form>
+                                    <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.falta', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post">
+                                        @csrf @method('PATCH')
+                                        <button title="Falta" class="w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all"><ion-icon name="close"></ion-icon></button>
+                                    </form>
+                                    <form action="{{ route('perfil.coordenador.igreja.escala.evento.cancelar', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post">
+                                        @csrf @method('DELETE')
+                                        <button title="Excluir da Escala" class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center hover:bg-slate-800 hover:text-white transition-all"><ion-icon name="trash"></ion-icon></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td class="px-6 py-8 text-center text-slate-400 font-medium">Nenhum professor escalado.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-                                    <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.presenca', [
-                                        'coordenador' => $coordenador, 
-                                        'igreja' => $igreja, 
-                                        'evento' => $evento, 
-                                        'escala_evento' => $escala_evento, 
-                                        'professor' => $escala_evento->professor->id]) }}" method="post" class="flex items-center">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit" class="text-blue-600 hover:font-semibold">
-                                            Presente
-                                        </button>
-                                    </form>
-                                    
-                                    <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.falta', [
-                                        'coordenador' => $coordenador, 
-                                        'igreja' => $igreja, 
-                                        'evento' => $evento, 
-                                        'escala_evento' => $escala_evento, 
-                                        'professor' => $escala_evento->professor->id]) }}" method="post" class="flex items-center">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit" class="text-red-600 hover:font-semibold">
-                                            Falta
-                                        </button>
-                                    </form>
-
-                                    <form action="{{ route('perfil.coordenador.igreja.escala.evento.cancelar', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post" class="flex items-center">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-orange-500 hover:font-semibold">
-                                            Cancelar
-                                        </button>
-                                    </form>
-                                    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-blue-50/30">
+                <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
+                    <ion-icon name="qr-code" class="text-blue-600"></ion-icon> Check-ins
+                </h2>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $evento->checkins->count() }} total</span>
+            </div>
+            <div class="max-h-[400px] overflow-y-auto">
+                <table class="w-full text-left">
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse($evento->checkins as $checkin)
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-3">
+                                        <img src="{{ $checkin->crianca->foto ? asset('storage/' . $checkin->crianca->foto) : asset('images/default_kid.png') }}" class="w-10 h-10 rounded-full object-cover">
+                                        <div>
+                                            <p class="text-xs font-black text-slate-700">{{ $checkin->crianca->nome }}</p>
+                                            <p class="text-[10px] text-slate-400">{{ $checkin->created_at->format('H:i') }} • {{ $checkin->classe->nome }}</p>
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr><td class="px-6 py-8 text-center text-slate-400 text-xs">Aguardando check-ins...</td></tr>
+                        @endforelse
                     </tbody>
                 </table>
-            @else
-                <p class="text-gray-600">Nenhuma escala cadastrada para esta data e culto.</p>
-                <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="link">Escalar professores</a>
-            @endif
+            </div>
         </div>
-     </fieldset>
 
-    <br>
-    <a href="{{ route('perfil.coordenador.igreja.evento.gestao.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="botao_amarelo flex align-baseline"><ion-icon name="cash" size="large"></ion-icon> Gestão Financeira</a>
-    <br>
-
-    <!-- Check-ins -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 mt-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Check-ins</legend>
-
-        <div class="overflow-x-auto">
-            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                <thead>
-                    <tr>
-                        <th class="py-2 px-4 border-b"></th>
-                        <th class="py-2 px-4 border-b">Criança</th>
-                        <th class="py-2 px-4 border-b">Idade</th>
-                        
-                        <th class="py-2 px-4 border-b">Classe</th>
-                        <th class="py-2 px-4 border-b">Responsável</th>
-                        <th class="py-2 px-4 border-b">Data do check-in</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    @forelse ($evento->checkins as $checkin)
-                        <tr class="hover:bg-gray-100">
-                            <td class="py-2 px-4 border-b">
-                                @if($checkin->crianca->foto)
-                                    <div class="w-20 h-20 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                        <img src="{{ asset('storage/' . $checkin->crianca->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-emerald-50/30">
+                <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
+                    <ion-icon name="people" class="text-emerald-600"></ion-icon> Inscrições
+                </h2>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $evento->inscricoes->count() }} crianças</span>
+            </div>
+            <div class="max-h-[400px] overflow-y-auto">
+                <table class="w-full text-left">
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse($evento->inscricoes as $inscricao)
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <img src="{{ $inscricao->crianca->foto ? asset('storage/' . $inscricao->crianca->foto) : asset('images/default_kid.png') }}" class="w-10 h-10 rounded-full object-cover">
+                                            <div>
+                                                <p class="text-xs font-black text-slate-700">{{ $inscricao->crianca->nome }}</p>
+                                                <p class="text-[9px] font-bold {{ $inscricao->status_pagamento_label == 'Pago' ? 'text-emerald-500' : 'text-amber-500' }} uppercase">{{ $inscricao->status_pagamento_label }}</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-1">
+                                            <form action="{{ route('perfil.coordenador.igreja.inscricao.confirmar.pagamento', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="POST">
+                                                @csrf @method('PUT')
+                                                <button class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-1 rounded-lg font-bold hover:bg-emerald-200 transition-all">Pagar</button>
+                                            </form>
+                                            <a href="{{ route('perfil.coordenador.igreja.inscricao.comprovante', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao ]) }}" class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded-lg font-bold hover:bg-slate-200 transition-all">Ver</a>
+                                        </div>
                                     </div>
-                                @endif
-                            </td>
-                            <td class="py-2 px-4 border-b">{{ $checkin->crianca->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $checkin->crianca->idade }} anos</td>
-                            
-                            <td class="py-2 px-4 border-b">{{ $checkin->classe->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $checkin->mae_id ? $checkin->mae->nome : $checkin->pai->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $checkin->created_at->format('d/M/Y \à\s H:i') }}</td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="py-4 text-center text-gray-500">Não há checki-ins para este evento</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td class="px-6 py-8 text-center text-slate-400 text-xs">Nenhuma inscrição ainda.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </fieldset>
-    <br>
+    </div>
 
-    <!-- Inscrições no evento -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 mt-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Inscrições de crianças</legend>
+    <div class="mt-12 flex flex-col md:flex-row items-center justify-between gap-4">
+        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+           class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm">
+            <ion-icon name="arrow-back-outline"></ion-icon> Voltar para Igreja
+        </a>
 
-        <div class="overflow-x-auto">
-            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                <thead>
-                    <tr>
-                        <th class="py-2 px-4 border-b"></th>
-                        <th class="py-2 px-4 border-b">Criança</th>
-                        
-                        <th class="py-2 px-4 border-b">Responsável</th>
-                        <th class="py-2 px-4 border-b">Data da inscrição</th>
-                        <th class="py-2 px-4 border-b">Status Pagamento</th>
-                        <th class="py-2 px-4 border-b">Ação</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    @forelse ($evento->inscricoes as $inscricao)
-                        <tr class="hover:bg-gray-100">
-                            <td class="py-2 px-4 border-b">
-                                @if($inscricao->crianca->foto)
-                                    <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                        <img src="{{ asset('storage/' . $inscricao->crianca->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
-                                    </div>
-                                @endif
-                            </td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->crianca->nome }}</td>
-                            
-                            <td class="py-2 px-4 border-b text-center">{{ $inscricao->mae_id ? $inscricao->mae->nome : $inscricao->pai->nome }}</td>
-                            <td class="py-2 px-4 border-b text-center">{{ $inscricao->created_at->format('d/M \à\s H:i') }}</td>
-                            <td class="py-2 px-4 border-b text-center">{{ $inscricao->status_pagamento_label }}</td>
-                            <td class="py-2 px-4 border-b text-center">
-                                <form action="{{ route('perfil.coordenador.igreja.inscricao.confirmar.pagamento', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="POST">
-                                    @csrf
-                                    @method('PUT')
-
-                                    <button type="submit" class="link">Confirmar pagamento</button>
-                                </form>
-                                
-                                <form action="{{ route('perfil.coordenador.igreja.inscricao.cancelar', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="post">
-                                    @csrf
-                                    @method('PUT')
-                                    <button type="submit" class="link-yellow">Cancelar</button>
-                                </form>
-
-                                <form action="{{ route('perfil.coordenador.igreja.inscricao.insentar', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="post">
-                                    @csrf
-                                    @method('PUT')
-                                    <button type="submit" class="link-blue">Insentar</button>
-                                </form>
-                                
-                                <a href="{{ route('perfil.coordenador.igreja.inscricao.comprovante', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao ]) }}" class="link-red">Ver comprovante</a>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="py-4 text-center text-gray-500">Não há inscrição para este evento</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </fieldset>
-    <br>
-
-    <div class="flex justify-center">
-        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="botao_verde">Voltar</a>
-        <a href="{{ route('perfil.coordenador.igreja.evento.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" class="botao_amarelo">Editar</a>
-
-        <form action="{{ route('perfil.coordenador.igreja.evento.destroy', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento ]) }}" method="post">
-            @csrf
-            @method('DELETE')
-
-            <button type="submit" class="botao_vermelho">Excluir evento</button>
+        <form action="{{ route('perfil.coordenador.igreja.evento.destroy', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento ]) }}" 
+              method="post" onsubmit="return confirm('Deseja realmente excluir este evento?');">
+            @csrf @method('DELETE')
+            <button type="submit" class="px-6 py-3 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition-all rounded-2xl font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+                <ion-icon name="trash-outline"></ion-icon> Excluir Evento
+            </button>
         </form>
     </div>
 </main>
-
 @endsection
