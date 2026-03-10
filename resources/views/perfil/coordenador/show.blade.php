@@ -61,6 +61,10 @@
                         </div>
                     --}}
                     <div>
+                        <p class="text-gray-400 font-medium uppercase text-[10px]">Função</p>
+                        <p class="text-gray-700 font-semibold italic">{{ $coordenador->funcao }}</p>
+                    </div>
+                    <div>
                         <p class="text-gray-400 font-medium uppercase text-[10px]">E-mail</p>
                         <p class="text-gray-700 font-semibold italic">{{ $coordenador->email }}</p>
                     </div>

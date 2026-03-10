@@ -137,6 +137,7 @@ class CoordenadorController extends Controller
             'cpf'          => ['nullable', 'string', 'size:14', Rule::unique('coordenadores', 'cpf')],
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('coordenadores', 'email')],
+            'funcao'       => ['nullable', 'string', 'max:20'],
             'dt_nasc'      => 'nullable|date|before:today',
             'estado_civil' => 'required|in:solteiro,casado,divorciado,viuvo,uniao_estavel',
             'dt_entrada'   => 'required|date',
@@ -190,6 +191,8 @@ class CoordenadorController extends Controller
             'email.email'            => 'Informe um email válido.',
             'email.max'              => 'O email não pode ter mais de 255 caracteres.',
             'email.unique'           => 'Este email já está cadastrado.',
+
+            'funcao.max'             => 'O campo função de ter no máximo 20 caracteres',
 
             'dt_nasc.required'       => 'A data de nascimento é obrigatória.',
             'dt_nasc.date'           => 'Informe uma data de nascimento válida.',

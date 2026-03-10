@@ -55,6 +55,13 @@
         <span class="text-yellow-600">{{ $errors->has('email') ? $errors->first('email') : '' }}</span>
     </div>
 
+    <!-- Função -->
+    <div class="mb-8">
+        <label for="funcao" class="block font-medium text-sm text-gray-700">Função de coordenação</label>
+        <input type="text" name="funcao" id="funcao" value="{{ $coordenador->funcao ?? old('funcao') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
+        <span class="text-yellow-600 text-1xl">{{ $errors->has('funcao') ? $errors->first('funcao') : '' }}</span>
+    </div>
+
     <!-- Data de Nascimento -->
     <div>
         <label for="dt_nasc" class="block font-medium text-sm text-gray-700">Data de Nascimento</label>

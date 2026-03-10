@@ -24,6 +24,7 @@ class Coordenador extends Authenticatable
         'nome',
         'cpf',
         'email',
+        'funcao',
         'dt_nasc',
         'estado_civil',
         'telefone',
