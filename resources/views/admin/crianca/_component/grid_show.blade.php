@@ -28,15 +28,14 @@
             <span class="text-slate-700">{{ $crianca->dt_nascimento_formatado }}</span>
         </div>
         <div>
+            <span class="block text-xs font-bold text-slate-400 uppercase">Idade</span>
+            <span class="text-slate-700">{{ $crianca->idade }}</span> anos
+        </div>
+        <div>
             <span class="block text-xs font-bold text-slate-400 uppercase">Sexo</span>
             <span class="text-slate-700">{{ $crianca->sexo_enum }}</span>
         </div>
-        <div>
-            <span class="block text-xs font-bold text-slate-400 uppercase">Status</span>
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold {{ $crianca->membro ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700' }}">
-                {{ $crianca->membro ? 'MEMBRO' : 'VISITANTE' }}
-            </span>
-        </div>
+        
         <div>
             <span class="block text-xs font-bold text-slate-400 uppercase">Medicamentos</span>
             <span class="text-slate-700">{{ $crianca->medicamentos ?: 'Nenhum' }}</span>
