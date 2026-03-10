@@ -314,29 +314,6 @@ class PerfilCoordenadorController extends Controller
         ]);
     }
 
-    //exibir check-ins de hoje
-    public function checkinsHoje(Coordenador $coordenador, Igreja $igreja){
-        $hoje = Carbon::today();
-
-        //buscar os check-ins de hoje
-        $checkins_culto = CheckIn::whereDate('created_at', $hoje)
-            ->whereNotNull('culto_id')
-            ->with(['culto', 'crianca', 'mae', 'pai']) // se quiser as relações na view
-            ->get();
-
-        $checkins_evento = CheckIn::whereDate('created_at', $hoje)
-            ->whereNotNull('evento_id')
-            ->with(['evento' , 'crianca' , 'mae' , 'pai'])
-            ->get();
-
-        return view ('perfil.coordenador.igreja.checkin_hoje', [
-            'coordenador' => $coordenador, 
-            'igreja' => $igreja, 
-            'checkins_culto' => $checkins_culto,
-            'checkins_evento' => $checkins_evento
-        ]);
-    }
-
     //exibir aniversariantes
     public function aniversariantes(Request $request, Coordenador $coordenador , Igreja $igreja )
     {

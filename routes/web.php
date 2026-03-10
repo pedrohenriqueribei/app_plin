@@ -330,9 +330,6 @@ Route::prefix('perfil/coordenador')
                     Route::put('{inscricao}/insentarinscricao', [InscricaoController::class, 'insentarInscricao'])->name('insentar');
                 });
 
-                //check-ins do dia (hoje)
-                Route::get('{igreja}/checkins_hoje', [PerfilCoordenadorController::class, 'checkinsHoje'])->name('checkins.hoje');
-
                 //coordenação de ensino
                 Route::get('{igreja}/agenda', [CoordenacaoController::class, 'agenda'])->name('agenda.index');
 
@@ -387,9 +384,14 @@ Route::prefix('perfil/coordenador')
                     )->name('presente');
                 });
 
+                Route::prefix('{igreja}/checkin')->name('checkin.')->group(function () {
+                    //check-ins do dia (hoje)
+                    Route::get('/hoje', [CoordenadorCheckinController::class, 'checkinsHoje'])->name('hoje');
+                    Route::get('/{checkin}', [CoordenadorCheckinController::class, 'show'])->name('crianca.show');
+                    Route::patch('/{checkin}', [CoordenadorCheckinController::class, 'atualizarTurma'])->name('crianca.atualizar.turma');
+                    Route::post ('/{culto}/checkin-manual-cood', [CoordenadorCheckinController::class, 'checkinManual'])->name('manual');
+                });
             });
-            Route::get('/checkin/{checkin}', [CoordenadorCheckinController::class, 'show'])->name('checkin.crianca.show');
-            Route::patch('/checkin/{checkin}', [CoordenadorCheckinController::class, 'atualizarTurma'])->name('checkin.crianca.atualizar.turma');
         });
     });
 });
