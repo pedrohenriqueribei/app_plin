@@ -437,6 +437,7 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
                     Route::get  ('/checkins/{check_in}/chamar-responsavel', [TurmaProfessorController::class, 'chamarResponsavel'])->name('chamar.responsavel.create');
                     Route::post ('/checkins/{check_in}/chamar-responsavel', [TurmaProfessorController::class, 'registrarChamadaDoResponsavel'])->name('chamar.responsavel.store');
                     Route::patch('/checkins/{check_in}/confirmar-responsavel/chamada/{chamada}', [TurmaProfessorController::class, 'confirmarChegadaResponsavel'])->name('chamar.responsavel.confirmar');
+                    Route::post ('/checkin-manual', [TurmaProfessorController::class, 'checkinManual'])->name('checkin.manual');
                 });
 
                 //turma para eventos

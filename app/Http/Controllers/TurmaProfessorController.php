@@ -9,6 +9,8 @@ use App\Models\Professor;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Events\NovaChamadaCriada;
+use App\Models\Crianca;
+use App\Enums\StatusEscala;
 
 class TurmaProfessorController extends Controller
 {
@@ -34,6 +36,21 @@ class TurmaProfessorController extends Controller
         $totalComAlergia = $checkinCriancas->whereNotNull('crianca.alergias')->count();
         $totalPne = $checkinCriancas->where('pne', true)->count();
 
+        $checkinsIds = $checkinCriancas->pluck('crianca_id');
+        // 1. Pegamos a classe através da escala
+        $classe = $escala->classe;
+
+        // 2. Calculamos as datas limites com Carbon
+        // Para ter X anos hoje, a pessoa precisa ter nascido entre (hoje - X+1 anos + 1 dia) e (hoje - X anos)
+        $dataLimiteMinima = now()->subYears($classe->idade_max + 1)->addDay()->startOfDay();
+        $dataLimiteMaxima = now()->subYears($classe->idade_min)->endOfDay();
+
+        // 3. Filtramos as crianças pela data de nascimento
+        $criancasDisponiveis = Crianca::whereNotIn('id', $checkinsIds)
+            ->whereBetween('data_nasc', [$dataLimiteMinima, $dataLimiteMaxima])
+            ->orderBy('nome')
+            ->get();
+            
         return view('perfil.professor.turma.show', [
             'professor' => $professor, 
             'escala' => $escala, 
@@ -42,7 +59,8 @@ class TurmaProfessorController extends Controller
             'totalFaltas' => $totalFaltas,
             'totalComRestricaoAlimentar' => $totalComRestricaoAlimentar,
             'totalComAlergia' => $totalComAlergia,
-            'totalPne' => $totalPne
+            'totalPne' => $totalPne,
+            'criancasDisponiveis' => $criancasDisponiveis
             ]);
     }
 
@@ -160,5 +178,55 @@ class TurmaProfessorController extends Controller
         $chamada-> update();
 
         return redirect()->back()->with('success', 'Presença dos pais e/ou responsáveis confirmado com sucesso');
+    }
+
+
+    /**
+     * Professor fazer check-in manual de criança
+     */
+    public function checkinManual(Request $request, Professor $professor, Escala $escala)
+    {
+        $request->validate([
+            'crianca_id' => 'required|exists:criancas,id',
+        ]);
+
+        try {
+            $crianca = Crianca::findOrFail($request->crianca_id);
+
+            $existe = CheckIn::where('crianca_id', $crianca->id)
+                ->where('culto_id', $escala->culto_id)
+                ->whereDate('created_at', today())
+                ->exists();
+
+            if ($existe) {
+                return back()->with('error', 'Essa criança já fez check-in neste culto.');
+            }
+
+            // Usamos o create diretamente no relacionamento para garantir o escala_id
+            CheckIn::create([
+                'crianca_id'   => $crianca->id,
+                'classe_id'    => $escala->classe_id,
+                'culto_id'     => $escala->culto_id,
+                'igreja_id'    => $escala->igreja_id,
+                'mae_id'       => $crianca->mae_id,
+                'pai_id'       => $crianca->pai_id,
+                'presenca'     => true,
+                'dt_presenca'  => now(),
+                'professor_id' => $professor->id,
+                'observacao_professor' => 'Check-in manual realizado pelo professor '.$professor->nome,
+            ]);
+
+            return back()->with('success', 'Criança adicionada e presença confirmada!');
+
+        } catch (\Exception $e) {
+            // Se o erro persistir, descomente a linha abaixo para ver o culpado no arquivo storage/logs/laravel.log
+             \Illuminate\Support\Facades\Log::error("Erro Checkin Manual: " . $e->getMessage());
+            dd([
+                'erro' => $e->getMessage(),
+                'linha' => $e->getLine(),
+                'arquivo' => $e->getFile()
+            ]);
+            return back()->with('error', 'Erro ao realizar check-in: Verifique se todos os campos da criança e da escala estão preenchidos.');
+        }
     }
 }

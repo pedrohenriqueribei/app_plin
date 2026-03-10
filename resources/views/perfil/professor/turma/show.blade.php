@@ -50,6 +50,50 @@
         @endforeach
     </div>
 
+    <!-- Funcionalidade do professor fazer check-in da criança -->
+    <div class="bg-blue-600 rounded-3xl shadow-lg shadow-blue-200 p-6 mb-10 overflow-hidden relative">
+        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-500 rounded-full opacity-50"></div>
+        
+        <div class="relative flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-white">
+                <h3 class="text-lg font-black uppercase tracking-tight">Check-in Manual</h3>
+                <p class="text-blue-100 text-xs font-medium">A criança está em sala mas não consta na lista? Adicione-a agora.</p>
+            </div>
+
+            <form action="{{ route('perfil.professor.escala.turma.checkin.manual', ['professor' => $professor, 'escala' => $escala]) }}" 
+                method="POST" 
+                class="flex-1 w-full max-w-md flex gap-2">
+                @csrf
+
+                <div class="flex-1 relative">
+                    <input 
+                        list="criancas-list"
+                        id="crianca_input"
+                        placeholder="Digite o nome da criança..."
+                        class="w-full h-12 pl-4 pr-10 rounded-2xl border-none bg-white/10 text-white placeholder-blue-200 focus:bg-blue-500 focus:text-slate-800 focus:ring-4 focus:ring-blue-400/30 transition-all font-bold text-sm">
+
+                    <datalist id="criancas-list">
+                        @foreach($criancasDisponiveis as $crianca)
+                            <option 
+                                value="{{ $crianca->nome }} ({{ $crianca->idade }} anos)" 
+                                data-id="{{ $crianca->id }}">
+                            </option>
+                        @endforeach
+                    </datalist>
+
+                    <input type="hidden" name="crianca_id" id="crianca_id">
+                </div>
+
+                <button type="submit" 
+                    class="h-12 px-6 bg-white text-blue-600 font-black rounded-2xl hover:bg-blue-50 transition-all shadow-lg active:scale-95 flex items-center gap-2 text-[10px] uppercase tracking-widest">
+                    <ion-icon name="add-circle" class="text-lg"></ion-icon> Incluir
+                </button>
+            </form>
+        </div>
+    </div>
+
+    
+    <!-- Lista de criança com check-ins realizados -->
     <div class="space-y-4">
         <h2 class="text-lg font-bold text-slate-700 flex items-center gap-2 px-2">
             <ion-icon name="list-outline"></ion-icon>
@@ -162,4 +206,21 @@
         </a>
     </div>
 </main>
+@endsection
+
+{{-- Script para capturar o id da criança --}}
+
+@section('scripts')
+<script>
+document.getElementById('crianca_input').addEventListener('input', function () {
+    let input = this.value;
+    let options = document.querySelectorAll('#criancas-list option');
+
+    options.forEach(option => {
+        if(option.value === input){
+            document.getElementById('crianca_id').value = option.dataset.id;
+        }
+    });
+});
+</script>
 @endsection
