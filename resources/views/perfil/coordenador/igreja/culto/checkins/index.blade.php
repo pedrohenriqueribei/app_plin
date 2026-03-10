@@ -80,12 +80,12 @@
     </div>
 
     <div class="space-y-8">
-        <h2 class="text-xl font-black text-gray-800 uppercase tracking-tight ml-2 border-l-4 border-green-500 pl-4">Classes e Turmas</h2>
+        <h2 class="text-xl font-black text-gray-800 uppercase tracking-tight ml-2 border-l-4 border-green-500 pl-4">Turmas</h2>
 
         @forelse ($culto->igreja->classeAlunos as $classe)
             @php
-                $escalaDaClasse = $culto->escalas->firstWhere('classe_id', $classe->id);
                 $checkinsClasse = $culto->checkins->where('classe_id', $classe->id);
+                $escalaClasse = $escalas->firstWhere('classe_id', $classe->id);
             @endphp
 
             <section class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
@@ -102,7 +102,9 @@
                     
                     <div class="flex items-center bg-blue-50 px-4 py-2 rounded-2xl">
                         <svg class="w-4 h-4 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                        <span class="text-xs font-black text-blue-800 uppercase">Prof: {{ optional($escalaDaClasse?->professor)->nome ?? 'Não escalado' }}</span>
+                        <span class="text-xs font-black text-blue-800 uppercase">
+                            Prof: {{ $escalaClasse?->professor?->nome ?? 'Não escalado' }}
+                        </span>
                     </div>
                 </div>
 

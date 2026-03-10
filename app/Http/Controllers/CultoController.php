@@ -125,13 +125,13 @@ class CultoController extends Controller
             'checkins' => function ($query) use ($hoje) {
                 $query->whereDate('created_at', $hoje)
                     ->with(['crianca', 'mae', 'pai']);
-            },
-            'escalas.professor' 
+            }
         ]);
 
-        $escalasHoje = Escala::whereDate('dt_escala', $hoje)
+        $escalasHoje = Escala::with('professor')
+            ->whereDate('dt_escala', $hoje)
             ->where('igreja_id', $igreja->id)
-            
+            ->where('culto_id', $culto->id)
             ->get();
         //dd($escalasHoje);
         return view('perfil.coordenador.igreja.culto.checkins.index', [
