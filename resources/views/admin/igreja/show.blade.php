@@ -1,226 +1,179 @@
 @extends('layouts.simples')
 
-@section('titulo', 'Igreja')
+@section('titulo', 'Perfil da Igreja')
 
 @section('conteudo')
-
-<div class="mx-auto bg-grey-400 mt-24">
-
-    <!--Screen-->
-    <div class="min-h-screen flex flex-col">
+<div class="min-h-screen bg-slate-50 flex">
+    
+    @component('admin._component._menu.barra_lateral') @endcomponent
+    
+    <main class="flex-1 p-4 md:p-8 mt-16 md:mt-0 transition-all duration-300">
         
-        <div class="flex flex-1">
-            
-            @component('admin._component._menu.barra_lateral')
-            @endcomponent
-            
-            <!--Main-->
-            <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
-                @component('msg_feedback_session')
-                @endcomponent
+        <div class="max-w-6xl mx-auto space-y-8">
+            @component('msg_feedback_session') @endcomponent
 
-                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <legend class="text-lg font-semibold mb-2">Igreja</legend>
-                    <div class="mt-8">
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-                            <!-- logo -->
+            <div class="bg-white rounded-[3rem] shadow-sm border border-slate-200 overflow-hidden">
+                
+                <div class="h-44 bg-gradient-to-r from-slate-900 via-slate-800 to-sky-900 relative">
+                    <div class="absolute -bottom-16 left-1/2 md:left-12 transform -translate-x-1/2 md:translate-x-0">
+                        <div class="w-40 h-40 rounded-[2.5rem] bg-white shadow-2xl border-8 border-white overflow-hidden flex items-center justify-center">
                             @if($igreja->logo)
-                                <div class="mb-4 md:col-span-2 text-center">
-                                    <img src="{{ asset('storage/' . $igreja->logo) }}" alt="logo da igreja" class="w-40 h-40 object-cover  mx-auto shadow">
-                                </div>
+                                <img src="{{ asset('storage/' . $igreja->logo) }}" alt="Logo" class="w-full h-full object-contain p-2">
+                            @else
+                                <ion-icon name="business" class="text-slate-200 text-6xl"></ion-icon>
                             @endif
-
-                            <h3 class="text-xl font-semibold mb-4 text-center">Dados Pessoais</h3><br>
-
-                            <div><strong>Nome:</strong> {{ $igreja->nome }}</div>
-                            <div><strong>CNPJ:</strong> {{ $igreja->cnpj }}</div>
-                            <div><strong>Razão Social:</strong> {{ $igreja->razao_social }}</div>
-                            <div><strong>Telefone:</strong> {{ $igreja->telefone }}</div>
-                            <div><strong>Tipo:</strong> {{ $igreja->tipo_formatado }} </div>
-                            <div><strong>Ativo:</strong> {{ $igreja->ativo == 0 ? 'Inativa' : 'Ativa'}} </div>
-                            
                         </div>
                     </div>
-                </fieldset>
-
-                <br>
-                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <legend class="text-lg font-semibold mb-2">Pastores</legend>
-                    <div class="mt-8">
-                        @if($igreja->pastores)
-                            <div class="overflow-x-auto">
-                                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                                    <thead>
-                                        <tr class="bg-gray-100 text-left">
-                                            <th class="py-2 px-4 border-b"></th>
-                                            <th class="py-2 px-4 border-b">Pastor</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse($igreja->pastores as $pastor)
-                                            <tr class="hover:bg-gray-100">
-                                                <td class="py-2 px-4 border-b">
-                                                    @if($pastor->foto)
-                                                        <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                            <img src="{{ asset('storage/' . $pastor->foto) }}" alt="Foto do pastor" class="w-full h-full object-cover">
-                                                        </div>
-                                                    @endif
-                                                </td>
-                                                <td class="py-2 px-4 border-b">{{ $pastor->nome }}</td>
-                                            </tr>
-                                            @empty
-                                            <tr>
-                                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhum pastor cadastrado.</td>
-                                            </tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
-                            </div>
-                        @endif
-                    </div>
-                </fieldset>
-
-                <br>
-                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <legend class="text-lg font-semibold mb-2">Coordenadores de ensino</legend>
-                    <div class="mt-8">
-                        @if($igreja->coordenadores)
-                            <div class="overflow-x-auto">
-                                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                                    <thead>
-                                        <tr class="bg-gray-100 text-left">
-                                            <th class="py-2 px-4 border-b"></th>
-                                            <th class="py-2 px-4 border-b">Coordenador</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse($igreja->coordenadores as $coordenador)
-                                            <tr class="hover:bg-gray-100">
-                                                <td class="py-2 px-4 border-b">
-                                                    @if($coordenador->foto)
-                                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                            <img src="{{ asset('storage/' . $coordenador->foto) }}" alt="Foto do coordenador" class="w-full h-full object-cover">
-                                                        </div>
-                                                    @endif
-                                                </td>
-                                                <td class="py-2 px-4 border-b">{{ $coordenador->nome }}</td>
-                                            </tr>
-                                            @empty
-                                            <tr>
-                                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhum coordenador cadastrado.</td>
-                                            </tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
-                            </div>
-                        @endif
-                    </div>
-                </fieldset>
-
-                <br>
-                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <legend class="text-lg font-semibold mb-2">Classe de alunos - Turmas</legend>
-                    <div class="mt-8">
-                        @if($igreja->classeAlunos)
-                            <div class="overflow-x-auto">
-                                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                                    <thead>
-                                        <tr class="bg-gray-100 text-left">
-                                            <th class="py-2 px-4 border-b"></th>
-                                            <th class="py-2 px-4 border-b">Turmas</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse($igreja->classeAlunos as $turma)
-                                            <tr class="hover:bg-gray-100">
-                                                <td class="py-2 px-4 border-b">
-                                                    @if($turma->foto)
-                                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                            <img src="{{ asset('storage/' . $turma->foto) }}" alt="Foto da classe" class="w-full h-full object-cover">
-                                                        </div>
-                                                    @endif
-                                                </td>
-                                                <td class="py-2 px-4 border-b">{{ $turma->nome }}</td>
-                                            </tr>
-                                            @empty
-                                            <tr>
-                                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma turma cadastrada para esta igreja.</td>
-                                            </tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
-                            </div>
-                        @endif
-                    </div>
-                </fieldset>
-
-                <br>
-                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <legend class="text-lg font-semibold mb-2">Professores</legend>
-                    <div class="mt-8">
-                        @if($igreja->professores)
-                            <div class="overflow-x-auto">
-                                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                                    <thead>
-                                        <tr class="bg-gray-100 text-left">
-                                            <th class="py-2 px-4 border-b"></th>
-                                            <th class="py-2 px-4 border-b">Professores</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse($igreja->professores as $professor)
-                                            <tr class="hover:bg-gray-100">
-                                                <td class="py-2 px-4 border-b">
-                                                    @if($professor->foto)
-                                                        <div class="w-16 h-16 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                            <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto do professor" class="w-full h-full object-cover">
-                                                        </div>
-                                                    @endif
-                                                </td>
-                                                <td class="py-2 px-4 border-b">{{ $professor->nome }}</td>
-                                            </tr>
-                                            @empty
-                                            <tr>
-                                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhum professor cadastrado.</td>
-                                            </tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
-                            </div>
-                        @endif
-                    </div>
-                </fieldset>
-
-                <br>
-                @if($igreja->endereco)
-                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <legend class="text-lg font-semibold mb-2">Endereço</legend>
-                    <div class="mt-8">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div><strong>CEP:</strong> {{ $igreja->endereco->cep }}</div>
-                            <div><strong>Logradouro:</strong> {{ $igreja->endereco->logradouro }}</div>
-                            <div><strong>Número:</strong> {{ $igreja->endereco->numero }}</div>
-                            <div><strong>Complemento:</strong> {{ $igreja->endereco->complemento }}</div>
-                            <div><strong>Bairro:</strong> {{ $igreja->endereco->bairro }}</div>
-                            <div><strong>Cidade:</strong> {{ $igreja->endereco->cidade }}</div>
-                            <div><strong>Estado:</strong> {{ $igreja->endereco->estado }}</div>
-                            <div><strong>País:</strong> {{ $igreja->endereco->igrejas }}</div>
-                        </div>
-                    </div>
-                </fieldset>
-                @endif
-
-                <br>
-
-                <div class="mt-6 flex justify-center  gap-4">
-                    <a href="{{ route('admin.igreja.edit', ['igreja' => $igreja->id]) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
-                    <a href="{{ route('admin.igreja.index') }}" class="bg-gray-300 text-gray-800 font-medium px-4 py-2 rounded hover:bg-gray-400 duration-200">Voltar</a>
                 </div>
-            </main>
-        </div>
-    </div>
-</div>
 
+                <div class="pt-20 pb-10 px-8 md:px-12">
+                    <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <h1 class="text-4xl font-black text-slate-800 tracking-tighter">{{ $igreja->nome }}</h1>
+                                <span class="px-3 py-1 {{ $igreja->ativo ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600' }} text-[10px] font-black uppercase tracking-widest rounded-full">
+                                    {{ $igreja->ativo ? 'Ativa' : 'Inativa' }}
+                                </span>
+                            </div>
+                            <p class="text-slate-400 font-medium flex items-center gap-2">
+                                <ion-icon name="finger-print-outline"></ion-icon>
+                                <span class="text-xs uppercase tracking-widest">CNPJ: {{ $igreja->cnpj }}</span>
+                            </p>
+                        </div>
+
+                        <div class="flex gap-3 w-full md:w-auto">
+                            <a href="{{ route('admin.igreja.edit', $igreja->id) }}" class="flex-1 md:flex-none px-6 py-3 bg-sky-600 text-white rounded-2xl font-black text-xxs uppercase tracking-widest hover:bg-slate-900 transition-all shadow-lg shadow-sky-100 flex items-center justify-center gap-2">
+                                <ion-icon name="create-outline" class="text-lg"></ion-icon> Editar Unidade
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 pt-8 border-t border-slate-100">
+                        <div class="space-y-1">
+                            <p class="text-xxs font-black text-slate-400 uppercase tracking-[0.2em]">Razão Social</p>
+                            <p class="text-sm font-bold text-slate-700">{{ $igreja->razao_social }}</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xxs font-black text-slate-400 uppercase tracking-[0.2em]">Contato</p>
+                            <p class="text-sm font-bold text-slate-700">{{ $igreja->telefone }}</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xxs font-black text-slate-400 uppercase tracking-[0.2em]">Tipo de Unidade</p>
+                            <p class="text-sm font-bold text-sky-600 uppercase">{{ $igreja->tipo_formatado }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <section class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-200">
+                    <h2 class="text-xxs font-black text-slate-400 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
+                        <ion-icon name="ribbon-outline" class="text-lg text-sky-500"></ion-icon> Corpo Pastoral
+                    </h2>
+                    <div class="space-y-4">
+                        @forelse($igreja->pastores as $pastor)
+                        <div class="flex items-center gap-4 p-3 rounded-2xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden shadow-sm">
+                                <img src="{{ $pastor->foto ? asset('storage/' . $pastor->foto) : 'https://ui-avatars.com/api/?name='.urlencode($pastor->nome).'&bg=sky&color=fff' }}" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="text-sm font-black text-slate-700 uppercase tracking-tight">{{ $pastor->nome }}</p>
+                                <p class="text-[10px] font-bold text-sky-500 uppercase tracking-widest">Pastor Titular</p>
+                            </div>
+                        </div>
+                        @empty
+                            <p class="text-xxs font-bold text-slate-300 uppercase italic">Nenhum pastor vinculado</p>
+                        @endforelse
+                    </div>
+                </section>
+
+                <section class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-200">
+                    <h2 class="text-xxs font-black text-slate-400 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
+                        <ion-icon name="people-outline" class="text-lg text-indigo-500"></ion-icon> Coordenadores de Ensino
+                    </h2>
+                    <div class="flex flex-wrap gap-4">
+                        @forelse($igreja->coordenadores as $coordenador)
+                            <div class="flex flex-col items-center gap-2 group">
+                                <div class="w-16 h-16 rounded-full overflow-hidden ring-4 ring-slate-50 group-hover:ring-indigo-100 transition-all">
+                                    <img src="{{ $coordenador->foto ? asset('storage/' . $coordenador->foto) : 'https://ui-avatars.com/api/?name='.urlencode($coordenador->nome) }}" class="w-full h-full object-cover">
+                                </div>
+                                <p class="text-[10px] font-black text-slate-500 uppercase text-center w-20 leading-tight tracking-tighter">{{ $coordenador->nome }}</p>
+                            </div>
+                        @empty
+                            <p class="text-xxs font-bold text-slate-300 uppercase italic">Nenhum coordenador</p>
+                        @endforelse
+                    </div>
+                </section>
+            </div>
+
+            <div class="bg-slate-900 rounded-[3rem] p-10 text-white shadow-2xl">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
+                    <div>
+                        <h2 class="text-3xl font-black tracking-tighter">Classes & Professores</h2>
+                        <p class="text-slate-400 text-xs font-bold uppercase tracking-[0.2em] mt-2">Visão geral do corpo docente e turmas</p>
+                    </div>
+                    <div class="px-4 py-2 bg-slate-800 rounded-xl border border-slate-700 text-xxs font-bold uppercase tracking-widest">
+                        Total: {{ count($igreja->classeAlunos) }} Turmas
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @forelse($igreja->classeAlunos as $turma)
+                        <div class="bg-slate-800/50 p-6 rounded-[2rem] border border-slate-700 hover:bg-slate-800 transition-all group">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-12 h-12 bg-sky-500 rounded-xl flex items-center justify-center text-2xl shadow-lg shadow-sky-500/20">
+                                    <ion-icon name="school-outline"></ion-icon>
+                                </div>
+                            </div>
+                            <h4 class="text-lg font-black text-white mb-1 group-hover:text-sky-400 transition-colors">{{ $turma->nome }}</h4>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Ministério de Ensino</p>
+                        </div>
+                    @empty
+                        <div class="col-span-full py-10 text-center opacity-30 italic font-bold">Nenhuma turma registrada para esta unidade.</div>
+                    @endforelse
+                </div>
+            </div>
+
+            @if($igreja->endereco)
+            <div class="bg-white rounded-[2.5rem] p-10 shadow-sm border border-slate-200">
+                <div class="flex items-start gap-8">
+                    <div class="hidden md:flex w-24 h-24 bg-slate-50 rounded-3xl items-center justify-center text-4xl text-slate-300">
+                        <ion-icon name="location-outline"></ion-icon>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xxs font-black text-sky-500 uppercase tracking-[0.4em] mb-4">Localização da Unidade</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div>
+                                <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest">Rua / Logradouro</span>
+                                <span class="text-sm font-bold text-slate-700">{{ $igreja->endereco->logradouro }}, {{ $igreja->endereco->numero }}</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest">Bairro</span>
+                                <span class="text-sm font-bold text-slate-700">{{ $igreja->endereco->bairro }}</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest">Cidade/UF</span>
+                                <span class="text-sm font-bold text-slate-700">{{ $igreja->endereco->cidade }} - {{ $igreja->endereco->estado }}</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest">CEP</span>
+                                <span class="text-sm font-bold text-slate-700">{{ $igreja->endereco->cep }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endif
+
+            <div class="flex justify-center pb-12">
+                <a href="{{ route('admin.igreja.index') }}" class="text-xxs font-black text-slate-400 uppercase tracking-[0.5em] hover:text-slate-600 transition-all flex items-center gap-2 group">
+                    <ion-icon name="chevron-back-outline" class="text-lg group-hover:-translate-x-2 transition-transform"></ion-icon>
+                    Sair do perfil da unidade
+                </a>
+            </div>
+        </div>
+
+    </main>
+</div>
 @endsection
