@@ -8,7 +8,7 @@
 
         {{-- Conteúdo Principal --}}
         <main class="flex-1 min-w-0">
-            @component('msg_feedback_session') @endcomponent
+            
 
             <div class="max-w-2xl mx-auto">
                 {{-- Botão Voltar --}}

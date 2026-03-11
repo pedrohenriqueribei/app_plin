@@ -10,14 +10,11 @@
     <div class="min-h-screen flex flex-col">
         
         <div class="flex flex-1">
-            
-            @component('admin._component._menu.barra_lateral')
-            @endcomponent
+        
             
             <!--Main-->
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
-                @component('msg_feedback_session')
-                @endcomponent
+                
                 <h1 class="titulo-1">Atualizar cadastro de pastor</h1>
 
                 <form action="{{ route('admin.pastor.update' , ['pastor' => $pastor]) }}" method="POST" enctype="multipart/form-data" class="">

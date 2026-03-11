@@ -10,7 +10,7 @@
     <main class="flex-1 p-4 md:p-8 mt-16 md:mt-0 transition-all duration-300">
         
         <div class="max-w-5xl mx-auto">
-            @component('msg_feedback_session') @endcomponent
+            
 
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
                 <div class="flex items-center gap-4">

@@ -11,13 +11,9 @@
         
         <div class="flex flex-1">
             
-            @component('admin._component._menu.barra_lateral')
-            @endcomponent
-            
             <!--Main-->
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
-                @component('msg_feedback_session')
-                @endcomponent
+                
                 <h2 class="text-2xl font-semibold mb-4 text-center">Cadastrar Criança</h2>
 
                 <form action="{{ route('admin.crianca.store') }}" method="POST" enctype="multipart/form-data">

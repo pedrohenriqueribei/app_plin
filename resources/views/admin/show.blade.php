@@ -8,7 +8,6 @@
 
         {{-- Área de Conteúdo --}}
         <main class="flex-1">
-            @component('msg_feedback_session') @endcomponent
 
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                 {{-- Header do Perfil --}}

@@ -17,12 +17,14 @@
             <div class="flex flex-col lg:flex-row gap-8">
                 
                 {{-- Sidebar  --}}
+                @if(auth('user_admin')->check())
                 <aside class="w-full lg:w-72 flex-shrink-0">
                     <div class="sticky top-24 h-[calc(100vh-120px)]">
                         @component('admin._component._menu.barra_lateral') @endcomponent
                     </div>
                 </aside>
-
+                @endif
+                
                 {{-- Conteúdo Variável --}}
                 <main class="flex-1 min-w-0">
                     @component('msg_feedback_session') @endcomponent

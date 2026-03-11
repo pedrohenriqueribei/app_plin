@@ -8,7 +8,7 @@
 
         {{-- Conteúdo Principal --}}
         <main class="flex-1 min-w-0">
-            @component('msg_feedback_session') @endcomponent
+            
 
             {{-- Header da Seção --}}
             <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">

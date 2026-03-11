@@ -4,8 +4,7 @@
 
 @vite(['resources/css/inicial/styles.css', 'resources/css/inicial/all.css', 'resources/js/main.js'])
 
-@component('msg_feedback_session')
-@endcomponent
+
 
 <div class="mx-auto bg-grey-400 mt-24">
     <!--Screen-->
@@ -13,8 +12,7 @@
         
 
         <div class="flex flex-1">
-            @component('admin._component._menu.barra_lateral')
-            @endcomponent
+        
             
             <!--Main-->
             <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">

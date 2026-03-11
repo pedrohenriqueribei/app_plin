@@ -8,9 +8,7 @@
 
         {{-- Área de Conteúdo Principal --}}
         <main class="flex-1">
-            {{-- Feedback de Mensagens (Sucesso/Erro) --}}
-            @component('msg_feedback_session') @endcomponent
-
+            
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                 
                 {{-- Cabeçalho com Gradiente Suave --}}

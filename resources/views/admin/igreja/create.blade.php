@@ -5,13 +5,10 @@
 @section('conteudo')
 <div class="min-h-screen bg-slate-50 flex">
     
-    
-    
     <main class="flex-1 p-4 md:p-8 mt-16 md:mt-0 transition-all duration-300">
         
         <div class="max-w-4xl mx-auto">
-            @component('msg_feedback_session') @endcomponent
-
+        
             <div class="bg-white rounded-[2.5rem] shadow-sm border border-slate-200 overflow-hidden">
                 
                 <div class="p-10 border-b border-slate-100 bg-gradient-to-br from-slate-50 via-white to-transparent flex flex-col md:flex-row justify-between items-center gap-6">
