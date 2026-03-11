@@ -48,10 +48,11 @@ class ProfessorRequest extends FormRequest
                 Rule::unique('professores', 'email')->ignore($professorId),
             ],
             'dt_nasc' => ['required', 'date', 'before:today'],
-            'estado_civil' => ['nullable', Rule::in(array_column(EstadoCivil::cases(), 'value'))],
+            'estado_civil' => ['nullable', new Enum(EstadoCivil::class)],
             'sexo' => ['nullable', new Enum(Sexo::class)],
             'dt_entrada' => ['required', 'date'],
             'dt_saida' => ['nullable', 'date', 'after_or_equal:dt_entrada'],
+            'apoio' => ['boolean'],
             'password' => array_filter([
                 $isUpdate ? 'nullable' : 'required',
                 'string',
@@ -60,6 +61,7 @@ class ProfessorRequest extends FormRequest
             ]),
             'classe_alunos' => ['nullable', 'array'],
             'classe_alunos.*' => ['integer', 'exists:classe_alunos,id'],
+            'igreja_id' => ['required', 'exists:igrejas,id'],
         ];
     }
 

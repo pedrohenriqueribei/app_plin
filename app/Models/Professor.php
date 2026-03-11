@@ -35,6 +35,7 @@ class Professor extends Authenticatable
         'dt_entrada',
         'dt_saida',
         'foto',
+        'apoio',
         'password',
         'igreja_id',
 
@@ -47,6 +48,7 @@ class Professor extends Authenticatable
     protected $casts = [
         'dt_saida' => 'date',
         'sexo' => Sexo::class,
+        'apoio' => 'boolean',
     ];
 
     //relacionamento com igreja

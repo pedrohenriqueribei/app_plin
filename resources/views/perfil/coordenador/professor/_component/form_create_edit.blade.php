@@ -94,6 +94,27 @@
         </div>
     </div>
 
+    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100 group transition-all hover:bg-white hover:shadow-md">
+        <div class="flex flex-col">
+            <label for="apoio" class="text-xs font-black text-slate-700 uppercase tracking-widest cursor-pointer">
+                Função de Apoio
+            </label>
+            <span class="text-[10px] text-slate-400 font-medium">Este professor atua como suporte em sala?</span>
+        </div>
+
+        <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" name="apoio" id="apoio" value="1" class="sr-only peer"
+                {{ old('apoio', $professor->apoio ?? false) ? 'checked' : '' }}>
+            
+            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-violet-100 rounded-full peer 
+                        peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] 
+                        after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 
+                        after:border after:rounded-full after:h-5 after:w-5 after:transition-all 
+                        peer-checked:bg-gradient-to-r peer-checked:from-violet-500 peer-checked:to-indigo-600 shadow-inner">
+            </div>
+        </label>
+    </div>
+
     {{-- Período no Ministério --}}
     <fieldset class="md:col-span-2 p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-4">
         <legend class="px-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Histórico de Atividade</legend>

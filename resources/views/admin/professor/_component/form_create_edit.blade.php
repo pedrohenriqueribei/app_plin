@@ -65,20 +65,51 @@
             <input type="date" name="dt_nasc" id="dt_nasc" value="{{ old('dt_nasc', $professor->dt_nasc ?? '') }}" 
                 class="w-full rounded-2xl border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 focus:ring-4 focus:ring-emerald-500/10 transition-all">
         </div>
-        <div class="space-y-1">
-            <label for="sexo" class="text-xxs font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Gênero</label>
-            <select name="sexo" id="sexo">
-                <option value="">Selecione</option>
+        <div class="space-y-2 group">
+            <label for="sexo" class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1 transition-colors group-focus-within:text-violet-500">
+                Gênero / Sexo
+            </label>
+            
+            <div class="relative">
+                <select name="sexo" id="sexo" 
+                    class="w-full bg-white border border-slate-200 text-slate-700 text-sm rounded-2xl focus:ring-4 focus:ring-violet-100 focus:border-violet-400 block p-3 appearance-none transition-all cursor-pointer font-bold shadow-sm">
+                    
+                    <option value="" disabled {{ !$sexoSelecionado ? 'selected' : '' }}>Selecione uma opção</option>
 
-                @foreach (Sexo::cases() as $sexo)
-                    <option value="{{ $sexo->value }}"
-                        {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>
-                        {{ $sexo->label() }}
-                    </option>
-                @endforeach
+                    @foreach (Sexo::cases() as $sexo)
+                        <option value="{{ $sexo->value }}"
+                            {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>
+                            {{ $sexo->label() }}
+                        </option>
+                    @endforeach
+                </select>
 
-            </select>
+                <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-400">
+                    <ion-icon name="chevron-down-outline" class="text-lg"></ion-icon>
+                </div>
+            </div>
         </div>
+    </div>
+
+    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100 group transition-all hover:bg-white hover:shadow-md">
+        <div class="flex flex-col">
+            <label for="apoio" class="text-xs font-black text-slate-700 uppercase tracking-widest cursor-pointer">
+                Função de Apoio
+            </label>
+            <span class="text-[10px] text-slate-400 font-medium">Este professor atua como suporte em sala?</span>
+        </div>
+
+        <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" name="apoio" id="apoio" value="1" class="sr-only peer"
+                {{ old('apoio', $professor->apoio ?? false) ? 'checked' : '' }}>
+            
+            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-violet-100 rounded-full peer 
+                        peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] 
+                        after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 
+                        after:border after:rounded-full after:h-5 after:w-5 after:transition-all 
+                        peer-checked:bg-gradient-to-r peer-checked:from-violet-500 peer-checked:to-indigo-600 shadow-inner">
+            </div>
+        </label>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:col-span-2">
