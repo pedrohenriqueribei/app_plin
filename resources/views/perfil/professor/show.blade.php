@@ -65,6 +65,21 @@
                         <p class="text-gray-400 font-medium uppercase text-[10px]">Telefone</p>
                         <p class="text-gray-700 font-semibold">{{ $professor->telefone }}</p>
                     </div>
+                    <div>
+                        <p class="text-gray-400 font-medium uppercase text-[10px]">Função em Sala</p>
+
+                        @if($professor->apoio)
+                            <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-yellow-100 text-yellow-700 rounded-lg">
+                                <ion-icon name="people-outline"></ion-icon>
+                                Professor de Apoio
+                            </span>
+                        @else
+                            <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-purple-100 text-purple-700 rounded-lg">
+                                <ion-icon name="school-outline"></ion-icon>
+                                Professor Titular
+                            </span>
+                        @endif
+                    </div>
                     <div class="grid grid-cols-2 gap-4">
                         {{--  
                             <div>

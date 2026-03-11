@@ -88,6 +88,22 @@
                                 <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Telefone</span>
                                 <span class="text-sm font-bold text-slate-700">{{ $professor->telefone }}</span>
                             </div>
+
+                            <div>
+                                <p class="text-gray-400 font-medium uppercase text-[10px]">Função em Sala</p>
+
+                                @if($professor->apoio)
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-yellow-100 text-yellow-700 rounded-lg">
+                                        <ion-icon name="people-outline"></ion-icon>
+                                        Professor de Apoio
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-purple-100 text-purple-700 rounded-lg">
+                                        <ion-icon name="school-outline"></ion-icon>
+                                        Professor Titular
+                                    </span>
+                                @endif
+                            </div>
                             <div class="group">
                                 <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Estado Civil</span>
                                 <span class="text-sm font-bold text-slate-700">{{ $professor->estado_civil_enum }}</span>

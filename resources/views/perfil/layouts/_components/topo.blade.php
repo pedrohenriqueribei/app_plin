@@ -40,7 +40,13 @@
                         
                         <div class="flex flex-col">
                             <span class="text-sm font-bold text-gray-800">{{ auth()->guard($guard)->user()->primeiro_nome.' '.auth()->guard($guard)->user()->ultimo_nome }}</span>
-                            <span class="text-[10px] uppercase text-blue-500 font-bold tracking-tighter">{{ $guard }}</span>
+                            <span class="text-[10px] uppercase text-blue-500 font-bold tracking-tighter">
+                                @if($guard == 'professor' && auth()->guard($guard)->user()->apoio)
+                                    apoio
+                                @else
+                                    {{ $guard }}
+                                @endif
+                            </span>
                         </div>
                     </div>
                     </a>
