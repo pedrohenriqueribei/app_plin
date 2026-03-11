@@ -1,6 +1,6 @@
 @php
     use App\Enums\Sexo;
-    $sexoSelecionado = old('sexo', $professor->sexo ?? '');
+    $sexoSelecionado = old('sexo', $professor->sexo?->value ?? '');
 @endphp
 
 @if($errors->any())
@@ -67,11 +67,16 @@
         </div>
         <div class="space-y-1">
             <label for="sexo" class="text-xxs font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Gênero</label>
-            <select name="sexo" id="sexo" class="w-full rounded-2xl border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 focus:ring-4 focus:ring-emerald-500/10 transition-all cursor-pointer">
+            <select name="sexo" id="sexo">
                 <option value="">Selecione</option>
+
                 @foreach (Sexo::cases() as $sexo)
-                    <option value="{{ $sexo->value }}" {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>{{ $sexo->label() }}</option>
+                    <option value="{{ $sexo->value }}"
+                        {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>
+                        {{ $sexo->label() }}
+                    </option>
                 @endforeach
+
             </select>
         </div>
     </div>
