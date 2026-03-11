@@ -1,133 +1,149 @@
 @extends('layouts.simples')
 
-@section('titulo', 'Detalhes do pai')
+@section('titulo', 'Perfil do Responsável')
 
 @section('conteudo')
-
-<div class="mx-auto bg-grey-400 mt-24">
-
-    <!--Screen-->
-    <div class="min-h-screen flex flex-col">
+<div class="min-h-screen bg-slate-50 flex">
+    
+    @component('admin._component._menu.barra_lateral') @endcomponent
+    
+    <main class="flex-1 p-4 md:p-8 mt-16 md:mt-0 transition-all duration-300">
         
-        <div class="flex flex-1">
-            
-            @component('admin._component._menu.barra_lateral')
-            @endcomponent
-            
-            <!--Main-->
-            <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
-                @component('msg_feedback_session')
-                @endcomponent
+        <div class="max-w-5xl mx-auto space-y-6">
+            @component('msg_feedback_session') @endcomponent
 
-                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <legend class="text-lg font-semibold mb-2">Detalhes do pai</legend>
-                    <div class="mt-8">
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-                            <!-- Foto -->
+            <div class="bg-white rounded-[2.5rem] shadow-sm border border-slate-200 overflow-hidden">
+                <div class="h-32 bg-gradient-to-r from-indigo-600 to-violet-500"></div>
+                
+                <div class="px-8 pb-8">
+                    <div class="relative flex flex-col md:flex-row items-center md:items-end -mt-16 gap-6">
+                        <div class="w-40 h-40 rounded-[2.5rem] border-8 border-white bg-slate-100 shadow-xl overflow-hidden">
                             @if($pai->foto)
-                                <div class="mb-4 md:col-span-2 text-center">
-                                    <img src="{{ asset('storage/' . $pai->foto) }}" alt="Foto do pai" class="w-40 h-40 object-cover  mx-auto shadow">
+                                <img src="{{ asset('storage/' . $pai->foto) }}" alt="Foto" class="w-full h-full object-cover">
+                            @else
+                                <div class="w-full h-full flex items-center justify-center bg-indigo-50 text-indigo-300 text-6xl">
+                                    <ion-icon name="person"></ion-icon>
                                 </div>
                             @endif
+                        </div>
 
-                            <h3 class="text-xl font-semibold mb-4 text-center">Dados Pessoais</h3><br>
+                        <div class="flex-1 text-center md:text-left pb-2">
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-600 text-[9px] font-black uppercase tracking-widest rounded-full mb-2 inline-block">
+                                Responsável Familiar
+                            </span>
+                            <h1 class="text-3xl font-black text-slate-800 tracking-tighter">{{ $pai->nome }}</h1>
+                        </div>
 
-                            <div><strong>Nome:</strong> {{ $pai->nome }}</div>
-                            <div><strong>CPF:</strong> {{ $pai->cpf }}</div>
-                            <div><strong>Telefone:</strong> {{ $pai->telefone }}</div>
-                            <div><strong>Email:</strong> {{ $pai->email }}</div>
-                            <div><strong>Data de Nascimento:</strong> {{ $pai->dt_nascimento_formatado }}</div>
-                            <div><strong>Estado Civil:</strong> {{ $pai->estado_civil_enum }}</div>
-                            <div><strong>É Membro?</strong> {{ $pai->membro ? 'Sim' : 'Não' }}</div>
-                            <div><strong>Batizado?</strong> {{ $pai->batizado ? 'Sim' : 'Não' }}</div>
-                            <div><strong>Obreiro?</strong> {{ $pai->obreira ? 'Sim' : 'Não' }}</div>
-                            <div><strong>Líder?</strong> {{ $pai->lider ? 'Sim' : 'Não' }}</div>
-                            <div><strong>Membro desde:</strong> {{ $pai->membro_at ? $pai->membro_at_formatado : 'Não informado' }}</div>
+                        <div class="flex gap-3 pb-2">
+                            <a href="{{ route('admin.pai.edit', $pai->id) }}" class="px-6 py-3 bg-slate-900 text-white rounded-2xl font-black text-xxs uppercase tracking-widest hover:bg-indigo-600 transition-all shadow-lg flex items-center gap-2">
+                                <ion-icon name="create-outline" class="text-sm"></ion-icon> Editar Perfil
+                            </a>
                         </div>
                     </div>
-                </fieldset>
 
-                <br>
-
-                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <legend class="text-lg font-semibold mb-2">Filhos(as)</legend>
-                    <div class="mt-8">
-                        @if($pai->filhos)
-                            <div class="overflow-x-auto">
-                                <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
-                                    <thead>
-                                        <tr class="bg-gray-100 text-left">
-                                            <th class="py-2 px-4 border-b"></th>
-                                            <th class="py-2 px-4 border-b">Nome</th>
-                                            <th class="py-2 px-4 border-b">Sexo</th>
-                                            <th class="py-2 px-4 border-b">Idade</th>
-                                            <th class="py-2 px-4 border-b">Ações</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse ($filhos as $filho)
-                                            <tr class="hover:bg-gray-100">
-                                                <td class="py-2 px-4 border-b">
-                                                    @if($filho->foto)
-                                                        <div class="w-24 h-24 overflow-hidden rounded-md shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 hover:brightness-110">
-                                                            <img src="{{ asset('storage/' . $filho->foto) }}" alt="Foto da criança" class="w-full h-full object-cover">
-                                                        </div>
-                                                    @endif
-                                                </td>
-                                                <td class="py-2 px-4 border-b">{{ $filho->nome }}</td>
-                                
-                                                <td class="py-2 px-4 border-b">{{ $filho->sexo_enum }}</td>
-                                                <td class="py-2 px-4 border-b">{{ $filho->idade }} anos</td>
-                                                <td class="py-2 px-4 border-b">
-                                                    
-                                                    <a href="{{ route('admin.crianca.show', $filho->id) }}" class="text-blue-600 hover:underline">Ver</a>
-                                                    <a href="{{ route('admin.crianca.edit', $filho->id) }}" class="ml-2 text-yellow-600 hover:underline">Editar</a>
-                                                    
-                                                </td>
-                                            </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma criança cadastrada.</td>
-                                            </tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+                        @php
+                            $stats = [
+                                ['label' => 'Membro', 'val' => $pai->membro, 'icon' => 'ribbon'],
+                                ['label' => 'Batizado', 'val' => $pai->batizado, 'icon' => 'water'],
+                                ['label' => 'Obreiro', 'val' => $pai->obreira, 'icon' => 'shield-check'],
+                                ['label' => 'Líder', 'val' => $pai->lider, 'icon' => 'star'],
+                            ];
+                        @endphp
+                        @foreach($stats as $s)
+                            <div class="flex items-center gap-3 p-3 rounded-2xl border {{ $s['val'] ? 'border-indigo-100 bg-indigo-50/30' : 'border-slate-100 bg-slate-50/50' }}">
+                                <ion-icon name="{{ $s['icon'] }}{{ $s['val'] ? '' : '-outline' }}" class="text-xl {{ $s['val'] ? 'text-indigo-500' : 'text-slate-300' }}"></ion-icon>
+                                <span class="text-[10px] font-black uppercase tracking-tighter {{ $s['val'] ? 'text-indigo-700' : 'text-slate-400' }}">{{ $s['label'] }}</span>
                             </div>
-                        @else
-                            Nenhum(a) filho(a) cadastrado(a)
-                        @endif
+                        @endforeach
                     </div>
-                </fieldset>
-
-
-                <br><br>
-                @if($pai->endereco)
-                <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-                    <legend class="text-lg font-semibold mb-2">Endereço</legend>
-                    <div class="mt-8">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div><strong>CEP:</strong> {{ $pai->endereco->cep }}</div>
-                            <div><strong>Logradouro:</strong> {{ $pai->endereco->logradouro }}</div>
-                            <div><strong>Número:</strong> {{ $pai->endereco->numero }}</div>
-                            <div><strong>Complemento:</strong> {{ $pai->endereco->complemento }}</div>
-                            <div><strong>Bairro:</strong> {{ $pai->endereco->bairro }}</div>
-                            <div><strong>Cidade:</strong> {{ $pai->endereco->cidade }}</div>
-                            <div><strong>Estado:</strong> {{ $pai->endereco->estado }}</div>
-                            <div><strong>País:</strong> {{ $pai->endereco->pais }}</div>
-                        </div>
-                    </div>
-                </fieldset>
-                @endif
-
-                <div class="mt-6 flex justify-center  gap-4">
-                    <a href="{{ route('pai.edit', ['pai' => $pai]) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Editar</a>
-                    <a href="{{ route('pai.index') }}" class="bg-gray-300 text-gray-800 font-medium px-4 py-2 rounded hover:bg-gray-400 duration-200">Voltar</a>
                 </div>
-            </main>
-        </div>
-    </div>
-</div>
+            </div>
 
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-6">
+                    <section class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-200">
+                        <h3 class="text-xxs font-black text-slate-400 uppercase tracking-[0.3em] mb-8 flex items-center gap-2">
+                            <ion-icon name="document-text-outline" class="text-lg text-indigo-500"></ion-icon> Informações de Contato
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">CPF</label>
+                                <p class="text-sm font-bold text-slate-700">{{ $pai->cpf }}</p>
+                            </div>
+                            <div>
+                                <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">E-mail</label>
+                                <p class="text-sm font-bold text-slate-700">{{ $pai->email }}</p>
+                            </div>
+                            <div>
+                                <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">Telefone / WhatsApp</label>
+                                <p class="text-sm font-bold text-slate-700">{{ $pai->telefone }}</p>
+                            </div>
+                            <div>
+                                <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">Estado Civil</label>
+                                <p class="text-sm font-bold text-slate-700">{{ $pai->estado_civil_enum }}</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    @if($pai->endereco)
+                    <section class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-200">
+                        <h3 class="text-xxs font-black text-slate-400 uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
+                            <ion-icon name="location-outline" class="text-lg text-indigo-500"></ion-icon> Localização
+                        </h3>
+                        <p class="text-sm font-bold text-slate-700 leading-relaxed">
+                            {{ $pai->endereco->logradouro }}, {{ $pai->endereco->numero }} - {{ $pai->endereco->bairro }}<br>
+                            <span class="text-slate-400 font-medium">{{ $pai->endereco->cidade }} / {{ $pai->endereco->estado }} — CEP: {{ $pai->endereco->cep }}</span>
+                        </p>
+                    </section>
+                    @endif
+                </div>
+
+                <div class="space-y-6">
+                    <section class="bg-slate-900 rounded-[2.5rem] p-8 shadow-xl text-white">
+                        <div class="flex justify-between items-center mb-8">
+                            <h3 class="text-xxs font-black text-indigo-400 uppercase tracking-[0.3em]">Filhos Vinculados</h3>
+                            <ion-icon name="heart" class="text-rose-500 text-xl"></ion-icon>
+                        </div>
+
+                        <div class="space-y-4">
+                            @forelse ($filhos as $filho)
+                                <div class="group bg-slate-800 p-4 rounded-3xl border border-slate-700 hover:border-indigo-500 transition-all">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 rounded-2xl overflow-hidden bg-slate-700">
+                                            @if($filho->foto)
+                                                <img src="{{ asset('storage/' . $filho->foto) }}" class="w-full h-full object-cover">
+                                            @else
+                                                <div class="w-full h-full flex items-center justify-center text-slate-500">
+                                                    <ion-icon name="happy-outline" class="text-2xl"></ion-icon>
+                                                </div>
+                                            @endif
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-xs font-black uppercase tracking-tight leading-none mb-1 group-hover:text-indigo-400 transition-colors">{{ $filho->nome }}</p>
+                                            <p class="text-[9px] font-bold text-slate-500 uppercase">{{ $filho->idade }} anos • {{ $filho->sexo_enum }}</p>
+                                        </div>
+                                        <a href="{{ route('admin.crianca.show', $filho->id) }}" class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center hover:bg-indigo-600 transition-all">
+                                            <ion-icon name="chevron-forward"></ion-icon>
+                                        </a>
+                                    </div>
+                                </div>
+                            @empty
+                                <div class="text-center py-6">
+                                    <p class="text-[10px] font-bold text-slate-600 uppercase italic tracking-widest">Nenhum filho cadastrado</p>
+                                </div>
+                            @endforelse
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div class="flex justify-center pt-10">
+                <a href="{{ route('admin.pai.index') }}" class="flex items-center gap-2 text-slate-400 hover:text-slate-600 font-black text-xxs uppercase tracking-[0.4em] transition-all group">
+                    <ion-icon name="arrow-back" class="text-lg group-hover:-translate-x-1 transition-transform"></ion-icon> Voltar para listagem
+                </a>
+            </div>
+        </div>
+    </main>
+</div>
 @endsection
