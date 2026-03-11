@@ -1,11 +1,11 @@
-@extends('layouts.simples')
+@extends('layouts.admin')
 
 @section('titulo', 'Perfil da Igreja')
 
 @section('conteudo')
 <div class="min-h-screen bg-slate-50 flex">
     
-    @component('admin._component._menu.barra_lateral') @endcomponent
+    
     
     <main class="flex-1 p-4 md:p-8 mt-16 md:mt-0 transition-all duration-300">
         

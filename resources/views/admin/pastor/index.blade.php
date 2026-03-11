@@ -1,4 +1,4 @@
-@extends('layouts.simples')
+@extends('layouts.admin')
 
 @section('titulo', 'Gestão de Pastores')
 
@@ -6,12 +6,7 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
     <div class="flex flex-col lg:flex-row gap-6">
         
-        {{-- Barra Lateral Fixa --}}
-        <aside class="w-full lg:w-64 flex-shrink-0">
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sticky top-24">
-                @component('admin._component._menu.barra_lateral') @endcomponent
-            </div>
-        </aside>
+        
 
         {{-- Conteúdo Principal --}}
         <main class="flex-1 min-w-0">

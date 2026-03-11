@@ -2,7 +2,7 @@
     <!-- The whole future lies in uncertainty: live immediately. - Seneca -->
 </div>
 
-@extends('layouts.simples')
+@extends('layouts.admin')
 
 @section('titulo', 'Login de admin')
 

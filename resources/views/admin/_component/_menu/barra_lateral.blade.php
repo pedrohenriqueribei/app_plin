@@ -1,125 +1,98 @@
-<aside id="sidebar" class="w-full md:w-64 bg-white md:min-h-screen">
-    <div class="px-4 py-6">
+<div class="bg-amber-400 p-1.5 rounded-[2.5rem] h-[calc(100vh-120px)] shadow-inner overflow-hidden">
+    
+    <div class="bg-violet-500 rounded-[2rem] h-full py-6 px-3 flex flex-col overflow-y-auto scrollbar-thin scrollbar-thumb-white/20">
+
         <ul class="space-y-1 font-medium">
             
-            {{-- Início: Dashboard --}}
+            {{-- Dashboard --}}
             <li>
                 <a href="{{ route('admin.dashboard') }}" 
-                   class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                   class="flex items-center p-3 rounded-xl transition-all duration-200 
+                   {{ request()->routeIs('admin.dashboard') ? 'bg-white text-violet-600 shadow-lg' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
                     <ion-icon name="grid-outline" class="text-xl"></ion-icon>
-                    <span class="ml-3 text-sm">Dashboard</span>
+                    <span class="ml-3 text-sm font-bold uppercase tracking-wider">Dashboard</span>
                 </a>
             </li>
 
             {{-- GRUPO 1: GESTÃO DE PESSOAS --}}
-            <li class="pt-4 pb-2">
-                <span class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Gestão de Pessoas</span>
+            <li class="pt-6 pb-2">
+                <span class="px-4 text-[10px] font-black text-emerald-300 uppercase tracking-[0.2em]">Gestão de Pessoas</span>
             </li>
 
-            <li>
-                <a href="{{ route('admin.crianca.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.crianca.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
-                    <ion-icon name="happy-outline" class="text-xl"></ion-icon>
-                    <span class="ml-3 text-sm">Crianças</span>
-                </a>
-            </li>
+            @php
+                $pessoas = [
+                    ['route' => 'admin.crianca.index', 'icon' => 'happy-outline', 'label' => 'Crianças'],
+                    ['route' => 'admin.mae.index', 'icon' => 'woman-outline', 'label' => 'Mães'],
+                    ['route' => 'admin.pai.index', 'icon' => 'man-outline', 'label' => 'Pais'],
+                    ['route' => 'admin.professor.index', 'icon' => 'school-outline', 'label' => 'Professores'],
+                    ['route' => 'admin.coordenador.index', 'icon' => 'briefcase-outline', 'label' => 'Coordenadores'],
+                ];
+            @endphp
 
+            @foreach($pessoas as $item)
             <li>
-                <a href="{{ route('admin.mae.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.mae.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
-                    <ion-icon name="woman-outline" class="text-xl"></ion-icon>
-                    <span class="ml-3 text-sm">Mães</span>
+                <a href="{{ route($item['route']) }}" 
+                   class="flex items-center p-3 rounded-xl transition-all duration-200 
+                   {{ request()->routeIs($item['route'].'*') ? 'bg-white text-violet-600 shadow-lg' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                    <ion-icon name="{{ $item['icon'] }}" class="text-xl"></ion-icon>
+                    <span class="ml-3 text-sm font-bold">{{ $item['label'] }}</span>
                 </a>
             </li>
-
-            <li>
-                <a href="{{ route('admin.pai.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.pai.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
-                    <ion-icon name="man-outline" class="text-xl"></ion-icon>
-                    <span class="ml-3 text-sm">Pais</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="{{ route('admin.professor.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.professor.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
-                    <ion-icon name="school-outline" class="text-xl"></ion-icon>
-                    <span class="ml-3 text-sm">Professores</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="{{ route('admin.coordenador.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.coordenador.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
-                    <ion-icon name="briefcase-outline" class="text-xl"></ion-icon>
-                    <span class="ml-3 text-sm">Coordenadores</span>
-                </a>
-            </li>
+            @endforeach
 
             {{-- GRUPO 2: INSTITUCIONAL --}}
-            <li class="pt-4 pb-2">
-                <span class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Institucional</span>
+            <li class="pt-6 pb-2 border-t border-white/10 mt-4">
+                <span class="px-4 text-[10px] font-black text-emerald-300 uppercase tracking-[0.2em]">Institucional</span>
             </li>
 
             <li>
-                <a href="{{ route('admin.igreja.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.igreja.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                <a href="{{ route('admin.igreja.index') }}" class="flex items-center p-3 rounded-xl transition-all {{ request()->routeIs('admin.igreja.*') ? 'bg-white text-violet-600 shadow-lg' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                     <ion-icon name="business-outline" class="text-xl"></ion-icon>
-                    <span class="ml-3 text-sm">Igrejas</span>
+                    <span class="ml-3 text-sm font-bold">Igrejas</span>
                 </a>
             </li>
 
             <li>
-                <a href="{{ route('admin.pastor.index') }}" class="flex items-center p-3 rounded-lg transition-colors {{ request()->routeIs('admin.pastor.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                <a href="{{ route('admin.pastor.index') }}" class="flex items-center p-3 rounded-xl transition-all {{ request()->routeIs('admin.pastor.*') ? 'bg-white text-violet-600 shadow-lg' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                     <ion-icon name="people-circle-outline" class="text-xl"></ion-icon>
-                    <span class="ml-3 text-sm">Pastores</span>
+                    <span class="ml-3 text-sm font-bold">Pastores</span>
                 </a>
             </li>
 
+            {{-- LINKS ESPECIAIS (Com Chevron) --}}
+            @php
+                $especiais = [
+                    ['route' => 'admin.vincular-filhos.index', 'icon' => 'people-outline', 'label' => 'Vincular Filhos'],
+                    ['route' => 'admin.classe-aluno.index', 'icon' => 'school-outline', 'label' => 'Classe de Alunos'],
+                    ['route' => 'admin.contratos.index', 'icon' => 'document-text-outline', 'label' => 'Contratos'],
+                ];
+            @endphp
+
+            @foreach($especiais as $item)
             <li>
-                <a href="{{ route('admin.vincular-filhos.index') }}" 
-                   class="flex items-center justify-between p-3 rounded-lg group transition-colors 
-                   {{ request()->routeIs('admin.vincular-filhos.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
+                <a href="{{ route($item['route']) }}" 
+                   class="flex items-center justify-between p-3 rounded-xl group transition-all 
+                   {{ request()->routeIs($item['route'].'*') ? 'bg-white text-violet-600 shadow-lg' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                     <div class="flex items-center">
-                        <ion-icon name="people-outline" class="text-xl"></ion-icon>
-                        <span class="ml-3 text-sm">Vincular Filhos</span>
+                        <ion-icon name="{{ $item['icon'] }}" class="text-xl"></ion-icon>
+                        <span class="ml-3 text-sm font-bold">{{ $item['label'] }}</span>
                     </div>
                     <ion-icon name="chevron-forward-outline" class="text-xs opacity-0 group-hover:opacity-100 transition-opacity"></ion-icon>
                 </a>
             </li>
+            @endforeach
 
-            <li>
-                <a href="{{ route('admin.classe-aluno.index') }}" 
-                   class="flex items-center justify-between p-3 rounded-lg group transition-colors 
-                   {{ request()->routeIs('admin.classe-aluno.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
-                    <div class="flex items-center">
-                        <ion-icon name="school-outline" class="text-xl"></ion-icon>
-                        <span class="ml-3 text-sm">Classe de Alunos</span>
-                    </div>
-                    <ion-icon name="chevron-forward-outline" class="text-xs opacity-0 group-hover:opacity-100 transition-opacity"></ion-icon>
-                </a>
-            </li>
-
-            <li>
-                <a href="{{ route('admin.contratos.index') }}" 
-                   class="flex items-center justify-between p-3 rounded-lg group transition-colors 
-                   {{ request()->routeIs('admin.contratos.*') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
-                    <div class="flex items-center">
-                        <ion-icon name="document-text-outline" class="text-xl"></ion-icon>
-                        <span class="ml-3 text-sm">Contratos</span>
-                    </div>
-                    <ion-icon name="chevron-forward-outline" class="text-xs opacity-0 group-hover:opacity-100 transition-opacity"></ion-icon>
-                </a>
-            </li>
-
-            <li class="pt-4 pb-2">
-                <span class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Configurações</span>
+            <li class="pt-6 pb-2 border-t border-white/10 mt-4">
+                <span class="px-4 text-[10px] font-black text-emerald-300 uppercase tracking-[0.2em]">Configurações</span>
             </li>
 
             <li>
                 <a href="{{ route('admin.show', auth('user_admin')->id()) }}" 
-                   class="flex items-center justify-between p-3 rounded-lg group transition-colors 
-                   {{ request()->routeIs('admin.show') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600' }}">
-                    <div class="flex items-center">
-                        <ion-icon name="person-circle-outline" class="text-xl"></ion-icon>
-                        <span class="ml-3 text-sm">Meu Perfil</span>
-                    </div>
+                   class="flex items-center p-3 rounded-xl transition-all {{ request()->routeIs('admin.show') ? 'bg-white text-violet-600 shadow-lg' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                    <ion-icon name="person-circle-outline" class="text-xl"></ion-icon>
+                    <span class="ml-3 text-sm font-bold">Meu Perfil</span>
                 </a>
             </li>
         </ul>
     </div>
-</aside>
+</div>

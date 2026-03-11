@@ -1,17 +1,10 @@
-@extends('layouts.simples')
+@extends('layouts.admin')
 
 @section('titulo', 'Detalhes da Criança')
 
 @section('conteudo')
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
     <div class="flex flex-col lg:flex-row gap-6">
-        
-        {{-- Barra Lateral (Menu Admin) --}}
-        <aside class="w-full lg:w-64">
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-                @component('admin._component._menu.barra_lateral') @endcomponent
-            </div>
-        </aside>
 
         {{-- Área de Conteúdo Principal --}}
         <main class="flex-1">
