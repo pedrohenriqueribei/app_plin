@@ -61,6 +61,21 @@
                 <p class="flex justify-between border-b border-gray-50 pb-2"><span class="text-slate-400">Nascimento:</span> <span class="font-medium text-slate-700">{{ $professor->dt_nascimento_formatado }}</span></p>
                 <p class="flex justify-between border-b border-gray-50 pb-2"><span class="text-slate-400">Data Entrada:</span> <span class="font-medium text-slate-700">{{ $professor->dt_entrada_formatado ?? '—' }}</span></p>
                 <p class="flex justify-between border-b border-gray-50 pb-2"><span class="text-slate-400">Sexo:</span> <span class="font-medium text-slate-700">{{ $professor->sexo_enum ?? '—' }}</span></p>
+                <div>
+                    <p class="text-gray-400 font-medium uppercase text-[10px]">Função em Sala</p>
+
+                    @if($professor->apoio)
+                        <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-yellow-100 text-yellow-700 rounded-lg">
+                            <ion-icon name="people-outline"></ion-icon>
+                            Professor de Apoio
+                        </span>
+                    @else
+                        <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-purple-100 text-purple-700 rounded-lg">
+                            <ion-icon name="school-outline"></ion-icon>
+                            Professor Titular
+                        </span>
+                    @endif
+                </div>
             </div>
         </div>
 
