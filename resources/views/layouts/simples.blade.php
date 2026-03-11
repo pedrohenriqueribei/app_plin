@@ -21,6 +21,8 @@
         @yield('conteudo')
     </div>
 
+    @yield('script')
+    
     <footer class="py-6 text-center text-slate-400 text-sm">
         &copy; {{ date('Year') }} Yeled - Gestão Administrativa
     </footer>

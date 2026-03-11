@@ -133,6 +133,9 @@ Route::prefix('admin')->name('admin.')->group(function(){
         
         Route::resource('classe-aluno', ClasseAlunoController::class);
 
+        //carregar classes de acordo com a igreja selecionada via ajax
+        Route::get('/classes-igreja/{igreja}', [ProfessorController::class, 'classesPorIgreja']);
+
         //contratos
         Route::resource('contratos', ContratosAdminController::class);
 

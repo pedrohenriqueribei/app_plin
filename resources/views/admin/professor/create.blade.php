@@ -4,6 +4,11 @@
 
 @section('conteudo')
 
+@php
+    use App\Enums\Sexo;
+    $sexoSelecionado = old('sexo', $professor->sexo ?? '');
+@endphp
+
 <div class="mx-auto bg-grey-400 mt-24">
 
     <!--Screen-->
@@ -23,7 +28,7 @@
                 <form action="{{ route('admin.professor.store') }}" method="POST" enctype="multipart/form-data" class="">
                     @csrf
 
-                    @component('perfil.professor._component.form_create_edit', ['igrejas' => $igrejas])
+                    @component('admin.professor._component.form_create_edit', ['igrejas' => $igrejas])
                     
                     @endcomponent
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ClasseAluno;
 use App\Models\Igreja;
 use App\Models\Pai;
 use App\Models\Professor;
@@ -29,7 +30,6 @@ class ProfessorController extends Controller
     public function create()
     {
         $igrejas = Igreja::all();
-        
 
         /**tem que passar as classes de alunos da qual foi selecionado a igreja
          * ou seja, apenas as classas da igreja selecionada
@@ -59,6 +59,13 @@ class ProfessorController extends Controller
         Professor::create($dados);
 
         return redirect()->route('admin.professor.index');
+    }
+
+    public function classesPorIgreja($igrejaId)
+    {
+        $classes = ClasseAluno::where('igreja_id', $igrejaId)->get();
+
+        return response()->json($classes);
     }
 
     /**
@@ -138,7 +145,7 @@ class ProfessorController extends Controller
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('professores', 'email')],
             'dt_nasc'      => 'nullable|date|before:today',
-            'estado_civil' => 'required|in:solteiro,casado,divorciado,viuvo,uniao_estavel',
+            'estado_civil' => 'nullable|in:solteiro,casado,divorciado,viuvo,uniao_estavel',
             'dt_entrada'   => 'required|date',
             'dt_saida'     => 'nullable|date|after_or_equal:dt_entrada',
             'igreja_id'    => ['required', 'exists:igrejas,id'],
