@@ -1,7 +1,7 @@
-<div class="bg-amber-400 p-1.5 rounded-[2.5rem] h-[calc(100vh-120px)] shadow-inner overflow-hidden">
+<div class="bg-amber-400 p-1.5 rounded-[2.5rem] h-full shadow-2xl lg:shadow-inner overflow-hidden">
     
-    <div class="bg-violet-500 rounded-[2rem] h-full py-6 px-3 flex flex-col overflow-y-auto scrollbar-thin scrollbar-thumb-white/20">
-
+    <div class="bg-violet-500 rounded-[2rem] h-full py-6 px-3 flex flex-col overflow-y-auto scrollbar-thin">
+        
         <ul class="space-y-1 font-medium">
             
             {{-- Dashboard --}}
