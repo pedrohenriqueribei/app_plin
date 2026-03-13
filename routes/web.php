@@ -58,10 +58,6 @@ Route::get('registrar', function(){
     return view('registrar');
 })->name('registrar');
 
-Route::get('tipoLogin', function(){
-    return view('tipoLogin');
-})->name('tipoLogin');
-
 Route::get('login', function(){
     return redirect()->route('home');
 })->name('login');
