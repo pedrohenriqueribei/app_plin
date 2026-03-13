@@ -55,7 +55,7 @@ Route::get('/', function () {
 });
 
 Route::get('registrar', function(){
-    return view('registrar');
+    return redirect()->route('home');
 })->name('registrar');
 
 Route::get('login', function(){
