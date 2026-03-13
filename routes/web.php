@@ -63,7 +63,7 @@ Route::get('tipoLogin', function(){
 })->name('tipoLogin');
 
 Route::get('login', function(){
-    return redirect()->route('tipoLogin');
+    return redirect()->route('home');
 })->name('login');
 
 //rota para voltar
