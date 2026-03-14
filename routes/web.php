@@ -42,6 +42,7 @@ use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\PerfilProfessorController;
 use App\Http\Controllers\ReuniaoController;
+use App\Http\Controllers\SuporteController;
 use App\Http\Controllers\TurmaEventoDeProfessorController;
 use App\Http\Controllers\TurmaProfessorController;
 use App\Http\Controllers\UserAdminController;
@@ -87,6 +88,11 @@ Route::get('igreja/{igreja}/checkin', function($igrejaId){
 Route::get('home', [HomeController::class, 'home'])->name('home');
 Route::get('/igreja/{igreja}/departamentoMidia', [DepartamentoMidiaController::class, 'acionarResponsaveis'])->name('departamento.midia.chamadas');
 Route::get('/igreja/{igreja}/departamentoMidia/checkin/{check_in}/acionamento/{chamada}', [DepartamentoMidiaController::class, 'show'])->name('departamento.midia.chamadas.show');
+
+// Rota para exibir o formulário
+Route::get('/fale-conosco', [SuporteController::class, 'faleConosco'])->name('fale_conosco');
+// Rota para processar o envio (POST)
+Route::post('/fale-conosco', [SuporteController::class, 'enviarContato'])->name('fale_conosco.enviar');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -137,6 +143,9 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         //parcelas de contratos
         Route::patch('parcela/{parcela_contrato}/pagar', [ParcelaContratosController::class, 'pagar'])->name('parcela.pagar');
+
+        Route::get('/mensagens', [SuporteController::class, 'index'])->name('mensagens.index');
+        Route::patch('/mensagens/{contato}/ler', [SuporteController::class, 'marcarComoLido'])->name('mensagens.ler');
     });
 });
 

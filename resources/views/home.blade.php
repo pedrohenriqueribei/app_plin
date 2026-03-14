@@ -152,7 +152,7 @@
     </div>
 
     <div class="text-center">
-        <p class="text-slate-400 text-xs italic">Precisa de ajuda com o cadastro? <a href="#" class="text-blue-500 font-bold underline">Fale com o ministério infantil</a></p>
+        <p class="text-slate-400 text-xs italic">Precisa de ajuda com o cadastro? <a href="{{ route('fale_conosco') }}" class="text-blue-500 font-bold underline">Fale com o ministério infantil</a></p>
     </div>
 
     <div class="pt-12 text-center border-t border-gray-100">
