@@ -133,7 +133,7 @@ class CoordenadorController extends Controller
     {
         $regras = [
             'nome'         => 'required|string|max:255',
-            'foto'         => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'foto'         => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'cpf'          => ['nullable', 'string', 'size:14', Rule::unique('coordenadores', 'cpf')],
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('coordenadores', 'email')],
@@ -157,7 +157,7 @@ class CoordenadorController extends Controller
                 Rule::unique('coordenadores', 'email')->ignore($coordenador->id)
             ];
 
-            $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
+            $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048';
 
             $regras['password'] = 'nullable|string|min:8|confirmed'; // 'confirmed' exige um campo 'password_confirmation'
         }

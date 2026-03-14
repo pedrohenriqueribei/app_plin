@@ -127,7 +127,7 @@ class PaiInscricaoController extends Controller
     public function anexarComprovantePagamento(Request $request, Pai $pai, Igreja $igreja, Evento $evento, Inscricao $inscricao) {
         //validação
         $validated = $request->validate([
-            'comprovante' => ['required', 'mimes:jpeg,png,jpg,gif,pdf|max:2048']
+            'comprovante' => ['required', 'mimes:jpeg,png,jpg,gif,webp,pdf|max:2048']
         ]);
 
         //salvar o comprovante

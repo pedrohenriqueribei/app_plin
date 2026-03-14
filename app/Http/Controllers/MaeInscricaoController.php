@@ -123,7 +123,7 @@ class MaeInscricaoController extends Controller
     public function anexarComprovantePagamento(Request $request, Mae $mae, Igreja $igreja, Evento $evento, Inscricao $inscricao)  {
         //validação
          $validated = $request->validate([
-            'comprovante' => 'required|mimes:jpeg,png,jpg,gif,pdf|max:2048', // 2MB máx
+            'comprovante' => 'required|mimes:jpeg,png,jpg,gif,webp,pdf|max:2048', // 2MB máx
         ]);
 
         // Aqui você pode salvar o comprovante, exemplo:

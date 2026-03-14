@@ -140,7 +140,7 @@ class ProfessorController extends Controller
     {
         $regras = [
             'nome'         => 'required|string|max:255',
-            'foto'         => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'foto'         => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'cpf'          => ['nullable', 'string', 'size:14', Rule::unique('professores', 'cpf')],
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('professores', 'email')],

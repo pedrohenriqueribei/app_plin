@@ -33,7 +33,7 @@ class ProfessorRequest extends FormRequest
 
         return [
             'nome' => ['required', 'string', 'min:10', 'max:255'],
-            'foto' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
+            'foto' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
             'cpf' => [
                 'nullable',
                 'string',
