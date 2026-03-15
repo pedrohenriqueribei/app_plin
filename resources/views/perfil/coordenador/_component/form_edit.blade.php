@@ -1,136 +1,101 @@
-<div>
-    <!-- 
-    Breathing in, I calm body and mind. Breathing out, I smile. - Thich Nhat Hanh
+<div class="space-y-10">
     
-    -->
-</div>
-
-<div class="max-w-3xl mx-auto mt-8 bg-white p-6 rounded shadow mb-12">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-
-        <!-- Nome -->
-        <div class="mb-4">
-            <label for="nome" class="block font-medium text-sm text-gray-700">Nome</label>
-            <input type="text" name="nome" id="nome" value="{{ $coordenador->nome ?? old('nome') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
-            <span class="text-yellow-600 text-1xl">{{ $errors->has('nome') ? $errors->first('nome') : '' }}</span>
-        </div>
-
-        <!-- Foto -->
-        <div class="mb-4">
-            <label for="foto" class="block text-sm font-medium text-gray-700">Foto</label>
-
-            @if(isset($coordenador) && $coordenador->foto)
-                <img src="{{ asset('storage/' . $coordenador->foto) }}" alt="Foto do coordenador atual" class="w-32 h-32 object-cover rounded-md mt-2">
-            @endif
-
-            <div class="mt-2 rounded-md shadow-sm border border-gray-300 overflow-hidden">
-                <input type="file" name="foto" id="foto" accept="image/*"  value="{{ old('foto') }}"
-                class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+    {{-- Seção 1: Foto e Nome --}}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div class="flex flex-col items-center gap-4">
+            <div class="relative group">
+                <div class="w-40 h-40 rounded-[2.5rem] overflow-hidden border-4 border-slate-50 shadow-inner bg-slate-100">
+                    <img id="preview" src="{{ $coordenador->foto ? asset('storage/' . $coordenador->foto) : asset('img/default-user.png') }}" 
+                         class="w-full h-full object-cover transition-transform group-hover:scale-110">
+                </div>
+                <label for="foto" class="absolute -bottom-2 -right-2 w-12 h-12 bg-amber-400 rounded-2xl flex items-center justify-center text-white cursor-pointer shadow-lg hover:bg-amber-500 transition-all">
+                    <ion-icon name="camera" class="text-xl"></ion-icon>
+                    <input type="file" name="foto" id="foto" class="hidden" accept="image/*" onchange="previewImage(event)">
+                </label>
             </div>
-            <span class="text-yellow-600">{{ $errors->has('foto') ? $errors->first('foto') : '' }}</span>
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Foto de Perfil</p>
+            @error('foto') <span class="text-red-500 text-[10px] font-bold">{{ $message }}</span> @enderror
         </div>
 
-        <!-- CPF 
-        <div>
-            <label for="cpf" class="block font-medium text-sm text-gray-700">CPF</label>
-            <input type="text" name="cpf" id="cpf" value="{{ $coordenador->cpf ?? old('cpf') }}" class="mt-1 block w-full rounded-md border-gray-400 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 {{ isset($coordenador) ? 'bg-gray-200' : ''}}" {{ isset($coordenador) ? 'readonly' : '' }}>
-            <span class="text-yellow-600">{{ $errors->has('cpf') ? $errors->first('cpf') : '' }}</span>
-        </div>
-        -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="space-y-2">
+                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Nome Completo</label>
+                <input type="text" name="nome" value="{{ old('nome', $coordenador->nome) }}" 
+                       class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+                @error('nome') <span class="text-red-500 text-xs font-bold">{{ $message }}</span> @enderror
+            </div>
 
-        <!-- Telefone -->
-        <div>
-            <label for="telefone" class="block font-medium text-sm text-gray-700">Telefone</label>
-            <input type="text" name="telefone" id="telefone" value="{{ $coordenador->telefone ?? old('telefone') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" >
-            <span class="text-yellow-600">{{ $errors->has('telefone') ? $errors->first('telefone') : '' }}</span>
-        </div>
-
-        <!-- Email -->
-        <div>
-            <label for="email" class="block font-medium text-sm text-gray-700">Email</label>
-            <input type="email" name="email" id="email" value="{{ $coordenador->email ?? old('email') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <span class="text-yellow-600">{{ $errors->has('email') ? $errors->first('email') : '' }}</span>
-        </div>
-
-        <!-- Data de Nascimento -->
-        <div>
-            <label for="dt_nasc" class="block font-medium text-sm text-gray-700">Data de Nascimento</label>
-            <input type="date" name="dt_nasc" id="dt_nasc"  value="{{ $coordenador->dt_nasc ?? old('dt_nasc') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            <span class="text-yellow-600">{{ $errors->has('dt_nasc') ? $errors->first('cpf') : '' }}</span>
-        </div>
-
-        <!-- Estado Civil -->
-        <div>
-            <label for="estado_civil" class="block font-medium text-sm text-gray-700">Estado Civil</label>
-            <select name="estado_civil" id="estado_civil" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                <option value="" disabled>Selecione</option>
-        
-                @foreach(App\Enums\EstadoCivil::cases() as $estado_civil)
-                    <option value="{{ $estado_civil->value }}" {{ old('estado_civil', $coordenador->estado_civil ?? '') == $estado_civil->value ? 'selected' : '' }}> {{ $estado_civil->label() }} </option>
-                @endforeach
-            </select>
-            <span class="text-yellow-600">{{ $errors->has('estado_civil') ? $errors->first('estado_civil') : '' }}</span>
-        </div>
-
-        <!-- Igreja -->
-        <div>
-            <label for="igreja_id" class="block font-medium text-sm text-gray-700">Igreja</label>
-            <select name="igreja_id" id="igreja_id" class="form-select mt-1 block w-full rounded-md border-gray-300 shadow-sm 
-                focus:ring-indigo-500 focus:border-indigo-500 bg-gray-200" readonly>
-                <option value="">Selecione uma Igreja</option> 
-                
-                @foreach ($igrejas as $igreja)
-                    <option value="{{ $igreja->id }}" {{ old('igreja_id', isset($coordenador) ? $coordenador->igreja_id : '') == $igreja->id ? 'selected' : '' }}>
-                        {{ $igreja->nome }} 
-                    </option>
-                @endforeach
-            </select>
-        
-            @error('igreja_id')
-                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-            @enderror
+            <div class="space-y-2">
+                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">E-mail Institucional</label>
+                <input type="email" name="email" value="{{ old('email', $coordenador->email) }}" 
+                       class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+            </div>
         </div>
     </div>
 
-        
-        <fieldset class="col-span-full p-4 border border-gray-300 rounded-md shadow-sm">
-            <legend class="text-lg font-semibold text-gray-700 mb-4">Período no Ministério</legend>
-        
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Data de Entrada -->
-                <div>
-                    <label for="dt_entrada" class="block font-medium text-sm text-gray-700">Data de Entrada</label>
-                    <input
-                        type="date"
-                        name="dt_entrada"
-                        id="dt_entrada"
-                        value="{{ old('dt_entrada', $coordenador->dt_entrada ?? '') }}"
-                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
-                    >
-                    @error('dt_entrada')
-                        <span class="text-red-500 text-sm">{{ $message }}</span>
-                    @enderror
-                </div>
-        
-                <!-- Data de Saída -->
-                <div>
-                    <label for="dt_saida" class="block font-medium text-sm text-gray-700">Data de Saída</label>
-                    <input
-                        type="date"
-                        name="dt_saida"
-                        id="dt_saida"
-                        value="{{ old('dt_saida', $coordenador->dt_saida ?? '') }}"
-                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
-                    >
-                    @error('dt_saida')
-                        <span class="text-red-500 text-sm">{{ $message }}</span>
-                    @enderror
-                </div>
+    {{-- Seção 2: Dados Pessoais --}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="space-y-2">
+            <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Telefone / WhatsApp</label>
+            <input type="text" name="telefone" value="{{ old('telefone', $coordenador->telefone) }}" 
+                   class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+        </div>
+
+        <div class="space-y-2">
+            <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Nascimento</label>
+            <input type="date" name="dt_nasc" value="{{ old('dt_nasc', $coordenador->dt_nasc) }}" 
+                   class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+        </div>
+
+        <div class="space-y-2">
+            <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Estado Civil</label>
+            <select name="estado_civil" class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+                @foreach(App\Enums\EstadoCivil::cases() as $estado)
+                    <option value="{{ $estado->value }}" {{ old('estado_civil', $coordenador->estado_civil) == $estado->value ? 'selected' : '' }}>{{ $estado->label() }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+
+    {{-- Seção 3: Ministério --}}
+    <div class="bg-slate-50/50 p-6 rounded-[2rem] border border-slate-100 space-y-6">
+        <div class="flex items-center gap-2 mb-2">
+            <ion-icon name="business-outline" class="text-violet-500"></ion-icon>
+            <h3 class="text-xs font-black uppercase tracking-widest text-slate-600">Dados do Ministério</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-2">
+                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Igreja (Sede)</label>
+                <input type="text" value="{{ $coordenador->igreja->nome ?? 'Não vinculada' }}" readonly 
+                       class="w-full bg-white border-none rounded-2xl p-4 font-bold text-slate-400 cursor-not-allowed">
             </div>
-        </fieldset>
-        
-        <br>
-        
+
+            <div class="space-y-2">
+                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Data de Entrada</label>
+                <input type="date" name="dt_entrada" value="{{ old('dt_entrada', $coordenador->dt_entrada) }}" 
+                       class="w-full bg-white border border-slate-200 rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Data de Saída</label>
+                <input type="date" name="dt_saida" value="{{ old('dt_saida', $coordenador->dt_saida) }}" 
+                       class="w-full bg-white border border-slate-200 rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+            </div>
+        </div>
     </div>
 </div>
+
+{{-- JS para Preview de Imagem Instantâneo --}}
+@section('script')
+<script>
+function previewImage(event) {
+    var reader = new FileReader();
+    reader.onload = function(){
+        var output = document.getElementById('preview');
+        output.src = reader.result;
+    };
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+@endsection
