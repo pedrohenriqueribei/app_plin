@@ -131,7 +131,7 @@ class PastorController extends Controller
     {
         $regras = [
             'nome'         => 'required|string|max:255',
-            'foto'         => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'foto'         => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:min_width=100,min_height=100',
             'cpf'          => ['nullable', 'string', 'size:14', Rule::unique('pastores', 'cpf')],
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('pastores', 'email')],

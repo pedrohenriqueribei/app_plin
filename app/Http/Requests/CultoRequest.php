@@ -34,7 +34,7 @@ class CultoRequest extends FormRequest
             'dia_da_semana' => 'required|string|max:20|in:domingo,segunda-feira,terca-feira,quarta-feira,quinta-feira,sexta-feira,sabado',
             'hr_inicio'     => 'required|date_format:H:i',
             'hr_fim'        => 'required|date_format:H:i|after:hr_inicio',
-            'banner'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'banner'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120|dimensions:min_width=100,min_height=100',
             'igreja_id'     => 'required|exists:igrejas,id', 
         ];
     }

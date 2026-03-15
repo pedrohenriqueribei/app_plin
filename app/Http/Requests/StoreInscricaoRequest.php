@@ -32,7 +32,7 @@ class StoreInscricaoRequest extends FormRequest
                                  ->where('crianca_id', $this->crianca_id);
                 }),
             ],
-            'comprovante' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'comprovante' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:5120|dimensions:min_width=100,min_height=100',
         ];
     }
 

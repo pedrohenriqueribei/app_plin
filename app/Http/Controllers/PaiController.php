@@ -175,11 +175,11 @@ class PaiController extends Controller
         // na criação, a foto é obrigatória
         if (!$isUpdate) {
             $regras['cpf'] = 'nullable|string|size:14|unique:pais,cpf'; // Considerando máscara 999.999.999-99
-            $regras['foto'] = 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048';
+            $regras['foto'] = 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:min_width=100,min_height=100';
             $regras['password'] = 'required|string|min:8|confirmed'; // 'confirmed' exige um campo 'password_confirmation'
         } else {
             $regras['cpf'] = ['nullable', 'string', 'size:14', Rule::unique('pais', 'cpf')->ignore($pai->id)]; // Ignora o próprio CPF na validação de unicidade
-            $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048';
+            $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:min_width=100,min_height=100';
             $regras['password'] = ['nullable', 'string', 'min:8', 'confirmed'];
         }
 

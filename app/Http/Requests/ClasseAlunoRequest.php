@@ -25,7 +25,7 @@ class ClasseAlunoRequest extends FormRequest
             //regras
             'nome' => 'required|string|max:255',
             'descricao' => 'nullable|string|max:255',
-            'foto'         => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'foto'         => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:min_width=100,min_height=100',
             
             'idade_min' => 'required|integer|min:0',
             'idade_max' => 'required|integer|min:0|gte:idade_min',

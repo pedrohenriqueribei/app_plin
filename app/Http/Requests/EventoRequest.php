@@ -40,7 +40,7 @@ class EventoRequest extends FormRequest
             'dt_fim' => 'required|date|after_or_equal:dt_inicio',
             'hr_inicio' => 'required|date_format:H:i',
             'hr_fim' => 'required|date_format:H:i|after:hr_inicio',
-            'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120|dimensions:min_width=100,min_height=100',
             'taxa_inscricao' => 'nullable|numeric|min:0|max:999999.99',
             'dt_inicio_inscricoes' => [
                 'nullable',

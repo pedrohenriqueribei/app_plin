@@ -137,10 +137,10 @@ class CriancaController extends Controller
         // na criação, a foto é obrigatória
         if (!$isUpdate) {
             $regras['nome'] = ['required', 'string', 'min:10' , 'max:250', 'regex:/^(\p{L}+\s?){2,}$/u', Rule::unique('criancas' , 'nome')];
-            $regras['foto'] = 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048';
+            $regras['foto'] = 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:min_width=100,min_height=100';
         } else {
             $regras['nome'] = 'nullable';
-            $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048';
+            $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:min_width=100,min_height=100';
         }
 
         return $regras;
