@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\EstadoCivil;
+use App\Enums\Sexo;
 use Carbon\Carbon;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -26,7 +27,8 @@ class Coordenador extends Authenticatable
         'email',
         'funcao',
         'dt_nasc',
-        'estado_civil',
+        
+        'sexo',
         'telefone',
         'dt_entrada',
         'dt_saida',
@@ -37,6 +39,13 @@ class Coordenador extends Authenticatable
 
     protected $hidden = [
         'password', 'remember_token',
+    ];
+
+    protected $casts = [
+        'dt_entrada' => 'date',
+        'dt_saida' => 'date',
+        'dt_nasc' => 'date',
+        'sexo' => Sexo::class,
     ];
 
     public function isCoordenador(): bool
@@ -102,10 +111,6 @@ class Coordenador extends Authenticatable
     public function getDtSaidaFormatadoAttribute() {
         return Carbon::parse($this->dt_entrada)->format('d/m/Y');
     }
-
-    protected $casts = [
-        'dt_saida' => 'date',
-    ];
 
     //perfil ativo
     public function getPerfilAtivoAttribute(): bool

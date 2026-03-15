@@ -1,3 +1,8 @@
+@php
+    use App\Enums\Sexo;
+    $sexoSelecionado = old('sexo', $coordenador->sexo ?? '');
+@endphp
+
 <div class="space-y-10">
     
     {{-- Seção 1: Foto e Nome --}}
@@ -19,14 +24,14 @@
 
         <div class="lg:col-span-2 space-y-6">
             <div class="space-y-2">
-                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Nome Completo</label>
+                <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Nome Completo</label>
                 <input type="text" name="nome" value="{{ old('nome', $coordenador->nome) }}" 
                        class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
                 @error('nome') <span class="text-red-500 text-xs font-bold">{{ $message }}</span> @enderror
             </div>
 
             <div class="space-y-2">
-                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">E-mail Institucional</label>
+                <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">E-mail Institucional</label>
                 <input type="email" name="email" value="{{ old('email', $coordenador->email) }}" 
                        class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
             </div>
@@ -35,25 +40,32 @@
 
     {{-- Seção 2: Dados Pessoais --}}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- TELEFONE -->
         <div class="space-y-2">
-            <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Telefone / WhatsApp</label>
+            <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Telefone / WhatsApp</label>
             <input type="text" name="telefone" value="{{ old('telefone', $coordenador->telefone) }}" 
                    class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
         </div>
 
+        <!--DATA DE NASCIMENTO -->
         <div class="space-y-2">
-            <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Nascimento</label>
+            <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Nascimento</label>
             <input type="date" name="dt_nasc" value="{{ old('dt_nasc', $coordenador->dt_nasc) }}" 
                    class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
         </div>
 
-        <div class="space-y-2">
-            <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Estado Civil</label>
-            <select name="estado_civil" class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
-                @foreach(App\Enums\EstadoCivil::cases() as $estado)
-                    <option value="{{ $estado->value }}" {{ old('estado_civil', $coordenador->estado_civil) == $estado->value ? 'selected' : '' }}>{{ $estado->label() }}</option>
+        <!-- SEXO -->
+        <div class="space-y-1">
+            <label for="sexo" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Sexo</label>
+            <select name="sexo" id="sexo" class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+                <option value="">Selecione</option>
+                @foreach (Sexo::cases() as $sexo)
+                    <option value="{{ $sexo->value }}" {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>
+                        {{ $sexo->label() }}
+                    </option>
                 @endforeach
             </select>
+            @error('sexo') <span class="text-xs text-red-500 mt-1 font-medium">{{ $message }}</span> @enderror
         </div>
     </div>
 
@@ -66,19 +78,19 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="space-y-2">
-                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Igreja (Sede)</label>
+                <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Igreja (Sede)</label>
                 <input type="text" value="{{ $coordenador->igreja->nome ?? 'Não vinculada' }}" readonly 
                        class="w-full bg-white border-none rounded-2xl p-4 font-bold text-slate-400 cursor-not-allowed">
             </div>
 
             <div class="space-y-2">
-                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Data de Entrada</label>
+                <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Data de Entrada</label>
                 <input type="date" name="dt_entrada" value="{{ old('dt_entrada', $coordenador->dt_entrada) }}" 
                        class="w-full bg-white border border-slate-200 rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
             </div>
 
             <div class="space-y-2">
-                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Data de Saída</label>
+                <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Data de Saída</label>
                 <input type="date" name="dt_saida" value="{{ old('dt_saida', $coordenador->dt_saida) }}" 
                        class="w-full bg-white border border-slate-200 rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
             </div>

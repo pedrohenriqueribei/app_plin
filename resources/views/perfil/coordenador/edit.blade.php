@@ -37,6 +37,8 @@
                 @component('perfil.coordenador._component.form_edit', ['coordenador' => $coordenador, 'igrejas' => $igrejas]) 
                 @endcomponent
 
+                <input type="hidden" name="igreja_id" value="{{ $coordenador->igreja->id }}">
+                
                 <div class="mt-12 flex justify-end">
                     <button type="submit" class="group flex items-center gap-3 bg-violet-600 hover:bg-violet-700 text-white px-12 py-5 rounded-[2rem] font-black uppercase tracking-[0.15em] text-xs transition-all hover:shadow-2xl hover:shadow-violet-200 active:scale-95">
                         <span>Salvar Alterações</span>
