@@ -187,7 +187,7 @@
     </div>
 </div>
 
-@section('script')
+@section('scripts')
     <script>
         document.getElementById('igreja').addEventListener('change', function() {
             let igrejaId = this.value;

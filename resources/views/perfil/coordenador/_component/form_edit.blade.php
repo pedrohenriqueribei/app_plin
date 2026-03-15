@@ -108,7 +108,7 @@
 </div>
 
 {{-- JS para Preview de Imagem Instantâneo --}}
-@section('script')
+@section('scripts')
 <script>
 function previewImage(event) {
     var reader = new FileReader();
