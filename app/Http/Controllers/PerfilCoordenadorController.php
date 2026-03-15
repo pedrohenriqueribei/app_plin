@@ -14,12 +14,15 @@ use App\Models\Coordenador;
 use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Professor;
+use App\Services\ImagemService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Illuminate\Routing\Controller;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class PerfilCoordenadorController extends Controller
 {
@@ -173,8 +176,10 @@ class PerfilCoordenadorController extends Controller
 
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
-            $path = $request->file('foto')->store('fotos_professores', 'public');
-            $professor['foto'] = $path; // adiciona ao array
+            $professor->foto = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_professores'
+            );
         }
 
         $professor->save();
@@ -256,12 +261,12 @@ class PerfilCoordenadorController extends Controller
         
         // Verifica e armazena nova foto (se enviada)
         if ($request->hasFile('foto')) {
-            if ($professor->foto && Storage::disk('public')->exists($professor->foto)) {
-                Storage::disk('public')->delete($professor->foto);
-            }
+            ImagemService::delete($professor->foto);
     
-            $path = $request->file('foto')->store('fotos_professores', 'public');
-            $dados['foto'] = $path;
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_professores'
+            );
         }
 
         

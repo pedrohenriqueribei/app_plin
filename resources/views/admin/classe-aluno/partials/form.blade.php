@@ -49,7 +49,7 @@
             <div class="flex-1 w-full">
                 <input type="file" name="foto" id="foto" accept="image/*"
                     class="block w-full text-sm text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-orange-500 file:text-white hover:file:bg-orange-600 file:cursor-pointer transition-all">
-                <p class="mt-2 text-[11px] text-orange-600/70 font-medium uppercase tracking-tight">Formatos aceitos: JPG, PNG. Recomendado: 400x400px</p>
+                <p class="mt-2 text-[11px] text-orange-600/70 font-medium uppercase tracking-tight">Formatos aceitos: JPG, PNG, WEBP. Recomendado: 600x600px</p>
             </div>
         </div>
         @error('foto') <p class="text-red-500 text-xs mt-1 font-medium italic">{{ $message }}</p> @enderror

@@ -8,6 +8,7 @@ use App\Models\Escala;
 use App\Models\Igreja;
 use App\Models\Professor;
 use App\Models\Reuniao;
+use App\Services\ImagemService;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
@@ -85,11 +86,12 @@ class PerfilProfessorController extends Controller
 
         if ($request->hasFile('foto') && $request->file('foto')->isValid()) {
             // Remove foto antiga se existir
-            if ($professor->foto && Storage::disk('public')->exists($professor->foto)) {
-                Storage::disk('public')->delete($professor->foto);
-            }
+            ImagemService::delete($professor->foto);
             // Armazena nova foto
-            $dados['foto'] = $request->file('foto')->store('fotos_professores', 'public');
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_professores'
+            );
         }
 
         $professor->update($dados);

@@ -7,6 +7,7 @@ use App\Http\Requests\InscricaoRequest;
 use App\Models\Coordenador;
 use App\Models\Igreja;
 use App\Models\Inscricao;
+use App\Services\ImagemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -28,7 +29,10 @@ class InscricaoController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('comprovante')) {
-            $data['comprovante'] = $request->file('comprovante')->store('comprovantes', 'public');
+            $dada['comprovante'] = ImagemService::saveAsWebp(
+                $request->file('comprovante'),
+                'comprovantes'
+            );
         }
 
         Inscricao::create($data);
@@ -52,11 +56,12 @@ class InscricaoController extends Controller
 
         if ($request->hasFile('comprovante')) {
             // Apaga o antigo se existir
-            if ($inscricao->comprovante) {
-                Storage::disk('public')->delete($inscricao->comprovante);
-            }
+            ImagemService::delete($inscricao->comprovante);
 
-            $data['comprovante'] = $request->file('comprovante')->store('comprovantes', 'public');
+            $dada['comprovante'] = ImagemService::saveAsWebp(
+                $request->file('comprovante'),
+                'comprovantes'
+            );
         }
 
         $inscricao->update($data);

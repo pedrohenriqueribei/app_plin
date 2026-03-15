@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ClasseAlunoRequest;
 use App\Models\ClasseAluno;
 use App\Models\Igreja;
+use App\Services\ImagemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 use PhpParser\Node\Expr\FuncCall;
 
 class ClasseAlunoController extends Controller
@@ -41,7 +44,10 @@ class ClasseAlunoController extends Controller
 
         // Verifica se existe o upload de foto
         if ($request->hasFile('foto') && $request->file('foto')->isValid()) {
-            $dados['foto'] = $request->file('foto')->store('fotos_classealuno', 'public');
+            $dados['foto'] = ImagemService::saveAsWebp(
+            $request->file('foto'),
+            'fotos_classealuno'
+            );
         }
 
         ClasseAluno::create($dados);
@@ -78,11 +84,13 @@ class ClasseAlunoController extends Controller
 
         if ($request->hasFile('foto') && $request->file('foto')->isValid()) {
             // Remove foto antiga se existir
-            if ($classeAluno->foto && Storage::disk('public')->exists($classeAluno->foto)) {
-                Storage::disk('public')->delete($classeAluno->foto);
-            }
+            ImagemService::delete($classeAluno->foto);
+
             // Armazena nova foto
-            $dados['foto'] = $request->file('foto')->store('fotos_classealuno', 'public');
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_classealuno'
+            );
         }
 
         $classeAluno->update($dados);

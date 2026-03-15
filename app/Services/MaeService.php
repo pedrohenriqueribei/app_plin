@@ -18,8 +18,10 @@ class MaeService
 
         // Upload da foto
         if ($request->hasFile('foto')) {
-            $data['foto'] = $request->file('foto')
-                                    ->store('fotos_maes', 'public');
+            $data['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_maes'
+            );
         }
 
         // Cria a mãe
@@ -48,10 +50,16 @@ class MaeService
         }
 
         // Upload da nova foto
+        ImagemService::delete($mae->foto);
+
         if ($request->hasFile('foto')) {
-            $data['foto'] = $request->file('foto')
-                                    ->store('fotos_maes', 'public');
+            $data['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_maes'
+            );
         }
+        
+        
 
         // Não permite atualizar CPF
         unset($data['cpf']);

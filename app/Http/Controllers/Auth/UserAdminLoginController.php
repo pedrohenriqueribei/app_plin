@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UserAdminRequest;
 use App\Models\UserAdmin;
+use App\Services\ImagemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -24,8 +25,10 @@ class UserAdminLoginController extends Controller
 
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
-            $path = $request->file('foto')->store('fotos_user_admin', 'public');
-            $userAdmin['foto'] = $path; // adiciona ao array
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_user_admin'
+            );
         }
 
         $userAdmin->save();

@@ -10,6 +10,7 @@ use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Inscricao;
 use App\Models\Mae;
+use App\Services\ImagemService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -69,8 +70,10 @@ class MaeInscricaoController extends Controller
 
         // Verifica se um comprovante foi enviado
         if ($request->hasFile('comprovante')) {
-            $caminho = $request->file('comprovante')->store('comprovantes', 'public');
-            $inscricao->comprovante = $caminho;
+            $inscricao->comprovante = ImagemService::saveAsWebp(
+                $request->file('comprovante'),
+                'comprovantes'
+            );
         }
 
         $inscricao->save();
@@ -134,10 +137,11 @@ class MaeInscricaoController extends Controller
 
         // Aqui você pode salvar o comprovante, exemplo:
         if ($request->hasFile('comprovante')) {
-            $path = $request->file('comprovante')->store('comprovantes', 'public');
+            $inscricao->comprovante = ImagemService::saveAsWebp(
+                $request->file('comprovante'),
+                'comprovantes'
+            );
 
-            // Exemplo: salvar o path na inscrição
-            $inscricao->comprovante = $path;
             $inscricao->update();
         }
 

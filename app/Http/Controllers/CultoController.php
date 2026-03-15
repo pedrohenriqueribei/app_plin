@@ -8,6 +8,7 @@ use App\Models\Crianca;
 use App\Models\Culto;
 use App\Models\Escala;
 use App\Models\Igreja;
+use App\Services\ImagemService;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
@@ -49,8 +50,12 @@ class CultoController extends Controller
 
         //verifica e armazena o banner
         if($request->hasFile('banner')){
-            $path = $request->file('banner')->store('banners_cultos', 'public');
-            $culto['banner'] = $path;
+
+            $dados['banner'] = ImagemService::saveAsWebp(
+                $request->file('banner'),
+                'banners_cultos'
+            );
+            
         }
 
         $culto = $culto->save();
@@ -89,8 +94,12 @@ class CultoController extends Controller
         
         //verifica e armazena o banner
         if($request->hasFile('banner')){
-            $path = $request->file('banner')->store('banners_cultos', 'public');
-            $dados['banner'] = $path;
+           
+            $dados['banner'] = ImagemService::saveAsWebp(
+                $request->file('banner'),
+                'banners_cultos'
+            );
+            
         }
 
         $culto->update($dados);

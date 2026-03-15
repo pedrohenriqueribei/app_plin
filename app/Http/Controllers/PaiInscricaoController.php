@@ -9,6 +9,7 @@ use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Inscricao;
 use App\Models\Pai;
+use App\Services\ImagemService;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Http\Request;
@@ -71,8 +72,10 @@ class PaiInscricaoController extends Controller
 
         // Verifica se um comprovante foi enviado
         if ($request->hasFile('comprovante')) {
-            $caminho = $request->file('comprovante')->store('comprovantes', 'public');
-            $inscricao->comprovante = $caminho;
+            $inscricao->comprovante = ImagemService::saveAsWebp(
+                $request->file('comprovante'),
+                'comprovantes'
+            );
         }
 
         //salvar
@@ -138,10 +141,11 @@ class PaiInscricaoController extends Controller
 
         //salvar o comprovante
         if($request->hasFile('comprovante')) {
-            $path = $request->file('comprovante')->store('comprovantes', 'public');
-
-            // salvar o caminho da inscrição
-            $inscricao->comprovante = $path;
+            $inscricao->comprovante = ImagemService::saveAsWebp(
+                $request->file('comprovante'),
+                'comprovantes'
+            );
+            
             $inscricao->update();
         }
 

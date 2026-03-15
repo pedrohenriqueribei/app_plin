@@ -56,8 +56,8 @@ class ClasseAlunoRequest extends FormRequest
             'descricao.max' => 'O campo Descrição não pode ter mais que 255 caracteres.',
 
             'foto.image'             => 'A foto deve ser uma imagem válida (jpeg, png, jpg, gif).',
-            'foto.mimes'             => 'A foto deve ser do tipo: jpeg, png, jpg ou gif.',
-            'foto.max'               => 'A foto não pode ter mais de 2MB.',
+            'foto.mimes'             => 'A foto deve ser do tipo: jpeg, png, jpg, webp ou gif.',
+            'foto.max'               => 'A foto não pode ter mais de 5MB.',
 
             'idade_min.required' => 'O campo Idade Mínima é obrigatório.',
             'idade_min.integer' => 'O campo Idade Mínima deve ser um número inteiro.',

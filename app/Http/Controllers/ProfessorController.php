@@ -7,6 +7,7 @@ use App\Models\ClasseAluno;
 use App\Models\Igreja;
 use App\Models\Pai;
 use App\Models\Professor;
+use App\Services\ImagemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -54,8 +55,10 @@ class ProfessorController extends Controller
         $dados = $request->all();
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
-            $path = $request->file('foto')->store('fotos_professores', 'public');
-            $dados['foto'] = $path; // adiciona ao array
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_professores'
+            );
         }
 
         Professor::create($dados);
@@ -105,13 +108,13 @@ class ProfessorController extends Controller
         // Verifica e armazena a nova foto (se enviada)
         if ($request->hasFile('foto')) {
             // Deleta a foto antiga, se existir
-            if ($professor->foto && Storage::disk('public')->exists($professor->foto)) {
-                Storage::disk('public')->delete($professor->foto);
-            }
+            ImagemService::delete($professor->foto);
 
             // Armazena a nova foto
-            $path = $request->file('foto')->store('fotos_professores', 'public');
-            $dados['foto'] = $path;
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_professores'
+            );
         }
 
         $professor->update($dados);

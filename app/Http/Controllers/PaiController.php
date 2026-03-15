@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Enums\EstadoCivil;
 use App\Models\Pai;
+use App\Services\ImagemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class PaiController extends Controller
 {
@@ -43,8 +46,10 @@ class PaiController extends Controller
 
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
-            $path = $request->file('foto')->store('fotos_pais', 'public');
-            $pai['foto'] = $path; // adiciona ao array
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_pais'
+            );
         }
 
         $pai->save();
@@ -92,13 +97,14 @@ class PaiController extends Controller
         // Verifica e atualiza a foto, se houver uma nova
         if ($request->hasFile('foto')) {
             // Remove a foto antiga, se existir
-            if ($pai->foto && Storage::disk('public')->exists($pai->foto)) {
-                Storage::disk('public')->delete($pai->foto);
-            }
+            ImagemService::delete($pai->foto);
+            
 
             // Armazena a nova foto
-            $path = $request->file('foto')->store('fotos_pais', 'public');
-            $dados['foto'] = $path;
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_pais'
+            );
         }
 
         // Atualiza os dados

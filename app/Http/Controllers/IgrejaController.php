@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\TipoIgreja;
 use App\Models\Igreja;
+use App\Services\ImagemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules\Enum;
@@ -43,8 +44,12 @@ class IgrejaController extends Controller
 
         // Verifica e armazena a foto
         if ($request->hasFile('logo')) {
-            $path = $request->file('logo')->store('images_igreja', 'public');
-            $dados['logo'] = $path; // adiciona ao array
+            
+            $dados['logo'] = ImagemService::saveAsWebp(
+                $request->file('logo'),
+                'images_igreja'
+            );
+        
         }
 
         //salva
@@ -90,13 +95,14 @@ class IgrejaController extends Controller
         // Verifica e atualiza a foto, se houver uma nova
         if ($request->hasFile('logo')) {
             // Remove a foto antiga, se existir
-            if ($igreja->foto && Storage::disk('public')->exists($igreja->logo)) {
-                Storage::disk('public')->delete($igreja->logo);
-            }
+            ImagemService::delete($igreja->logo);
+            
 
             // Armazena a nova foto
-            $path = $request->file('logo')->store('images_igreja', 'public');
-            $dados['logo'] = $path;
+            $dados['logo'] = ImagemService::saveAsWebp(
+                $request->file('logo'),
+                'images_igreja'
+            );
         }
 
         //atualiza dados

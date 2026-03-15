@@ -4,11 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Enums\Sexo;
 use App\Models\Crianca;
+use App\Services\ImagemService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class CriancaController extends Controller
 {
@@ -45,8 +49,10 @@ class CriancaController extends Controller
 
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
-            $path = $request->file('foto')->store('fotos_criancas', 'public');
-            $dados['foto'] = $path; // adiciona ao array
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_criancas'
+            );
         }
 
         Crianca::create($dados); // agora inclui todos os dados, inclusive a foto
@@ -85,13 +91,13 @@ class CriancaController extends Controller
         // Verifica e armazena a nova foto (se enviada)
         if ($request->hasFile('foto')) {
             // Deleta a foto antiga, se existir
-            if ($crianca->foto && Storage::disk('public')->exists($crianca->foto)) {
-                Storage::disk('public')->delete($crianca->foto);
-            }
+            ImagemService::delete($crianca->foto);
 
             // Armazena a nova foto
-            $path = $request->file('foto')->store('fotos_criancas', 'public');
-            $dados['foto'] = $path;
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_criancas'
+            );
         }
 
         // Atualiza os dados da criança

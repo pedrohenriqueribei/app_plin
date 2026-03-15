@@ -34,32 +34,32 @@ class ResponsavelLegalController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(ResponsavelLegal $responsavelLegal)
-    {
+    //public function show(ResponsavelLegal $responsavelLegal)
+    //{
         //
-    }
+    //}
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(ResponsavelLegal $responsavelLegal)
-    {
+    //public function edit(ResponsavelLegal $responsavelLegal)
+    //{
         //
-    }
+    //}
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, ResponsavelLegal $responsavelLegal)
-    {
+    //public function update(Request $request, ResponsavelLegal $responsavelLegal)
+    //{
         //
-    }
+    //}
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(ResponsavelLegal $responsavelLegal)
-    {
+    //public function destroy(ResponsavelLegal $responsavelLegal)
+    //{
         //
-    }
+    //}
 }

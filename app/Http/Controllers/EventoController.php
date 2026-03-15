@@ -6,6 +6,7 @@ use App\Http\Requests\EventoRequest;
 use App\Models\Coordenador;
 use App\Models\Evento;
 use App\Models\Igreja;
+use App\Services\ImagemService;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -44,8 +45,10 @@ class EventoController extends Controller
 
         //verifica e armazena o banner
         if($request->hasFile('banner')){
-            $path = $request->file('banner')->store('banners_eventos', 'public');
-            $evento['banner'] = $path;
+            $dados['banner'] = ImagemService::saveAsWebp(
+                $request->file('banner'),
+                'banners_eventos'
+            );
         }
 
         $evento->save();
@@ -87,13 +90,15 @@ class EventoController extends Controller
         $evento->igreja_id = $igreja->id;
 
         // Se houver novo banner, exclui o antigo e salva o novo
-        if ($request->hasFile('banner')) {
-            if ($evento->banner && Storage::disk('public')->exists($evento->banner)) {
-                Storage::disk('public')->delete($evento->banner);
-            }
 
-            $path = $request->file('banner')->store('banners_eventos', 'public');
-            $evento->banner = $path;
+        if($request->hasFile('banner')){
+            ImagemService::delete($evento->banner);
+
+            $dados['banner'] = ImagemService::saveAsWebp(
+                $request->file('banner'),
+                'banners_eventos'
+            );
+            
         }
 
         $evento->save();

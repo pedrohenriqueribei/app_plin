@@ -5,10 +5,13 @@ namespace App\Http\Controllers;
 use App\Enums\EstadoCivil;
 use App\Models\Igreja;
 use App\Models\Pastor;
+use App\Services\ImagemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class PastorController extends Controller
 {
@@ -50,8 +53,10 @@ class PastorController extends Controller
 
         //Verifica e armazena a foto
         if($request->hasFile('foto')) {
-            $path = $request->file('foto')->store('fotos_pastores', 'public');
-            $dados['foto'] = $path;
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_pastores'
+            );
         }
 
         //salva pastor
@@ -95,13 +100,13 @@ class PastorController extends Controller
         // Verifica e armazena a nova foto (se enviada)
         if ($request->hasFile('foto')) {
             // Deleta a foto antiga, se existir
-            if ($pastor->foto && Storage::disk('public')->exists($pastor->foto)) {
-                Storage::disk('public')->delete($pastor->foto);
-            }
+            ImagemService::delete($pastor->foto);
 
             // Armazena a nova foto
-            $path = $request->file('foto')->store('fotos_pastores', 'public');
-            $dados['foto'] = $path;
+            $dados['foto'] = ImagemService::saveAsWebp(
+                $request->file('foto'),
+                'fotos_pastores'
+            );
         }
 
         //atualiza
