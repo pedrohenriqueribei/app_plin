@@ -9,6 +9,7 @@ use App\Models\Professor;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 
 class EscalaRequest extends FormRequest
 {
@@ -28,7 +29,7 @@ class EscalaRequest extends FormRequest
             'dt_escala' => ['required', 'date', 'date_format:Y-m-d', 'after_or_equal:today'],
             'culto_id' => ['required', 'exists:cultos,id'],
             'classe_id' => ['required', 'exists:classe_alunos,id'],
-            'status' => ['nullable', 'integer', 'in:' . implode(',', array_column(StatusEscala::cases(), 'value'))],
+            'status' => ['nullable', 'integer', new Enum(StatusEscala::class)],
             'igreja_id' => ['required', 'exists:igrejas,id'],
             'professor_id' => [
                 'required', 

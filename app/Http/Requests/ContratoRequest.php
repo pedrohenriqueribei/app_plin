@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\StatusContrato;
 use App\Models\Coordenador;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Enum;
 
 class ContratoRequest extends FormRequest
 {
@@ -30,7 +32,7 @@ class ContratoRequest extends FormRequest
             'data_contrato' => 'required|date',
             'inicio_contrato' => 'required|date|after_or_equal:data_contrato',
             'termino_contrato' => 'nullable|date|after_or_equal:inicio_contrato',
-            'status_contrato' => 'required|in:ativo,expirado,finalizado,cancelado',
+            'status_contrato' => ['required', new Enum(StatusContrato::class)],
             'dt_pagamento' => 'nullable|date',
             'vl_contrato' => 'nullable|numeric|min:0',
             'condicao_pagamento' => 'nullable|in:avista,parcelado',

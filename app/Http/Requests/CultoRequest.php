@@ -2,9 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\DiaSemana;
 use App\Models\Culto;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 
 class CultoRequest extends FormRequest
 {
@@ -31,7 +33,7 @@ class CultoRequest extends FormRequest
                 'max:200'
             ],
             'descricao'     => 'nullable|string',
-            'dia_da_semana' => 'required|string|max:20|in:domingo,segunda-feira,terca-feira,quarta-feira,quinta-feira,sexta-feira,sabado',
+            'dia_da_semana' => ['required','string', 'max:20', new Enum(DiaSemana::class)],
             'hr_inicio'     => 'required|date_format:H:i',
             'hr_fim'        => 'required|date_format:H:i|after:hr_inicio',
             'banner'        => [
