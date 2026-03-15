@@ -38,6 +38,7 @@ use App\Http\Controllers\PaiEventoController;
 use App\Http\Controllers\PaiInscricaoController;
 use App\Http\Controllers\ParcelaContratosController;
 use App\Http\Controllers\PerfilCoordenadorController;
+use App\Http\Controllers\PerfilCoordenadorIgrejaController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\PerfilProfessorController;
@@ -283,7 +284,7 @@ Route::prefix('perfil/coordenador')
 
             // Igreja
             Route::prefix('igreja')->name('igreja.')->group(function () {
-                Route::get('{igreja}', [PerfilCoordenadorController::class, 'igrejaShow'])->name('show');
+                Route::get('{igreja}', [PerfilCoordenadorIgrejaController::class, 'show'])->name('show');
 
                 // Classe de alunos (turmas)
                 Route::get('{igreja}/classe/{classeAluno}', [PerfilCoordenadorController::class, 'classeShow'])->name('classe.show');

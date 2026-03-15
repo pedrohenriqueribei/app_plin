@@ -131,9 +131,29 @@
             </span>
         </div>
 
-        @if($igreja->professores && count($igreja->professores) > 0)
+        <div class="mb-6">
+            <form action="{{ route('perfil.coordenador.igreja.show', [$coordenador, $igreja]) }}" method="GET" class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <ion-icon name="search-outline" class="text-slate-400 text-xl group-focus-within:text-violet-500 transition-colors"></ion-icon>
+                </div>
+                
+                <input type="text" 
+                    name="search" 
+                    value="{{ request('search') }}" 
+                    placeholder="Buscar professor pelo nome..." 
+                    class="block w-full pl-12 pr-4 py-4 bg-white border border-slate-100 rounded-[1.5rem] shadow-sm focus:ring-4 focus:ring-violet-100 focus:border-violet-200 outline-none transition-all text-slate-600 font-medium">
+                
+                @if(request('search'))
+                    <a href="{{ route('perfil.coordenador.igreja.show', [$coordenador, $igreja]) }}" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-red-500">
+                        <ion-icon name="close-circle" class="text-xl"></ion-icon>
+                    </a>
+                @endif
+            </form>
+        </div>
+
+        @if($professores && count($professores) > 0)
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                @foreach($igreja->professores as $professor)
+                @foreach($professores as $professor)
                     <a href="{{ route('perfil.coordenador.professor.show', [$coordenador, $professor]) }}" 
                     class="group bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center">
                         
@@ -186,6 +206,11 @@
                 <p>Nenhum professor cadastrado nesta unidade.</p>
             </div>
         @endif
+
+        {{-- LINKS DE PAGINAÇÃO --}}
+        <div class="mt-8">
+            {{ $professores->withQueryString()->links() }}
+        </div>
     </section>
 
     <!-- CULTOS -->

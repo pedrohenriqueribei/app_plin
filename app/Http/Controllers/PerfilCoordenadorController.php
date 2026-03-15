@@ -69,15 +69,27 @@ class PerfilCoordenadorController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Coordenador $coordenador) : View
+    public function show(Coordenador $coordenador, Request $request): View
     {
-        // Carrega o coordenador e a igreja, incluindo os professores ordenados por nome.
-        $coordenador->load(['igreja.professores' => function ($query) {
-            $query->orderBy('nome');
-        }]);
+        
+        $coordenador->load('igreja');
 
-        //exibir coordenador
-        return view('perfil.coordenador.show', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja]);
+        // Iniciamos a query dos professores da igreja
+        $query = $coordenador->igreja->professores()->orderBy('nome');
+
+        if ($request->has('search') && $request->search != '') {
+            $searchTerm = $request->search;
+            $query->where('nome', 'LIKE', "%{$searchTerm}%");
+        }
+
+        // Pagina o resultado (mantendo o filtro)
+        $professores = $query->paginate(10);
+
+        return view('perfil.coordenador.show', [
+            'coordenador' => $coordenador,
+            'igreja'      => $coordenador->igreja,
+            'professores'  => $professores 
+        ]);
     }
 
     /**
@@ -280,18 +292,7 @@ class PerfilCoordenadorController extends Controller
         ]);
     }   
     
-    //coordenador ver classes
-    //coordenador editar classes
-    //coordenador pode ver dados da igreja -pastores -coordenadores -professores -turmas
-    public function igrejaShow(Coordenador $coordenador, Igreja $igreja) : View {
-        $cultos = Evento::all();
-        return view('perfil.coordenador.igreja.show', [
-            'coordenador' => $coordenador, 
-            'igreja' => $igreja, 
-            'classes' => $igreja->classeAlunos,
-            'cultos' => $cultos
-        ]);
-    }
+    
 
     //exibir a classe de alunos da igreja
     public function classeShow(Coordenador $coordenador, Igreja $igreja, ClasseAluno $classeAluno) {
