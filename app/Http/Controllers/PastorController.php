@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\EstadoCivil;
 use App\Models\Igreja;
 use App\Models\Pastor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 
 class PastorController extends Controller
 {
@@ -136,7 +138,7 @@ class PastorController extends Controller
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('pastores', 'email')],
             'dt_nasc'      => 'required|date|before:today',
-            'estado_civil' => 'required|in:solteiro,casado,divorciado,viuvo,uniao_estavel',
+            'estado_civil' => ['required', new Enum(EstadoCivil::class)],
             'dt_entrada'   => 'required|date',
             'dt_saida'     => 'nullable|date|after_or_equal:dt_entrada',
             'igreja_id'    => 'required|exists:igrejas,id',
