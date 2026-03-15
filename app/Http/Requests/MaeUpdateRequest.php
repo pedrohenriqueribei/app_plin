@@ -67,7 +67,13 @@ class MaeUpdateRequest extends FormRequest
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
 
             // Foto
-            'foto' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:5120|dimensions:min_width=100,min_height=100'],
+            'foto' => [
+                'nullable',
+                'image',
+                'mimes:jpeg,png,jpg,gif,webp',
+                'max:5120',
+                'dimensions:min_width=100,min_height=100'
+            ],
 
             // Endereço
             'endereco.cep' => ['required', 'size:10'],

@@ -1,6 +1,7 @@
 @php
     use App\Enums\Sexo;
-    $sexoSelecionado = old('sexo', $professor->sexo ?? '');
+    // Garantimos que pegamos apenas o 'value' (string/char) do Enum
+    $sexoSelecionado = old('sexo', $professor->sexo instanceof Sexo ? $professor->sexo->value : $professor->sexo);
 @endphp
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
@@ -15,17 +16,21 @@
     </div>
 
     {{-- Foto --}}
-    <div class="space-y-1">
-        <label for="foto" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Foto</label>
-        <div class="flex items-center gap-4">
-            @if(isset($professor) && $professor->foto)
-                <img src="{{ asset('storage/' . $professor->foto) }}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shadow-sm">
-            @endif
-            <input type="file" name="foto" id="foto" accept="image/*"
-                class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-green-50 file:text-green-700 hover:file:bg-green-100 transition-all cursor-pointer">
+    <div class="flex flex-col items-center gap-4">
+            <div class="relative group">
+                <div class="w-40 h-40 rounded-[2.5rem] overflow-hidden border-4 border-slate-50 shadow-inner bg-slate-100">
+                    <img id="preview" src="{{ $professor->foto ? asset('storage/' . $professor->foto) : asset('img/default-user.png') }}" 
+                         class="w-full h-full object-cover transition-transform group-hover:scale-110">
+                </div>
+                <label for="foto" class="absolute -bottom-2 -right-2 w-12 h-12 bg-amber-400 rounded-2xl flex items-center justify-center text-white cursor-pointer shadow-lg hover:bg-amber-500 transition-all">
+                    <ion-icon name="camera" class="text-xl"></ion-icon>
+                    <input type="file" name="foto" id="foto" class="hidden" accept="image/*" 
+                        onchange="document.getElementById('preview').src = window.URL.createObjectURL(this.files[0])">
+                </label>
+            </div>
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Foto de Perfil</p>
+            @error('foto') <span class="text-red-500 text-[10px] font-bold">{{ $message }}</span> @enderror
         </div>
-        @error('foto') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
-    </div>
 
     {{-- Telefone --}}
     <div class="space-y-1">
@@ -69,7 +74,7 @@
     {{-- SEXO --}}
     <div class="space-y-1">
         <label for="sexo" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Sexo</label>
-        <select name="sexo" id="sexo" class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-green-500/10 focus:border-green-500 outline-none text-slate-600 font-medium cursor-pointer">
+        <select name="sexo" id="sexo" class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
             <option value="">Selecione</option>
             @foreach (Sexo::cases() as $sexo)
                 <option value="{{ $sexo->value }}" {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>
@@ -171,3 +176,24 @@
         </div>
     </fieldset>
 </div>
+
+
+{{-- JS para Preview de Imagem Instantâneo --}}
+@section('scripts')
+<script>
+    function previewImage(event) {
+        const input = event.target;
+        const preview = document.getElementById('preview');
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+            };
+            
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+@endsection

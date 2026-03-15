@@ -1,30 +1,29 @@
 @php
     use App\Enums\Sexo;
-    $sexoSelecionado = old('sexo', $professor->sexo ?? '');
+    // Garantimos que pegamos apenas o 'value' (string/char) do Enum
+    $sexoSelecionado = old('sexo', $professor->sexo instanceof Sexo ? $professor->sexo->value : $professor->sexo);
 @endphp
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
 
     {{-- Seção de Foto --}}
     <div class="md:col-span-2 flex flex-col md:flex-row items-center gap-6 p-4 bg-slate-50 rounded-2xl border border-slate-100 mb-2">
-        <div class="relative group">
-            <div class="w-32 h-32 rounded-2xl overflow-hidden shadow-md border-4 border-white ring-1 ring-slate-200 bg-white">
-                @if(isset($professor) && $professor->foto)
-                    <img src="{{ asset('storage/' . $professor->foto) }}" alt="Foto do professor" class="w-full h-full object-cover">
-                @else
-                    <div class="w-full h-full flex items-center justify-center text-slate-300">
-                        <ion-icon name="person" class="text-5xl"></ion-icon>
-                    </div>
-                @endif
-            </div>
-        </div>
         
-        <div class="flex-1 w-full space-y-2">
-            <label for="foto" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Foto de Perfil</label>
-            <input type="file" name="foto" id="foto" accept="image/*"
-                class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-purple-600 file:text-white hover:file:bg-purple-700 transition-all cursor-pointer">
-            <p class="text-[11px] text-slate-400 italic">Recomendado: Imagem quadrada (JPG ou PNG) de até 2MB.</p>
-            @error('foto') <span class="text-red-500 text-xs font-medium">{{ $message }}</span> @enderror
+        
+        <div class="flex flex-col items-center gap-4">
+            <div class="relative group">
+                <div class="w-40 h-40 rounded-[2.5rem] overflow-hidden border-4 border-slate-50 shadow-inner bg-slate-100">
+                    <img id="preview" src="{{ $professor->foto ? asset('storage/' . $professor->foto) : asset('img/default-user.png') }}" 
+                         class="w-full h-full object-cover transition-transform group-hover:scale-110">
+                </div>
+                <label for="foto" class="absolute -bottom-2 -right-2 w-12 h-12 bg-amber-400 rounded-2xl flex items-center justify-center text-white cursor-pointer shadow-lg hover:bg-amber-500 transition-all">
+                    <ion-icon name="camera" class="text-xl"></ion-icon>
+                    <input type="file" name="foto" id="foto" class="hidden" accept="image/*" 
+                        onchange="document.getElementById('preview').src = window.URL.createObjectURL(this.files[0])">
+                </label>
+            </div>
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Foto de Perfil</p>
+            @error('foto') <span class="text-red-500 text-[10px] font-bold">{{ $message }}</span> @enderror
         </div>
     </div>
 
@@ -60,10 +59,10 @@
         @error('dt_nasc') <span class="text-red-500 text-xs font-medium">{{ $message }}</span> @enderror
     </div>
 
-        {{-- SEXO --}}
+    {{-- SEXO --}}
     <div class="space-y-1">
         <label for="sexo" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Sexo</label>
-        <select name="sexo" id="sexo" class="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-green-500/10 focus:border-green-500 outline-none text-slate-600 font-medium cursor-pointer">
+        <select name="sexo" id="sexo" class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
             <option value="">Selecione</option>
             @foreach (Sexo::cases() as $sexo)
                 <option value="{{ $sexo->value }}" {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>
@@ -115,22 +114,28 @@
         </div>
     </fieldset>
 
-    {{-- Senha --}}
-    <fieldset class="md:col-span-2 p-6 border-2 border-dashed border-slate-200 rounded-2xl space-y-4">
-        <legend class="px-4 text-xs font-black text-purple-600 uppercase tracking-[0.2em]">Segurança (Alterar Senha)</legend>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="space-y-1">
-                <label for="password" class="text-xs font-bold text-slate-600 uppercase">Nova Senha</label>
-                <input type="password" name="password" id="password" autocomplete="new-password"
-                    class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-purple-500 outline-none text-slate-600">
-                <p class="text-[10px] text-slate-400 italic">Deixe em branco para manter a atual.</p>
-                @error('password') <span class="text-red-500 text-[10px]">{{ $message }}</span> @enderror
-            </div>
-            <div class="space-y-1">
-                <label for="password_confirmation" class="text-xs font-bold text-slate-600 uppercase">Confirmar Nova Senha</label>
-                <input type="password" name="password_confirmation" id="password_confirmation" autocomplete="new-password"
-                    class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-purple-500 outline-none text-slate-600">
-            </div>
-        </div>
-    </fieldset>
+    
+    
+    <input type="hidden" name="igreja_id" value="{{ $professor->igreja->id }}">
 </div>
+
+
+{{-- JS para Preview de Imagem Instantâneo --}}
+@section('scripts')
+<script>
+    function previewImage(event) {
+        const input = event.target;
+        const preview = document.getElementById('preview');
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+            };
+            
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+@endsection

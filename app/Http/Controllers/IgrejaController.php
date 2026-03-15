@@ -145,7 +145,13 @@ class IgrejaController extends Controller
     public function regras($igreja = null) {
         $regras = [
             'nome'          => 'required|string|max:255',
-            'logo'          => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:min_width=100,min_height=100',
+            'logo'          => [
+                'nullable',
+                'image',
+                'mimes:jpeg,png,jpg,gif,webp',
+                'max:5120',
+                'dimensions:min_width=100,min_height=100'
+            ],
             'cnpj'          => 'required|string|size:18|unique:igrejas,cnpj',
             'telefone'      => 'required|string|max:15',
             'tipo'          => ['required', new Enum(TipoIgreja::class)],

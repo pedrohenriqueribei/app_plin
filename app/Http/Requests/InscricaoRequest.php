@@ -29,7 +29,13 @@ class InscricaoRequest extends FormRequest
             'evento_id' => 'required|exists:eventos,id',
             'crianca_id' => 'required|exists:criancas,id',
             'status_pagamento' => ['required', 'integer', Rule::in(array_column(StatusPagamento::cases(), 'value'))],
-            'comprovante' => 'nullable|file|mimes:jpeg,png,jpg,pdf,webp|max:5120|dimensions:min_width=100,min_height=100',
+            'comprovante' => [
+                'nullable',
+                'file',
+                'mimes:jpeg,png,jpg,gif,pdf,webp',
+                'max:5120',
+                'dimensions:min_width=100,min_height=100'
+            ],
             'data_inicio' => 'required|date',
             'data_limite' => 'required|date|after_or_equal:data_inicio',
             'mae_id' => 'nullable|exists:maes,id',

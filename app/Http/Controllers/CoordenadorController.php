@@ -110,7 +110,11 @@ class CoordenadorController extends Controller
         $coordenador->update($dados);
 
         //redireciona
-        return redirect()->route('admin.coordenador.index', ['coordenador' => $coordenador])->with('success', "Coordenador de ensino ".$coordenador->nome." atualizado(a) com sucesso!!");;
+        $genero = $coordenador->sexo == 'F' ? 'a' : 'o';
+
+        return redirect()
+            ->route('admin.coordenador.index')
+            ->with('success', "Coordenador{$genero} de ensino {$coordenador->nome} atualizad{$genero} com sucesso!!");
     }
 
     /**
@@ -135,7 +139,13 @@ class CoordenadorController extends Controller
     {
         $regras = [
             'nome'         => 'required|string|max:255',
-            'foto'         => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:min_width=100,min_height=100',
+            'foto' => [
+                'nullable',
+                'image',
+                'mimes:jpeg,png,jpg,gif,webp',
+                'max:5120',
+                'dimensions:min_width=100,min_height=100'
+            ],
             'cpf'          => ['nullable', 'string', 'size:14', Rule::unique('coordenadores', 'cpf')],
             'telefone'     => 'required|string|max:15',
             'email'        => ['required', 'email', 'max:255', Rule::unique('coordenadores', 'email')],
@@ -159,7 +169,13 @@ class CoordenadorController extends Controller
                 Rule::unique('coordenadores', 'email')->ignore($coordenador->id)
             ];
 
-            $regras['foto'] = 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:min_width=100,min_height=100';
+            $regras['foto'] = [
+                'nullable',
+                'image',
+                'mimes:jpeg,png,jpg,gif,webp',
+                'max:5120',
+                'dimensions:min_width=100,min_height=100'
+            ];
 
             $regras['password'] = 'nullable|string|min:8|confirmed'; // 'confirmed' exige um campo 'password_confirmation'
         }

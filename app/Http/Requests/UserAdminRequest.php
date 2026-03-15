@@ -37,7 +37,13 @@ class UserAdminRequest extends FormRequest
             'dt_nasc' => 'required|date|before:today', // Garante que a data de nascimento seja anterior a hoje
             'dt_ativacao' => 'required|date',
             'dt_desativacao' => 'nullable|date|after:dt_ativacao', // Se preenchida, deve ser posterior à data de ativação
-            'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:min_width=100,min_height=100', // Valida se o arquivo é uma imagem (opcional)
+            'foto' => [
+                'nullable',
+                'image',
+                'mimes:jpeg,png,jpg,gif,webp',
+                'max:5120',
+                'dimensions:min_width=100,min_height=100'
+            ],
             'password' => 'required|string|min:8|confirmed', // Mínimo de 8 caracteres e confirmação do campo password_confirmation
             'password_confirmation' => 'required|string|min:8',
         ];

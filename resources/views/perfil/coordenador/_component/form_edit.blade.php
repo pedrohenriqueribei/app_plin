@@ -1,6 +1,7 @@
 @php
     use App\Enums\Sexo;
-    $sexoSelecionado = old('sexo', $coordenador->sexo ?? '');
+    // Garantimos que pegamos apenas o 'value' (string/char) do Enum
+    $sexoSelecionado = old('sexo', $coordenador->sexo instanceof Sexo ? $coordenador->sexo->value : $coordenador->sexo);
 @endphp
 
 <div class="space-y-10">
@@ -34,6 +35,7 @@
                 <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">E-mail Institucional</label>
                 <input type="email" name="email" value="{{ old('email', $coordenador->email) }}" 
                        class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+            @error('email') <span class="text-red-500 text-xs font-bold">{{ $message }}</span> @enderror
             </div>
         </div>
     </div>
@@ -45,13 +47,16 @@
             <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Telefone / WhatsApp</label>
             <input type="text" name="telefone" value="{{ old('telefone', $coordenador->telefone) }}" 
                    class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+            @error('telefone') <span class="text-xs text-red-500 mt-1 font-medium">{{ $message }}</span> @enderror
         </div>
 
         <!--DATA DE NASCIMENTO -->
         <div class="space-y-2">
             <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Nascimento</label>
-            <input type="date" name="dt_nasc" value="{{ old('dt_nasc', $coordenador->dt_nasc) }}" 
-                   class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+            <input type="date" name="dt_nasc" 
+                value="{{ old('dt_nasc', $coordenador->dt_nasc ? \Carbon\Carbon::parse($coordenador->dt_nasc)->format('Y-m-d') : '') }}" 
+                class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+            @error('dt_nasc') <span class="text-xs text-red-500 mt-1 font-medium">{{ $message }}</span> @enderror
         </div>
 
         <!-- SEXO -->
@@ -85,14 +90,18 @@
 
             <div class="space-y-2">
                 <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Data de Entrada</label>
-                <input type="date" name="dt_entrada" value="{{ old('dt_entrada', $coordenador->dt_entrada) }}" 
-                       class="w-full bg-white border border-slate-200 rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+                <input type="date" name="dt_entrada" 
+                    value="{{ old('dt_entrada', $coordenador->dt_entrada ? \Carbon\Carbon::parse($coordenador->dt_entrada)->format('Y-m-d') : '') }}" 
+                    class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+                @error('dt_entrada') <span class="text-xs text-red-500 mt-1 font-medium">{{ $message }}</span> @enderror
             </div>
 
             <div class="space-y-2">
                 <label class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Data de Saída</label>
-                <input type="date" name="dt_saida" value="{{ old('dt_saida', $coordenador->dt_saida) }}" 
-                       class="w-full bg-white border border-slate-200 rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+                <input type="date" name="dt_saida" 
+                    value="{{ old('dt_saida', $coordenador->dt_saida ? \Carbon\Carbon::parse($coordenador->dt_saida)->format('Y-m-d') : '') }}" 
+                    class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+                @error('dt_saida') <span class="text-xs text-red-500 mt-1 font-medium">{{ $message }}</span> @enderror
             </div>
         </div>
     </div>
