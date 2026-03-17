@@ -44,12 +44,16 @@
                     {{ $isCurrentMonth ? 'bg-white' : 'bg-gray-50 opacity-60' }} 
                     {{ $isToday ? 'ring-2 ring-inset ring-indigo-500 z-10' : '' }}">
                     
-                    <div class="flex justify-between items-center mb-3">
-                        <span class="text-sm font-bold flex items-center justify-center w-7 h-7 rounded-full 
-                            {{ $isToday ? 'bg-indigo-600 text-white shadow-md' : 'text-gray-500' }}">
-                            {{ $dia->format('d') }}
-                        </span>
-                    </div>
+                    <div class="flex justify-between items-center mb-3 bg-teal-50">
+                        <a href="{{ route('perfil.professor.igreja.agenda.dia', ['professor' => $professor, 'igreja' => $professor->igreja, 'data' => $dia->format('Y-m-d')]) }}" >
+                            <span class="text-sm font-bold flex items-center justify-center w-7 h-7 rounded-full hover:text-2xl hover:text-yellow-500 transition-all
+                                {{ $isToday ? 'bg-indigo-600 text-white shadow-md' : 'text-blue-700' }}">
+                                
+                                    {{ $dia->format('d') }}
+                                
+                            </span>
+                        </a>
+                        </div>
 
                     <div class="space-y-2">
                         @foreach ($itens as $item)
@@ -60,11 +64,11 @@
                                     default => 'bg-orange-50 text-orange-700 border-orange-200',
                                 };
 
-                                // Rotas ajustadas para Professor (Removi a escala conforme pedido)
+                                // Rotas ajustadas para Professor
                                 $route = match($item['tipo']) {
-                                    'culto' => route('perfil.professor.igreja.agenda.index', ['professor' => $professor, 'igreja' => $igreja, 'data' => $dataKey, 'culto_id' => $item['model']->id]),
-                                    'evento' => route('perfil.professor.igreja.agenda.index', ['professor' => $professor, 'igreja' => $igreja, 'evento' => $item['model']]),
-                                    default => route('perfil.professor.igreja.agenda.index', ['professor' => $professor, 'igreja' => $igreja, 'reuniao' => $item['model']]),
+                                    'culto' => route('perfil.professor.igreja.culto.show', ['professor' => $professor, 'igreja' => $igreja, 'data' => $dataKey, 'culto' => $item['model']]),
+                                    'evento' => route('perfil.professor.igreja.evento.show', ['professor' => $professor, 'igreja' => $igreja, 'evento' => $item['model']]),
+                                    default => route('perfil.professor.igreja.reuniao.show', ['professor' => $professor, 'igreja' => $igreja, 'reuniao' => $item['model']]),
                                 };
                             @endphp
 

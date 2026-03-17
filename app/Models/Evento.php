@@ -24,8 +24,7 @@ class Evento extends Model
         'taxa_inscricao',
         'dt_inicio_inscricoes',
         'dt_limite_inscricoes',
-        'checkin_somente_inscritos,'
-
+        'checkin_somente_inscritos'
     ];
 
     //inscrições
@@ -80,9 +79,11 @@ class Evento extends Model
     protected $casts = [
         'dt_inicio' => 'date',
         'dt_fim'    => 'date',
-        'hr_inicio' => 'datetime:H:i',
+        'hr_inicio' => 'datetime',
+        'hr_fim'    => 'datetime',
         'dt_inicio_inscricoes'    => 'date',
         'dt_limite_inscricoes'    => 'date',
+        'checkin_somente_inscritos' => 'boolean'
     ];
 
     //valor da taxa de inscrição formatado

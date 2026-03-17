@@ -14,11 +14,14 @@
                         {{ $escala->dt_escala_formatado }}
                     </span>
                     <span class="px-3 py-1 bg-amber-100 text-amber-700 text-[10px] font-black uppercase tracking-widest rounded-full">
-                         {{ $escala->classe->nome }}
+                        {{ $escala->classe->nome }}
                     </span>
                 </div>
                 <h1 class="text-3xl font-black text-slate-800 tracking-tight">{{ $escala->culto->nome }}</h1>
                 <p class="text-slate-500 font-medium">Prof. {{ $escala->professor->nome }}</p>
+                <span class="p-2 m-2 font-extrabold text-{{ $escala->status->color() }}-600 bg-{{ $escala->status->color() }}-100 px-2 py-1 rounded">
+                    {{ $escala->status->label() }}
+                </span>
             </div>
             
             <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor ]) }}" 
@@ -28,21 +31,60 @@
         </div>
     </div>
 
+    @if($escala->isFuture())
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10 p-2 bg-slate-50/50 rounded-[2rem] border border-slate-100">
+    
+        {{-- Formulário para Confirmar --}}
+        <form action="{{ route('perfil.professor.escala.confirmar', [$professor, $escala]) }}" method="POST" class="w-full">
+            @csrf
+            @method('PATCH')
+            <button type="submit" class="w-full group relative overflow-hidden bg-white p-4 rounded-[1.5rem] border border-transparent hover:border-emerald-200 transition-all text-left">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <x-heroicon-o-face-smile/>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-emerald-500 uppercase tracking-tighter">Eu vou!</p>
+                        <h4 class="font-bold text-slate-700">Confirmar Presença</h4>
+                    </div>
+                </div>
+            </button>
+        </form>
+
+        {{-- Formulário para Recusar --}}
+        <form action="{{ route('perfil.professor.escala.naoconfirmar', [$professor, $escala]) }}" method="POST" class="w-full">
+            @csrf
+            @method('PATCH')
+            <button type="submit" class="w-full group relative overflow-hidden bg-white p-4 rounded-[1.5rem] border border-transparent hover:border-orange-200 transition-all text-left">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-orange-50 text-orange-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <x-heroicon-o-face-frown/>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-orange-400 uppercase tracking-tighter">Não posso</p>
+                        <h4 class="font-bold text-slate-700">Recusar Escala</h4>
+                    </div>
+                </div>
+            </button>
+        </form>
+    </div>
+    @endif
+
     <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-10">
         @php
             $stats = [
-                ['label' => 'Check-ins', 'val' => $checkinCriancas->count(), 'color' => 'blue', 'icon' => 'people'],
-                ['label' => 'Presentes', 'val' => $totalPresentes, 'color' => 'emerald', 'icon' => 'checkmark-circle'],
-                ['label' => 'Faltas', 'val' => $totalFaltas, 'color' => 'red', 'icon' => 'close-circle'],
-                ['label' => 'Alérgicos', 'val' => $totalComAlergia, 'color' => 'orange', 'icon' => 'shield-alert'],
-                ['label' => 'Restrição', 'val' => $totalComRestricaoAlimentar, 'color' => 'indigo', 'icon' => 'fast-food'],
+                ['label' => 'Check-ins', 'val' => $checkinCriancas->count(), 'color' => 'blue', 'icon' => 'users'],
+                ['label' => 'Presentes', 'val' => $totalPresentes, 'color' => 'emerald', 'icon' => 'check'],
+                ['label' => 'Faltas', 'val' => $totalFaltas, 'color' => 'red', 'icon' => 'x-mark'],
+                ['label' => 'Alérgicos', 'val' => $totalComAlergia, 'color' => 'orange', 'icon' => 'exclamation-circle'],
+                ['label' => 'Restrição Alimentar', 'val' => $totalComRestricaoAlimentar, 'color' => 'indigo', 'icon' => 'chart-pie'],
             ];
         @endphp
 
         @foreach($stats as $item)
             <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex flex-col items-center text-center">
                 <div class="w-8 h-8 rounded-lg bg-{{ $item['color'] }}-50 text-{{ $item['color'] }}-600 flex items-center justify-center mb-2">
-                    <ion-icon name="{{ $item['icon'] }}" class="text-xl"></ion-icon>
+                    @svg('heroicon-o-' . $item['icon'], 'w-6 h-6')
                 </div>
                 <span class="text-2xl font-black text-slate-800">{{ $item['val'] }}</span>
                 <span class="text-[10px] uppercase font-bold text-slate-400 tracking-tight">{{ $item['label'] }}</span>

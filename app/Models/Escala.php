@@ -72,4 +72,27 @@ class Escala extends Model
         return '-';
     }
 
+    // Verifica se a data da escala é anterior ao dia de hoje
+    public function isPast(): bool
+    {
+        return $this->dt_escala->isPast();
+    }
+
+    // Verifica se a data da escala é posterior ao momento atual
+    public function isFuture(): bool
+    {
+        return $this->dt_escala->isFuture();
+    }
+
+    // Se quiser verificar se é HOJE (independente do horário)
+    public function isToday(): bool
+    {
+        return $this->dt_escala->isToday();
+    }
+
+    //escalas que o professor pode alterar
+    public function podeAlterarStatus(): bool
+    {
+        return $this->status->isEditavel();
+    }
 }

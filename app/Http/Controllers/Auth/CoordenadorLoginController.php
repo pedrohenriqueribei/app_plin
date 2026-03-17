@@ -61,6 +61,7 @@ class CoordenadorLoginController extends Controller
      */
     private function redirectAposLoginCoordenador($coordenador)
     {
+        
         $urlPretendida = session()->get('url.intended');
 
         if ($urlPretendida && str_contains($urlPretendida, route('home'))) {
@@ -68,7 +69,7 @@ class CoordenadorLoginController extends Controller
         }
 
 
-        if($coordenador->sexo == 'M') {
+        if($coordenador->sexo === 'M') {
             // O redirecionamento acontece aqui dentro agora
             return redirect()->intended(route('perfil.coordenador.show', ['coordenador' => $coordenador->id]))
                             ->with('success', 'Usuário logado com sucesso!');

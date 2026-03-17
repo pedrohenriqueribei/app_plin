@@ -1,7 +1,7 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
 
     <div class="md:col-span-2">
-        <label for="nome" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Nome do Evento</label>
+        <label for="nome" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Nome do Evento </label>
         <input type="text" name="nome" id="nome" 
                placeholder="Ex: Congresso de Crianças 2026" 
                value="{{ old('nome', $evento->nome ?? '') }}" 
@@ -56,7 +56,7 @@
         <div>
             <label for="hr_inicio" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1">Hora Início</label>
             <input type="time" name="hr_inicio" id="hr_inicio" 
-                   value="{{ old('hr_inicio', $evento->hr_inicio ?? '') }}" 
+                   value="{{ old('hr_inicio', isset($evento) && $evento->hr_inicio ? $evento->hr_inicio?->format('H:i') : '') }}" 
                    class="block w-full px-3 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none">
         </div>
     </div>
@@ -71,7 +71,7 @@
         <div>
             <label for="hr_fim" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1">Hora Término</label>
             <input type="time" name="hr_fim" id="hr_fim" 
-                   value="{{ old('hr_fim', $evento->hr_fim ?? '') }}" 
+                   value="{{ old('hr_fim', isset($evento) && $evento->hr_fim ? $evento->hr_fim?->format('H:i') : '') }}" 
                    class="block w-full px-3 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none">
         </div>
     </div>
@@ -98,24 +98,43 @@
         <label for="checkin_somente_inscritos" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Regra de Check-in</label>
         <select name="checkin_somente_inscritos" id="checkin_somente_inscritos" 
                 class="block w-full px-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none appearance-none">
-            <option value="1" {{ (old('checkin_somente_inscritos', $evento->checkin_somente_inscritos ?? '') == 1) ? 'selected' : '' }}>Bloquear: Apenas crianças inscritas</option>
-            <option value="0" {{ (old('checkin_somente_inscritos', $evento->checkin_somente_inscritos ?? '') == 0) ? 'selected' : '' }}>Livre: Qualquer criança (mesmo sem inscrição)</option>
+            <option value="1" {{ old('checkin_somente_inscritos', $evento->checkin_somente_inscritos) ? 'selected' : '' }}>
+                Bloquear: Apenas crianças inscritas
+            </option>
+
+            <option value="0" {{ !old('checkin_somente_inscritos', $evento->checkin_somente_inscritos) ? 'selected' : '' }}>
+                Livre: Qualquer criança (mesmo sem inscrição)
+            </option>
         </select>
     </div>
 
     <div class="md:col-span-2 mt-4">
         <label class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-3 ml-1">Banner do Evento</label>
         <div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50/30">
-            @if(isset($evento) && $evento->banner)
-                <div class="relative group shrink-0">
-                    <img src="{{ asset('storage/' . $evento->banner) }}" class="w-24 h-24 object-cover rounded-2xl shadow-md border-4 border-white">
+            
+            <div class="w-40 h-40 rounded-[2.5rem] overflow-hidden border-4 border-slate-50 shadow-inner bg-slate-100">
+                    <img id="preview" src="{{ isset($evento) && $evento->banner ? asset('storage/' . $evento->banner) : asset('img/default-user.png') }}" 
+                         class="w-full h-full object-cover transition-transform group-hover:scale-110">
                 </div>
-            @endif
             <div class="flex-1 w-full text-center md:text-left">
-                <input type="file" name="banner" id="banner" accept="image/*" 
+                <input type="file" name="banner" id="banner" accept="image/*" onchange="previewImage(event)"
                        class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-6 file:rounded-full file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 transition-all cursor-pointer">
                 <p class="mt-2 text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Não carregar para manter o atual • Máx: 2MB</p>
             </div>
         </div>
     </div>
 </div>
+
+{{-- JS para Preview de Imagem Instantâneo --}}
+@section('scripts')
+    <script>
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function(){
+                var output = document.getElementById('preview');
+                output.src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+@endsection

@@ -6,7 +6,6 @@
 @php use App\Enums\StatusEscala; @endphp
 
 <main class="max-w-6xl mx-auto px-4 pb-16 mt-24">
-    @component('msg_feedback_session') @endcomponent
 
     <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
         <div class="flex flex-col md:flex-row">
@@ -34,13 +33,14 @@
                 
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
                     <div class="bg-slate-50 p-3 rounded-2xl">
-                        <p class="text-[10px] uppercase font-black text-slate-400">Início</p>
+                        <p class="text-[10px] uppercase font-black text-slate-400">Data Início</p>
                         <p class="text-sm font-bold text-slate-700">{{ $evento->dt_inicio_formatado }}</p>
                     </div>
                     <div class="bg-slate-50 p-3 rounded-2xl">
-                        <p class="text-[10px] uppercase font-black text-slate-400">Término</p>
-                        <p class="text-sm font-bold text-slate-700">{{ $evento->dt_fim_formatado }}</p>
+                        <p class="text-[10px] uppercase font-black text-slate-400">Hora Início</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->hora_inicio_formatado }}</p>
                     </div>
+                    
                     <div class="bg-slate-50 p-3 rounded-2xl">
                         <p class="text-[10px] uppercase font-black text-slate-400">Taxa</p>
                         <p class="text-sm font-bold text-emerald-600">{{ $evento->taxa_inscricao_formatado }}</p>
@@ -50,6 +50,26 @@
                            class="text-indigo-600 font-black text-[10px] uppercase flex items-center gap-1 hover:scale-105 transition-transform">
                             <ion-icon name="cash" class="text-lg"></ion-icon> Gestão Financeira
                         </a>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Término</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->dt_fim_formatado }}</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Hora Término</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->hora_fim_formatado }}</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Início das Inscrições</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->dt_inicio_inscricoes_formatado }}</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Fim das Inscrições</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->dt_limite_inscricoes_formatado }}</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Check-in</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->checkin_somente_inscritos_label }}</p>
                     </div>
                 </div>
             </div>

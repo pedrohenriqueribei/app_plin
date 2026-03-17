@@ -37,7 +37,6 @@ class EventoController extends Controller
     public function store(EventoRequest $request, Coordenador $coordenador, Igreja $igreja)
     {
         $evento = new Evento($request->all());
-
         //converter o valor de (,) para (.) 
         $evento->taxa_inscricao = str_replace(',', '.', $request->taxa_inscricao);
 
@@ -45,7 +44,7 @@ class EventoController extends Controller
 
         //verifica e armazena o banner
         if($request->hasFile('banner')){
-            $dados['banner'] = ImagemService::saveAsWebp(
+            $evento->banner = ImagemService::saveAsWebp(
                 $request->file('banner'),
                 'banners_eventos'
             );
@@ -53,7 +52,7 @@ class EventoController extends Controller
 
         $evento->save();
 
-        return view('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja])
+        return view('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento])
             ->with('success', 'Evento cadastrado com sucesso!!');
     }
 
@@ -94,7 +93,7 @@ class EventoController extends Controller
         if($request->hasFile('banner')){
             ImagemService::delete($evento->banner);
 
-            $dados['banner'] = ImagemService::saveAsWebp(
+            $evento->banner = ImagemService::saveAsWebp(
                 $request->file('banner'),
                 'banners_eventos'
             );

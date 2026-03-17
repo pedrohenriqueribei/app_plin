@@ -42,6 +42,10 @@ use App\Http\Controllers\PerfilCoordenadorIgrejaController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\PerfilProfessorController;
+use App\Http\Controllers\ProfessorAgendaController;
+use App\Http\Controllers\ProfessorCultoController;
+use App\Http\Controllers\ProfessorEventoController;
+use App\Http\Controllers\ProfessorReuniaoController;
 use App\Http\Controllers\ReuniaoController;
 use App\Http\Controllers\SuporteController;
 use App\Http\Controllers\TurmaEventoDeProfessorController;
@@ -462,8 +466,26 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
                 });
             });
 
-            Route::get('/igreja/{igreja}/agenda', [PerfilProfessorController::class, 'agenda'])->name('igreja.agenda.index');
+            //igreja
+            Route::prefix('/igreja')->name('igreja.')->group(function(){
+                //agenda
+                Route::prefix('/{igreja}/agenda')->name('agenda.')->group(function(){
+                    Route::get('/', [ProfessorAgendaController::class, 'index'])->name('index');
+                    Route::get('/dia/{data}', [ProfessorAgendaController::class, 'dia'])->name('dia');
+                });
 
+                Route::prefix('/{igreja}/culto/{culto}/{data}')->name('culto.')->group(function() {
+                    Route::get('/', [ProfessorCultoController::class, 'show'])->name('show');
+                });
+
+                Route::prefix('/{igreja}/evento/{evento}')->name('evento.')->group(function(){
+                    Route::get('/', [ProfessorEventoController::class, 'show'])->name('show');
+                });
+
+                Route::prefix('/{igreja}/reuniao/{reuniao}')->name('reuniao.')->group(function(){
+                    Route::get('/', [ProfessorReuniaoController::class, 'show'])->name('show');
+                });
+            });
         });
     });
 });

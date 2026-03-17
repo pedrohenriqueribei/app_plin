@@ -41,7 +41,8 @@ class EscalaRequest extends FormRequest
                                      ->where('classe_id', $this->classe_id);
                     })
                     ->ignore($escalaId),
-            ]
+            ],
+            'professor_apoio' => ['nullable'],
         ];
     }
 

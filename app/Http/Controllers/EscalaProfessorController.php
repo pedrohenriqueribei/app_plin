@@ -86,7 +86,7 @@ class EscalaProfessorController extends Controller
         if (Carbon::today()->gt(Carbon::parse($escala->dt_escala))) {
             return redirect()
                 ->route('perfil.professor.escala.show', ['professor' => $professor, 'escala' => $escala])
-                ->with('error', 'Não é possível confirmar uma escala com data anterior à data atual.');
+                ->with('error', 'Não é possível confirmar uma escala com data que já passou.');
         }
 
         // Verifica se o status atual é ESCALADO
@@ -116,10 +116,10 @@ class EscalaProfessorController extends Controller
         }
 
         // Verifica se o status atual é ESCALADO
-        if ($escala->status !== StatusEscala::ESCALADO) {
+        if (!$escala->podeAlterarStatus()) {
             return redirect()
                 ->route('perfil.professor.escala.show', ['professor' => $professor, 'escala' => $escala])
-                ->with('error', 'A escala só pode ser ALTERADA se estiver com o status "Escalado".');
+                ->with('error', 'O Status da Escala não pode ser alterado!');
         }
 
         // Atualiza status

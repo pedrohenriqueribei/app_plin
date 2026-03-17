@@ -4,7 +4,7 @@
 
 @section('conteudo')
 <main class="max-w-4xl mx-auto px-4 pb-12 mt-24">
-    @component('msg_feedback_session') @endcomponent
+
 
     <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
         
@@ -52,7 +52,7 @@
 
     <div class="mt-6 text-center">
         <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest">
-            Última atualização: {{ $evento->updated_at->format('d/m/Y H:i') }}
+            Última atualização: {{ $evento->updated_at->format('d/m/Y \à\s H:i') }}
         </p>
     </div>
 </main>

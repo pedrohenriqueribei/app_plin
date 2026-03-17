@@ -67,4 +67,18 @@ enum StatusEscala : int
             default => 'gray',
         };
     }
+
+    /**
+     * Escalas que pode se editadas pelo usuário
+     */
+    public function isEditavel(): bool
+    {
+        return match($this) {
+            self::NAO_INICIADO, 
+            self::CONFIRMADO, 
+            self::NAO_CONFIRMADO, 
+            self::ESCALADO => true,
+            default => false,
+        };
+    }
 }

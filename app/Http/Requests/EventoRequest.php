@@ -25,14 +25,14 @@ class EventoRequest extends FormRequest
         return [
             //regras
             'nome' => [
-            'required',
-            'string',
-            'max:200',
-            Rule::unique('eventos')
-                ->ignore($this->evento?->id) // Ignora o próprio evento ao editar
-                ->where(function ($query) {
-                    return $query->whereDate('dt_inicio', $this->dt_inicio);
-                }),
+                'required',
+                'string',
+                'max:200',
+                Rule::unique('eventos')
+                    ->ignore($this->evento?->id) // Ignora o próprio evento ao editar
+                    ->where(function ($query) {
+                        return $query->whereDate('dt_inicio', $this->dt_inicio);
+                    }),
             ],
             'descricao' => 'nullable|string',
             'tipo_evento' => 'required|string|max:50',
