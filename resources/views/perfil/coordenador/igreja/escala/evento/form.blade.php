@@ -40,7 +40,7 @@
 
         <!-- PROFESSOR -->
         <div class="mb-4">
-            <label for="professor_id" class="block font-medium">Professor</label>
+            <label for="professor_id" class="block font-medium">Professor Titular</label>
             <select name="professor_id" id="professor_id" class="w-full border rounded p-2">
                 <option value="">Selecione um professor</option>
                 @foreach($professores as $professor)
@@ -50,6 +50,23 @@
                 @endforeach
             </select>
             @error('professor_id')
+                <p class="text-red-500 text-sm">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <!-- PROFESSOR DE APOIO -->
+        <div class="mb-4">
+            <label for="professor_apoio" class="block font-medium">Apoio</label>
+            <select name="professor_apoio" id="professor_apoio" class="w-full border rounded p-2">
+                <option value="">Selecione um professor de apoio</option>
+                @foreach($professores as $professor)
+                    <option value="{{ $professor->id }}" 
+                        {{ old('professor_apoio', $escala_evento->professor_apoio ?? '') == $professor->id ? 'selected' : '' }}>
+                        {{ $professor->nome_com_classes }}
+                    </option>
+                @endforeach
+            </select>
+            @error('professor_apoio')
                 <p class="text-red-500 text-sm">{{ $message }}</p>
             @enderror
         </div>
@@ -82,11 +99,11 @@
         </div>
     @endif
 
-    </main>
-    @endsection
+</main>
+@endsection
 
-    {{-- Script para carregar professores por classe --}}
-    @section('scripts')
+{{-- Script para carregar professores por classe --}}
+@section('scripts')
     <script>
         document.getElementById('classe_id')?.addEventListener('change', function () {
             const classeId = this.value;

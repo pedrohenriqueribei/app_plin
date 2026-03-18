@@ -86,6 +86,7 @@
                                             <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador'=> $coordenador, 'igreja' => $igreja, 'escala' => $escala, 'data' => $diaStr, 'culto_id' => $escala->culto->id]) }}"
                                                class="p-2 rounded-xl border border-gray-100 bg-white hover:border-indigo-300 hover:shadow-sm transition-all text-center">
                                                 <span class="block text-[10px] font-black text-indigo-500 leading-none mb-1 uppercase">{{ $escala->professor->nome ?? 'S/ Prof' }}</span>
+                                                <span class="block text-[8px] font-black text-indigo-400 leading-none mb-1 uppercase">Apoio: {{ $escala->apoio->primeiro_nome ?? 'S/ Apoio' }}</span>
                                                 <div class="flex items-center justify-center gap-1">
                                                     <span class="text-[9px] font-bold text-gray-400 uppercase">{{ $escala->culto->nome }}</span>
                                                     <span class="text-[9px] font-black text-gray-900">{{ \Carbon\Carbon::parse($escala->culto->hr_inicio)->format('H:i') }}</span>

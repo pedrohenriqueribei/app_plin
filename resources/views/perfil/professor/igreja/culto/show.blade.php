@@ -23,7 +23,7 @@
                     <x-heroicon-o-building-library class="w-8 h-8" />
                 </div>
                 <div>
-                    <span class="px-3 py-1 bg-blue-50 text-blue-600 text-[10px] font-black rounded-full uppercase tracking-wider">Culto / Atividade</span>
+                    <span class="px-3 py-1 bg-blue-50 text-blue-600 text-[10px] font-black rounded-full uppercase tracking-wider">Culto </span>
                     <h1 class="text-3xl font-black text-slate-800 mt-1 font-[Poppins]">{{ $culto->nome }}</h1>
                     <h2 class="text-1xl text-slate-500 mt-1 font-[Poppins]">Data: {{ \Carbon\Carbon::parse($data)->format('d/m/Y') }}</h2>
                 </div>
@@ -109,6 +109,12 @@
                                     <p class="text-[10px] font-medium text-slate-400 uppercase tracking-tighter">
                                         Classe: <span class="text-blue-500 font-bold">{{ $escalaItem->classe->nome }}</span>
                                     </p>
+                                    <p class="text-[10px] font-medium text-slate-400 uppercase tracking-tighter">
+                                        Apoio: {{ $escalaItem->professor_apoio->primeiro_nome ?? '' }}
+                                    </p>
+                                    @if($escalaItem->professor == $professor)
+                                        <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escalaItem]) }}" class="flex items-center gap-2 px-4 py-2 border-blue-700 bg-sky-100 text-blue-700 font-semibold rounded-lg hover:bg-blue-300 transition">Ver minha turma</a>
+                                    @endif
                                 </div>
                             </div>
 

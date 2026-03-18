@@ -6,9 +6,6 @@
 
 @section('conteudo')
 <main class="max-w-3xl mx-auto mt-12 mb-12 px-4">
-    
-    @component('msg_feedback_session')
-    @endcomponent
 
     <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
         <div class="px-8 py-6 border-b border-gray-50 bg-gray-50/30">
@@ -28,6 +25,7 @@
                 @method('PUT')
             @endif
 
+            <!-- DATA ESCALA -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="space-y-2">
                     <label for="dt_escala" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Data da Escala</label>
@@ -40,6 +38,7 @@
                     @enderror
                 </div>
 
+                <!-- CULTO -->
                 <div class="space-y-2">
                     <label for="culto_id" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Culto Correspondente</label>
                     <select id="culto_id" name="culto_id" required 
@@ -58,6 +57,7 @@
                 </div>
             </div>
 
+            <!-- CLASSE -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="space-y-2">
                     <label for="classe_id" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Classe</label>
@@ -73,8 +73,9 @@
                     </select>
                 </div>
 
+                <!-- PROFESSOR TITULAR -->
                 <div class="space-y-2">
-                    <label for="professor_id" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Professor Responsável</label>
+                    <label for="professor_id" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Professor Principal</label>
                     <select id="professor_id" name="professor_id" required 
                         class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all border-2 border-transparent focus:border-green-100">
                         <option value="">Selecione um professor</option>
@@ -85,6 +86,23 @@
                             </option>
                         @endforeach
                     </select>
+                </div>
+
+                <!-- PROFESSOR DE APOIO -->
+                <div class="mb-4">
+                    <label for="professor_apoio" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Apoio</label>
+                    <select name="professor_apoio" id="professor_apoio" class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all border-2 border-transparent focus:border-green-100">
+                        <option value="">Selecione um professor de apoio</option>
+                        @foreach($professores as $professor)
+                            <option value="{{ $professor->id }}" 
+                                {{ old('professor_apoio', $escala_evento->professor_apoio ?? '') == $professor->id ? 'selected' : '' }}>
+                                {{ $professor->nome_com_apoio }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('professor_apoio')
+                        <p class="text-red-500 text-sm">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
 

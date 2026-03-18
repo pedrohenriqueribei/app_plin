@@ -22,6 +22,22 @@
                 <span class="p-2 m-2 font-extrabold text-{{ $escala->status->color() }}-600 bg-{{ $escala->status->color() }}-100 px-2 py-1 rounded">
                     {{ $escala->status->label() }}
                 </span>
+                <p class="text-slate-400 font-thin">Apoio de sala: {{ $escala->apoio->nome ?? 'Sem apoio de sala' }}</p>
+                @if(!$escala->apoio)
+                    <form action="{{ route('perfil.professor.escala.definir.apoio', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" class="space-y-6">
+                        @csrf
+                        @method('PATCH')    
+                        
+                        <!-- Botão de submit -->
+                        <div>
+                            <button type="submit"
+                                    title="Quero ser apoio desta turma"
+                                    class="rounded-md bg-orange-600 py-1 px-2.5 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow focus:bg-orange-500 focus:shadow-none active:bg-orange-500 hover:bg-orange-500 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none">
+                                Ser Apoio
+                            </button>
+                        </div>
+                    </form>
+                @endif
             </div>
             
             <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor ]) }}" 
@@ -31,7 +47,7 @@
         </div>
     </div>
 
-    @if($escala->isFuture())
+    @if($escala->isFuture() && $professor == $escala->professor)
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10 p-2 bg-slate-50/50 rounded-[2rem] border border-slate-100">
     
         {{-- Formulário para Confirmar --}}

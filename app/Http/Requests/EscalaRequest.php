@@ -42,7 +42,7 @@ class EscalaRequest extends FormRequest
                     })
                     ->ignore($escalaId),
             ],
-            'professor_apoio' => ['nullable'],
+            'professor_apoio' => ['nullable', 'exists:professores,id'],
         ];
     }
 
@@ -63,6 +63,9 @@ class EscalaRequest extends FormRequest
             'professor_id.required' => 'Selecione um professor.',
             'professor_id.exists' => 'O professor selecionado não é válido.',
             'professor_id.unique' => 'Você já está escalado para este culto nesta data.',
+
+            'professor_apoio.exists' => 'O professor de apoio selecionado não é válido.',
+            'professor_apoio.different' => 'O professor de apoio não pode ser o mesmo que o titular.',
 
             'igreja_id.exists' => 'A igreja selecionada é inválida.',
         ];
@@ -132,6 +135,22 @@ class EscalaRequest extends FormRequest
                     $validator->errors()->add('classe_id', 'Já existe um professor escalado para esta classe neste horário.');
                 }
             }
+
+            // 4. Evitar que o mesmo professor seja marcado como titular e apoio na mesma escala
+            if ($this->professor_id && $this->professor_apoio && $this->professor_id == $this->professor_apoio) {
+                $validator->errors()->add('professor_apoio', 'O professor de apoio não pode ser o mesmo que o titular.');
+            }
+
+            // 5. professor de apoio não pode pegar escala de titular
+            $professorId = $this->input('professor_id');
+            if ($professorId) {
+                $professor = Professor::find($professorId);
+
+                if ($professor && $professor->apoio) {
+                    $validator->errors()->add('professor_id', 'Um professor de apoio não pode ser escalado como titular.');
+                }
+            }
+
         });
     }
 

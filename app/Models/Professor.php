@@ -67,6 +67,13 @@ class Professor extends Authenticatable
         return $this->hasMany(Escala::class);
     }
 
+    // Escalas em que o professor é apoio
+    public function escalasApoio()
+    {
+        return $this->hasMany(Escala::class, 'professor_apoio');
+    }
+
+
     //enum
     public function getEstadoCivilEnumAttribute() 
     {
@@ -143,6 +150,15 @@ class Professor extends Authenticatable
         return $nomesDasClasses
             ? "$nome ({$nomesDasClasses})"
             : $nome;
+    }
+
+    //nome do professor e apoio
+    public function getNomeComApoioAttribute() : string
+    {
+        $nome = $this->nome;
+        $nomeComApoio = $this->apoio ? $nome." (Apoio)" : $nome;
+
+        return $nomeComApoio;
     }
 
     //total de escalas

@@ -13,6 +13,7 @@ class Escala extends Model
         'culto_id',
         'classe_id',
         'professor_id',
+        'professor_apoio',
         'dt_escala',
         'status',
         'igreja_id'
@@ -41,7 +42,13 @@ class Escala extends Model
 
     //relacionamento com professor
     public function professor() {
-        return $this->belongsTo(Professor::class);
+        return $this->belongsTo(Professor::class, 'professor_id');
+    }
+
+    //apoio de sala
+    public function apoio()
+    {
+        return $this->belongsTo(Professor::class, 'professor_apoio');
     }
 
     //verifica se está dentro do horário de culto

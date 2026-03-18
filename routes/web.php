@@ -441,6 +441,7 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
                 Route::patch('{escala}/naoconfirmar', [EscalaProfessorController::class, 'naoConfirmarEscala'])->name('naoconfirmar');
                 Route::patch('{escala_evento}/positivo', [EscalaProfessorController::class, 'positivo'])->name('positivo');
                 Route::patch('{escala_evento}/negativo', [EscalaProfessorController::class, 'negativo'])->name('negativo');
+                Route::patch('{escala}/definir/apoio', [EscalaProfessorController::class, 'definirApoio'])->name('definir.apoio');
                 
                 //turma para cultos
                 Route::prefix('{escala}/turma')->name('turma.')->group(function(){

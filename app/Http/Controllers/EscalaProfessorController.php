@@ -25,17 +25,27 @@ class EscalaProfessorController extends Controller
         $dias = collect(DiaSemana::cases());
 
         $escalasCulto = Escala::with(['classe', 'culto'])
-            ->where('professor_id', $professor->id)
             ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
+            ->where(function ($query) use ($professor) {
+                $query->where('professor_id', $professor->id)
+                    ->orWhere('professor_apoio', $professor->id);
+            })
+            ->get();
+
+        $escalasSemApoio = Escala::with(['classe', 'culto'])
+            ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
+            ->whereNull('professor_apoio')
             ->get();
 
         $escalasEvento = EscalaEvento::with(['classe', 'evento'])
             ->where('professor_id', $professor->id)
+            ->where('professor_apoio', $professor->id)
             ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
             ->get();
-
+        
+        //dd($escalasCulto);
         return view('perfil.professor.escala.index', compact(
-            'professor', 'dias', 'escalasCulto', 'escalasEvento', 'inicioSemana', 'fimSemana'
+            'professor', 'dias', 'escalasCulto', 'escalasEvento', 'inicioSemana', 'fimSemana', 'escalasSemApoio'
         ));
     }
 
@@ -181,6 +191,22 @@ class EscalaProfessorController extends Controller
         
         return redirect()->route('perfil.professor.escala.evento.show', ['professor' => $professor, 'escala_evento' => $escalaEvento])
             ->with('adv', "Você marcou como presença não confirmada");
+    }
+
+    public function definirApoio(Professor $professor, Escala $escala){
+        if($professor == $escala->professor){
+            return redirect()
+            ->back()
+            ->with('adv', 'Você não pode ser apoio na turma onde é professor titular de sala.');
+        }
+
+        $escala->update([
+            'professor_apoio' => $professor->id
+        ]);
+
+        return redirect()
+            ->back()
+            ->with('success', 'Você foi definido com professor de apoio desta turma');
     }
 
 }
