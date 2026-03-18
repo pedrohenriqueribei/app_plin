@@ -55,7 +55,8 @@ class PerfilCoordenadorIgrejaController extends Controller
             'coordenador' => $coordenador, 
             'igreja' => $igreja, 
             'classes' => $igreja->classeAlunos,
-            'professores' => $professores
+            'professores' => $professores,
+            'hasSearch' => $request->filled('search')
         ]);
     }
 

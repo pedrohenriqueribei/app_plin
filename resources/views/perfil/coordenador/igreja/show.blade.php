@@ -119,6 +119,12 @@
         </section>
     </div>
 
+    <!-- AO PESQUISAR IR PARA ESTE LOCAL DA PÁGINA -->
+    @if($hasSearch)
+        <script>
+            window.location.hash = 'search';
+        </script>
+    @endif
     <!-- PROFESSORES -->
     <section class="mb-12">
         <div class="flex items-center justify-between mb-6">
@@ -152,7 +158,7 @@
         </div>
 
         @if($professores && count($professores) > 0)
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div id="search" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 @foreach($professores as $professor)
                     <a href="{{ route('perfil.coordenador.professor.show', [$coordenador, $professor]) }}" 
                     class="group bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center">
