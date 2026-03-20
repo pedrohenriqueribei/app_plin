@@ -132,14 +132,22 @@
                                     <div class="flex items-center justify-between group">
                                         <div class="flex items-center gap-4">
                                             <div class="w-12 h-12 rounded-2xl bg-white border border-gray-200 flex items-center justify-center font-black text-orange-500 shadow-sm transition-all group-hover:bg-orange-500 group-hover:text-white group-hover:rotate-3">
-                                                {{ substr($participante->nome, 0, 1) }}
+                                                @if($participante->participante->foto)
+                                                    <img src="{{ asset('storage/' . $participante->participante->foto) }}" 
+                                                        alt="{{ $participante->participante->nome }}"
+                                                        class="w-12 h-12 rounded-xl object-cover shadow-sm ring-2 ring-transparent group-hover:ring-sky-500 transition-all duration-300">
+                                                @else
+                                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center text-gray-400 font-bold text-lg shadow-sm group-hover:from-sky-500 group-hover:to-sky-600 group-hover:text-white transition-all duration-300 uppercase">
+                                                        {{ substr($participante->participante->nome, 0, 1) }}
+                                                    </div>
+                                                @endif
                                             </div>
                                             <div>
                                                 <p class="text-sm font-black text-gray-900 leading-none mb-1.5">{{ $participante->nome }}</p>
                                                 <div class="flex items-center">
                                                     <span class="w-1.5 h-1.5 rounded-full {{ $participante->confirmado ? 'bg-emerald-500' : 'bg-amber-400' }} mr-2"></span>
                                                     <p class="text-[10px] font-black uppercase tracking-tighter text-gray-400">
-                                                        {{ $participante->confirmado ? 'Confirmado' : 'Pendente' }}
+                                                        {{ $participante->status == 'confirmado' ? 'Confirmado' : 'Pendente' }}
                                                     </p>
                                                 </div>
                                             </div>
@@ -156,9 +164,11 @@
                             </div>
                         @endif
                         
-                        <button class="w-full mt-8 py-4 bg-white border-2 border-dashed border-gray-200 rounded-2xl text-gray-400 text-xs font-black uppercase tracking-widest hover:border-orange-300 hover:text-orange-500 transition-all">
-                            + Convidar Pessoas
-                        </button>
+                        <a href="{{ route('perfil.coordenador.igreja.reuniao.participantes.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'reuniao' => $reuniao ]) }}">
+                            <button class="w-full mt-8 py-4 bg-white border-2 border-dashed border-gray-200 rounded-2xl text-gray-400 text-xs font-black uppercase tracking-widest hover:border-orange-300 hover:text-orange-500 transition-all">
+                                + Convidar Pessoas
+                            </button>
+                        </a>
                     </div>
                 </div>
             </div>

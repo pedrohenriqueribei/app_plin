@@ -388,7 +388,10 @@ Route::prefix('perfil/coordenador')
                     Route::put('/update/{reuniao}',    [ReuniaoController::class, 'update'])->name('update');
                     Route::delete('/{reuniao}', [ReuniaoController::class, 'destroy'])->name('destroy');
 
-                    Route::patch('/confirmar/{participante}', 
+                    Route::get('/{reuniao}/participantes', [ReuniaoController::class, 'participantes'])->name('participantes.index');
+                    Route::post('/{reuniao}/add/participante', [ReuniaoController::class, 'adicionarParticipante'])->name('participantes.add');
+
+                    Route::patch('/{reuniao}/confirmar/{participante}', 
                         [ReuniaoController::class, 'confirmarPresenca']
                     )->name('confirmar');
 

@@ -26,7 +26,7 @@
                     <td class="p-3">{{ $reuniao->titulo }}</td>
                     <td>{{ $reuniao->data_formatada }}</td>
                     <td>
-                        @include('components.reuniao-status-badge', ['status' => $reuniao->status])
+                        @include('perfil.coordenador.igreja.reuniao._componentes.reuniao-status-badge', ['status' => $reuniao->status])
                     </td>
                     <td>
                         <a href="{{ route('perfil.coordenador.reunioes.show', $reuniao) }}"

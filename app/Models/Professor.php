@@ -222,4 +222,10 @@ class Professor extends Authenticatable
     {
         return auth()->guard('professor')->check();
     }
+
+    //polimorfismo com reunião
+    public function reunioes()
+    {
+        return $this->morphMany(ReuniaoParticipante::class, 'participante');
+    }
 }

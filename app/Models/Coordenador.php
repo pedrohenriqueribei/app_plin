@@ -117,4 +117,10 @@ class Coordenador extends Authenticatable
     {
         return is_null($this->dt_saida) || Carbon::parse($this->dt_saida)->isFuture();
     }
+
+    //polimorfismo (Participante)
+    public function reunioes()
+    {
+        return $this->morphMany(ReuniaoParticipante::class, 'participante');
+    }
 }

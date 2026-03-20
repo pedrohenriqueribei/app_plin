@@ -89,9 +89,9 @@ class Reuniao extends Model
     public function getHorarioCompletoAttribute()
     {
         if ($this->hora_fim) {
-            return $this->hora_inicio . ' - ' . $this->hora_fim;
+            return $this->hora_inicio->format('H:i') . ' às ' . $this->hora_fim->format('H:i');
         }
 
-        return $this->hora_inicio;
+        return $this->hora_inicio->format('H:i');
     }
 }

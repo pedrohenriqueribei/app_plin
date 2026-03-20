@@ -101,8 +101,68 @@ class ReuniaoController extends Controller
         return back()->with('success', 'Reunião removida.');
     }
 
+    //participantes da reunião  
+    public function participantes(Coordenador $coordenador, Igreja $igreja, Reuniao $reuniao) 
+    {
+        $participantesDisponiveis = collect()
+        ->merge(
+            $igreja->professores->map(fn($p) => [
+                'id' => $p->id,
+                'nome' => $p->nome,
+                'type' => \App\Models\Professor::class,
+                'label' => 'Professor'
+            ])
+        )
+        ->merge(
+            $igreja->coordenadores->map(fn($c) => [
+                'id' => $c->id,
+                'nome' => $c->nome,
+                'type' => \App\Models\Coordenador::class,
+                'label' => 'Coordenador'
+            ])
+        )
+        ->sortBy('nome') // Ordena por ordem alfabética (A-Z)
+        ->values();     
+
+        return view('perfil.coordenador.igreja.reuniao.participantes.index', compact('coordenador', 'igreja', 'reuniao', 'participantesDisponiveis'));
+    }
+
+    //adicionar convidado
+    public function adicionarParticipante(Request $request, Coordenador $coordenador, Igreja $igreja, Reuniao $reuniao)
+    {
+        $request->validate([
+            'participante_id' => 'required',
+            'participante_type' => 'required'
+        ]);
+
+        $classe = $request->participante_type;
+
+        if (!class_exists($classe)) {
+            abort(400, 'Tipo inválido');
+        }
+
+        $usuario = $classe::findOrFail($request->participante_id);
+
+        // evita duplicidade
+        if ($reuniao->participantes()
+            ->where('participante_id', $usuario->id)
+            ->where('participante_type', $classe)
+            ->exists()) {
+
+            return back()->with('adv', 'Participante já está na reunião!');
+        }
+
+        $reuniao->participantes()->create([
+            'participante_id' => $usuario->id,
+            'participante_type' => $classe,
+            'status' => 'pendente'
+        ]);
+
+        return back()->with('success', 'Participante adicionado!');
+    }
+
     //sitema de confirmação de participação
-    public function confirmarPresenca(ReuniaoParticipante $participante)
+    public function confirmarPresenca(Coordenador $coordenador, Igreja $igreja, Reuniao $reuniao, ReuniaoParticipante $participante)
     {
         $participante->update([
             'status' => 'confirmado',
@@ -119,7 +179,7 @@ class ReuniaoController extends Controller
             'status' => 'presente',
         ]);
 
-        return back();
+        return back()->with('success', 'Presença marcada!');
     }
 
 
