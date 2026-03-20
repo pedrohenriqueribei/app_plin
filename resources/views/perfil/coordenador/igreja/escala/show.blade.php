@@ -65,6 +65,7 @@
                             <div>
                                 <h4 class="font-extrabold text-gray-800 leading-tight">{{ $escala->professor->nome }}</h4>
                                 <p class="text-xs font-bold text-indigo-500 uppercase tracking-widest">{{ $escala->classe->nome }}</p>
+                                <p class="text-xs font-bold text-gray-500 tracking-widest">Apoio: {{ $escala->apoio->primeiro_ultimo_nome ?? 'Sem apoio' }}</p>
                             </div>
                         </div>
 

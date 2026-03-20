@@ -124,6 +124,11 @@ class Professor extends Authenticatable
         return $quantidadeNomes > 1 ? $nomes[$quantidadeNomes - 1] : null;
     }
 
+    //primeiro e ultimo nome
+    public function getPrimeiroUltimoNomeAttribute() : ?string {
+        return $this->getPrimeiroNomeAttribute() . ' '. $this->getUltimoNomeAttribute();
+    }
+
     //data nascimento formatada
     public function getDtNascimentoFormatadoAttribute() {
         return Carbon::parse($this->dt_nasc)->format('d/m/Y');
