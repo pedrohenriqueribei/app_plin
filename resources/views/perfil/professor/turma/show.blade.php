@@ -109,6 +109,7 @@
     </div>
 
     <!-- Funcionalidade do professor fazer check-in da criança -->
+    @if ($escala->culto->estaEmAndamento())
     <div class="bg-blue-600 rounded-3xl shadow-lg shadow-blue-200 p-6 mb-10 overflow-hidden relative">
         <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-500 rounded-full opacity-50"></div>
         
@@ -149,7 +150,7 @@
             </form>
         </div>
     </div>
-
+    @endif
     
     <!-- Lista de criança com check-ins realizados -->
     <div class="space-y-4">
