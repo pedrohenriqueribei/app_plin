@@ -16,6 +16,7 @@ class EscalaEvento extends Model
         'evento_id',
         'classe_id',
         'professor_id',
+        'professor_apoio',
         'igreja_id',
         'status',
         'dt_escala',
