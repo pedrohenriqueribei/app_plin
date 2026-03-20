@@ -26,9 +26,9 @@
         </div>
     </div>
 
-    
-    @component('perfil.coordenador._component.checkin_manual', ['coordenador' => $coordenador, 'igreja' => $igreja, 'criancasDisponiveis' => $criancasDisponiveis, 'culto' => $checkins_culto->first()->culto ]) @endcomponent
-    
+    @if($checkins_culto->isNotEmpty())
+        @component('perfil.coordenador._component.checkin_manual', ['coordenador' => $coordenador, 'igreja' => $igreja, 'criancasDisponiveis' => $criancasDisponiveis, 'culto' => $checkins_culto->first()->culto ]) @endcomponent
+    @endif
     
 
     <div class="space-y-10">
