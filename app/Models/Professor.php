@@ -46,6 +46,7 @@ class Professor extends Authenticatable
     ];
 
     protected $casts = [
+        'dt_entrada' => 'date',
         'dt_saida' => 'date',
         'sexo' => Sexo::class,
         'apoio' => 'boolean',
