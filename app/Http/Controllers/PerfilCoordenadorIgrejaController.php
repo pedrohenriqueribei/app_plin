@@ -41,7 +41,7 @@ class PerfilCoordenadorIgrejaController extends Controller
     */
     public function show(Coordenador $coordenador, Igreja $igreja, Request $request) : View {
         
-        $query = $coordenador->igreja->professores()->orderBy('nome');
+        $query = $coordenador->igreja->professores()->ativos()->orderBy('nome');
 
         if ($request->has('search') && $request->search != '') {
             $searchTerm = $request->search;

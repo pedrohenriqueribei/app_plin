@@ -78,7 +78,7 @@ class PerfilCoordenadorController extends Controller
         $coordenador->load('igreja');
 
         // Iniciamos a query dos professores da igreja
-        $query = $coordenador->igreja->professores()->orderBy('nome');
+        $query = $coordenador->igreja->professores()->ativos()->orderBy('nome');
 
         if ($request->has('search') && $request->search != '') {
             $searchTerm = $request->search;
