@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use App\Enums\TipoIgreja;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Igreja extends Model
 {
@@ -67,4 +69,28 @@ class Igreja extends Model
         return $this->hasMany(Reuniao::class);
     }
     
+    /**
+     * Formata o nome para "Title Case" mantendo preposições em minúsculo.
+     */
+    protected function nome(): Attribute
+    {
+         return Attribute::make(
+            set: function (string $value) {
+                // 1. Converte tudo para "Título" (ex: JOÃO DA SILVA -> João Da Silva)
+                // O Str::title já lida com acentos corretamente.
+                $nome = Str::title(mb_strtolower($value));
+
+                // 2. Lista de preposições que devem permanecer em minúsculo
+                $preposicoes = ['De', 'Da', 'Do', 'Das', 'Dos', 'E'];
+
+                // 3. Substitui as preposições apenas quando forem palavras isoladas
+                foreach ($preposicoes as $p) {
+                    // Usamos regex (\b) para garantir que mude "Da" mas não mude "Daniel"
+                    $nome = preg_replace("/\b{$p}\b/u", mb_strtolower($p), $nome);
+                }
+
+                return $nome;
+            },
+        );
+    }
 }
