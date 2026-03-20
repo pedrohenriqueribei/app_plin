@@ -7,11 +7,13 @@ use App\Enums\Sexo;
 use App\Enums\StatusEscala;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class Professor extends Authenticatable
 {
@@ -228,6 +230,32 @@ class Professor extends Authenticatable
     {
         return auth()->guard('professor')->check();
     }
+
+     /**
+     * Formata o nome para "Title Case" mantendo preposições em minúsculo.
+     */
+    protected function nome(): Attribute
+    {
+         return Attribute::make(
+            set: function (string $value) {
+                // 1. Converte tudo para "Título" (ex: JOÃO DA SILVA -> João Da Silva)
+                // O Str::title já lida com acentos corretamente.
+                $nome = Str::title(mb_strtolower($value));
+
+                // 2. Lista de preposições que devem permanecer em minúsculo
+                $preposicoes = ['De', 'Da', 'Do', 'Das', 'Dos', 'E'];
+
+                // 3. Substitui as preposições apenas quando forem palavras isoladas
+                foreach ($preposicoes as $p) {
+                    // Usamos regex (\b) para garantir que mude "Da" mas não mude "Daniel"
+                    $nome = preg_replace("/\b{$p}\b/u", mb_strtolower($p), $nome);
+                }
+
+                return $nome;
+            },
+        );
+    }
+
 
     //polimorfismo com reunião
     public function reunioes()

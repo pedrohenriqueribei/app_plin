@@ -101,9 +101,8 @@ class ProfessorController extends Controller
         //validação
         $request->validate($this->regras($professor), $this->mensagens());
 
-        // Pega todos os dados do formulário
-        $dados = $request->all();
-        $dados = $request->except('cpf');
+        // Pega os dados exceto campos sensíveis ou que exigem tratamento especial
+        $dados = $request->except(['cpf', 'foto']);
 
         // Verifica e armazena a nova foto (se enviada)
         if ($request->hasFile('foto')) {
