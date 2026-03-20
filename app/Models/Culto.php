@@ -58,4 +58,26 @@ class Culto extends Model
             set: fn ($value) => Carbon::createFromFormat('H:i', $value)->format('H:i:s')
         );
     }
+
+    //verificar se está em horário de culto
+    public function estaEmAndamento()
+    {
+        $agora = Carbon::now();
+
+        // Verifica se o dia da semana bate
+        // (0 = domingo, 1 = segunda, ..., 6 = sábado)
+        if ($this->dia_da_semana != $agora->dayOfWeek) {
+            return false;
+        }
+
+        // Converte os horários do banco para objetos Carbon
+        $inicio = Carbon::createFromTimeString($this->hr_inicio);
+        $fim = Carbon::createFromTimeString($this->hr_fim);
+
+        // Ajusta data para hoje (pra comparar corretamente)
+        $inicio->setDate($agora->year, $agora->month, $agora->day);
+        $fim->setDate($agora->year, $agora->month, $agora->day);
+
+        return $agora->between($inicio, $fim);
+    }
 }
