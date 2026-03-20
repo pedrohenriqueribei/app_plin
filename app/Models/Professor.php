@@ -231,7 +231,7 @@ class Professor extends Authenticatable
         return auth()->guard('professor')->check();
     }
 
-     /**
+    /**
      * Formata o nome para "Title Case" mantendo preposições em minúsculo.
      */
     protected function nome(): Attribute
