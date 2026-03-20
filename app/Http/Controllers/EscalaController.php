@@ -89,6 +89,7 @@ class EscalaController extends Controller
         //carregar os professores da igreja do coordenador logado
         $professores = Professor::ativos()
             ->where('igreja_id', $igreja->id)
+            ->orderBy('nome')
             ->get();
 
                 
