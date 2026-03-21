@@ -98,13 +98,14 @@
         <label for="checkin_somente_inscritos" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">Regra de Check-in</label>
         <select name="checkin_somente_inscritos" id="checkin_somente_inscritos" 
                 class="block w-full px-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all outline-none appearance-none">
-            <option value="1" {{ old('checkin_somente_inscritos', $evento->checkin_somente_inscritos) ? 'selected' : '' }}>
+            <option value="1" {{ old('checkin_somente_inscritos', $evento->checkin_somente_inscritos ?? null) == "1" ? 'selected' : '' }}>
                 Bloquear: Apenas crianças inscritas
             </option>
 
-            <option value="0" {{ !old('checkin_somente_inscritos', $evento->checkin_somente_inscritos) ? 'selected' : '' }}>
+            <option value="0" {{ old('checkin_somente_inscritos', $evento->checkin_somente_inscritos ?? null) == "0" ? 'selected' : '' }}>
                 Livre: Qualquer criança (mesmo sem inscrição)
             </option>
+
         </select>
     </div>
 
