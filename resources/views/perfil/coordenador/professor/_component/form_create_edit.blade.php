@@ -126,13 +126,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="space-y-1">
                 <label for="dt_entrada" class="text-xs font-bold text-green-600 uppercase">Data de Entrada</label>
-                <input type="date" name="dt_entrada" id="dt_entrada" value="{{ old('dt_entrada', optional($professor->dt_entrada)->format('Y-m-d')) }}" 
+                <input type="date" name="dt_entrada" id="dt_entrada" value="{{ old('dt_entrada', $professor->dt_entrada ?? '') }}" 
                     class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-green-500 outline-none text-slate-600 font-medium">
             </div>
             @error('dt_entrada') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
             <div class="space-y-1">
                 <label for="dt_saida" class="text-xs font-bold uppercase text-red-400">Data de Saída</label>
-                <input type="date" name="dt_saida" id="dt_saida" value="{{ old('dt_saida', optional($professor->dt_saida)->format('Y-m-d')) }}"
+                <input type="date" name="dt_saida" id="dt_saida" value="{{ old('dt_saida', $professor->dt_saida ?? '') }}"
                     class="block w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:border-green-500 outline-none text-slate-600 font-medium">
             </div>
             @error('dt_saida') <span class="text-red-500 text-xs font-medium italic">{{ $message }}</span> @enderror
