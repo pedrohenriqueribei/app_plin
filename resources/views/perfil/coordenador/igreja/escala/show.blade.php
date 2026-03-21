@@ -106,6 +106,12 @@
                 <span class="w-2 h-6 bg-indigo-500 rounded-full"></span>
                 <h2 class="text-xl font-bold text-gray-800">Check-in de Alunos</h2>
             </div>
+            @if(isset($culto) && $culto->checkins->count() > 0)
+                <a href="{{ route('perfil.coordenador.igreja.culto.checkins.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto ]) }}" 
+                   class="text-xs font-black uppercase tracking-wider bg-green-600 text-white px-5 py-2.5 rounded-xl hover:bg-green-700 transition-colors shadow-lg shadow-green-200">
+                    Ver Detalhes de check-in's de crianças
+                </a>
+            @endif
             <div class="bg-indigo-600 text-white px-4 py-1 rounded-full text-sm font-black">
                 TOTAL: {{ $culto->checkins->count() }}
             </div>

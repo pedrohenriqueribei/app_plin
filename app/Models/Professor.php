@@ -48,6 +48,7 @@ class Professor extends Authenticatable
     ];
 
     protected $casts = [
+        'dt_nasc' => 'date',
         'dt_entrada' => 'date',
         'dt_saida' => 'date',
         'sexo' => Sexo::class,
@@ -256,6 +257,26 @@ class Professor extends Authenticatable
         );
     }
 
+    protected function dtNasc(): Attribute
+    {   
+        return Attribute::make(
+            get: fn ($value) => $value ? \Carbon\Carbon::parse($value)->format('Y-m-d') : null,
+        );
+    }
+
+    protected function dtEntrada(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $value ? \Carbon\Carbon::parse($value)->format('Y-m-d') : null,
+        );
+    }
+
+    protected function dtSaida(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $value ? \Carbon\Carbon::parse($value)->format('Y-m-d') : null,
+        );
+    }
 
     //polimorfismo com reunião
     public function reunioes()

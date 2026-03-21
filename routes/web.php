@@ -403,8 +403,8 @@ Route::prefix('perfil/coordenador')
                 Route::prefix('{igreja}/checkin')->name('checkin.')->group(function () {
                     //check-ins do dia (hoje)
                     Route::get('/hoje', [CoordenadorCheckinController::class, 'checkinsHoje'])->name('hoje');
-                    Route::get('/{checkin}', [CoordenadorCheckinController::class, 'show'])->name('crianca.show');
-                    Route::patch('/{checkin}', [CoordenadorCheckinController::class, 'atualizarTurma'])->name('crianca.atualizar.turma');
+                    Route::get('/{check_in}', [CoordenadorCheckinController::class, 'show'])->name('crianca.show');
+                    Route::patch('/{check_in}', [CoordenadorCheckinController::class, 'atualizarTurma'])->name('crianca.atualizar.turma');
                     Route::post ('/{culto}/checkin-manual-cood', [CoordenadorCheckinController::class, 'checkinManual'])->name('manual');
                 });
             });

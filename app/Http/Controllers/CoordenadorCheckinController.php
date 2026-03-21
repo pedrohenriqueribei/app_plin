@@ -107,9 +107,9 @@ class CoordenadorCheckinController extends Controller
     }
 
     //exibir criança
-    public function show (Coordenador $coordenador, CheckIn $checkin){
+    public function show (Coordenador $coordenador, CheckIn $check_in){
 
-        return view('perfil.coordenador.checkin.show', ['coordenador' => $coordenador, 'checkin' => $checkin]);
+        return view('perfil.coordenador.checkin.show', ['coordenador' => $coordenador, 'check_in' => $check_in]);
     }
 
     //atualizar turma da crianca pela idade

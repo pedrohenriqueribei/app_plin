@@ -79,7 +79,7 @@
                                             </div>
                                         @endif
                                     </div>
-                                    <a href="{{ route('perfil.coordenador.igreja.checkin.crianca.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'checkin' => $checkin]) }}" 
+                                    <a href="{{ route('perfil.coordenador.igreja.checkin.crianca.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'check_in' => $checkin]) }}" 
                                        class="font-bold text-gray-700 group-hover:text-green-600 transition-colors">
                                         {{ $checkin->crianca->nome }}
                                     </a>

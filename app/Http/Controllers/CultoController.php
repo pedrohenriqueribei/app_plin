@@ -138,11 +138,12 @@ class CultoController extends Controller
             }
         ]);
 
-        $escalasHoje = Escala::with('professor')
+        $escalasHoje = Escala::with(['professor', 'apoio'])
             ->whereDate('dt_escala', $hoje)
             ->where('igreja_id', $igreja->id)
             ->where('culto_id', $culto->id)
-            ->get();
+            ->get()
+            ->keyBy('classe_id');
         
         $criancasDisponiveis = Crianca::whereDoesntHave('checkins', function ($query) use ($hoje) {
                 $query->whereDate('created_at', $hoje);

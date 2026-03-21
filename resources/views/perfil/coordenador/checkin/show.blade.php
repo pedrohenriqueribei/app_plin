@@ -16,7 +16,11 @@
                 </div>
                 <div>
                     <h1 class="text-2xl font-black text-slate-800 tracking-tight">Check-in Realizado</h1>
-                    <p class="text-xxs font-black uppercase tracking-widest text-slate-400">ID do Registro: #{{ $checkin->id }} • {{ $checkin->created_at->format('d/m/Y H:i') }}</p>
+                    <p class="text-xxs font-black uppercase tracking-widest text-slate-400">
+                        ID do Registro: #{{ $check_in->id }} • {{ $check_in->created_at 
+                            ? $check_in->created_at->format('d/m/Y H:i') 
+                            : 'Data não disponível' }}
+                    </p>
                 </div>
             </div>
             
@@ -31,8 +35,8 @@
                 <div class="md:col-span-4 flex flex-col items-center text-center">
                     <div class="relative group">
                         <div class="w-48 h-48 rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white ring-1 ring-slate-100 bg-slate-50">
-                            @if($checkin->crianca->foto)
-                                <img src="{{ asset('storage/' . $checkin->crianca->foto) }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            @if($check_in->crianca->foto)
+                                <img src="{{ asset('storage/' . $check_in->crianca->foto) }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-slate-300">
                                     <ion-icon name="happy-outline" class="text-7xl"></ion-icon>
@@ -41,12 +45,12 @@
                         </div>
                     </div>
                     
-                    <h2 class="mt-6 text-2xl font-black text-slate-800 leading-tight">{{ $checkin->crianca->nome }}</h2>
-                    <p class="text-sm font-bold text-indigo-500 mt-1">{{ $checkin->classe->nome ?? 'Sem Turma Definida' }}</p>
+                    <h2 class="mt-6 text-2xl font-black text-slate-800 leading-tight">{{ $check_in->crianca->nome }}</h2>
+                    <p class="text-sm font-bold text-indigo-500 mt-1">{{ $check_in->classe->nome ?? 'Sem Turma Definida' }}</p>
                     
                     <div class="mt-4 flex gap-2">
-                        <span class="px-3 py-1 bg-slate-100 rounded-lg text-xxs font-black text-slate-500 uppercase">{{ $checkin->crianca->idade }} anos</span>
-                        <span class="px-3 py-1 bg-slate-100 rounded-lg text-xxs font-black text-slate-500 uppercase">{{ $checkin->crianca->sexo_enum }}</span>
+                        <span class="px-3 py-1 bg-slate-100 rounded-lg text-xxs font-black text-slate-500 uppercase">{{ $check_in->crianca->idade }} anos</span>
+                        <span class="px-3 py-1 bg-slate-100 rounded-lg text-xxs font-black text-slate-500 uppercase">{{ $check_in->crianca->sexo_enum }}</span>
                     </div>
                 </div>
 
@@ -61,48 +65,48 @@
                         
                         <div>
                             <p class="text-xxs font-black uppercase text-slate-400 tracking-tighter">Alergias</p>
-                            <p class="text-sm font-bold {{ $checkin->crianca->alergia ? 'text-rose-600' : 'text-slate-600' }}">
-                                {{ $checkin->crianca->alergia ?: 'Nenhuma' }}
+                            <p class="text-sm font-bold {{ $check_in->crianca->alergia ? 'text-rose-600' : 'text-slate-600' }}">
+                                {{ $check_in->crianca->alergia ?: 'Nenhuma' }}
                             </p>
                         </div>
 
                         <div>
                             <p class="text-xxs font-black uppercase text-slate-400 tracking-tighter">Restrição Alimentar</p>
-                            <p class="text-sm font-bold {{ $checkin->crianca->restricao_alimentar ? 'text-rose-600' : 'text-slate-600' }}">
-                                {{ $checkin->crianca->restricao_alimentar ?: 'Nenhuma' }}
+                            <p class="text-sm font-bold {{ $check_in->crianca->restricao_alimentar ? 'text-rose-600' : 'text-slate-600' }}">
+                                {{ $check_in->crianca->restricao_alimentar ?: 'Nenhuma' }}
                             </p>
                         </div>
 
                         <div>
                             <p class="text-xxs font-black uppercase text-slate-400 tracking-tighter">Medicamentos</p>
-                            <p class="text-sm font-bold text-slate-600">{{ $checkin->crianca->medicamentos ?: 'Nenhum' }}</p>
+                            <p class="text-sm font-bold text-slate-600">{{ $check_in->crianca->medicamentos ?: 'Nenhum' }}</p>
                         </div>
 
                         <div>
                             <p class="text-xxs font-black uppercase text-slate-400 tracking-tighter">PNE</p>
-                            <p class="text-sm font-bold text-slate-600">{{ $checkin->crianca->pne ? 'Sim' : 'Não' }}</p>
+                            <p class="text-sm font-bold text-slate-600">{{ $check_in->crianca->pne ? 'Sim' : 'Não' }}</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 px-4">
-                        @if($checkin->culto)
+                        @if($check_in->culto)
                         <div>
                             <p class="text-xxs font-black uppercase text-slate-400 tracking-tighter">Culto / Celebração</p>
-                            <p class="text-sm font-bold text-slate-700">{{ $checkin->culto->nome }}</p>
+                            <p class="text-sm font-bold text-slate-700">{{ $check_in->culto->nome }}</p>
                         </div>
                         @endif
 
-                        @if($checkin->evento)
+                        @if($check_in->evento)
                         <div>
                             <p class="text-xxs font-black uppercase text-slate-400 tracking-tighter">Evento Especial</p>
-                            <p class="text-sm font-bold text-slate-700">{{ $checkin->evento->nome }}</p>
+                            <p class="text-sm font-bold text-slate-700">{{ $check_in->evento->nome }}</p>
                         </div>
                         @endif
 
                         <div>
                             <p class="text-xxs font-black uppercase text-slate-400 tracking-tighter">Responsável pelo Check-in</p>
                             <p class="text-sm font-bold text-slate-700">
-                                {{ $checkin->mae->nome ?? $checkin->pai->nome ?? '-' }}
+                                {{ $check_in->mae->nome ?? $check_in->pai->nome ?? '-' }}
                             </p>
                         </div>
                     </div>
@@ -115,7 +119,7 @@
                         <ion-icon name="chatbubble-ellipses-outline" class="text-indigo-500"></ion-icon> Obs. do Responsável
                     </h3>
                     <p class="text-sm text-slate-600 italic leading-relaxed">
-                        "{{ $checkin->observacao_responsavel ?: 'Sem observações registradas.' }}"
+                        "{{ $check_in->observacao_responsavel ?: 'Sem observações registradas.' }}"
                     </p>
                 </div>
 
@@ -124,7 +128,7 @@
                         <ion-icon name="journal-outline"></ion-icon> Diário do Professor
                     </h3>
                     <p class="text-sm text-slate-600  leading-relaxed">
-                        {{ $checkin->observacao_professor ?: 'O professor ainda não adicionou notas.' }}
+                        {{ $check_in->observacao_professor ?: 'O professor ainda não adicionou notas.' }}
                     </p>
                 </div>
             </div>
@@ -136,7 +140,7 @@
                 </a>
 
                 <div class="flex flex-col md:flex-row gap-3 w-full md:w-auto">
-                    <form action="{{ route('perfil.coordenador.checkin.crianca.atualizar.turma', ['coordenador' => $coordenador, 'checkin' => $checkin]) }}" method="POST">
+                    <form action="{{ route('perfil.coordenador.check_in.crianca.atualizar.turma', ['coordenador' => $coordenador, 'check_in' => $check_in]) }}" method="POST">
                         @csrf @method('PATCH')
                         <button type="submit" 
                                 class="w-full md:w-auto px-8 py-3 bg-amber-400 text-white font-black rounded-2xl hover:bg-amber-500 transition-all shadow-lg shadow-amber-100 text-xxs uppercase tracking-widest flex items-center justify-center gap-2">
