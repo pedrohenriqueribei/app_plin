@@ -21,7 +21,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-slate-100 relative overflow-hidden">
+    <div class="bg-white rounded-[2.5rem] p-3 md:p-12 shadow-sm border border-slate-100 relative overflow-hidden">
         {{-- Detalhe visual de canto --}}
         <div class="absolute top-0 right-0 w-40 h-40 bg-rose-50/50 rounded-bl-full -z-0"></div>
 
