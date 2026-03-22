@@ -48,17 +48,8 @@
                 <div class="space-y-3 text-sm">
                     <p><span class="text-gray-400 block text-[10px] uppercase font-bold">Telefone</span> <span class="text-gray-700 font-medium">{{ $pai->telefone }}</span></p>
                     <p><span class="text-gray-400 block text-[10px] uppercase font-bold">Email</span> <span class="text-gray-700 font-medium">{{ $pai->email }}</span></p>
-                    <p><span class="text-gray-400 block text-[10px] uppercase font-bold">Estado Civil</span> <span class="text-gray-700 font-medium">{{ $pai->estado_civil_enum }}</span></p>
-                    <p><span class="text-gray-400 block text-[10px] uppercase font-bold">Data de Nascimento</span> <span class="text-gray-700 font-medium">{{ $pai->dt_nascimento_formatado }}</span></p>
                     
-                    <div class="pt-3 border-t border-gray-50 grid grid-cols-2 gap-2">
-                        <div class="p-2 rounded-xl {{ $pai->membro ? 'bg-green-50 text-green-700' : 'bg-gray-50 text-gray-400' }} text-[10px] font-bold text-center uppercase">
-                            Membro: {{ $pai->membro ? 'Sim' : 'Não' }}
-                        </div>
-                        <div class="p-2 rounded-xl {{ $pai->obreira ? 'bg-blue-50 text-blue-700' : 'bg-gray-50 text-gray-400' }} text-[10px] font-bold text-center uppercase">
-                            Obreiro: {{ $pai->obreira ? 'Sim' : 'Não' }}
-                        </div>
-                    </div>
+                    <p><span class="text-gray-400 block text-[10px] uppercase font-bold">Data de Nascimento</span> <span class="text-gray-700 font-medium">{{ $pai->dt_nascimento_formatado }}</span></p>
                 </div>
             </div>
 
