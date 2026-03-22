@@ -151,6 +151,10 @@
 
         if (!encontrou) cultoSelect.selectedIndex = 0;
     });
+
+    flatpickr("#data_escala", {
+        dateFormat: "Y-m-d"
+    });
 </script>
 
 <style>
