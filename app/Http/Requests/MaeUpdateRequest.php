@@ -54,7 +54,7 @@ class MaeUpdateRequest extends FormRequest
             'telefone' => ['required', 'string', 'regex:/^\(\d{2}\)\s\d{5}-\d{4}$/'],
             'email' => ['required', 'email', 'max:100'],
             'data_nasc' => ['required', 'date', 'before:today'],
-            'estado_civil' => ['required', new Enum(EstadoCivil::class)],
+            'estado_civil' => ['nullable', new Enum(EstadoCivil::class)],
 
             // Flags ministeriais
             'membro' => ['nullable', 'boolean'],

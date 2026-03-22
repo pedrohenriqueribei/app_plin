@@ -28,7 +28,7 @@
         <div class="relative z-10">
             <div class="flex items-center gap-3 mb-8">
                 <div class="w-10 h-10 bg-rose-300 rounded-xl flex items-center justify-center text-rose-500">
-                    <ion-icon name="person-add-outline" class="text-xl"></ion-icon>
+                    <ion-icon name="person-add" class="text-xl"></ion-icon>
                 </div>
                 <div>
                     <h2 class="text-sm font-black text-slate-800 uppercase tracking-widest">Seus Dados</h2>
@@ -40,10 +40,10 @@
                 @csrf
 
                 {{-- Container do Formulário --}}
-                <div class="bg-slate-50/50 p-6 md:p-10 rounded-[2rem] border border-slate-100 shadow-inner">
-                    @component('admin.mae._component.form_create_edit')
-                    @endcomponent
-                </div>
+                
+                @component('admin.mae._component.form_create_edit')
+                @endcomponent
+                
 
                 {{-- Ações de Finalização --}}
                 <div class="pt-8 flex flex-col items-center space-y-5">
