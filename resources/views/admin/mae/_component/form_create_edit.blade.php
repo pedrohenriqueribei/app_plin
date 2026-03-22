@@ -71,7 +71,7 @@
         </div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+    <div class="bg-white rounded-2xl border border-gray-100 p-3 shadow-sm">
         <div class="flex items-center gap-3 mb-6 border-b border-gray-50 pb-4">
             <div class="p-2 bg-pink-50 text-pink-600 rounded-lg text-xl">
                 <ion-icon name="location-outline"></ion-icon>

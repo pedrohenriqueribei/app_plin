@@ -63,7 +63,7 @@
         </div>
     </div>
 
-    <div class="bg-white rounded-[2rem] border border-slate-100 p-8 shadow-sm">
+    <div class="bg-white rounded-[2rem] border border-slate-100 p-3 shadow-sm">
         <div class="flex items-center gap-4 mb-8 border-b border-slate-50 pb-6">
             <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl">
                 <ion-icon name="location-outline"></ion-icon>
@@ -76,18 +76,59 @@
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div class="md:col-span-1">
-                <label for="cep" class="block text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2 ml-1">CEP</label>
+                <label for="cep" class="block text-xs font-black text-gray-400 uppercase mb-1">CEP</label>
                 <input type="text" name="endereco[cep]" id="cep" value="{{ old('endereco.cep', $pai->endereco->cep ?? '') }}"
                     class="w-full rounded-2xl border-slate-200 bg-emerald-50/10 p-4 focus:ring-4 focus:ring-emerald-50 focus:border-emerald-500 transition-all font-medium">
             </div>
 
             <div class="md:col-span-3">
-                <label for="logradouro" class="block text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2 ml-1">Logradouro</label>
+                <label for="logradouro" class="block text-xs font-black text-gray-400 uppercase mb-1">Logradouro</label>
                 <input type="text" name="endereco[logradouro]" id="logradouro" value="{{ old('endereco.logradouro', $pai->endereco->logradouro ?? '') }}"
                     class="w-full rounded-2xl border-slate-200 bg-emerald-50/10 p-4 focus:ring-4 focus:ring-emerald-50 focus:border-emerald-500 transition-all font-medium">
             </div>
             
+            <div class="md:col-span-1">
+                <label for="numero" class="block text-xs font-black text-gray-400 uppercase mb-1">Número</label>
+                <input type="text" name="endereco[numero]" id="numero" value="{{ old('endereco.numero', $mae->endereco->numero ?? '') }}"
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
             </div>
+
+            <div class="md:col-span-1">
+                <label for="complemento" class="block text-xs font-black text-gray-400 uppercase mb-1">Complemento</label>
+                <input type="text" name="endereco[complemento]" id="complemento" value="{{ old('endereco.complemento', $mae->endereco->complemento ?? '') }}"
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+            </div>
+
+            <div class="md:col-span-2">
+                <label for="bairro" class="block text-xs font-black text-gray-400 uppercase mb-1">Bairro</label>
+                <input type="text" name="endereco[bairro]" id="bairro" value="{{ old('endereco.bairro', $mae->endereco->bairro ?? '') }}"
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+            </div>
+
+            <div class="md:col-span-2">
+                <label for="cidade" class="block text-xs font-black text-gray-400 uppercase mb-1">Cidade</label>
+                <input type="text" name="endereco[cidade]" id="cidade" value="{{ old('endereco.cidade', $mae->endereco->cidade ?? '') }}"
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+            </div>
+
+            <div>
+                <label for="estado" class="block text-xs font-black text-gray-400 uppercase mb-1">UF</label>
+                <select name="endereco[estado]" id="estado" class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">Selecione</option>
+                    @foreach(\App\Enums\EstadoUf::cases() as $estado)
+                        <option value="{{ $estado->value }}" {{ old('endereco.estado', $mae->endereco->estado ?? '') == $estado->value ? 'selected' : '' }}>
+                            {{ $estado->value }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label for="pais" class="block text-xs font-black text-gray-400 uppercase mb-1">País</label>
+                <input type="text" name="endereco[pais]" id="pais" value="{{ old('endereco.pais', $mae->endereco->pais ?? 'Brasil') }}"
+                    class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+            </div>
+        </div>
     </div>
 
     <div class="bg-slate-900 rounded-[2.5rem] p-10 shadow-2xl relative overflow-hidden">
