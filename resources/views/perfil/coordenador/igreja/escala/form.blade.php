@@ -26,13 +26,14 @@
             @endif
 
             <!-- DATA ESCALA -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" >
                 <div class="space-y-2">
                     <label for="dt_escala" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Data da Escala</label>
                     <input type="date" id="dt_escala" name="dt_escala" 
                         value="{{ old('dt_escala', isset($escala) ? $escala->dt_escala->format('Y-m-d') : (isset($dt_escala) ? \Carbon\Carbon::parse($dt_escala)->format('Y-m-d') : '')) }}" 
                         required {{ isset($dt_escala) ? 'readonly' : '' }}
                         class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all {{ isset($dt_escala) ? 'opacity-60 cursor-not-allowed' : '' }}">
+                        
                     @error('dt_escala')
                         <p class="text-red-500 text-[10px] font-bold uppercase mt-1 ml-1">{{ $message }}</p>
                     @enderror
@@ -225,5 +226,11 @@
 
         if (!encontrou) cultoSelect.selectedIndex = 0;
     });
+
+
+    flatpickr("#data_escala", {
+        dateFormat: "Y-m-d"
+    });
+
 </script>
 @endsection
