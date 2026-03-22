@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\PaiController;
+use App\Http\Requests\PaiStoreRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -16,7 +17,7 @@ class PaiLoginController extends Controller
     }
 
     //registrar de fato
-    public function store (Request $request) {
+    public function store (PaiStoreRequest $request) {
         $paiCtrl = new PaiController();
 
         $paiCtrl->store($request);

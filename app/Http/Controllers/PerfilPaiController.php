@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PaiUpdateRequest;
 use App\Models\Crianca;
 use App\Models\Pai;
 use Illuminate\Http\Request;
@@ -42,7 +43,7 @@ class PerfilPaiController extends Controller
     }
 
     //atualizar
-    public function update(Request $request, Pai $pai) {
+    public function update(PaiUpdateRequest $request, Pai $pai) {
 
         $paiCtrl = new PaiController();
 
