@@ -89,25 +89,25 @@
             
             <div class="md:col-span-1">
                 <label for="numero" class="block text-xs font-black text-gray-400 uppercase mb-1">Número</label>
-                <input type="text" name="endereco[numero]" id="numero" value="{{ old('endereco.numero', $mae->endereco->numero ?? '') }}"
+                <input type="text" name="endereco[numero]" id="numero" value="{{ old('endereco.numero', $pai->endereco->numero ?? '') }}"
                     class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
             </div>
 
             <div class="md:col-span-1">
                 <label for="complemento" class="block text-xs font-black text-gray-400 uppercase mb-1">Complemento</label>
-                <input type="text" name="endereco[complemento]" id="complemento" value="{{ old('endereco.complemento', $mae->endereco->complemento ?? '') }}"
+                <input type="text" name="endereco[complemento]" id="complemento" value="{{ old('endereco.complemento', $pai->endereco->complemento ?? '') }}"
                     class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
             </div>
 
             <div class="md:col-span-2">
                 <label for="bairro" class="block text-xs font-black text-gray-400 uppercase mb-1">Bairro</label>
-                <input type="text" name="endereco[bairro]" id="bairro" value="{{ old('endereco.bairro', $mae->endereco->bairro ?? '') }}"
+                <input type="text" name="endereco[bairro]" id="bairro" value="{{ old('endereco.bairro', $pai->endereco->bairro ?? '') }}"
                     class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
             </div>
 
             <div class="md:col-span-2">
                 <label for="cidade" class="block text-xs font-black text-gray-400 uppercase mb-1">Cidade</label>
-                <input type="text" name="endereco[cidade]" id="cidade" value="{{ old('endereco.cidade', $mae->endereco->cidade ?? '') }}"
+                <input type="text" name="endereco[cidade]" id="cidade" value="{{ old('endereco.cidade', $pai->endereco->cidade ?? '') }}"
                     class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
             </div>
 
@@ -116,7 +116,7 @@
                 <select name="endereco[estado]" id="estado" class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
                     <option value="">Selecione</option>
                     @foreach(\App\Enums\EstadoUf::cases() as $estado)
-                        <option value="{{ $estado->value }}" {{ old('endereco.estado', $mae->endereco->estado ?? '') == $estado->value ? 'selected' : '' }}>
+                        <option value="{{ $estado->value }}" {{ old('endereco.estado', $pai->endereco->estado ?? '') == $estado->value ? 'selected' : '' }}>
                             {{ $estado->value }}
                         </option>
                     @endforeach
@@ -125,7 +125,7 @@
 
             <div>
                 <label for="pais" class="block text-xs font-black text-gray-400 uppercase mb-1">País</label>
-                <input type="text" name="endereco[pais]" id="pais" value="{{ old('endereco.pais', $mae->endereco->pais ?? 'Brasil') }}"
+                <input type="text" name="endereco[pais]" id="pais" value="{{ old('endereco.pais', $pai->endereco->pais ?? 'Brasil') }}"
                     class="w-full rounded-xl border-gray-200 shadow-sm focus:ring-blue-500 focus:border-blue-500">
             </div>
         </div>
@@ -165,3 +165,24 @@
         </div>
     </div>
 </div>
+
+
+@section('scripts')
+<script>
+    function previewPai(event) {
+        var reader = new FileReader();
+        reader.onload = function() {
+            var output = document.getElementById('img_preview_pai');
+            var placeholder = document.getElementById('placeholder_pai');
+            var currentPreview = document.getElementById('preview_pai');
+            
+            if(currentPreview) currentPreview.classList.add('hidden');
+            if(placeholder) placeholder.classList.add('hidden');
+            
+            output.src = reader.result;
+            output.classList.remove('hidden');
+        }
+        reader.readAsDataURL(event.target.files[0]);
+    }
+</script>
+@endsection

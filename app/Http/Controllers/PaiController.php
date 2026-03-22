@@ -46,7 +46,7 @@ class PaiController extends Controller
 
         // Verifica e armazena a foto
         if ($request->hasFile('foto')) {
-            $dados['foto'] = ImagemService::saveAsWebp(
+            $pai['foto'] = ImagemService::saveAsWebp(
                 $request->file('foto'),
                 'fotos_pais'
             );
@@ -55,7 +55,7 @@ class PaiController extends Controller
         $pai->save();
 
         //Se houver dados de endereço no request para cadastrar
-        if($request->has('endereco')) {
+        if ($request->filled('endereco')) { 
             $pai->endereco()->create($request->input('endereco'));
         }
 
@@ -88,51 +88,40 @@ class PaiController extends Controller
      */
     public function update(Request $request, Pai $pai)
     {
-        // Validação
         $request->validate($this->regras(true, $pai), $this->feedbacks());
 
-        // Pega todos os dados do formulário
         $dados = $request->except('cpf');
 
-        // Verifica e atualiza a foto, se houver uma nova
+        // FOTO
         if ($request->hasFile('foto')) {
-            // Remove a foto antiga, se existir
-            ImagemService::delete($pai->foto);
-            
 
-            // Armazena a nova foto
-            $dados['foto'] = ImagemService::saveAsWebp(
+            $novaFoto = ImagemService::saveAsWebp(
                 $request->file('foto'),
                 'fotos_pais'
             );
+
+            if ($pai->foto) {
+                ImagemService::delete($pai->foto);
+            }
+
+            $dados['foto'] = $novaFoto;
         }
 
-        // Atualiza os dados
-        $pai->update([
-            'nome' => $dados['nome'],
-            //'cpf' => $dados['cpf'],  não atualiza CPF
-            'telefone' => $dados['telefone'],
-            'email' => $dados['email'],
-            'data_nasc' => $dados['data_nasc'],
-            'estado_civil' => $dados['estado_civil'],
-            'membro' => $dados['membro'],
-            'batizado' => $dados['batizado'],
-            'obreiro' => $dados['obreiro'],
-            'lider' => $dados['lider'],
-            'membro_at' => $dados['membro_at'],
-            'foto' => $dados['foto'] ?? $pai->foto,
-        ]);
+        // UPDATE
+        $pai->update($dados);
 
-        //atualiza ou cria o endereço relacionado com pai
-        if($request->has('endereco')) {
-            if($pai->endereco) {
+        // ENDEREÇO
+        if ($request->filled('endereco')) {
+            if ($pai->endereco) {
                 $pai->endereco()->update($dados['endereco']);
             } else {
                 $pai->endereco()->create($dados['endereco']);
             }
         }
 
-        return redirect()->route('admin.pai.show', ['pai' => $pai])->with('sucess', 'Cadastro atualizado com sucesso!!');
+        return redirect()
+            ->route('admin.pai.show', ['pai' => $pai])
+            ->with('success', 'Cadastro atualizado com sucesso!!');
     }
         
 
