@@ -39,21 +39,19 @@
                 </div>
 
                 <!-- CULTO -->
-                <div class="space-y-2">
-                    <label for="culto_id" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Culto Correspondente</label>
-                    <select id="culto_id" name="culto_id" required 
+                <div id="culto_container" class="space-y-2 hidden">
+                    <label for="culto_id" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">
+                        Culto Correspondente a data
+                    </label>
+                    <select id="culto_id" name="culto_id" 
                         class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all appearance-none">
                         <option value="">Selecione um culto</option>
                         @foreach($cultos as $culto)
-                            <option value="{{ $culto->id }}" data-dia="{{ strtolower($culto->dia_da_semana) }}"
-                                {{ old('culto_id', isset($escala) ? $escala->culto_id : '') == $culto->id ? 'selected' : '' }}>
+                            <option value="{{ $culto->id }}" data-dia="{{ strtolower($culto->dia_da_semana) }}">
                                 {{ $culto->nome }} ({{ $culto->dia_semana_enum }})
                             </option>
                         @endforeach
                     </select>
-                    @error('culto_id')
-                        <p class="text-red-500 text-[10px] font-bold uppercase mt-1 ml-1">{{ $message }}</p>
-                    @enderror
                 </div>
             </div>
 
@@ -166,6 +164,48 @@
     
     document.getElementById('dt_escala').addEventListener('change', function () {
         const cultoSelect = document.getElementById('culto_id');
+        const partes = this.value.split('-');
+        const dataSelecionada = new Date(partes[0], partes[1] - 1, partes[2]);
+
+        if (!this.value || isNaN(dataSelecionada.getTime())) return;
+
+        const diasEnum = ['domingo', 'segunda-feira', 'terca-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sabado'];
+        const diaSemana = diasEnum[dataSelecionada.getDay()];
+
+        let encontrou = false;
+        for (let option of cultoSelect.options) {
+            if (option.dataset.dia === diaSemana) {
+                option.selected = true;
+                encontrou = true;
+                break;
+            }
+        }
+
+        if (!encontrou) cultoSelect.selectedIndex = 0;
+    });
+
+    const dtEscala = document.getElementById('dt_escala');
+    const cultoContainer = document.getElementById('culto_container');
+    const cultoSelect = document.getElementById('culto_id');
+
+    function toggleCulto() {
+        if (dtEscala.value) {
+            cultoContainer.classList.remove('hidden');
+            cultoSelect.setAttribute('required', 'required');
+        } else {
+            cultoContainer.classList.add('hidden');
+            cultoSelect.removeAttribute('required');
+            cultoSelect.selectedIndex = 0;
+        }
+    }
+
+    // executa ao carregar (caso venha preenchido)
+    toggleCulto();
+
+    // executa ao mudar data
+    dtEscala.addEventListener('change', function () {
+        toggleCulto();
+
         const partes = this.value.split('-');
         const dataSelecionada = new Date(partes[0], partes[1] - 1, partes[2]);
 

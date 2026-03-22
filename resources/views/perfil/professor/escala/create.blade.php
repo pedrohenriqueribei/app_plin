@@ -37,7 +37,7 @@
                     class="w-full bg-transparent border-none focus:ring-0 text-gray-700 font-bold placeholder-gray-300">
             </div>
 
-            <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 group focus-within:border-purple-300 transition-all">
+            <div id="culto_container" class="hidden bg-white p-6 rounded-3xl shadow-sm border border-gray-100 group focus-within:border-purple-300 transition-all">
                 <label for="culto_id" class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 ml-1">Culto Disponível</label>
                 <select name="culto_id" id="culto_id" required
                     class="w-full bg-transparent border-none focus:ring-0 text-gray-700 font-bold appearance-none cursor-pointer">
@@ -110,6 +110,47 @@
         if (!encontrou) cultoSelect.selectedIndex = 0;
     });
 
+    const dtEscala = document.getElementById('dt_escala');
+    const cultoContainer = document.getElementById('culto_container');
+    const cultoSelect = document.getElementById('culto_id');
+
+    function toggleCulto() {
+        if (dtEscala.value) {
+            cultoContainer.classList.remove('hidden');
+            cultoSelect.setAttribute('required', 'required');
+        } else {
+            cultoContainer.classList.add('hidden');
+            cultoSelect.removeAttribute('required');
+            cultoSelect.selectedIndex = 0;
+        }
+    }
+
+    // executa ao carregar (caso venha preenchido)
+    toggleCulto();
+
+    // executa ao mudar data
+    dtEscala.addEventListener('change', function () {
+        toggleCulto();
+
+        const partes = this.value.split('-');
+        const dataSelecionada = new Date(partes[0], partes[1] - 1, partes[2]);
+
+        if (!this.value || isNaN(dataSelecionada.getTime())) return;
+
+        const diasEnum = ['domingo', 'segunda-feira', 'terca-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sabado'];
+        const diaSemana = diasEnum[dataSelecionada.getDay()];
+
+        let encontrou = false;
+        for (let option of cultoSelect.options) {
+            if (option.dataset.dia === diaSemana) {
+                option.selected = true;
+                encontrou = true;
+                break;
+            }
+        }
+
+        if (!encontrou) cultoSelect.selectedIndex = 0;
+    });
 </script>
 
 <style>
