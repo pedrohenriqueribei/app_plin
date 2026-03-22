@@ -1,12 +1,12 @@
 <div class="space-y-10">
     
-    <div class="bg-white rounded-[2rem] border border-slate-100 p-8 shadow-sm transition-all hover:shadow-md">
+    <div class="bg-white rounded-[2rem] border border-slate-100 p-3 shadow-sm transition-all hover:shadow-md">
         <div class="flex items-center gap-4 mb-8 border-b border-slate-50 pb-6">
             <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl shadow-inner">
                 <ion-icon name="person-outline"></ion-icon>
             </div>
             <div>
-                <h2 class="text-xl font-black text-slate-800 tracking-tight">Dados do Responsável</h2>
+                <h2 class="text-xl font-black text-slate-800 tracking-tight">Dados do pai</h2>
                 <p class="text-[10px] text-slate-400 uppercase tracking-[0.2em] font-bold">Informações básicas e foto de perfil</p>
             </div>
         </div>

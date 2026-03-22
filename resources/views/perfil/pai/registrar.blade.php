@@ -20,7 +20,7 @@
     @component('msg_feedback_session')
     @endcomponent
 
-    <div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-slate-100 relative overflow-hidden">
+    <div class="bg-white rounded-[2.5rem] p-3 md:p-12 shadow-sm border border-slate-100 relative overflow-hidden">
         {{-- Detalhe decorativo sutil --}}
         <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-bl-full -z-0"></div>
 
@@ -36,10 +36,10 @@
                 @csrf
 
                 {{-- Container do Formulário --}}
-                <div class="bg-slate-50/50 p-6 md:p-8 rounded-3xl border border-slate-100">
+                
                     @component('admin.pai._component.form_create_edit')
                     @endcomponent
-                </div>
+                
 
                 {{-- Ações --}}
                 <div class="pt-8 flex flex-col items-center space-y-4">
