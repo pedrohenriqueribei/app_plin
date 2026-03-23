@@ -84,8 +84,8 @@ class PerfilMaeController extends Controller
     }
 
     //vincular filhos
-    public function prole(Request $request) {
-        $mae = Mae::where('id', $request->input('mae_id'))->first();
+    public function prole(Request $request, Mae $mae) {
+        
         //validar
         $request->validate($this->regras(), $this->mensagens());
 

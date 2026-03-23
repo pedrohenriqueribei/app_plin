@@ -178,7 +178,7 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
         Route::get('{mae}/alterar/senha', [PerfilMaeController::class, 'formPassword'])->name('form.password');
         Route::patch('{mae}/alterar/senha', [PerfilMaeController::class, 'updatePassword'])->name('update.password');
 
-        Route::patch('prole', [PerfilMaeController::class, 'prole'])->name('prole');
+        Route::patch('{mae}/prole', [PerfilMaeController::class, 'prole'])->name('prole');
         Route::get('prole/create', [PerfilMaeController::class, 'proleCreate'])->name('prole.create');
         Route::post('prole/store', [PerfilMaeController::class, 'proleStore'])->name('prole.store');
         Route::get('prole/edit/{crianca}', [PerfilMaeController::class, 'proleEdit'])->name('prole.edit');

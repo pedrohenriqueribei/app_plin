@@ -109,13 +109,16 @@
                     @endforelse
                 </div>
 
-                <div class="mt-6 pt-6 border-t border-gray-50">
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 italic">Já possui cadastro? Vincule aqui:</p>
-                    <form action="{{ route('perfil.mae.prole') }}" method="post" class="flex gap-2">
-                        @csrf @method('PATCH')
-                        <input type="text" name="nome" placeholder="Nome completo da criança" class="flex-1 text-sm rounded-xl border-gray-200 focus:ring-rose-500 focus:border-rose-500">
-                        <button type="submit" class="px-6 py-2 bg-gray-800 text-white text-sm font-bold rounded-xl hover:bg-black transition-colors">Vincular</button>
-                    </form>
+                <div class="mt-8 pt-8 border-t border-gray-50">
+                    <div class="bg-pink-100 rounded-[2rem] p-6 text-white relative overflow-hidden">
+                        <div class="absolute right-0 top-0 -mr-4 -mt-4 w-20 h-20 bg-pink-50 rounded-full"></div>
+                        <h4 class="text-xs font-black uppercase tracking-[0.2em] mb-4 text-rose-500">Vincular cadastro existente</h4>
+                        <form action="{{ route('perfil.mae.prole', $mae) }}" method="post" class="flex flex-col sm:flex-row gap-3">
+                            @csrf @method('PATCH')
+                            <input type="text" name="nome" placeholder="Nome completo da criança" class="flex-1 h-12 px-5 bg-pink-200 border-none rounded-xl text-pink-500 text-sm placeholder-pink-500 focus:ring-2 focus:ring-rose-500 transition-all">
+                            <button type="submit" class="h-12 px-8 bg-rose-500 hover:bg-rose-600 text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all active:scale-95 shadow-lg shadow-rose-900/20">Vincular</button>
+                        </form>
+                    </div>
                 </div>
             </div>
 

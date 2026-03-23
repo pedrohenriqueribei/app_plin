@@ -124,7 +124,7 @@
                             <td class="py-3 px-4">
                                 <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold uppercase">
                                     <ion-icon name="person-outline"></ion-icon>
-                                    {{ $checkin->mae ? $checkin->mae->nome : $checkin->pai->nome }}
+                                    {{ $checkin->mae ? $checkin->mae->nome : $checkin->mae->nome }}
                                 </span>
                             </td>
                         </tr>
@@ -139,12 +139,12 @@
     </div>
     
     <div class="mt-8">
-        <a href="{{ route('perfil.pai.show', ['pai' => $crianca->pai]) }}" 
+        <a href="{{ route('perfil.mae.show', ['mae' => $crianca->mae]) }}" 
            class="inline-flex items-center gap-2 px-6 py-2.5 bg-slate-100 text-slate-600 font-bold rounded-lg hover:bg-slate-200 transition-all text-sm uppercase">
             <ion-icon name="arrow-back-outline"></ion-icon> Voltar
         </a>
 
-        <a href="{{ route('perfil.pai.prole.edit', ['crianca' => $crianca->id]) }}" 
+        <a href="{{ route('perfil.mae.prole.edit', ['crianca' => $crianca->id]) }}" 
             class="inline-flex items-center gap-2 px-6 py-2.5 bg-yellow-100 text-yellow-600 font-bold rounded-lg hover:bg-yellow-200 transition-all text-sm uppercase">
             {{ $crianca->sexo == 'M' ? 'Atualizar cadastro do meu filho' : 'Atualizar cadastro da minha filha' }}
         </a>

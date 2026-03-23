@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CriancaStoreRequest;
+use App\Http\Requests\CriancaUpdateRequest;
 use App\Http\Requests\PaiUpdateRequest;
 use App\Models\Crianca;
 use App\Models\Pai;
+use App\Services\CriancaService;
 use App\Services\PaiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -94,18 +97,12 @@ class PerfilPaiController extends Controller
     }
 
     //salvar o cadastro de filho a partir da rota do pai
-    public function proleStore(Request $request){
+    public function proleStore(CriancaStoreRequest $request, CriancaService $service){
         //buscar pai logado
         $pai = Pai::find(auth()->guard('pai')->user()->id);
 
-        //usar controller existente
-        $filhoCtrl = new CriancaController();
-
         //salvar a criança
-        $filhoCtrl->store($request);
-
-        //busar a criança que foi salva agora
-        $crianca = Crianca::where('nome', $request->input('nome'))->first();
+        $crianca = $service->criar($request->validated());
 
         //fazer a vinculação com pai
         $crianca->pai_id = $pai->id;
@@ -149,15 +146,12 @@ class PerfilPaiController extends Controller
     }
 
     //atualizar cadastro de filho a partir das rotas de mãe
-    public function proleUpdate(Request $request, Crianca $crianca) {
+    public function proleUpdate(CriancaUpdateRequest $request, CriancaService $service, Crianca $crianca) {
         //busca a mãe logada
         $pai = Pai::find(auth()->guard('pai')->user()->id);
         
-        //usar a controle já existente para salvar a criança
-        $filhoCtrl = new CriancaController();
-        
         //salva a criança
-        $filhoCtrl->update($request, $crianca);
+        $service->atualizar($crianca, $request->validated());
 
         //faz a vinculação e salva
         $crianca->pai_id = $pai->id;
