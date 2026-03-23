@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\PaiController;
 use App\Http\Requests\PaiStoreRequest;
+use App\Services\PaiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -17,12 +18,12 @@ class PaiLoginController extends Controller
     }
 
     //registrar de fato
-    public function store (PaiStoreRequest $request) {
-        $paiCtrl = new PaiController();
+    public function store(PaiStoreRequest $request, PaiService $service)
+    {
+        //dd($request->validated());
+        $service->criar($request->validated());
 
-        $paiCtrl->store($request);
-
-        return redirect()->route('perfil.pai.login');
+        return redirect()->route('home');
     }
 
     //exibi o form de login de pai

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\PaiUpdateRequest;
 use App\Models\Crianca;
 use App\Models\Pai;
+use App\Services\PaiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -43,11 +44,9 @@ class PerfilPaiController extends Controller
     }
 
     //atualizar
-    public function update(PaiUpdateRequest $request, Pai $pai) {
+    public function update(PaiUpdateRequest $request, Pai $pai, PaiService $service) {
 
-        $paiCtrl = new PaiController();
-
-        $paiCtrl->update($request, $pai, true);
+        $service->atualizar($pai, $request->validated());
 
         return redirect()->route('perfil.pai.show',['pai' => $pai])->with('success', 'Dados atualizados com sucesso!!');
     }

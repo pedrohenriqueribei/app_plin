@@ -64,8 +64,11 @@ class Pai extends Authenticatable
     }
 
     //enum estado civil
-    public function getEstadoCivilEnumAttribute() {
-        return EstadoCivil::from($this->attributes['estado_civil'])->label();
+    public function getEstadoCivilEnumAttribute()
+    {
+        $estado = EstadoCivil::tryFrom($this->attributes['estado_civil']);
+
+        return $estado?->label() ?? 'Não informado';
     }
 
     /**
@@ -76,7 +79,13 @@ class Pai extends Authenticatable
     */
     public function setPasswordAttribute($value)
     {
-        $this->attributes['password'] = Hash::make($value);
+        if (!empty($value)) {
+            if (strlen($value) === 60 && str_starts_with($value, '$2y$')) {
+                $this->attributes['password'] = $value;
+            } else {
+                $this->attributes['password'] = Hash::make($value);
+            }
+        }
     }
 
     public function getPrimeiroNomeAttribute(): ?string

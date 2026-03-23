@@ -79,10 +79,12 @@
                                 <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">Telefone / WhatsApp</label>
                                 <p class="text-sm font-bold text-slate-700">{{ $pai->telefone }}</p>
                             </div>
+                            @if($pai->estado_civil)
                             <div>
                                 <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">Estado Civil</label>
-                                <p class="text-sm font-bold text-slate-700">{{ $pai->estado_civil_enum }}</p>
+                                <p class="text-sm font-bold text-slate-700">{{ $pai->estado_civil_enum  }}</p>
                             </div>
+                            @endif
                         </div>
                     </section>
 
