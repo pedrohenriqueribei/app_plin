@@ -40,8 +40,11 @@ class UserAdmin extends Authenticatable
     ];
 
     //enum estado civil
-    public function getEstadoCivilEnumAttribute() {
-        return EstadoCivil::from($this->attributes['estado_civil'])->label();
+    public function getEstadoCivilEnumAttribute() 
+    {
+        $estado = EstadoCivil::tryFrom($this->attributes['estado_civil']);
+
+        return $estado?->label() ?? 'Não informado';
     }
 
     //enum funcao
