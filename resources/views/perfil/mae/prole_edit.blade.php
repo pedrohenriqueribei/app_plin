@@ -29,12 +29,12 @@
     </div>
 
     <div class="bg-white rounded-[2rem] shadow-2xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
-        <form action="{{ route('perfil.mae.prole.update', ['crianca' => $crianca]) }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('perfil.mae.prole.update', ['mae' => $mae, 'crianca' => $crianca]) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             
             <div class="p-8 md:p-10">
-                @component('admin.crianca._component.form_create_edit', ['crianca' => $crianca])
+                @component('admin.crianca._component.form_create_edit', ['mae' => $mae,'crianca' => $crianca])
                 @endcomponent
             </div>
 

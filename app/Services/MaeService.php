@@ -42,24 +42,26 @@ class MaeService
     {
         $data = $request->validated();
 
-        // Atualiza senha se enviada
-        if ($request->filled('password')) {
-            $data['password'] = Hash::make($request->password);
-        } else {
+        // Senha: só envia se vier no form (model já faz o hash)
+        if (!$request->filled('password')) {
             unset($data['password']);
         }
 
-        // Upload da nova foto
-        ImagemService::delete($mae->foto);
-
+        // Foto: só altera se enviar nova
         if ($request->hasFile('foto')) {
+            
+            // Deleta a antiga somente se existir
+            if ($mae->foto) {
+                ImagemService::delete($mae->foto);
+            }
+
             $data['foto'] = ImagemService::saveAsWebp(
                 $request->file('foto'),
                 'fotos_maes'
             );
+        } else {
+            unset($data['foto']); // garante que não sobrescreve com null
         }
-        
-        
 
         // Não permite atualizar CPF
         unset($data['cpf']);
@@ -67,7 +69,7 @@ class MaeService
         // Atualiza a mãe
         $mae->update($data);
 
-        // Atualiza ou cria endereço
+        // Endereço
         if ($request->filled('endereco')) {
 
             if ($mae->endereco) {

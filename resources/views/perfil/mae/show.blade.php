@@ -73,7 +73,7 @@
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <div class="flex justify-between items-center mb-6">
                     <h3 class="text-lg font-bold text-gray-800">Meus Filhos(as)</h3>
-                    <a href="{{ route('perfil.mae.prole.create') }}" class="text-xs font-bold bg-rose-500 text-white px-4 py-2 rounded-xl hover:bg-rose-600 transition-all flex items-center gap-2">
+                    <a href="{{ route('perfil.mae.prole.create', ['mae' => $mae]) }}" class="text-xs font-bold bg-rose-500 text-white px-4 py-2 rounded-xl hover:bg-rose-600 transition-all flex items-center gap-2">
                         <ion-icon name="add-circle"></ion-icon> CADASTRAR FILHO
                     </a>
                 </div>
@@ -91,7 +91,7 @@
                                 @endif
                             </div>
 
-                            <a href="{{ route('perfil.mae.prole.show', ['crianca' => $filho->id]) }}" title="Ver filho(a)">
+                            <a href="{{ route('perfil.mae.prole.show', ['mae' => $mae, 'crianca' => $filho->id]) }}" title="Ver filho(a)">
                                 <div class="flex-1 min-w-0">
                                     <h4 class="font-bold text-gray-800 truncate">{{ $filho->nome }}</h4>
                                     <p class="text-xs text-gray-500">{{ $filho->idade }} anos • {{ $filho->sexo_enum }}</p>
@@ -99,7 +99,7 @@
                             </a>
                             <div class="flex flex-col gap-1">
                                  
-                                <a href="{{ route('perfil.mae.prole.edit', ['crianca' => $filho->id]) }}" class="p-2 text-amber-500 hover:bg-amber-100 rounded-lg transition-colors" title="Editar"><ion-icon name="create"></ion-icon></a>
+                                <a href="{{ route('perfil.mae.prole.edit', ['mae' => $mae, 'crianca' => $filho->id]) }}" class="p-2 text-amber-500 hover:bg-amber-100 rounded-lg transition-colors" title="Editar"><ion-icon name="create"></ion-icon></a>
                             </div>
                         </div>
                     @empty

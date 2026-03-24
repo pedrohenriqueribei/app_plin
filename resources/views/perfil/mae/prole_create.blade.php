@@ -31,7 +31,7 @@
         <div class="p-8">
             {{-- A rota de destino deve ser dinâmica ou ajustada conforme quem está logado (Pai ou Mãe) --}}
             @php
-                $route = Route::has('perfil.mae.prole.store') ? route('perfil.mae.prole.store') : route('perfil.pai.prole.store');
+                $route = Route::has('perfil.mae.prole.store') ? route('perfil.mae.prole.store', ['mae' => $mae]) : route('perfil.pai.prole.store');
             @endphp
 
             <form action="{{ $route }}" method="POST" enctype="multipart/form-data" class="space-y-6">

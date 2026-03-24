@@ -71,20 +71,23 @@ class PerfilMaeController extends Controller
     }
 
     //atualizar nova senha
-    public function updatePassword (Request $request, Mae $mae) {
+    public function updatePassword(Request $request, Mae $mae)
+    {
         // Validação
         $validated = $request->validate([
-            'password'     => 'required|string|min:8|confirmed'
+            'password' => 'required|string|min:8|confirmed'
         ]);
 
-        //criptografar a senha
-        $mae->password = Hash::make($validated['password']);
+        // Atualiza corretamente (model faz o hash)
+        $mae->update([
+            'password' => $validated['password']
+        ]);
 
-        $mae->update();
+        Auth::guard('mae')->logout();
 
-        Auth::guard('mae')->logout(); // Desloga
-
-        return redirect()->route('perfil.mae.login')->with('success', 'Senha alterada sucesso!!');
+        return redirect()
+            ->route('perfil.mae.login')
+            ->with('success', 'Senha alterada com sucesso!');
     }
 
     //vincular filhos
@@ -120,8 +123,9 @@ class PerfilMaeController extends Controller
     }
 
     //envia para o formulário para a mãe cadastrar seu filho(a)
-    public function proleCreate() : View {
-        return view('perfil.mae.prole_create');
+    public function proleCreate(Mae $mae) : View {
+        
+        return view('perfil.mae.prole_create', ['mae' => $mae]);
     }
 
     //salva o cadastro do filho a a partir da rota de mãe
@@ -140,15 +144,15 @@ class PerfilMaeController extends Controller
     }
 
     //exibi a criança(filho)
-    public function proleShow(Crianca $crianca) {
+    public function proleShow(Mae $mae, Crianca $crianca) {
         //carregar o culto e evento vinculado ao check-in
         $crianca->load(['checkIns.culto', 'checkIns.evento', 'checkIns.mae', 'checkIns.pai']);
-        return view('perfil.mae.prole_show', ['crianca' => $crianca]);
+        return view('perfil.mae.prole_show', ['mae'=> $mae, 'crianca' => $crianca]);
     }
 
     //direcionar para a view de edição de criança
-    public function proleEdit(Crianca $crianca) : View {
-        return view('perfil.mae.prole_edit', ['crianca' => $crianca]);
+    public function proleEdit(Mae $mae, Crianca $crianca) : View {
+        return view('perfil.mae.prole_edit', ['mae'=> $mae, 'crianca' => $crianca]);
     }
 
     //atualizar cadastro de filho a partir das rotas de mãe
@@ -161,7 +165,7 @@ class PerfilMaeController extends Controller
         $crianca->mae_id = $mae->id;
         $crianca->save();
 
-        return redirect()->route('perfil.mae.show', ['mae' => $mae->id])->with('success', 
+        return redirect()->route('perfil.mae.show', ['mae' => $mae])->with('success', 
             $crianca->sexo?->value === 'M' ? "Querida mãe $mae->nome, o seu filho $crianca->nome foi atualizado com sucesso!" : 
             "Querida mãe $mae->nome, a sua filha $crianca->nome foi atualizada com sucesso!");
 

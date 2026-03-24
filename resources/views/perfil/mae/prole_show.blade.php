@@ -144,7 +144,7 @@
             <ion-icon name="arrow-back-outline"></ion-icon> Voltar
         </a>
 
-        <a href="{{ route('perfil.mae.prole.edit', ['crianca' => $crianca->id]) }}" 
+        <a href="{{ route('perfil.mae.prole.edit', ['mae'=> $mae,'crianca' => $crianca->id]) }}" 
             class="inline-flex items-center gap-2 px-6 py-2.5 bg-yellow-100 text-yellow-600 font-bold rounded-lg hover:bg-yellow-200 transition-all text-sm uppercase">
             {{ $crianca->sexo?->value === 'M' ? 'Atualizar cadastro do meu filho' : 'Atualizar cadastro da minha filha' }} 
         </a>

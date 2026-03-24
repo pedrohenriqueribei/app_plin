@@ -179,11 +179,11 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
         Route::patch('{mae}/alterar/senha', [PerfilMaeController::class, 'updatePassword'])->name('update.password');
 
         Route::patch('{mae}/prole', [PerfilMaeController::class, 'prole'])->name('prole');
-        Route::get('prole/create', [PerfilMaeController::class, 'proleCreate'])->name('prole.create');
+        Route::get('{mae}/prole/create', [PerfilMaeController::class, 'proleCreate'])->name('prole.create');
         Route::post('{mae}/prole/store', [PerfilMaeController::class, 'proleStore'])->name('prole.store');
-        Route::get('prole/edit/{crianca}', [PerfilMaeController::class, 'proleEdit'])->name('prole.edit');
-        Route::put('prole/update/{crianca}', [PerfilMaeController::class, 'proleUpdate'])->name('prole.update');
-        Route::get('prole/show/{crianca}', [PerfilMaeController::class, 'proleShow'])->name('prole.show');
+        Route::get('{mae}/prole/edit/{crianca}', [PerfilMaeController::class, 'proleEdit'])->name('prole.edit');
+        Route::put('{mae}/prole/update/{crianca}', [PerfilMaeController::class, 'proleUpdate'])->name('prole.update');
+        Route::get('{mae}/prole/show/{crianca}', [PerfilMaeController::class, 'proleShow'])->name('prole.show');
 
         //check-in
         Route::get('igreja/{igreja}/checkin', [MaeCheckInController::class, 'index'])->name('checkin.index');
