@@ -83,6 +83,15 @@
         </div>
     </div>
 
+    <form method="POST" class="w-full max-w-xl flex flex-col md:flex-row gap-3 mb-4" action="{{ route('perfil.coordenador.igreja.reuniao.professores.add', ['coordenador' => $coordenador,'igreja' => $igreja, 'reuniao' => $reuniao]) }}">
+        @csrf
+        @method('PATCH')
+        <button type="submit" 
+            class="h-14 px-8 text-white bg-sky-600 font-black rounded-2xl hover:bg-sky-800 transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 text-xs uppercase tracking-widest">
+            <ion-icon name="person-add" class="text-lg"></ion-icon> Adicionar todos Professores
+        </button>
+    </form>
+
     <div class="bg-white rounded-[2rem] shadow-2xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
         <div class="p-8 border-b border-gray-50 flex justify-between items-center">
             <h2 class="text-xl font-black text-gray-800 tracking-tight flex items-center gap-2">

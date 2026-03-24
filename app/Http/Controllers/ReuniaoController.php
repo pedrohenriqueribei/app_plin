@@ -161,6 +161,42 @@ class ReuniaoController extends Controller
         return back()->with('success', 'Participante adicionado!');
     }
 
+    /**
+     * Adicionar todos os professores na reunião
+     */
+    public function adicionarTodosProfessores(Coordenador $coordenador, Igreja $igreja, Reuniao $reuniao)
+    {
+        // Buscar professores ativos da igreja
+        $professores = $igreja->professores()
+            ->ativos()
+            ->pluck('id');
+
+        $jaExistem = $reuniao->participantes()
+            ->where('participante_type', \App\Models\Professor::class)
+            ->pluck('participante_id');
+
+        $novos = $professores->diff($jaExistem);
+
+        foreach ($novos as $professorId) {
+
+            $existe = $reuniao->participantes()
+                ->where('participante_id', $professorId)
+                ->where('participante_type', \App\Models\Professor::class)
+                ->exists();
+
+            if (!$existe) {
+                $reuniao->participantes()->create([
+                    'participante_id' => $professorId,
+                    'participante_type' => \App\Models\Professor::class,
+                    'status' => 'pendente'
+                ]);
+            }
+        }
+
+        return back()->with('success', 'Professores adicionados com sucesso!');
+    }
+
+
     //sitema de confirmação de participação
     public function confirmarPresenca(Coordenador $coordenador, Igreja $igreja, Reuniao $reuniao, ReuniaoParticipante $participante)
     {

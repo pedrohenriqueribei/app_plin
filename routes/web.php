@@ -396,6 +396,7 @@ Route::prefix('perfil/coordenador')
 
                     Route::get('/{reuniao}/participantes', [ReuniaoController::class, 'participantes'])->name('participantes.index');
                     Route::post('/{reuniao}/add/participante', [ReuniaoController::class, 'adicionarParticipante'])->name('participantes.add');
+                    Route::patch('/{reuniao}/add/todos/professores', [ReuniaoController::class, 'adicionarTodosProfessores'])->name('professores.add');
 
                     Route::patch('/{reuniao}/confirmar/{participante}', 
                         [ReuniaoController::class, 'confirmarPresenca']
