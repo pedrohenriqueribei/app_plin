@@ -31,18 +31,38 @@ class PerfilCoordenadorController extends Controller
     {
         $this->middleware(function ($request, $next) {
             $coordenador = $request->route('coordenador');
+            $professor   = $request->route('professor');
 
-            // Se vier como string (ID), converte manualmente para modelo
+            // Garante que coordenador é model
             if (is_string($coordenador)) {
-                $coordenador = Coordenador::find($coordenador);
+                $coordenador = \App\Models\Coordenador::find($coordenador);
             }
 
+            // 🔐 1. Coordenador só acessa a si mesmo
             if ($coordenador && Auth::guard('coordenador')->id() !== $coordenador->id) {
                 abort(403, 'Acesso não autorizado.');
             }
 
+            // 🔐 2. Professor deve ser da mesma igreja
+            if ($professor) {
+                // se vier como id
+                if (is_string($professor)) {
+                    $professor = \App\Models\Professor::find($professor);
+                }
+
+                if (!$professor || $professor->igreja_id !== $coordenador->igreja_id) {
+                    abort(403, 'Professor não pertence à sua igreja.');
+                }
+            }
+
             return $next($request);
-        })->only(['index','show', 'edit', 'update', 'destroy', 'formPassword', 'updatePassword', 'professorCreate', 'professorStore', 'professorEdit', 'professorUpdate', 'professorShow', 'igrejaShow', 'classeShow', 'checkinsHoje']); 
+        })->only([
+            'index','show', 'edit', 'update', 'destroy',
+            'formPassword', 'updatePassword',
+            'professorCreate', 'professorStore',
+            'professorEdit', 'professorUpdate', 'professorShow',
+            'igrejaShow', 'classeShow', 'checkinsHoje'
+        ]);
     }
 
     /**
