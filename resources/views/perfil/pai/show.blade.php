@@ -113,7 +113,7 @@
 
                 <div class="mt-6 p-4 bg-slate-50 rounded-2xl border border-slate-100">
                     <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 block italic">Já existe um cadastro? Vincule pelo nome:</label>
-                    <form action="{{ route('perfil.pai.prole', $pai) }}" method="post" class="flex flex-col md:flex-row gap-2">
+                    <form action="{{ route('perfil.pai.prole.vincular', $pai) }}" method="post" class="flex flex-col md:flex-row gap-2">
                         @csrf @method('PATCH')
                         <input type="hidden" name="pai_id" value="{{ $pai->id }}">
                         <input type="text" name="nome" placeholder="Nome completo da criança" class="flex-1 text-sm rounded-xl border-gray-200 focus:ring-blue-500 focus:border-blue-500">

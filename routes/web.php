@@ -42,6 +42,7 @@ use App\Http\Controllers\PerfilCoordenadorIgrejaController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilMaeProleController;
 use App\Http\Controllers\PerfilPaiController;
+use App\Http\Controllers\PerfilPaiProleController;
 use App\Http\Controllers\PerfilProfessorController;
 use App\Http\Controllers\ProfessorAgendaController;
 use App\Http\Controllers\ProfessorCultoController;
@@ -228,12 +229,14 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
         Route::patch('{pai}/alterar/senha', 'updatePassword')->name('update.password');
         
         //rotas de filhos
-        Route::patch('{pai}/prole', 'prole')->name('prole');
-        Route::get  ('{pai}/prole/create', 'proleCreate')->name('prole.create');
-        Route::post ('{pai}/prole/store', 'proleStore')->name('prole.store');
-        Route::get  ('{pai}/prole/edit/{crianca}', 'proleEdit')->name('prole.edit');
-        Route::put  ('{pai}/prole/update/{crianca}', 'proleUpdate')->name('prole.update');
-        Route::get  ('{pai}/prole/show/{crianca}', 'proleShow')->name('prole.show');
+        Route::prefix('{pai}/prole')->name('prole.')->controller(PerfilPaiProleController::class)->group(function() {
+            Route::patch('/vincular-filho', 'vincular')->name('vincular');
+            Route::get  ('create', 'create')->name('create');
+            Route::post ('store', 'store')->name('store');
+            Route::get  ('edit/{crianca}', 'edit')->name('edit');
+            Route::put  ('update/{crianca}', 'update')->name('update');
+            Route::get  ('show/{crianca}', 'show')->name('show');
+        });
 
         //check-in
         Route::get('igreja/{igreja}/checkin', [PaiCheckInController::class, 'index'])->name('checkin.index');
