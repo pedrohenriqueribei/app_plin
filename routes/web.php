@@ -40,6 +40,7 @@ use App\Http\Controllers\ParcelaContratosController;
 use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilCoordenadorIgrejaController;
 use App\Http\Controllers\PerfilMaeController;
+use App\Http\Controllers\PerfilMaeProleController;
 use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\PerfilProfessorController;
 use App\Http\Controllers\ProfessorAgendaController;
@@ -178,12 +179,14 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
         Route::get('{mae}/alterar/senha', [PerfilMaeController::class, 'formPassword'])->name('form.password');
         Route::patch('{mae}/alterar/senha', [PerfilMaeController::class, 'updatePassword'])->name('update.password');
 
-        Route::patch('{mae}/prole', [PerfilMaeController::class, 'prole'])->name('prole');
-        Route::get('{mae}/prole/create', [PerfilMaeController::class, 'proleCreate'])->name('prole.create');
-        Route::post('{mae}/prole/store', [PerfilMaeController::class, 'proleStore'])->name('prole.store');
-        Route::get('{mae}/prole/edit/{crianca}', [PerfilMaeController::class, 'proleEdit'])->name('prole.edit');
-        Route::put('{mae}/prole/update/{crianca}', [PerfilMaeController::class, 'proleUpdate'])->name('prole.update');
-        Route::get('{mae}/prole/show/{crianca}', [PerfilMaeController::class, 'proleShow'])->name('prole.show');
+        Route::prefix('{mae}/prole')->name('prole.')->group(function(){
+            Route::patch('/', [PerfilMaeProleController::class, 'index'])->name('index');
+            Route::get('create', [PerfilMaeProleController::class, 'create'])->name('create');
+            Route::post('store', [PerfilMaeProleController::class, 'store'])->name('store');
+            Route::get('edit/{crianca}', [PerfilMaeProleController::class, 'edit'])->name('edit');
+            Route::put('update/{crianca}', [PerfilMaeProleController::class, 'update'])->name('update');
+            Route::get('show/{crianca}', [PerfilMaeProleController::class, 'show'])->name('show');
+        });
 
         //check-in
         Route::get('igreja/{igreja}/checkin', [MaeCheckInController::class, 'index'])->name('checkin.index');

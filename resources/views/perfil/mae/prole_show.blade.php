@@ -141,7 +141,7 @@
     <div class="mt-8">
         <a href="{{ route('perfil.mae.show', ['mae' => $crianca->mae]) }}" 
            class="inline-flex items-center gap-2 px-6 py-2.5 bg-slate-100 text-slate-600 font-bold rounded-lg hover:bg-slate-200 transition-all text-sm uppercase">
-            <ion-icon name="arrow-back-outline"></ion-icon> Voltar
+            <ion-icon name="arrow-back"></ion-icon> Voltar
         </a>
 
         <a href="{{ route('perfil.mae.prole.edit', ['mae'=> $mae,'crianca' => $crianca->id]) }}" 
