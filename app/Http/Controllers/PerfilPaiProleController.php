@@ -39,7 +39,7 @@ class PerfilPaiProleController extends Controller
 
     //envia para o formulário para a pai cadastrar seu filho(a)
     public function create(Pai $pai) : View {
-        return view('perfil.pai.prole_create', ['pai'=>$pai]);
+        return view('perfil.pai.crianca.create', ['pai'=>$pai]);
     }
 
     //salvar o cadastro de filho a partir da rota do pai
@@ -91,12 +91,12 @@ class PerfilPaiProleController extends Controller
     public function show(Pai $pai, Crianca $crianca) : View {
         //carregar check-ins da criaça
         $crianca->load(['checkIns.culto', 'checkIns.evento', 'checkIns.pai', 'checkIns.pai']);
-        return view('perfil.pai.prole_show', ['pai' => $pai,'crianca' => $crianca]);
+        return view('perfil.pai.crianca.show', ['pai' => $pai,'crianca' => $crianca]);
     }
 
     //edita dados do filho
     public function edit(Pai $pai, Crianca $crianca) {
-        return view('perfil.pai.prole_edit', ['pai' => $pai, 'crianca' => $crianca]);
+        return view('perfil.pai.crianca.edit', ['pai' => $pai, 'crianca' => $crianca]);
     }
 
     //atualizar cadastro de filho a partir das rotas de mãe
