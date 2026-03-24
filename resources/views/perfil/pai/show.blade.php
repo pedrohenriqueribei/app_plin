@@ -78,7 +78,7 @@
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <div class="flex justify-between items-center mb-6">
                     <h3 class="text-lg font-bold text-gray-800">Filhos(as)</h3>
-                    <a href="{{ route('perfil.pai.prole.create') }}" class="text-xs font-bold bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition-all flex items-center gap-2 shadow-md shadow-blue-100">
+                    <a href="{{ route('perfil.pai.prole.create', $pai) }}" class="text-xs font-bold bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition-all flex items-center gap-2 shadow-md shadow-blue-100">
                         <ion-icon name="person-add"></ion-icon> NOVO CADASTRO
                     </a>
                 </div>
@@ -95,7 +95,7 @@
                                     </div>
                                 @endif
                             </div>
-                            <a href="{{ route('perfil.pai.prole.show', ['crianca' => $filho->id]) }}">
+                            <a href="{{ route('perfil.pai.prole.show', ['pai' => $pai, 'crianca' => $filho->id]) }}">
                                 <div class="flex-1">
                                     <h4 class="font-bold text-gray-800 text-sm truncate">{{ $filho->nome }}</h4>
                                     <p class="text-[10px] text-gray-500 font-medium tracking-wide uppercase">{{ $filho->idade }} anos • {{ $filho->sexo_enum }}</p>
@@ -113,7 +113,7 @@
 
                 <div class="mt-6 p-4 bg-slate-50 rounded-2xl border border-slate-100">
                     <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 block italic">Já existe um cadastro? Vincule pelo nome:</label>
-                    <form action="{{ route('perfil.pai.prole') }}" method="post" class="flex flex-col md:flex-row gap-2">
+                    <form action="{{ route('perfil.pai.prole', $pai) }}" method="post" class="flex flex-col md:flex-row gap-2">
                         @csrf @method('PATCH')
                         <input type="hidden" name="pai_id" value="{{ $pai->id }}">
                         <input type="text" name="nome" placeholder="Nome completo da criança" class="flex-1 text-sm rounded-xl border-gray-200 focus:ring-blue-500 focus:border-blue-500">

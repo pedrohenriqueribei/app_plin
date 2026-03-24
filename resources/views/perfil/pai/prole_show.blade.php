@@ -45,21 +45,21 @@
                 <div class="flex flex-wrap justify-center md:justify-end gap-2">
                     @if($crianca->autoriza_imagem)
                         <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-200 shadow-sm">
-                            <ion-icon name="camera" class="text-sm"></ion-icon> Imagem OK
-                        </span>
+                            <x-heroicon-o-photo  class="w-6 h-6"/> Uso de Imagem Permitido
+                         </span>
                     @else
                         <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200">
-                            <ion-icon name="camera-reverse-outline" class="text-sm"></ion-icon> Privado
+                            <x-heroicon-o-photo  class="w-6 h-6"/> Uso de Imagem Restrito
                         </span>
                     @endif
 
                     @if($crianca->termo_responsabilidade)
                         <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700 border border-blue-200 shadow-sm">
-                            <ion-icon name="shield-checkmark" class="text-sm"></ion-icon> Termo Aceito
+                            <x-heroicon-s-document-text class="w-6 h-6"/> Termo de Responsabilidade Aceito
                         </span>
                     @else
                         <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700 border border-amber-200 animate-pulse">
-                            <ion-icon name="warning" class="text-sm"></ion-icon> Pendente
+                            <x-heroicon-o-exclamation-triangle class="w-6 h-6"/> Pendente
                         </span>
                     @endif
                 </div>
@@ -144,9 +144,9 @@
             <ion-icon name="arrow-back-outline"></ion-icon> Voltar
         </a>
 
-        <a href="{{ route('perfil.pai.prole.edit', ['crianca' => $crianca->id]) }}" 
+        <a href="{{ route('perfil.pai.prole.edit', ['pai' => $pai, 'crianca' => $crianca->id]) }}" 
             class="inline-flex items-center gap-2 px-6 py-2.5 bg-yellow-100 text-yellow-600 font-bold rounded-lg hover:bg-yellow-200 transition-all text-sm uppercase">
-            {{ $crianca->sexo == 'M' ? 'Atualizar cadastro do meu filho' : 'Atualizar cadastro da minha filha' }}
+            {{ $crianca->sexo?->value === 'M' ? 'Atualizar cadastro do meu filho' : 'Atualizar cadastro da minha filha' }}
         </a>
     </div>
 </div>

@@ -180,7 +180,7 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
 
         Route::patch('{mae}/prole', [PerfilMaeController::class, 'prole'])->name('prole');
         Route::get('prole/create', [PerfilMaeController::class, 'proleCreate'])->name('prole.create');
-        Route::post('prole/store', [PerfilMaeController::class, 'proleStore'])->name('prole.store');
+        Route::post('{mae}/prole/store', [PerfilMaeController::class, 'proleStore'])->name('prole.store');
         Route::get('prole/edit/{crianca}', [PerfilMaeController::class, 'proleEdit'])->name('prole.edit');
         Route::put('prole/update/{crianca}', [PerfilMaeController::class, 'proleUpdate'])->name('prole.update');
         Route::get('prole/show/{crianca}', [PerfilMaeController::class, 'proleShow'])->name('prole.show');
@@ -225,12 +225,12 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
         Route::patch('{pai}/alterar/senha', 'updatePassword')->name('update.password');
         
         //rotas de filhos
-        Route::patch('prole', 'prole')->name('prole');
-        Route::get('prole/create', 'proleCreate')->name('prole.create');
-        Route::post('prole/store', 'proleStore')->name('prole.store');
-        Route::get('prole/edit/{crianca}', 'proleEdit')->name('prole.edit');
-        Route::put('prole/update/{crianca}', 'proleUpdate')->name('prole.update');
-        Route::get('prole/show/{crianca}', 'proleShow')->name('prole.show');
+        Route::patch('{pai}/prole', 'prole')->name('prole');
+        Route::get  ('{pai}/prole/create', 'proleCreate')->name('prole.create');
+        Route::post ('{pai}/prole/store', 'proleStore')->name('prole.store');
+        Route::get  ('{pai}/prole/edit/{crianca}', 'proleEdit')->name('prole.edit');
+        Route::put  ('{pai}/prole/update/{crianca}', 'proleUpdate')->name('prole.update');
+        Route::get  ('{pai}/prole/show/{crianca}', 'proleShow')->name('prole.show');
 
         //check-in
         Route::get('igreja/{igreja}/checkin', [PaiCheckInController::class, 'index'])->name('checkin.index');

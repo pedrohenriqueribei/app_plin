@@ -42,6 +42,9 @@ class CriancaUpdateRequest extends FormRequest
                 'max:5120',
                 'dimensions:min_width=100,min_height=100'
             ],
+
+            'autoriza_imagem' => ['nullable', 'boolean'],
+            'termo_responsabilidade' => ['required', 'boolean'],
         ];
     }
 
@@ -49,17 +52,23 @@ class CriancaUpdateRequest extends FormRequest
     {
         return [
             'required' => 'Este campo é obrigatório.',
+            'nome.regex' => 'Não coloque abreviações. Informe o nome completo da Criança',
+            'nome.unique' => 'Já existe uma criança cadastrada com este nome',
+            'nome.min' => 'Informe o nome completo.',
             'max' => 'Até :max caracteres são permitidos.',
 
             'data_nasc.after' => 'A criança deve ter no máximo 11 anos.',
             'data_nasc.before' => 'A data de nascimento deve ser anterior à data atual.',
 
             'foto.image' => 'O arquivo deve ser uma imagem.',
-            'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
+            'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg,  gif ou webp',
             'foto.max' => 'A imagem deve ter no máximo 5MB.',
+            'foto.required' => 'Foto é necessária para identificação',
 
             'sexo.required' => 'O campo sexo é obrigatório.',
             'sexo.enum' => 'O sexo selecionado é inválido.',
+
+            'termo_responsabilidade.required' => 'O termo de responsabilidade deve ser marcado para utilizar a plataforma'
         ];
     }
 }

@@ -29,7 +29,7 @@
     </div>
 
     <div class="bg-white rounded-[2rem] shadow-2xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
-        <form action="{{ route('perfil.pai.prole.update', ['crianca' => $crianca]) }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('perfil.pai.prole.update', ['pai' => $pai, 'crianca' => $crianca]) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             

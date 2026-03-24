@@ -59,6 +59,9 @@ class CriancaStoreRequest extends FormRequest
                 'max:5120',
                 'dimensions:min_width=100,min_height=100'
             ],
+
+            'autoriza_imagem' => ['nullable', 'boolean'],
+            'termo_responsabilidade' => ['required', 'boolean'],
         ];
     }
 
@@ -75,12 +78,14 @@ class CriancaStoreRequest extends FormRequest
             'data_nasc.before' => 'A data de nascimento deve ser anterior à data atual.',
 
             'foto.image' => 'O arquivo deve ser uma imagem.',
-            'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
+            'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg, gif ou webp',
             'foto.max' => 'A imagem deve ter no máximo 5MB.',
             'foto.required' => 'Foto é necessária para identificação',
 
             'sexo.required' => 'O campo sexo é obrigatório.',
             'sexo.enum' => 'O sexo selecionado é inválido.',
+
+            'termo_responsabilidade.required' => 'O termo de responsabilidade deve ser marcado para utilizar a plataforma',
         ];
     }
 }

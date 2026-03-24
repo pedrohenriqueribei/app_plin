@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CriancaStoreRequest;
 use App\Http\Requests\CriancaUpdateRequest;
+use App\Http\Requests\CriancaVincularPaisRequest;
 use App\Http\Requests\PaiUpdateRequest;
 use App\Models\Crianca;
 use App\Models\Pai;
@@ -22,9 +23,13 @@ class PerfilPaiController extends Controller
     public function __construct()
     {
         $this->middleware(function ($request, $next) {
-            $pai = $request->route('pai');
+            $paiRoute = $request->route('pai');
 
-            if ($pai && Auth::guard('pai')->id() !== $pai->id) {
+            $paiId = $paiRoute instanceof \App\Models\Pai
+                ? $paiRoute->id
+                : $paiRoute;
+
+            if (Auth::guard('pai')->id() != $paiId) {
                 abort(403, 'Acesso não autorizado.');
             }
 
@@ -92,15 +97,13 @@ class PerfilPaiController extends Controller
 
 
     //envia para o formulário para a pai cadastrar seu filho(a)
-    public function proleCreate() : View {
-        return view('perfil.pai.prole_create');
+    public function proleCreate(Pai $pai) : View {
+        return view('perfil.pai.prole_create', ['pai'=>$pai]);
     }
 
     //salvar o cadastro de filho a partir da rota do pai
-    public function proleStore(CriancaStoreRequest $request, CriancaService $service){
-        //buscar pai logado
-        $pai = Pai::find(auth()->guard('pai')->user()->id);
-
+    public function proleStore(CriancaStoreRequest $request, CriancaService $service, Pai $pai){
+        
         //salvar a criança
         $crianca = $service->criar($request->validated());
 
@@ -108,48 +111,56 @@ class PerfilPaiController extends Controller
         $crianca->pai_id = $pai->id;
         $crianca->save();
 
-        return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('success', $crianca->sexo == 'M' ? "Prezado pai $pai->nome, o seu filho $crianca->nome foi cadastrado com sucesso!" : "Prezado pai $pai->nome, a sua filha $crianca->nome foi cadastrada com sucesso!");
+        return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('success', $crianca->sexo?->value === 'M' ? "Prezado pai $pai->nome, o seu filho $crianca->nome foi cadastrado com sucesso!" : "Prezado pai $pai->nome, a sua filha $crianca->nome foi cadastrada com sucesso!");
     }
 
     //vincular filhos
-    public function prole(Request $request) {
-        $pai = Pai::where('id', $request->input('pai_id'))->first();
-        
-        //validar
-        $request->validate($this->regras(), $this->mensagens());
+    public function prole(CriancaVincularPaisRequest $request, Pai $pai)
+    {
+        $nome = $request->validated()['nome'];
 
-        $crianca = Crianca::where('nome', $request->input('nome'))->first();
+        $crianca = Crianca::where('nome', $nome)->first();
 
-        if(is_null($crianca)){ //verifica
-            return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('adv', 'Não foi encontrada nenhuma criança cadastrada com este nome.');
+        if (!$crianca) {
+            return redirect()
+                ->route('perfil.pai.show', ['pai' => $pai])
+                ->with('adv', 'Não foi encontrada nenhuma criança cadastrada com este nome.');
         }
-        elseif(isset($crianca->pai)){
-            return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('error', 'A criança informada já possui mãe cadastrada.');
+        elseif ($crianca->pai_id) {
+            return redirect()
+                ->route('perfil.pai.show', ['pai' => $pai])
+                ->with('error', 'A criança informada já possui mãe cadastrada.');
         }
         else {
             $crianca->pai_id = $pai->id;
             $crianca->save();
-            return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('info', $crianca->sexo == 'M' ? "O seu filho $crianca->nome foi vinculado com sucesso!!" : "A sua filha $crianca->nome foi vinculada com sucesso!!!");
+
+            return redirect()
+                ->route('perfil.pai.show', ['pai' => $pai])
+                ->with(
+                    'info',
+                    $crianca->sexo?->value === 'M'
+                        ? "O seu filho {$crianca->nome} foi vinculado com sucesso!!"
+                        : "A sua filha {$crianca->nome} foi vinculada com sucesso!!!"
+                );
         }
     }
 
     //exibir dados da criança
-    public function proleShow(Crianca $crianca) : View {
+    public function proleShow(Pai $pai, Crianca $crianca) : View {
         //carregar check-ins da criaça
         $crianca->load(['checkIns.culto', 'checkIns.evento', 'checkIns.pai', 'checkIns.pai']);
-        return view('perfil.pai.prole_show', ['crianca' => $crianca]);
+        return view('perfil.pai.prole_show', ['pai' => $pai,'crianca' => $crianca]);
     }
 
     //edita dados do filho
-    public function proleEdit(Crianca $crianca) {
-        return view('perfil.pai.prole_edit', ['crianca' => $crianca]);
+    public function proleEdit(Pai $pai, Crianca $crianca) {
+        return view('perfil.pai.prole_edit', ['pai' => $pai, 'crianca' => $crianca]);
     }
 
     //atualizar cadastro de filho a partir das rotas de mãe
-    public function proleUpdate(CriancaUpdateRequest $request, CriancaService $service, Crianca $crianca) {
-        //busca a mãe logada
-        $pai = Pai::find(auth()->guard('pai')->user()->id);
-        
+    public function proleUpdate(CriancaUpdateRequest $request, CriancaService $service, Pai $pai, Crianca $crianca) {
+               
         //salva a criança
         $service->atualizar($crianca, $request->validated());
 
@@ -157,26 +168,10 @@ class PerfilPaiController extends Controller
         $crianca->pai_id = $pai->id;
         $crianca->save();
 
-        return redirect()->route('perfil.pai.show', ['pai' => $pai->id])->with('success', 
-            $crianca->sexo == 'M' ? "Prezado pai $pai->nome, o seu filho $crianca->nome foi atualizado com sucesso!" : 
+        return redirect()->route('perfil.pai.show', ['pai' => $pai])->with('success', 
+            $crianca->sexo?->value === 'M' ? "Prezado pai $pai->nome, o seu filho $crianca->nome foi atualizado com sucesso!" : 
             "Prezado pai $pai->nome, a sua filha $crianca->nome foi atualizada com sucesso!");
 
     }
 
-    //validação para a vinculação da prole
-    public function regras (){
-        return [
-            'nome' => 'required|string|min:10|max:250',
-        ];
-    }
-
-    //mensagens de validação
-    public function mensagens() {
-        return [
-            'required' => 'Informar o nome da criança é necessário para vincular',
-            'string'   => 'Informe um nome válido',
-            'min'      => 'O nome precisa ter mais que 15 caracteres',
-            'max'      => 'O nome precisa ter menos que 250 caracteres',
-        ];
-    }
 }

@@ -13,10 +13,10 @@
                 
                 {{-- Cabeçalho com Gradiente Suave --}}
                 <div class="h-24 bg-gradient-to-r flex items-center px-8 
-                    {{ $crianca->sexo === 'M' ? 'from-sky-400 to-blue-500' : 'from-pink-400 to-rose-500' }}">
+                    {{ $crianca->sexo?->value === 'M' ? 'from-sky-400 to-blue-500' : 'from-pink-400 to-rose-500' }}">
                     
                     <h1 class="text-2xl font-bold text-white drop-shadow-sm">
-                        <ion-icon name="{{ $crianca->sexo === 'M' ? 'happy-outline' : 'rose-outline' }}" class="align-middle mr-2"></ion-icon>
+                        <ion-icon name="{{ $crianca->sexo?->value === 'M' ? 'happy-outline' : 'rose-outline' }}" class="align-middle mr-2"></ion-icon>
                         Ficha da Criança: {{ $crianca->nome }}
                     </h1>
                 </div>

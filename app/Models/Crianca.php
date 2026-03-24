@@ -38,6 +38,15 @@ class Crianca extends Model
         'termo_responsabilidade'
     ];
 
+    protected $casts = [
+        'data_nasc' => 'date',
+        'sexo' => Sexo::class,
+        'autoriza_imagem' => 'boolean',
+        'termo_responsabilidade' => 'boolean',
+        'membro' => 'boolean',
+        'pne' => 'boolean',
+    ];
+
     //mãe da criança
     public function mae(){
         return $this->belongsTo(Mae::class, 'mae_id');
@@ -75,6 +84,11 @@ class Crianca extends Model
     //Enum Sexo
     public function getSexoEnumAttribute(){
         return Sexo::from($this->attributes['sexo'])->label();
+    }
+
+    public function getSexoValueAttribute()
+    {
+        return $this->sexo?->value;
     }
 
     //data do último check-in
