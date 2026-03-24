@@ -23,18 +23,21 @@ class PerfilPaiController extends Controller
     public function __construct()
     {
         $this->middleware(function ($request, $next) {
-            $paiRoute = $request->route('pai');
+            $pai = $request->route('pai');
+            $crianca = $request->route('crianca');
 
-            $paiId = $paiRoute instanceof \App\Models\Pai
-                ? $paiRoute->id
-                : $paiRoute;
-
-            if (Auth::guard('pai')->id() != $paiId) {
+            // Valida a mãe
+            if ($pai && Auth::guard('pai')->id() !== $pai->id) {
                 abort(403, 'Acesso não autorizado.');
             }
 
+            // Valida a criança (se existir na rota)
+            if ($crianca && $crianca->pai_id !== Auth::guard('pai')->id()) {
+                abort(403, 'Criança não pertence a este pai.');
+            }
+
             return $next($request);
-        })->only(['show', 'edit', 'update', 'destroy', 'formPassword', 'updatePassword', 'prole', 'proleCreate', 'proleShow', 'proleStore', 'proleEdit', 'proleUpdate']); 
+        });
     }
 
     //após logar

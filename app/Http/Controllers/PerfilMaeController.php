@@ -23,13 +23,20 @@ class PerfilMaeController extends Controller
     {
         $this->middleware(function ($request, $next) {
             $mae = $request->route('mae');
+            $crianca = $request->route('crianca');
 
+            // Valida a mãe
             if ($mae && Auth::guard('mae')->id() !== $mae->id) {
                 abort(403, 'Acesso não autorizado.');
             }
 
+            // Valida a criança (se existir na rota)
+            if ($crianca && $crianca->mae_id !== Auth::guard('mae')->id()) {
+                abort(403, 'Criança não pertence a esta mãe.');
+            }
+
             return $next($request);
-        })->only(['show', 'edit', 'update', 'destroy', 'formPassword', 'updatePassword', 'prole', 'proleCreate', 'proleShow', 'proleStore', 'proleEdit', 'proleUpdate']); 
+        }); 
     }
         
     //index após logar
