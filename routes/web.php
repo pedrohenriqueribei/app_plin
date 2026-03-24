@@ -181,7 +181,7 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
         Route::patch('{mae}/alterar/senha', [PerfilMaeController::class, 'updatePassword'])->name('update.password');
 
         Route::prefix('{mae}/prole')->name('prole.')->group(function(){
-            Route::patch('/', [PerfilMaeProleController::class, 'index'])->name('index');
+            Route::patch('/vincular-filho', [PerfilMaeProleController::class, 'vincular'])->name('vincular');
             Route::get('create', [PerfilMaeProleController::class, 'create'])->name('create');
             Route::post('store', [PerfilMaeProleController::class, 'store'])->name('store');
             Route::get('edit/{crianca}', [PerfilMaeProleController::class, 'edit'])->name('edit');

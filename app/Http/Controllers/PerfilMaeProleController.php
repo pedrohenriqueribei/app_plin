@@ -37,7 +37,7 @@ class PerfilMaeProleController extends Controller
     }
 
     //vincular filhos
-    public function index (CriancaVincularPaisRequest $request, Mae $mae)
+    public function vincular (CriancaVincularPaisRequest $request, Mae $mae)
     {
         $nome = $request->validated()['nome'];
 
