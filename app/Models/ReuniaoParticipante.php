@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\StatusParticipanteReuniao;
 use Illuminate\Database\Eloquent\Model;
 
 class ReuniaoParticipante extends Model
@@ -19,6 +20,7 @@ class ReuniaoParticipante extends Model
 
     protected $casts = [
         'confirmado_em' => 'datetime',
+        'status' => StatusParticipanteReuniao::class
     ];
 
     public function reuniao()

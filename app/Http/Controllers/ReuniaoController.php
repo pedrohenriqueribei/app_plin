@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\StatusParticipanteReuniao;
 use App\Http\Requests\ReuniaoRequest;
 use App\Models\Coordenador;
 use App\Models\Igreja;
@@ -155,7 +156,7 @@ class ReuniaoController extends Controller
         $reuniao->participantes()->create([
             'participante_id' => $usuario->id,
             'participante_type' => $classe,
-            'status' => 'pendente'
+            'status' => StatusParticipanteReuniao::PENDENTE
         ]);
 
         return back()->with('success', 'Participante adicionado!');
@@ -188,7 +189,7 @@ class ReuniaoController extends Controller
                 $reuniao->participantes()->create([
                     'participante_id' => $professorId,
                     'participante_type' => \App\Models\Professor::class,
-                    'status' => 'pendente'
+                    'status' => StatusParticipanteReuniao::PENDENTE
                 ]);
             }
         }

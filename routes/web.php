@@ -495,6 +495,7 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
 
                 Route::prefix('/{igreja}/reuniao/{reuniao}')->name('reuniao.')->group(function(){
                     Route::get('/', [ProfessorReuniaoController::class, 'show'])->name('show');
+                    Route::get('/confirmar/presenca', [ProfessorReuniaoController::class, 'confirmarPresenca'])->name('confirmar.presenca');
                 });
             });
         });

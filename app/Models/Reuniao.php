@@ -54,6 +54,22 @@ class Reuniao extends Model
         return $this->hasMany(ReuniaoParticipante::class);
     }
 
+    public function temParticipante($model)
+    {
+        return $this->participantes()
+            ->where('participante_id', $model->id)
+            ->where('participante_type', get_class($model))
+            ->exists();
+    }
+
+    public function participante($model)
+    {
+        return $this->participantes()
+            ->where('participante_id', $model->id)
+            ->where('participante_type', get_class($model))
+            ->first();
+    }
+
     /*
     |--------------------------------------------------------------------------
     | SCOPES ÚTEIS

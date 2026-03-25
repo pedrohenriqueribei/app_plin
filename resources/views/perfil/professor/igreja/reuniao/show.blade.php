@@ -49,9 +49,37 @@
                     <span class="w-2 h-2 rounded-full {{ $statusConfig['dot'] }} mr-2.5 @if($reuniao->status == 'agendada') animate-pulse @endif"></span>
                     {{ $reuniao->status }}
                 </div>
+
             </div>
+            
+            @if($participante)
+                <span class="text-green-600 font-bold">
+                    Você é participante desta reunião
+                </span>
+
+                <div class="mt-2">
+                    Status: 
+                    <span class="font-bold">
+                        {{ $participante->status->label() }}
+                    </span>
+                </div>
+
+                @if(!$participante->status->isConfirmado())
+                    <a href="{{ route('perfil.professor.igreja.reuniao.confirmar.presenca', [$professor, $igreja, $reuniao]) }}">
+                        Confirmar presença
+                    </a>
+                @else
+                    <span class="text-blue-600 font-bold">Presença já confirmada</span>
+                @endif
+
+            @else
+                <span class="text-red-600 font-bold">
+                    Você não é participante desta reunião
+                </span>
+            @endif
+            
             <span class="text-gray-400 font-semibold text-sm">
-                Reunião Criada por: {{ $reuniao->coordenador->nome  }}
+                <p>Reunião Criada por: {{ $reuniao->coordenador->nome  }}</p>
             </span>
         </div>
 
@@ -116,51 +144,7 @@
                     @endif
                 </div>
 
-                {{-- Participantes --}}
-                <div class="space-y-6">
-                    <div class="bg-gray-50 rounded-[2.5rem] p-8 border border-gray-100 sticky top-8">
-                        <div class="flex items-center justify-between mb-10">
-                            <h2 class="text-xs font-black uppercase text-gray-400 tracking-widest">Participantes</h2>
-                            <span class="bg-gray-900 text-white px-3 py-1 rounded-lg text-[10px] font-black">
-                                {{ str_pad($reuniao->participantes->count(), 2, '0', STR_PAD_LEFT) }}
-                            </span>
-                        </div>
-
-                        @if($reuniao->participantes->count())
-                            <div class="space-y-6">
-                                @foreach($reuniao->participantes as $participante)
-                                    <div class="flex items-center justify-between group">
-                                        <div class="flex items-center gap-4">
-                                            <div class="w-12 h-12 rounded-2xl bg-white border border-gray-200 flex items-center justify-center font-black text-orange-500 shadow-sm transition-all group-hover:bg-orange-500 group-hover:text-white group-hover:rotate-3">
-                                                {{ substr($participante->nome, 0, 1) }}
-                                            </div>
-                                            <div>
-                                                <p class="text-sm font-black text-gray-900 leading-none mb-1.5">{{ $participante->nome }}</p>
-                                                <div class="flex items-center">
-                                                    <span class="w-1.5 h-1.5 rounded-full {{ $participante->confirmado ? 'bg-emerald-500' : 'bg-amber-400' }} mr-2"></span>
-                                                    <p class="text-[10px] font-black uppercase tracking-tighter text-gray-400">
-                                                        {{ $participante->confirmado ? 'Confirmado' : 'Pendente' }}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            </div>
-                        @else
-                            <div class="text-center py-10">
-                                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 border border-gray-100">
-                                    <svg class="w-8 h-8 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                                </div>
-                                <p class="text-gray-400 text-xs font-bold uppercase tracking-widest">Lista vazia</p>
-                            </div>
-                        @endif
-                        
-                        <button class="w-full mt-8 py-4 bg-white border-2 border-dashed border-gray-200 rounded-2xl text-gray-400 text-xs font-black uppercase tracking-widest hover:border-orange-300 hover:text-orange-500 transition-all">
-                            + Convidar Pessoas
-                        </button>
-                    </div>
-                </div>
+                
             </div>
         </div>
 
