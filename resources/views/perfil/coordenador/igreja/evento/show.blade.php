@@ -76,58 +76,74 @@
         </div>
     </div>
 
-    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
-        <div class="p-6 border-b border-slate-100 flex justify-between items-center">
-            <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
-                <ion-icon name="school" class="text-blue-500"></ion-icon> Escala de Professores
-            </h2>
-            <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
-               class="px-4 py-2 bg-blue-600 text-white text-[10px] font-black uppercase rounded-full shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">
-                Escalar Novo
-            </a>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Equipes -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
+                    <ion-icon name="people" class="text-blue-500"></ion-icon> Equipes
+                </h2>
+                <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
+                class="px-4 py-2 bg-blue-600 text-white text-[10px] font-black uppercase rounded-full shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">
+                    Nova Equipe
+                </a>
+            </div>
         </div>
-        <div class="overflow-x-auto">
-            <table class="w-full text-left">
-                <tbody class="divide-y divide-slate-100">
-                    @forelse($evento->escalaEventos as $escala_evento)
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="px-6 py-4">
-                                <div class="flex items-center gap-4">
-                                    <img src="{{ $escala_evento->classe->foto ? asset('storage/' . $escala_evento->classe->foto) : asset('images/default_class.png') }}" 
-                                         class="w-12 h-12 rounded-xl object-cover shadow-sm">
-                                    <div>
-                                        <p class="font-black text-slate-700 leading-none">{{ $escala_evento->professor->nome }}</p>
-                                        <p class="text-xs text-slate-400 mt-1">{{ $escala_evento->classe->nome }}</p>
+
+        <!-- Escala de professores -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
+                    <ion-icon name="school" class="text-blue-500"></ion-icon> Escala de Professores
+                </h2>
+                <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
+                class="px-4 py-2 bg-blue-600 text-white text-[10px] font-black uppercase rounded-full shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">
+                    Escalar Novo
+                </a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse($evento->escalaEventos as $escala_evento)
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-4">
+                                        <img src="{{ $escala_evento->classe->foto ? asset('storage/' . $escala_evento->classe->foto) : asset('images/default_class.png') }}" 
+                                            class="w-12 h-12 rounded-xl object-cover shadow-sm">
+                                        <div>
+                                            <p class="font-black text-slate-700 leading-none">{{ $escala_evento->professor->nome }}</p>
+                                            <p class="text-xs text-slate-400 mt-1">{{ $escala_evento->classe->nome }}</p>
+                                        </div>
                                     </div>
-                                </div>
-                            </td>
-                            <td class="px-6 py-4">
-                                <span class="px-3 py-1 bg-slate-100 text-slate-600 text-[9px] font-black uppercase rounded-full">
-                                    {{ $escala_evento->status_label }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4">
-                                <div class="flex items-center gap-2">
-                                    <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.presenca', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post">
-                                        @csrf @method('PATCH')
-                                        <button title="Presente" class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-all"><ion-icon name="checkmark"></ion-icon></button>
-                                    </form>
-                                    <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.falta', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post">
-                                        @csrf @method('PATCH')
-                                        <button title="Falta" class="w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all"><ion-icon name="close"></ion-icon></button>
-                                    </form>
-                                    <form action="{{ route('perfil.coordenador.igreja.escala.evento.cancelar', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post">
-                                        @csrf @method('DELETE')
-                                        <button title="Excluir da Escala" class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center hover:bg-slate-800 hover:text-white transition-all"><ion-icon name="trash"></ion-icon></button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr><td class="px-6 py-8 text-center text-slate-400 font-medium">Nenhum professor escalado.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-slate-100 text-slate-600 text-[9px] font-black uppercase rounded-full">
+                                        {{ $escala_evento->status_label }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.presenca', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post">
+                                            @csrf @method('PATCH')
+                                            <button title="Presente" class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-all"><ion-icon name="checkmark"></ion-icon></button>
+                                        </form>
+                                        <form action="{{ route('perfil.coordenador.igreja.escala.evento.lancar.falta', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post">
+                                            @csrf @method('PATCH')
+                                            <button title="Falta" class="w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all"><ion-icon name="close"></ion-icon></button>
+                                        </form>
+                                        <form action="{{ route('perfil.coordenador.igreja.escala.evento.cancelar', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'escala_evento' => $escala_evento, 'professor' => $escala_evento->professor->id]) }}" method="post">
+                                            @csrf @method('DELETE')
+                                            <button title="Excluir da Escala" class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center hover:bg-slate-800 hover:text-white transition-all"><ion-icon name="trash"></ion-icon></button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td class="px-6 py-8 text-center text-slate-400 font-medium">Nenhum professor escalado.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
@@ -136,7 +152,7 @@
         <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-blue-50/30">
                 <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
-                    <ion-icon name="qr-code" class="text-blue-600"></ion-icon> Check-ins
+                    <x-heroicon-s-qr-code class="text-blue-600"/> Check-ins
                 </h2>
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $evento->checkins->count() }} total</span>
             </div>
@@ -166,7 +182,8 @@
         <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-emerald-50/30">
                 <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
-                    <ion-icon name="people" class="text-emerald-600"></ion-icon> Inscrições
+                    <x-heroicon-s-puzzle-piece class="text-blue-600"/> Inscrições
+                    
                 </h2>
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $evento->inscricoes->count() }} crianças</span>
             </div>
