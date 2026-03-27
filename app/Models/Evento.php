@@ -110,4 +110,9 @@ class Evento extends Model
         return $this->checkin_somente_inscritos ? 'Somente inscritos' : 'Aberto para todos';
     }
 
+    //equipes
+    public function equipes()
+    {
+        return $this->hasMany(Equipe::class);
+    }
 }

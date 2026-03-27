@@ -83,11 +83,32 @@
                 <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
                     <ion-icon name="people" class="text-blue-500"></ion-icon> Equipes
                 </h2>
-                <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
-                class="px-4 py-2 bg-blue-600 text-white text-[10px] font-black uppercase rounded-full shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">
+                <a href="{{ route('perfil.coordenador.igreja.evento.equipe.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
+                    class="px-4 py-2 bg-blue-600 text-white text-[10px] font-black uppercase rounded-full shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">
                     Nova Equipe
                 </a>
             </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse($evento->equipes as $equipe)
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-4">
+                                        <a href="{{ route('perfil.coordenador.igreja.evento.equipe.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'equipe' => $equipe]) }}">
+                                            <p>{{ $equipe->nome }}</p>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr><td class="px-6 py-8 text-center text-slate-400 font-medium">Nenhuma equipe.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
         </div>
 
         <!-- Escala de professores -->
@@ -182,7 +203,7 @@
         <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-emerald-50/30">
                 <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
-                    <x-heroicon-s-puzzle-piece class="text-blue-600"/> Inscrições
+                    <ion-icon name="basketball" class="text-blue-500 w-8 h-8"></ion-icon> Inscrições
                     
                 </h2>
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $evento->inscricoes->count() }} crianças</span>

@@ -150,4 +150,9 @@ class Coordenador extends Authenticatable
     {
         return $this->morphMany(ReuniaoParticipante::class, 'participante');
     }
+
+    public function equipes()
+    {
+        return $this->morphMany(Integrante::class, 'integrante');
+    }
 }

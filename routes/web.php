@@ -21,6 +21,7 @@ use App\Http\Controllers\CoordenadorCheckinController;
 use App\Http\Controllers\CuidadosEmCheckins;
 use App\Http\Controllers\CultoController;
 use App\Http\Controllers\DepartamentoMidiaController;
+use App\Http\Controllers\EquipeController;
 use App\Http\Controllers\EscalaController;
 use App\Http\Controllers\EscalaEventoController;
 use App\Http\Controllers\EscalaProfessorController;
@@ -331,6 +332,20 @@ Route::prefix('perfil/coordenador')
 
                     Route::prefix('{evento}/gestao')->name('gestao.')->group(function () {
                         Route::get('/', [EventoGestaoController::class, 'index'])->name('index');
+                    });
+
+                    Route::prefix('{evento}/equipe')->name('equipe.')->group(function () {
+                        Route::get('/', [EquipeController::class, 'index'])->name('index');
+                        Route::get('create', [EquipeController::class, 'create'])->name('create');
+                        Route::post('store', [EquipeController::class, 'store'])->name('store');
+                        Route::get('{equipe}', [EquipeController::class, 'show'])->name('show');
+                        Route::get('{equipe}/edit', [EquipeController::class, 'edit'])->name('edit');
+                        Route::put('{equipe}/update', [EquipeController::class, 'update'])->name('update');
+                        Route::delete('{equipe}/destroy', [EquipeController::class, 'destroy'])->name('destroy');
+
+                        Route::prefix('/integrantes')->name('integrantes.')->group(function() {
+                            Route::get('store', []);
+                        });
                     });
                 });
 
