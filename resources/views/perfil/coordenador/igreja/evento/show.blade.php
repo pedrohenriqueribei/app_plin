@@ -78,37 +78,79 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <!-- Equipes -->
-        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
-            <div class="p-6 border-b border-slate-100 flex justify-between items-center">
-                <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
-                    <ion-icon name="people" class="text-blue-500"></ion-icon> Equipes de Trabalho
-                </h2>
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8 transition-all hover:shadow-md">
+            
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">
+                        <ion-icon name="people" class="text-xl"></ion-icon>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-black text-slate-800 tracking-tight">Equipes de Trabalho</h2>
+                        <p class="text-xs text-slate-500 font-medium">Gestão de colaboradores</p>
+                    </div>
+                </div>
+                
                 <a href="{{ route('perfil.coordenador.igreja.evento.equipe.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
-                    class="px-4 py-2 bg-blue-600 text-white text-[10px] font-black uppercase rounded-full shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-[11px] font-bold uppercase rounded-xl shadow-lg shadow-blue-200 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">
+                    <ion-icon name="add-circle" class="text-lg"></ion-icon>
                     Nova Equipe
                 </a>
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-left">
+                <table class="w-full text-left border-collapse">
                     <tbody class="divide-y divide-slate-100">
                         @forelse($evento->equipes as $equipe)
-                            <tr class="hover:bg-slate-50 transition-colors">
+                            <tr class="group hover:bg-blue-50/30 transition-all cursor-pointer">
                                 <td class="px-6 py-4">
-                                    <div class="flex items-center gap-4">
-                                        <a href="{{ route('perfil.coordenador.igreja.evento.equipe.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'equipe' => $equipe]) }}">
-                                            <p>{{ $equipe->nome }}</p>
-                                        </a>
+                                    <a href="{{ route('perfil.coordenador.igreja.evento.equipe.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'equipe' => $equipe]) }}" 
+                                    class="flex items-center justify-between group-hover:no-underline">
+                                        
+                                        <div class="flex items-center gap-4">
+                                            <div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-hover:bg-blue-100 group-hover:text-blue-600 transition-colors">
+                                                <span class="font-bold text-sm">{{ substr($equipe->nome, 0, 2) }}</span>
+                                            </div>
+                                            
+                                            <div>
+                                                <p class="font-bold text-slate-700 group-hover:text-blue-700 transition-colors">{{ $equipe->nome }}</p>
+                                                <p class="text-xs text-slate-400 line-clamp-1">{{ $equipe->descricao ?? 'Sem descrição informada.' }}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center gap-4">
+                                            <span class="hidden md:flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-wider group-hover:bg-white transition-colors">
+                                                <ion-icon name="person"></ion-icon>
+                                                {{ $equipe->integrantes->count() }}
+                                            </span>
+                                            
+                                            <ion-icon name="chevron-forward" class="text-slate-300 group-hover:text-blue-400 transform group-hover:translate-x-1 transition-all"></ion-icon>
+                                        </div>
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td class="px-6 py-12 text-center">
+                                    <div class="flex flex-col items-center gap-2">
+                                        <ion-icon name="file-tray-outline" class="text-4xl text-slate-200"></ion-icon>
+                                        <p class="text-slate-400 font-medium">Nenhuma equipe organizada para este evento.</p>
                                     </div>
                                 </td>
                             </tr>
-                            @empty
-                            <tr><td class="px-6 py-8 text-center text-slate-400 font-medium">Nenhuma equipe.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
 
+            @if($evento->equipes->isNotEmpty())
+                <div class="p-4 bg-slate-50 border-t border-slate-100 text-center">
+                    <a href="{{ route('perfil.coordenador.igreja.evento.equipe.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
+                    class="text-xs font-bold text-slate-500 hover:text-blue-600 transition-colors uppercase tracking-widest">
+                        Ver todas as equipes
+                    </a>
+                </div>
+            @endif
         </div>
 
         <!-- Escala de professores -->
@@ -118,7 +160,8 @@
                     <ion-icon name="school" class="text-blue-500"></ion-icon> Escala de Professores
                 </h2>
                 <a href="{{ route('perfil.coordenador.igreja.escala.evento.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
-                class="px-4 py-2 bg-blue-600 text-white text-[10px] font-black uppercase rounded-full shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">
+                class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-[11px] font-bold uppercase rounded-xl shadow-lg shadow-blue-200 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">
+                    <ion-icon name="person-add" class="text-lg"></ion-icon>
                     Escalar Novo
                 </a>
             </div>
