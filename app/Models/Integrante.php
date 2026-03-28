@@ -12,7 +12,15 @@ class Integrante extends Model
     protected $fillable = [
         'equipe_id',
         'integrante_id',
-        'integrante_type'
+        'integrante_type',
+        'tarefa',
+        'realizado',
+        'dt_realizado',
+    ];
+
+    protected $casts = [
+        'realizado' => 'boolean',
+        'dt_realizado' => 'datetime',
     ];
 
     public function equipe()

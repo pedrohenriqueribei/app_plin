@@ -21,7 +21,9 @@ return new class extends Migration
 
             // relação polimórfica (professor
             $table->morphs('integrante'); 
-            
+            $table->string('tarefa')->nullable();
+            $table->boolean('realizado')->default(false);
+            $table->timestamp('dt_realizado')->nullable();
             $table->timestamps();
         });
     }
