@@ -96,9 +96,17 @@ class IntegrantesEquipeController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Coordenador $coordenador, Igreja $igreja, Evento $evento, Equipe $equipe, Integrante $integrante)
     {
-        //
+        if ($integrante->equipe_id != $equipe->id) {
+            abort(403);
+        }
+
+        $integrante->update([
+            'tarefa' => $request->tarefa
+        ]);
+
+        return back();
     }
 
     /**

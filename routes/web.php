@@ -348,7 +348,10 @@ Route::prefix('perfil/coordenador')
                             Route::get('/', [IntegrantesEquipeController::class, 'index'])->name('index');
                             Route::get('create', [IntegrantesEquipeController::class, 'create'])->name('create');
                             Route::post('store', [IntegrantesEquipeController::class, 'store'])->name('store');
+                            Route::patch ('{integrante}/update', [IntegrantesEquipeController::class, 'update'])->name('update');
                             Route::delete('{integrante}/destroy', [IntegrantesEquipeController::class, 'destroy'])->name('destroy');
+                            Route::patch('{integrante}/marcar/concluido', [IntegrantesEquipeController::class, 'marcarComoRealizado'])->name('marcar.concluido');
+                            ROute::patch('{integrante}/marcar/nao/concluido', [IntegrantesEquipeController::class, 'desmarcar'])->name('marcar.nao.concluido');
                         });
                     });
                 });
