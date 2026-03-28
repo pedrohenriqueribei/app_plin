@@ -96,6 +96,11 @@
             </div>
         </div>
     </div>
+
+    <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
+        class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm">
+        <ion-icon name="arrow-back-outline"></ion-icon> Voltar para Evento
+    </a>
 </div>
 @endsection
 
