@@ -6,6 +6,7 @@ use App\Models\Coordenador;
 use App\Models\Equipe;
 use App\Models\Evento;
 use App\Models\Igreja;
+use App\Models\Professor;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -39,7 +40,16 @@ class EquipeController extends Controller
 
     public function show(Coordenador $coordenador, Igreja $igreja, Evento $evento, Equipe $equipe)
     {
-        return view('perfil.coordenador.igreja.evento.equipe.show', compact('coordenador', 'igreja','evento', 'equipe'));
+        $professores = Professor::ativos()
+            ->where('igreja_id', $igreja->id)
+            ->orderBy('nome')
+            ->get();
+        
+        $coordenadores = Coordenador::where('igreja_id', $igreja->id)
+            ->orderBy('nome')
+            ->get();
+
+        return view('perfil.coordenador.igreja.evento.equipe.show', compact('coordenador', 'igreja','evento', 'equipe', 'professores', 'coordenadores'));
     }
 
     public function edit(Coordenador $coordenador, Igreja $igreja, Evento $evento,  Equipe $equipe)

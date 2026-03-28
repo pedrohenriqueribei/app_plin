@@ -30,6 +30,7 @@ use App\Http\Controllers\EventoGestaoController;
 use App\Http\Controllers\GestaoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InscricaoController;
+use App\Http\Controllers\IntegrantesEquipeController;
 use App\Http\Controllers\MaeCheckInController;
 use App\Http\Controllers\MaeDashboardController;
 use App\Http\Controllers\MaeEventoController;
@@ -343,8 +344,11 @@ Route::prefix('perfil/coordenador')
                         Route::put('{equipe}/update', [EquipeController::class, 'update'])->name('update');
                         Route::delete('{equipe}/destroy', [EquipeController::class, 'destroy'])->name('destroy');
 
-                        Route::prefix('/integrantes')->name('integrantes.')->group(function() {
-                            Route::get('store', []);
+                        Route::prefix('{equipe}/integrantes')->name('integrantes.')->group(function() {
+                            Route::get('/', [IntegrantesEquipeController::class, 'index'])->name('index');
+                            Route::get('create', [IntegrantesEquipeController::class, 'create'])->name('create');
+                            Route::post('store', [IntegrantesEquipeController::class, 'store'])->name('store');
+                            Route::delete('{integrante}/destroy', [IntegrantesEquipeController::class, 'destroy'])->name('destroy');
                         });
                     });
                 });

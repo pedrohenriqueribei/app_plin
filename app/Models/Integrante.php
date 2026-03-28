@@ -8,8 +8,12 @@ class Integrante extends Model
 {
     //nome da tabela
     protected $table = 'integrantes_equipes';
-    
-    protected $fillable = ['equipe_id'];
+
+    protected $fillable = [
+        'equipe_id',
+        'integrante_id',
+        'integrante_type'
+    ];
 
     public function equipe()
     {
