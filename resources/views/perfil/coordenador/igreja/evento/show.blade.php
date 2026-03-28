@@ -81,7 +81,7 @@
         <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
             <div class="p-6 border-b border-slate-100 flex justify-between items-center">
                 <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
-                    <ion-icon name="people" class="text-blue-500"></ion-icon> Equipes
+                    <ion-icon name="people" class="text-blue-500"></ion-icon> Equipes de Trabalho
                 </h2>
                 <a href="{{ route('perfil.coordenador.igreja.evento.equipe.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
                     class="px-4 py-2 bg-blue-600 text-white text-[10px] font-black uppercase rounded-full shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">

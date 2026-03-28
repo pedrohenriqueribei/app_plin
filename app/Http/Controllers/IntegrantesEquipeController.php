@@ -122,4 +122,38 @@ class IntegrantesEquipeController extends Controller
             ])
             ->with('success', 'Integrante removido com sucesso!');
     }
+
+        /**
+     * Função para marcar como realizado
+     */
+    public function marcarComoRealizado(Coordenador $coordenador, Igreja $igreja, Evento $evento, Equipe $equipe, Integrante $integrante)
+    {
+        if ($integrante->equipe_id != $equipe->id) {
+            abort(403);
+        }
+
+        $integrante->update([
+            'realizado' => true,
+            'dt_realizado' => now(),
+        ]);
+
+        return back()->with('success', 'Tarefa marcada como realizada!');
+    }
+
+    /**
+     * Função desmarcar como realizado
+     */
+    public function desmarcar($coordenador, $igreja, $evento, Equipe $equipe, Integrante $integrante)
+    {
+        if ($integrante->equipe_id != $equipe->id) {
+            abort(403);
+        }
+
+        $integrante->update([
+            'realizado' => false,
+            'dt_realizado' => null,
+        ]);
+
+        return back()->with('success', 'Tarefa desmarcada!');
+    }
 }
