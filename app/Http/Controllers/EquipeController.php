@@ -12,11 +12,11 @@ use Illuminate\View\View;
 
 class EquipeController extends Controller
 {
-    public function index(Evento $evento) : View
+    public function index(Coordenador $coordenador, Igreja $igreja, Evento $evento) : View
     {
         $equipes = $evento->equipes()->latest()->get();
 
-        return view('perfil.coordenador.igreja.evento.equipe.index', ['evento' => $evento, 'equipes' => $equipes]);
+        return view('perfil.coordenador.igreja.evento.equipe.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'equipes' => $equipes]);
     }
 
     public function create(Coordenador $coordenador, Igreja $igreja, Evento $evento) : View
