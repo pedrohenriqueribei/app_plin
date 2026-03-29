@@ -171,7 +171,7 @@
                 <div class="flex items-center justify-between mb-6">
                     <h2 class="text-xl font-black text-slate-800 flex items-center gap-2">
                         <span class="flex items-center justify-center w-8 h-8 bg-amber-100 text-amber-600 rounded-lg">
-                            <ion-icon name="clipboard-outline"></ion-icon>
+                            <x-heroicon-o-clipboard />
                         </span>
                         Minhas Tarefas Pendentes
                     </h2>
@@ -206,11 +206,11 @@
                                             
                                             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2">
                                                 <div class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
-                                                    <ion-icon name="people-outline" class="text-indigo-400"></ion-icon>
+                                                    <ion-icon name="people" class="text-indigo-400"></ion-icon>
                                                     Equipe: {{ $tarefa->equipe->nome ?? 'Sem Equipe' }}
                                                 </div>
                                                 <div class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
-                                                    <ion-icon name="calendar-outline" class="text-indigo-400"></ion-icon>
+                                                    <ion-icon name="calendar" class="text-indigo-400"></ion-icon>
                                                     Evento: {{ $tarefa->equipe->evento->nome ?? 'Evento não identificado' }} - 
                                                     Data: {{ $tarefa->equipe->evento->dt_inicio_formatado }}
                                                 </div>
