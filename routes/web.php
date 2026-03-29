@@ -41,6 +41,7 @@ use App\Http\Controllers\PaiInscricaoController;
 use App\Http\Controllers\ParcelaContratosController;
 use App\Http\Controllers\PerfilCoordenadorController;
 use App\Http\Controllers\PerfilCoordenadorIgrejaController;
+use App\Http\Controllers\PerfilCoordenadorProfessorController;
 use App\Http\Controllers\PerfilMaeController;
 use App\Http\Controllers\PerfilMaeProleController;
 use App\Http\Controllers\PerfilPaiController;
@@ -287,11 +288,11 @@ Route::prefix('perfil/coordenador')
 
             // Professor
             Route::prefix('professor')->name('professor.')->group(function () {
-                Route::get('create', [PerfilCoordenadorController::class, 'professorCreate'])->name('create');
-                Route::post('store', [PerfilCoordenadorController::class, 'professorStore'])->name('store');
-                Route::get('show/{professor}', [PerfilCoordenadorController::class, 'professorShow'])->name('show');
-                Route::get('edit/{professor}', [PerfilCoordenadorController::class, 'professorEdit'])->name('edit');
-                Route::patch('update/{professor}', [PerfilCoordenadorController::class, 'professorUpdate'])->name('update');
+                Route::get('create', [PerfilCoordenadorProfessorController::class, 'create'])->name('create');
+                Route::post('store', [PerfilCoordenadorProfessorController::class, 'store'])->name('store');
+                Route::get('show/{professor}', [PerfilCoordenadorProfessorController::class, 'show'])->name('show');
+                Route::get('edit/{professor}', [PerfilCoordenadorProfessorController::class, 'edit'])->name('edit');
+                Route::patch('update/{professor}', [PerfilCoordenadorProfessorController::class, 'update'])->name('update');
             });
 
             // Igreja

@@ -96,6 +96,68 @@
         </div>
     </div>
 
+    <div class="mt-12">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-black text-slate-800 flex items-center gap-2">
+                <span class="flex items-center justify-center w-8 h-8 bg-amber-100 text-amber-600 rounded-lg">
+                    <x-heroicon-o-clipboard />
+                </span>
+                Tarefas Pendentes
+            </h2>
+            @if(!$tarefas->isEmpty())
+                <span class="px-3 py-1 bg-slate-100 text-slate-500 text-[10px] font-black uppercase rounded-full tracking-widest">
+                    {{ $tarefas->count() }} pendência(s)
+                </span>
+            @endif
+        </div>
+
+        @if($tarefas->isEmpty())
+            <div class="bg-emerald-50 border border-emerald-100 p-8 rounded-3xl flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center text-3xl mb-4">
+                    🎉
+                </div>
+                <h3 class="font-bold text-emerald-900">Tudo em dia!</h3>
+                <p class="text-emerald-600/80 text-sm font-medium">Você não possui tarefas pendentes para os próximos eventos.</p>
+            </div>
+        @else
+            <div class="grid gap-4">
+                @foreach($tarefas as $tarefa)
+                    <div class="group bg-white rounded-3xl p-5 shadow-sm border border-slate-100 hover:shadow-md hover:border-indigo-100 transition-all">
+                        <div class="flex items-center justify-between gap-4">
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="mt-1 w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)] animate-pulse"></div>
+                                
+                                <div>
+                                    <h3 class="font-black text-slate-800 leading-tight group-hover:text-indigo-600 transition-colors">
+                                        {{ $tarefa->tarefa ?? 'Colaboração Geral' }}
+                                    </h3>
+                                    
+                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2">
+                                        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+                                            <ion-icon name="people" class="text-indigo-400"></ion-icon>
+                                            {{ $tarefa->equipe->nome ?? 'Sem Equipe' }}
+                                        </div>
+                                        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+                                            <ion-icon name="calendar" class="text-indigo-400"></ion-icon>
+                                            {{ $tarefa->equipe->evento->nome ?? 'Evento não identificado' }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="{{ route('perfil.coordenador.igreja.evento.show', [$coordenador, $igreja, $tarefa->equipe->evento]) }}" 
+                            class="flex-shrink-0 w-10 h-10 bg-slate-50 text-slate-400 rounded-2xl flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all shadow-sm">
+                                <ion-icon name="basketball" class="text-xl"></ion-icon>
+                            </a>
+
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    </div>
+
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <div class="p-6 border-b border-gray-50">
             <h3 class="text-lg font-bold text-slate-800">Turmas Vinculadas</h3>
