@@ -63,8 +63,12 @@ class PerfilProfessorController extends Controller
     {
         $professor->load('classeAlunos');
 
+        $tarefas = $professor->tarefasPendentes()
+            ->with('equipe.evento') // importante pra exibir contexto
+            ->get();
+
         //exibir perfil do usuário logado professor
-        return view('perfil.professor.show', ['professor' => $professor]);
+        return view('perfil.professor.show', compact('professor', 'tarefas'));
     }
 
     /**

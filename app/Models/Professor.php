@@ -288,4 +288,11 @@ class Professor extends Authenticatable
     {
         return $this->morphMany(Integrante::class, 'integrante');
     }
+
+    //tarefas pendentes do professor
+    public function tarefasPendentes()
+    {
+        return $this->morphMany(Integrante::class, 'integrante')
+            ->where('realizado', false);
+    }
 }
