@@ -65,6 +65,61 @@
         </div>
     </div>
 
+    <!-- Equipe -->
+    @if($minhaEquipe)
+        <div class="bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-3xl shadow-lg shadow-indigo-200 overflow-hidden mb-8 border border-indigo-500">
+            <div class="p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-6">
+                    <div class="relative">
+                        @if($professor->foto)
+                            <img src="{{ asset('storage/' . $professor->foto) }}" class="w-16 h-16 rounded-2xl object-cover border-2 border-white/30 shadow-md">
+                        @else
+                            <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-white text-2xl font-black border-2 border-white/20">
+                                {{ substr($professor->nome, 0, 1) }}
+                            </div>
+                        @endif
+                        <div class="absolute -bottom-2 -right-2 bg-emerald-500 text-white p-1 rounded-lg shadow-lg flex">
+                            <ion-icon name="shield-checkmark" class="text-sm"></ion-icon>
+                        </div>
+                    </div>
+
+                    <div class="text-white">
+                        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-200 opacity-80">Minha Equipe de Trabalho</span>
+                        <h2 class="text-2xl font-black tracking-tight leading-tight">Equipe de Trabalho: {{ $minhaEquipe->equipe->nome }}</h2>
+                        <div class="flex items-center gap-2 mt-1">
+                            <ion-icon name="construct-outline" class="text-indigo-300"></ion-icon>
+                            <p class="text-indigo-100 font-medium text-sm">
+                                Tarefa: {{ $minhaEquipe->tarefa ?? 'Colaborador Geral' }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-3 w-full md:w-auto">
+                    @if(!$minhaEquipe->realizado)
+                        <div class="flex items-center gap-2 px-5 py-2.5 bg-amber-400 text-amber-950 rounded-2xl font-black text-xs uppercase tracking-wider shadow-xl shadow-amber-900/20">
+                            <ion-icon name="time" class="text-lg"></ion-icon>
+                            Tarefa Pendente
+                        </div>
+                    @else
+                        <div class="flex flex-col items-center md:items-end">
+                            <div class="flex items-center gap-2 px-5 py-2.5 bg-emerald-400 text-emerald-950 rounded-2xl font-black text-xs uppercase tracking-wider shadow-xl shadow-emerald-900/20">
+                                <ion-icon name="checkmark-circle" class="text-lg"></ion-icon>
+                                Tarefa Concluída
+                            </div>
+                            @if($minhaEquipe->dt_realizado)
+                                <span class="text-[10px] text-indigo-200 mt-2 font-bold uppercase opacity-80">
+                                    Finalizado em {{ $minhaEquipe->dt_realizado->format('d/m H:i') }}
+                                </span>
+                            @endif
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    @endif
+    
+    <!-- Escala de professores -->
     <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
         <div class="p-6 border-b border-slate-100 flex justify-between items-center">
             <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
