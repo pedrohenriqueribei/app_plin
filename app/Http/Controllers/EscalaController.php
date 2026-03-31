@@ -212,7 +212,7 @@ class EscalaController extends Controller
         //excluir
         $escala->delete();
 
-        return redirect()->route('coordenador.igreja.escala.index', [$coordenador, $igreja])
+        return redirect()->back()
             ->with('success', 'Escala excluída com sucesso!');
     }
 

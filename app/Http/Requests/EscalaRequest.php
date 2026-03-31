@@ -26,7 +26,7 @@ class EscalaRequest extends FormRequest
 
         return [
             
-            'dt_escala' => ['required', 'date', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'dt_escala' => ['required', 'date', 'date_format:Y-m-d'],   //, 'after_or_equal:today'], por enquanto permitir
             'culto_id' => ['required', 'exists:cultos,id'],
             'classe_id' => ['required', 'exists:classe_alunos,id'],
             'status' => ['nullable', 'integer', new Enum(StatusEscala::class)],

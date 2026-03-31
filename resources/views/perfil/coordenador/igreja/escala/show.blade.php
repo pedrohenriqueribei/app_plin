@@ -79,16 +79,22 @@
                         <div class="flex items-center gap-2 border-t border-gray-50 pt-4">
                             <form action="{{ route('perfil.coordenador.igreja.escala.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
                                 @csrf @method('PATCH')
-                                <button class="w-full py-2 bg-emerald-50 text-emerald-600 text-xs font-bold rounded-xl hover:bg-emerald-600 hover:text-white transition-colors">Presente</button>
+                                <button class="w-full py-2 bg-emerald-50 text-emerald-600 text-xs font-bold rounded-xl hover:bg-emerald-600 hover:text-white transition-colors" title="Lançar presença para o professor">Presente</button>
                             </form>
                             <form action="{{ route('perfil.coordenador.igreja.escala.lancar.falta', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
                                 @csrf @method('PATCH')
-                                <button class="w-full py-2 bg-rose-50 text-rose-600 text-xs font-bold rounded-xl hover:bg-rose-600 hover:text-white transition-colors">Faltou</button>
+                                <button class="w-full py-2 bg-rose-50 text-rose-600 text-xs font-bold rounded-xl hover:bg-rose-600 hover:text-white transition-colors" title="Lançar falta para o professor">Faltou</button>
                             </form>
                             <a href="{{ route('perfil.coordenador.igreja.escala.substituir', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" 
-                               class="p-2 bg-gray-50 text-gray-400 rounded-xl hover:text-yellow-600 transition-colors" title="Substituir">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                               class="p-2 bg-yellow-50 text-yellow-400 rounded-xl hover:bg-yellow-600 transition-colors text-xs" title="Substituir professor">
+                                <ion-icon name="repeat"></ion-icon> Substituição
                             </a>
+                            <form action="{{ route('perfil.coordenador.igreja.escala.destroy', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
+                                @csrf @method('DELETE')
+                                <button class="w-full py-2 bg-rose-50 text-red-600 font-bold rounded-xl hover:bg-red-600 hover:text-white transition-colors" title="EXCLUIR ESCALA">
+                                    <ion-icon name="trash"></ion-icon>
+                                </button>
+                            </form>
                         </div>
                     </div>
                 @endforeach
