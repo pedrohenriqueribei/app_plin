@@ -142,7 +142,7 @@
                                             <ion-icon name="calendar" class="text-indigo-400"></ion-icon>
                                             {{ $tarefa->equipe->evento->nome ?? 'Evento não identificado' }}
                                         </div>
-                                    </div>
+                                    </div>                                        
                                 </div>
                             </div>
 
