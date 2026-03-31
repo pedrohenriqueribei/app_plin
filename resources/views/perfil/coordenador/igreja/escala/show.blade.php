@@ -89,6 +89,10 @@
                                class="p-2 bg-yellow-50 text-yellow-400 rounded-xl hover:bg-yellow-600 transition-colors text-xs" title="Substituir professor">
                                 <ion-icon name="repeat"></ion-icon> Substituição
                             </a>
+                            <a href="{{ route('perfil.coordenador.igreja.escala.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" 
+                               class="p-2 bg-orange-50 text-orange-400 rounded-xl hover:bg-orange-600 transition-colors" title="Atualizar escalar">
+                                <ion-icon name="create"></ion-icon>
+                            </a>
                             <form action="{{ route('perfil.coordenador.igreja.escala.destroy', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
                                 @csrf @method('DELETE')
                                 <button class="w-full py-2 bg-rose-50 text-red-600 font-bold rounded-xl hover:bg-red-600 hover:text-white transition-colors" title="EXCLUIR ESCALA">
