@@ -51,7 +51,7 @@ class CultoController extends Controller
         //verifica e armazena o banner
         if($request->hasFile('banner')){
 
-            $dados['banner'] = ImagemService::saveAsWebp(
+            $culto['banner'] = ImagemService::saveAsWebp(
                 $request->file('banner'),
                 'banners_cultos'
             );
