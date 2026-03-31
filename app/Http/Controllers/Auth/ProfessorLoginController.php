@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\Sexo;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -67,7 +68,7 @@ class ProfessorLoginController extends Controller
         }
 
 
-        if($professor->sexo == 'M') {
+        if($professor->sexo === Sexo::MASCULINO) {
             // O redirecionamento acontece aqui dentro agora
             return redirect()->intended(route('perfil.professor.show', ['professor' => $professor->id]))
                             ->with('success', 'Usuário logado com sucesso!');

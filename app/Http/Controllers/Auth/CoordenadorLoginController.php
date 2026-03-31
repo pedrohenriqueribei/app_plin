@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\Sexo;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -69,7 +70,7 @@ class CoordenadorLoginController extends Controller
         }
 
 
-        if($coordenador->sexo === 'M') {
+        if($coordenador->sexo === Sexo::MASCULINO) {
             // O redirecionamento acontece aqui dentro agora
             return redirect()->intended(route('perfil.coordenador.show', ['coordenador' => $coordenador->id]))
                             ->with('success', 'Usuário logado com sucesso!');
