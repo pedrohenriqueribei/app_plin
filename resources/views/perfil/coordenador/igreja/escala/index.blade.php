@@ -2,6 +2,10 @@
 
 @section('titulo', 'Escala Semanal')
 
+@php
+    use App\Enums\StatusEscala;
+@endphp
+
 @section('conteudo')
 
 <main class="max-w-6xl mx-auto mt-12 mb-20 px-4">
@@ -15,7 +19,7 @@
             <div class="flex flex-wrap justify-center gap-2">
                 <a href="{{ route('perfil.coordenador.igreja.escala.pendente.confirmacao', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="px-4 py-2 bg-amber-50 text-amber-700 border border-amber-200 rounded-xl text-xs font-bold hover:bg-amber-100 transition">Pendentes</a>
                 <a href="{{ route('perfil.coordenador.igreja.escala.nao.confirmadas', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="px-4 py-2 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold hover:bg-rose-100 transition">Não Confirmadas</a>
-                <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-100 transition">+ Escalar Culto</a>
+                <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-100 transition"><ion-icon name="add-circle"></ion-icon> Escalar Culto</a>
             </div>
         </div>
     </div>
@@ -84,7 +88,20 @@
                                     <div class="flex flex-col gap-2">
                                         @forelse ($escalasOrdenadas as $escala)
                                             <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador'=> $coordenador, 'igreja' => $igreja, 'escala' => $escala, 'data' => $diaStr, 'culto_id' => $escala->culto->id]) }}"
-                                               class="p-2 rounded-xl border border-gray-100 bg-white hover:border-indigo-300 hover:shadow-sm transition-all text-center">
+                                               class="relative p-2 rounded-xl border border-gray-100 bg-white hover:border-indigo-300 hover:shadow-sm transition-all text-center">
+                                                {{-- Lógica da Bola Piscante --}}
+                                                @if($escala->status === StatusEscala::ESCALADO)
+                                                    {{-- Amarelo para Pendente (Escalado mas não confirmado) --}}
+                                                    <span class="absolute top-1 right-1 flex h-2 w-2">
+                                                        <span class="absolute -top-2 -right-2 bg-amber-500 w-5 h-5 rounded-full border-2 border-white animate-pulse"></span>
+                                                        
+                                                    </span>
+                                                @elseif($escala->status === StatusEscala::NAO_CONFIRMADO)
+                                                    {{-- Vermelho para Não Confirmado --}}
+                                                    <span class="absolute top-1 right-1 flex h-2 w-2">
+                                                        <span class="absolute -top-2 -right-2 bg-red-500 w-5 h-5 rounded-full border-2 border-white animate-pulse"></span>
+                                                    </span>
+                                                @endif
                                                 <span class="block text-[10px] font-black text-indigo-500 leading-none mb-1 uppercase">{{ $escala->professor->nome ?? 'S/ Prof' }}</span>
                                                 <span class="block text-[8px] font-black text-indigo-400 leading-none mb-1 uppercase">Apoio: {{ $escala->apoio->primeiro_nome ?? 'S/ Apoio' }}</span>
                                                 <div class="flex items-center justify-center gap-1">
