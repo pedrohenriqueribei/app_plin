@@ -48,7 +48,9 @@
                         class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all appearance-none">
                         <option value="">Selecione um culto</option>
                         @foreach($cultos as $culto)
-                            <option value="{{ $culto->id }}" data-dia="{{ strtolower($culto->dia_da_semana) }}">
+                            <option value="{{ $culto->id }}" 
+                                data-dia="{{ strtolower($culto->dia_da_semana) }}"
+                                {{ old('culto_id', $escala->culto_id ?? '') == $culto->id ? 'selected' : '' }}>
                                 {{ $culto->nome }} ({{ $culto->dia_semana_enum }})
                             </option>
                         @endforeach
@@ -89,12 +91,12 @@
 
                 <!-- PROFESSOR DE APOIO -->
                 <div class="mb-4">
-                    <label for="professor_apoio" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Apoio</label>
+                    <label for="professor_apoio" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Professor de Apoio</label>
                     <select name="professor_apoio" id="professor_apoio" class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all border-2 border-transparent focus:border-green-100">
                         <option value="">Selecione um professor de apoio</option>
                         @foreach($professores as $professor)
                             <option value="{{ $professor->id }}" 
-                                {{ old('professor_apoio', $escala_evento->professor_apoio ?? '') == $professor->id ? 'selected' : '' }}>
+                                {{ old('professor_apoio', $escala->professor_apoio ?? '') == $professor->id ? 'selected' : '' }}>
                                 {{ $professor->nome_com_apoio }}
                             </option>
                         @endforeach
@@ -189,48 +191,42 @@
     const cultoContainer = document.getElementById('culto_container');
     const cultoSelect = document.getElementById('culto_id');
 
-    function toggleCulto() {
-        if (dtEscala.value) {
-            cultoContainer.classList.remove('hidden');
-            cultoSelect.setAttribute('required', 'required');
-        } else {
+    function atualizarCultoPorData() {
+        if (!dtEscala.value) {
             cultoContainer.classList.add('hidden');
             cultoSelect.removeAttribute('required');
-            cultoSelect.selectedIndex = 0;
+            return;
+        }
+
+        // Mostra o campo
+        cultoContainer.classList.remove('hidden');
+        cultoSelect.setAttribute('required', 'required');
+
+        // Lógica do dia da semana (apenas se não houver um culto já selecionado pelo Blade/Old)
+        // Se você quiser que a data SEMPRE mande no culto, remova o "if" abaixo
+        if (cultoSelect.selectedIndex <= 0) { 
+            const partes = dtEscala.value.split('-');
+            const dataSelecionada = new Date(partes[0], partes[1] - 1, partes[2]);
+            
+            if (isNaN(dataSelecionada.getTime())) return;
+
+            const diasEnum = ['domingo', 'segunda-feira', 'terca-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sabado'];
+            const diaSemana = diasEnum[dataSelecionada.getDay()];
+
+            for (let option of cultoSelect.options) {
+                if (option.dataset.dia === diaSemana) {
+                    option.selected = true;
+                    break;
+                }
+            }
         }
     }
 
-    // executa ao carregar (caso venha preenchido)
-    toggleCulto();
+    // Executa ao carregar a página
+    atualizarCultoPorData();
 
-    // executa ao mudar data
-    dtEscala.addEventListener('change', function () {
-        toggleCulto();
-
-        const partes = this.value.split('-');
-        const dataSelecionada = new Date(partes[0], partes[1] - 1, partes[2]);
-
-        if (!this.value || isNaN(dataSelecionada.getTime())) return;
-
-        const diasEnum = ['domingo', 'segunda-feira', 'terca-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sabado'];
-        const diaSemana = diasEnum[dataSelecionada.getDay()];
-
-        let encontrou = false;
-        for (let option of cultoSelect.options) {
-            if (option.dataset.dia === diaSemana) {
-                option.selected = true;
-                encontrou = true;
-                break;
-            }
-        }
-
-        if (!encontrou) cultoSelect.selectedIndex = 0;
-    });
-
-
-    flatpickr("#data_escala", {
-        dateFormat: "Y-m-d"
-    });
+    // Executa ao mudar a data
+    dtEscala.addEventListener('change', atualizarCultoPorData);
 
 </script>
 @endsection
