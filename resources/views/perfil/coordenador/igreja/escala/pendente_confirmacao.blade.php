@@ -27,7 +27,7 @@
     <div class="mb-12">
         <div class="flex items-center gap-3 mb-6">
             <div class="h-8 w-1.5 bg-green-500 rounded-full"></div>
-            <h2 class="text-lg font-black text-gray-700 tracking-tight uppercase text-sm">Escalas de Cultos</h2>
+            <h2 class="text-lg font-black text-gray-700 tracking-tight uppercase">Escalas de Cultos</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -87,7 +87,7 @@
     <div class="mb-12">
         <div class="flex items-center gap-3 mb-6">
             <div class="h-8 w-1.5 bg-amber-500 rounded-full"></div>
-            <h2 class="text-lg font-black text-gray-700 tracking-tight uppercase text-sm">Escalas de Eventos</h2>
+            <h2 class="text-lg font-black text-gray-700 tracking-tight uppercase">Escalas de Eventos</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
