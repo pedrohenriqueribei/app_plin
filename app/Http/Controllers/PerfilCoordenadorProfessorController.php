@@ -180,10 +180,17 @@ class PerfilCoordenadorProfessorController extends Controller
             $professor->classeAlunos()->detach();
         }
 
+        $tarefas = $professor->tarefasPendentes()
+            ->with('equipe.evento') // importante pra exibir contexto
+            ->get();
+
+        // Retorna a view 'perfil.coordenador.professor.show' com os dados do professor e do coordenador.
         return view('perfil.coordenador.professor.show', [
             'professor' => $professor,
-            'coordenador' => $coordenador,
-        ]);
+            'coordenador' => $coordenador, // Passa o coordenador para a view, se precisar.
+            'igreja' => $professor->igreja,
+            'tarefas' => $tarefas
+        ])->with('success', "Perfil do professor ".$professor->primeiro_nome." atualizado com sucesso.");
     }
 
     /**
