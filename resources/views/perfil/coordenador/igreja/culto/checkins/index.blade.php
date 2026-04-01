@@ -151,7 +151,15 @@
                                                 <span class="px-2 py-1 bg-gray-100 rounded-lg text-[10px] font-black text-gray-500 uppercase">{{ $checkin->crianca->idade }} anos</span>
                                             </td>
                                             <td class="py-4 text-center">
-                                                <span class="px-2 py-1  rounded-lg text-[10px] font-black @if($checkin->crianca->sexo == 'M') bg-blue-100 text-blue-500 @else bg-pink-200 text-pink-500 @endif uppercase">{{ $checkin->crianca->sexo_enum }}</span>
+                                                <span 
+                                                    @class([
+                                                        'px-2 py-1 rounded-lg text-[10px] font-black uppercase',
+                                                        'bg-blue-100 text-blue-500' => $checkin->crianca->sexo == 'M',
+                                                        'bg-pink-200 text-pink-500' => $checkin->crianca->sexo != 'M',
+                                                    ])
+                                                >
+                                                    {{ $checkin->crianca->sexo_enum }}
+                                                </span>
                                             </td>
                                             <td class="py-4">
                                                 <div class="flex flex-wrap gap-2">
