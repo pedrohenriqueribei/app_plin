@@ -1,3 +1,9 @@
+@php
+    use App\Enums\Sexo;
+    // Garantimos que pegamos apenas o 'value' (string/char) do Enum
+    $sexoSelecionado = old('sexo', $coordenador->sexo instanceof Sexo ? $coordenador->sexo->value : $coordenador->sexo);
+@endphp
+
 @if($errors->any())
     <div class="mb-8 flex items-center gap-4 bg-rose-50 border-l-4 border-rose-500 p-4 rounded-2xl shadow-sm">
         <div class="flex-shrink-0 w-10 h-10 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center">
@@ -67,22 +73,24 @@
 
     <div class="space-y-1">
         <label for="dt_nasc" class="text-xxs font-black uppercase tracking-widest text-slate-400 ml-1">Data de Nascimento</label>
-        <input type="date" name="dt_nasc" id="dt_nasc" value="{{ old('dt_nasc', $coordenador->dt_nasc ?? '') }}" 
+        <input type="date" name="dt_nasc" id="dt_nasc" 
+            value="{{ old('dt_nasc', $coordenador->dt_nasc ? \Carbon\Carbon::parse($coordenador->dt_nasc)->format('Y-m-d') : '') }}"
             class="w-full rounded-2xl border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 shadow-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all">
         @error('dt_nasc') <p class="text-xxs font-bold text-rose-500 uppercase mt-1">{{ $message }}</p> @enderror
     </div>
 
+    <!-- SEXO -->
     <div class="space-y-1">
-        <label for="estado_civil" class="text-xxs font-black uppercase tracking-widest text-slate-400 ml-1">Estado Civil</label>
-        <select name="estado_civil" id="estado_civil" class="w-full rounded-2xl border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 shadow-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all">
-            <option value="" disabled selected>Selecione...</option>
-            @foreach(App\Enums\EstadoCivil::cases() as $estado_civil)
-                <option value="{{ $estado_civil->value }}" {{ old('estado_civil', $coordenador->estado_civil ?? '') == $estado_civil->value ? 'selected' : '' }}> 
-                    {{ $estado_civil->label() }} 
+        <label for="sexo" class="block text-sm font-bold text-slate-700 uppercase tracking-wide">Sexo</label>
+        <select name="sexo" id="sexo" class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-4 focus:ring-violet-100 transition-all">
+            <option value="">Selecione</option>
+            @foreach (Sexo::cases() as $sexo)
+                <option value="{{ $sexo->value }}" {{ $sexoSelecionado == $sexo->value ? 'selected' : '' }}>
+                    {{ $sexo->label() }}
                 </option>
             @endforeach
         </select>
-        @error('estado_civil') <p class="text-xxs font-bold text-rose-500 uppercase mt-1">{{ $message }}</p> @enderror
+        @error('sexo') <span class="text-xs text-red-500 mt-1 font-medium">{{ $message }}</span> @enderror
     </div>
 
     <div class="md:col-span-2 space-y-1">
@@ -107,13 +115,15 @@
         
         <div class="space-y-1">
             <label for="dt_entrada" class="text-[10px] font-black uppercase text-indigo-300 ml-1">Data de Admissão</label>
-            <input type="date" name="dt_entrada" id="dt_entrada" value="{{ old('dt_entrada', $coordenador->dt_entrada ?? '') }}" 
+            <input type="date" name="dt_entrada" id="dt_entrada" 
+                value="{{ old('dt_entrada', $coordenador->dt_entrada ? \Carbon\Carbon::parse($coordenador->dt_entrada)->format('Y-m-d') : '') }}" 
                 class="w-full rounded-xl border-indigo-100 bg-white px-4 py-3 text-sm font-bold text-slate-700 focus:ring-4 focus:ring-indigo-500/10">
         </div>
 
         <div class="space-y-1">
             <label for="dt_saida" class="text-[10px] font-black uppercase text-indigo-300 ml-1">Data de Encerramento</label>
-            <input type="date" name="dt_saida" id="dt_saida" value="{{ old('dt_saida', $coordenador->dt_saida ?? '') }}" 
+            <input type="date" name="dt_saida" id="dt_saida"  
+                value="{{ old('dt_saida', $coordenador->dt_saida ? \Carbon\Carbon::parse($coordenador->dt_saida)->format('Y-m-d') : '') }}" 
                 class="w-full rounded-xl border-indigo-100 bg-white px-4 py-3 text-sm font-bold text-slate-700 focus:ring-4 focus:ring-indigo-500/10">
         </div>
     </div>

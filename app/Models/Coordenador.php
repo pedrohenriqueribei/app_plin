@@ -145,6 +145,11 @@ class Coordenador extends Authenticatable
         );
     }
 
+    //Enum Sexo
+    public function getSexoEnumAttribute(){
+        return $this->sexo != null ? Sexo::from($this->attributes['sexo'])->label() : ' Não informado ';
+    }
+
     //polimorfismo (Participante)
     public function reunioes()
     {

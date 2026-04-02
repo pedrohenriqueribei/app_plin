@@ -84,6 +84,10 @@
                                     <p class="text-xxs text-slate-400 font-black uppercase tracking-tighter">Estado Civil</p>
                                     <p class="text-sm font-bold text-slate-700">{{ $coordenador->estado_civil_enum }}</p>
                                 </div>
+                                <div>
+                                    <p class="text-xxs text-slate-400 font-black uppercase tracking-tighter">Sexo</p>
+                                    <p class="text-sm font-bold text-slate-700">{{ $coordenador->sexo_enum }}</p>
+                                </div>
                             </div>
                         </div>
 
