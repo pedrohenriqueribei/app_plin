@@ -216,7 +216,7 @@ class PerfilCoordenadorController extends Controller
                 return [
                     'nome' => $item->nome,
                     'data_nascimento' => $item->data_nasc,
-                    'ultimo_checkin' => $item->ultimoCheckin->created_at ? Carbon::parse($item->checkins_max_created_at)->format('d/m/Y') : null,
+                    'ultimo_checkin' => $item->ultimoCheckin?->created_at?->format('d/m/Y'),
                     'tipo' => 'Criança',
                     'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
                 ];

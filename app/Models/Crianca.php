@@ -45,6 +45,7 @@ class Crianca extends Model
         'termo_responsabilidade' => 'boolean',
         'membro' => 'boolean',
         'pne' => 'boolean',
+        'checkins_max_created_at' => 'datetime',
     ];
 
     //mãe da criança
