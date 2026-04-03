@@ -7,6 +7,7 @@ use App\Models\Crianca;
 use App\Models\Pai;
 use App\Models\Mae;
 use App\Enums\StatusEscala;
+use App\Http\Requests\CoordenadorUpdateRequest;
 use App\Http\Requests\ProfessorRequest;
 use App\Models\CheckIn;
 use App\Models\ClasseAluno;
@@ -14,6 +15,7 @@ use App\Models\Coordenador;
 use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Professor;
+use App\Services\CoordenadorService;
 use App\Services\ImagemService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -133,11 +135,10 @@ class PerfilCoordenadorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Coordenador $coordenador)
+    public function update(CoordenadorUpdateRequest $request, CoordenadorService $service, Coordenador $coordenador)
     {
         //atualizar Coordenador
-        $coord_ctrl = new CoordenadorController();
-        $coord_ctrl->update($request, $coordenador);
+        $coordenador = $service->atualizar($coordenador, $request->validated());
 
         return redirect()->route('perfil.coordenador.show', ['coordenador' => $coordenador]);
     }
