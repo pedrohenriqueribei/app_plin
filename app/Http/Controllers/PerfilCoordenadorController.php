@@ -52,7 +52,7 @@ class PerfilCoordenadorController extends Controller
                     $professor = \App\Models\Professor::find($professor);
                 }
 
-                if (!$professor || $professor->igreja_id !== $coordenador->igreja_id) {
+                if (!$coordenador || !$professor || $professor->igreja_id !== $coordenador->igreja_id) {
                     abort(403, 'Professor não pertence à sua igreja.');
                 }
             }
@@ -276,9 +276,13 @@ class PerfilCoordenadorController extends Controller
             ->merge($professores)
             ->merge($coordenadores)
             ->sortBy(function ($item) {
-                return $item['data_nascimento']
-                    ? Carbon::parse($item['data_nascimento'])->day
-                    : 99;
+                try {
+                    return $item['data_nascimento']
+                        ? Carbon::parse($item['data_nascimento'])->day
+                        : 99;
+                } catch (\Exception $e) {
+                    return 99;
+                }
             })
             ->values();
 
