@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\EstadoCivil;
+use App\Enums\Sexo;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
@@ -55,6 +56,7 @@ class CoordenadorStoreRequest extends FormRequest
             'funcao'       => 'nullable|string|max:20',
             'dt_nasc'      => 'nullable|date|before:today',
             'estado_civil' => ['nullable', new Enum(EstadoCivil::class)],
+            'sexo' => ['nullable', new Enum(Sexo::class)],
 
             'dt_entrada'   => 'required|date',
             'dt_saida'     => 'nullable|date|after_or_equal:dt_entrada',

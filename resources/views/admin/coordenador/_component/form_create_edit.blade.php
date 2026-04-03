@@ -1,7 +1,14 @@
 @php
     use App\Enums\Sexo;
-    // Garantimos que pegamos apenas o 'value' (string/char) do Enum
-    $sexoSelecionado = old('sexo', $coordenador->sexo instanceof Sexo ? $coordenador->sexo->value : $coordenador->sexo);
+
+    $coordenador = $coordenador ?? null;
+
+    $sexoSelecionado = old(
+        'sexo',
+        $coordenador?->sexo instanceof Sexo
+            ? $coordenador->sexo->value
+            : $coordenador?->sexo
+    );
 @endphp
 
 @if($errors->any())
@@ -74,7 +81,7 @@
     <div class="space-y-1">
         <label for="dt_nasc" class="text-xxs font-black uppercase tracking-widest text-slate-400 ml-1">Data de Nascimento</label>
         <input type="date" name="dt_nasc" id="dt_nasc" 
-            value="{{ old('dt_nasc', $coordenador->dt_nasc ? \Carbon\Carbon::parse($coordenador->dt_nasc)->format('Y-m-d') : '') }}"
+            value="{{ old('dt_nasc', $coordenador?->dt_nasc ? \Carbon\Carbon::parse($coordenador->dt_nasc)->format('Y-m-d') : '') }}"
             class="w-full rounded-2xl border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 shadow-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all">
         @error('dt_nasc') <p class="text-xxs font-bold text-rose-500 uppercase mt-1">{{ $message }}</p> @enderror
     </div>
@@ -116,14 +123,14 @@
         <div class="space-y-1">
             <label for="dt_entrada" class="text-[10px] font-black uppercase text-indigo-300 ml-1">Data de Admissão</label>
             <input type="date" name="dt_entrada" id="dt_entrada" 
-                value="{{ old('dt_entrada', $coordenador->dt_entrada ? \Carbon\Carbon::parse($coordenador->dt_entrada)->format('Y-m-d') : '') }}" 
+                value="{{ old('dt_entrada', $coordenador?->dt_entrada ? \Carbon\Carbon::parse($coordenador->dt_entrada)->format('Y-m-d') : '') }}" 
                 class="w-full rounded-xl border-indigo-100 bg-white px-4 py-3 text-sm font-bold text-slate-700 focus:ring-4 focus:ring-indigo-500/10">
         </div>
 
         <div class="space-y-1">
             <label for="dt_saida" class="text-[10px] font-black uppercase text-indigo-300 ml-1">Data de Encerramento</label>
             <input type="date" name="dt_saida" id="dt_saida"  
-                value="{{ old('dt_saida', $coordenador->dt_saida ? \Carbon\Carbon::parse($coordenador->dt_saida)->format('Y-m-d') : '') }}" 
+                value="{{ old('dt_saida', $coordenador?->dt_saida ? \Carbon\Carbon::parse($coordenador->dt_saida)->format('Y-m-d') : '') }}" 
                 class="w-full rounded-xl border-indigo-100 bg-white px-4 py-3 text-sm font-bold text-slate-700 focus:ring-4 focus:ring-indigo-500/10">
         </div>
     </div>

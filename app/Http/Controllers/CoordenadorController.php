@@ -7,6 +7,7 @@ use App\Http\Requests\CoordenadorStoreRequest;
 use App\Http\Requests\CoordenadorUpdateRequest;
 use App\Models\Coordenador;
 use App\Models\Igreja;
+use App\Services\CoordenadorService;
 use App\Services\ImagemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -48,24 +49,11 @@ class CoordenadorController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(CoordenadorStoreRequest $request)
+    public function store(CoordenadorStoreRequest $request, CoordenadorService $service)
     {
-        //validação
-        //pega todos os dados do request
-        $dados = $request->validated();
+        $professor = $service->criar($request->validated());
 
-        // Verifica e armazena a foto
-        if ($request->hasFile('foto')) {
-            //adiciona foto
-            $dados['foto'] = ImagemService::saveAsWebp(
-                $request->file('foto'),
-                'fotos_coordenadores'
-            );
-        }
-
-        Coordenador::create($dados);
-
-        return redirect()->route('admin.coordenador.index')->with('success', "Coordenador de ensino ".$dados['nome']." cadastrado(a) com sucesso!!");
+        return redirect()->route('admin.coordenador.index')->with('success', "Coordenador de ensino ".$professor['nome']." cadastrado(a) com sucesso!!");
     }
 
     /**
@@ -92,31 +80,10 @@ class CoordenadorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(CoordenadorUpdateRequest $request, Coordenador $coordenador)
+    public function update(CoordenadorUpdateRequest $request, CoordenadorService $service, Coordenador $coordenador)
     {
-        //validação
-        // Pega todos os dados do formulário
-        $dados = $request->validated();
-
-        // Verifica e armazena a nova foto (se enviada)
-        if ($request->hasFile('foto')) {
-            // Deleta a foto antiga, se existir
-            ImagemService::delete($coordenador->foto);
-
-            // Armazena a nova foto
-            $dados['foto'] = ImagemService::saveAsWebp(
-                $request->file('foto'),
-                'fotos_coordenadores'
-            );
-        }
-
-        // Atualiza senha somente se preenchida
-        if (empty($dados['password'])) {
-            unset($dados['password']);
-        }
-
-        //atualiza
-        $coordenador->update($dados);
+        //atualizar e validar
+        $coordenador = $service->atualizar($coordenador, $request->validated());
 
         //redireciona
         $genero = $coordenador->sexo == 'F' ? 'a' : 'o';
