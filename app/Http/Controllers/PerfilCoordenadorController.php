@@ -220,15 +220,61 @@ class PerfilCoordenadorController extends Controller
                     'tipo' => 'Criança',
                     'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
                 ];
-            }
-        );
+            });
 
         
-        
+        $maes = Mae::whereMonth('data_nasc', $mes)
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'nome' => $item->nome,
+                    'data_nascimento' => $item->data_nasc,
+                    'tipo' => 'Mãe',
+                    'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
+                ];
+            });
+
+        $pais = Pai::whereMonth('data_nasc', $mes)
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'nome' => $item->nome,
+                    'data_nascimento' => $item->data_nasc,
+                    'tipo' => 'Pai',
+                    'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
+                ];
+            });
+
+        $professores = Professor::where('igreja_id', $igreja->id)
+            ->whereMonth('dt_nasc', $mes)
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'nome' => $item->nome,
+                    'data_nascimento' => $item->dt_nasc,
+                    'tipo' => 'Professor',
+                    'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
+                ];
+            });
+
+        $coordenadores = Coordenador::where('igreja_id', $igreja->id)
+            ->whereMonth('dt_nasc', $mes)
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'nome' => $item->nome,
+                    'data_nascimento' => $item->dt_nasc,
+                    'tipo' => 'Coordenador',
+                    'foto' => $item->foto ? asset('storage/' . $item->foto) : ''
+                ];
+            });
 
         $aniversariantes = collect()
             ->merge($criancas)
-            
+            ->merge($maes)
+            ->merge($pais)
+            ->merge($professores)
+            ->merge($coordenadores)
             ->sortBy(function ($item) {
                 try {
                     return $item['data_nascimento']
