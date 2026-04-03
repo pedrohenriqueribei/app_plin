@@ -14,12 +14,12 @@
         </div>
 
         <div class="relative z-10 flex gap-3 mt-6 md:mt-0">
-            <a href="{{ route('perfil.coordenador.igreja.aniversariantes', ['coordenador' => $coordenador, 'igreja'=>$igreja->id,'mes'=>$mesAnterior]) }}" 
+            <a href="{{ route('perfil.coordenador.igreja.aniversariantes', ['coordenador' => $coordenador, 'igreja'=>$igreja,'mes'=>$mesAnterior]) }}" 
                class="p-3 bg-white/10 hover:bg-white/20 rounded-2xl transition-all border border-white/10 flex items-center gap-2 group">
                 <ion-icon name="chevron-back-outline" class="group-hover:-translate-x-1 transition-transform"></ion-icon>
                 <span class="text-xs font-black uppercase tracking-widest">Anterior</span>
             </a>
-            <a href="{{ route('perfil.coordenador.igreja.aniversariantes', ['coordenador' => $coordenador, 'igreja'=>$igreja->id,'mes'=>$proximoMes]) }}" 
+            <a href="{{ route('perfil.coordenador.igreja.aniversariantes', ['coordenador' => $coordenador, 'igreja'=>$igreja,'mes'=>$proximoMes]) }}" 
                class="p-3 bg-white/10 hover:bg-white/20 rounded-2xl transition-all border border-white/10 flex items-center gap-2 group">
                 <span class="text-xs font-black uppercase tracking-widest">Próximo</span>
                 <ion-icon name="chevron-forward-outline" class="group-hover:translate-x-1 transition-transform"></ion-icon>
@@ -29,7 +29,7 @@
         <ion-icon name="balloon-outline" class="absolute -right-8 -bottom-8 text-[12rem] text-white/10 rotate-12"></ion-icon>
     </div>
 
-    @if(empty($aniversariantes))
+    @if($aniversariantes->isEmpty())
         <div class="bg-white rounded-[2.5rem] p-12 text-center border-2 border-dashed border-slate-200">
             <ion-icon name="calendar-outline" class="text-6xl text-slate-200 mb-4"></ion-icon>
             <p class="text-slate-400 font-medium">Nenhum aniversariante encontrado neste mês.</p>
@@ -62,7 +62,7 @@
                             </span>
                             @if($pessoa['tipo'] == 'Criança')
                                 <p class="text-xxs text-gray-400">
-                                    Último check-in: {{ $pessoa['ultimo_checkin'] }}
+                                    Último check-in: {{ $pessoa['ultimo_checkin'] ?? 'Nunca' }}
                                 </p>
                             @endif
                         </div>

@@ -205,7 +205,7 @@ class PerfilCoordenadorController extends Controller
     //exibir aniversariantes
     public function aniversariantes(Request $request, Coordenador $coordenador , Igreja $igreja )
     {
-        $mes = (int) $request->get('mes', now()->month);
+        $mes = max(1, min(12, (int) $request->get('mes', now()->month)));
 
         $data = Carbon::create()->month($mes);
 
@@ -276,7 +276,9 @@ class PerfilCoordenadorController extends Controller
             ->merge($professores)
             ->merge($coordenadores)
             ->sortBy(function ($item) {
-                return Carbon::parse($item['data_nascimento'])->day;
+                return $item['data_nascimento']
+                    ? Carbon::parse($item['data_nascimento'])->day
+                    : 99;
             })
             ->values();
 
