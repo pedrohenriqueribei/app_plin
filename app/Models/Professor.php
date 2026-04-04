@@ -94,7 +94,7 @@ class Professor extends Authenticatable
     //idade do professor
     public function getIdadeAttribute()
     {
-        return Carbon::parse($this->data_nasc)->age;
+        return Carbon::parse($this->dt_nasc)->age;
     }
 
     //Enum Sexo

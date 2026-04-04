@@ -90,7 +90,7 @@ class Coordenador extends Authenticatable
     //idade do coordenador
     public function getIdadeAttribute()
     {
-        return Carbon::parse($this->data_nasc)->age;
+        return Carbon::parse($this->dt_nasc)->age;
     }
 
     //criptografar a senha

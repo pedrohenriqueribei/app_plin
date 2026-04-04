@@ -306,10 +306,19 @@ class PerfilCoordenadorController extends Controller
     {
         $mesAtual = Carbon::now()->month;
 
-        $aniversariantes = Crianca::whereMonth('data_nasc', $mesAtual)
+        $criancas = Crianca::whereMonth('data_nasc', $mesAtual)
             ->orderByRaw('DAY(data_nasc)')
             ->get();
 
-        return view('perfil.coordenador.igreja.aniversarios', compact('aniversariantes', 'mesAtual'));
+        $professores = Professor::whereMonth('dt_nasc', $mesAtual)
+            ->orderByRaw('DAY(dt_nasc)')
+            ->get();
+
+        $coordenadores = Coordenador::whereMonth('dt_nasc', $mesAtual)
+            ->orderByRaw('DAY(dt_nasc)')
+            ->get();
+
+        return view('perfil.coordenador.igreja.aniversarios', compact('criancas', 'professores', 'coordenadores', 'mesAtual'));
+
     }
 }
