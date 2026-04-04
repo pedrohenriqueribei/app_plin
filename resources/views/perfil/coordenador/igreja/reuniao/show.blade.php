@@ -147,7 +147,7 @@
                                                 <div class="flex items-center">
                                                     <span class="w-1.5 h-1.5 rounded-full {{ $participante->confirmado ? 'bg-emerald-500' : 'bg-amber-400' }} mr-2"></span>
                                                     <p class="text-[10px] font-black uppercase tracking-tighter text-gray-400">
-                                                        {{ $participante->status == 'confirmado' ? 'Confirmado' : 'Pendente' }}
+                                                        {{ $participante->status->label()  }}
                                                     </p>
                                                 </div>
                                             </div>
@@ -166,7 +166,7 @@
                         
                         <a href="{{ route('perfil.coordenador.igreja.reuniao.participantes.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'reuniao' => $reuniao ]) }}">
                             <button class="w-full mt-8 py-4 bg-white border-2 border-dashed border-gray-200 rounded-2xl text-gray-400 text-xs font-black uppercase tracking-widest hover:border-orange-300 hover:text-orange-500 transition-all">
-                                + Convidar Pessoas
+                                + Convidar Participantes
                             </button>
                         </a>
                     </div>
