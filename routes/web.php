@@ -304,6 +304,7 @@ Route::prefix('perfil/coordenador')
                 
                 //Aniversáriantes
                 Route::get('{igreja}/aniversariantes', [PerfilCoordenadorController::class, 'aniversariantes'])->name('aniversariantes');
+                Route::get('{igreja}/aniversarios', [PerfilCoordenadorController::class, 'aniversariantesMes'])->name('aniversarios');
 
                 //cultos da igreja
                 Route::prefix('{igreja}/culto')->name('culto.')->group(function () {

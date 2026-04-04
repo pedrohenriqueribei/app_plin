@@ -300,4 +300,16 @@ class PerfilCoordenadorController extends Controller
             'proximoMes' => $proximoMes,
         ]);
     }
+
+    // App\Http\Controllers\CriancaController.php
+    public function aniversariantesMes(Coordenador $coordenador , Igreja $igreja)
+    {
+        $mesAtual = Carbon::now()->month;
+
+        $aniversariantes = Crianca::whereMonth('data_nasc', $mesAtual)
+            ->orderByRaw('DAY(data_nasc)')
+            ->get();
+
+        return view('perfil.coordenador.igreja.aniversarios', compact('aniversariantes', 'mesAtual'));
+    }
 }
