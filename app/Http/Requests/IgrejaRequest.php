@@ -66,7 +66,7 @@ class IgrejaRequest extends FormRequest
             'endereco.bairro' => 'required|string|max:255',
             'endereco.cidade' => 'required|string|max:255',
             'endereco.estado' => 'required|string|max:2',
-            'endereco.pais' => 'required|string|max:255',
+            'endereco.pais' => 'nullable|string|max:255',
         ];
     }
 
