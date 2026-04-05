@@ -48,7 +48,20 @@ return new class extends Migration
         });
 
 
-        
+        Schema::table('integrantes_equipes', function (Blueprint $table) {
+            $table->unsignedBigInteger('created_by')->nullable()->after('created_at');
+            $table->unsignedBigInteger('updated_by')->nullable()->after('updated_at');
+        });
+
+        Schema::table('pastores', function (Blueprint $table) {
+            $table->unsignedBigInteger('created_by')->nullable()->after('created_at');
+            $table->unsignedBigInteger('updated_by')->nullable()->after('updated_at');
+        });
+
+        Schema::table('igrejas', function (Blueprint $table) {
+            $table->unsignedBigInteger('created_by')->nullable()->after('created_at');
+            $table->unsignedBigInteger('updated_by')->nullable()->after('updated_at');
+        });
     }
 
     /**
@@ -93,6 +106,19 @@ return new class extends Migration
         });
 
 
-        
+        Schema::table('integrantes_equipes', function (Blueprint $table) {
+            $table->dropColumn('created_by');
+            $table->dropColumn('updated_by');
+        });
+
+        Schema::table('pastores', function (Blueprint $table) {
+            $table->dropColumn('created_by');
+            $table->dropColumn('updated_by');
+        });
+
+        Schema::table('igrejas', function (Blueprint $table) {
+            $table->dropColumn('created_by');
+            $table->dropColumn('updated_by');
+        });
     }
 };
