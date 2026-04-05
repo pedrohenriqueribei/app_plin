@@ -87,11 +87,11 @@ class CultoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Coordenador $coordenador, Igreja $igreja, Culto $culto)
+    public function destroy(Coordenador $coordenador, CultoService $service, Igreja $igreja, Culto $culto)
     {
         //excluir culto
         try {
-            $culto->delete();
+            $service->deletar($culto);
             return redirect()->route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja ])->with('success', 'Culto excluído com sucesso!!');
         } catch(Exception $e) {
             return redirect()->back()->with('erro', 'Erro ao excluir culto: ' . $e->getMessage());
