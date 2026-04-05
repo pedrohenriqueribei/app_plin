@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\HasAudit;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Reuniao extends Model
 {
     use HasFactory;
+    use HasAudit;
 
     protected $table = 'reunioes';
 
@@ -109,5 +111,29 @@ class Reuniao extends Model
         }
 
         return $this->hora_inicio->format('H:i');
+    }
+
+    /**
+     * Auditoria
+     */
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->created_by = auth('coordenador')->id();
+        });
+
+        static::updating(function ($model) {
+            $model->updated_by = auth('coordenador')->id();
+        });
+    }
+
+    public function criador()
+    {
+        return $this->belongsTo(Coordenador::class, 'created_by');
+    }
+
+    public function atualizador()
+    {
+        return $this->belongsTo(Coordenador::class, 'updated_by');
     }
 }

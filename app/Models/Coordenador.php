@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\EstadoCivil;
 use App\Enums\Sexo;
+use App\Traits\HasAudit;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -18,6 +19,9 @@ class Coordenador extends Authenticatable
     use SoftDeletes;
     //serve para login/senha/reset de senha
     use Notifiable;
+    //auditoria
+    use HasAudit;
+
     
     //definir nome da tabela de coordenadores
     protected $table = 'coordenadores';
@@ -159,5 +163,29 @@ class Coordenador extends Authenticatable
     public function equipes()
     {
         return $this->morphMany(Integrante::class, 'integrante');
+    }
+
+    /**
+     * Auditoria
+     */
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->created_by = auth('user_admin')->id();
+        });
+
+        static::updating(function ($model) {
+            $model->updated_by = auth('coordenador')->id();
+        });
+    }
+
+    public function criador()
+    {
+        return $this->belongsTo(UserAdmin::class, 'created_by');
+    }
+
+    public function atualizador()
+    {
+        return $this->belongsTo(Coordenador::class, 'updated_by');
     }
 }

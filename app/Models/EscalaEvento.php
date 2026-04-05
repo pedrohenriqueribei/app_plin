@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use App\Enums\StatusEscala;
+use App\Traits\HasAudit;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class EscalaEvento extends Model
 {
+    use HasAudit;
+
     //tabela
     protected $table = 'escala_eventos';
 
@@ -81,5 +84,29 @@ class EscalaEvento extends Model
         $fim = Carbon::parse($this->dt_escala->format('Y-m-d') . ' ' . $this->evento->hr_fim);
 
         return $agora->between($inicio, $fim);
+    }
+
+    /**
+     * Auditoria
+     */
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->created_by = auth('coordenador')->id();
+        });
+
+        static::updating(function ($model) {
+            $model->updated_by = auth('coordenador')->id();
+        });
+    }
+
+    public function criador()
+    {
+        return $this->belongsTo(Coordenador::class, 'created_by');
+    }
+
+    public function atualizador()
+    {
+        return $this->belongsTo(Coordenador::class, 'updated_by');
     }
 }

@@ -3,12 +3,16 @@
 namespace App\Models;
 
 use App\Enums\DiaSemana;
+use App\Traits\HasAudit;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Culto extends Model
 {
+    //auditoria
+    use HasAudit;
+
     //atributos
     protected $fillable = [
         'id',
@@ -79,5 +83,27 @@ class Culto extends Model
         $fim->setDate($agora->year, $agora->month, $agora->day);
 
         return $agora->between($inicio, $fim);
+    }
+
+    //auditoria
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->created_by = auth('coordenador')->id();
+        });
+
+        static::updating(function ($model) {
+            $model->updated_by = auth('coordenador')->id();
+        });
+    }
+
+    public function criador()
+    {
+        return $this->belongsTo(Coordenador::class, 'created_by');
+    }
+
+    public function atualizador()
+    {
+        return $this->belongsTo(Coordenador::class, 'updated_by');
     }
 }

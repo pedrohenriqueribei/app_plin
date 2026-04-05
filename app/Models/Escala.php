@@ -3,11 +3,14 @@
 namespace App\Models;
 
 use App\Enums\StatusEscala;
+use App\Traits\HasAudit;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class Escala extends Model
 {
+    use HasAudit;
+
     //
     protected $fillable = [
         'culto_id',
@@ -101,5 +104,29 @@ class Escala extends Model
     public function podeAlterarStatus(): bool
     {
         return $this->status->isEditavel();
+    }
+
+    /**
+     * Auditoria
+     */
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->created_by = auth('coordenador')->id();
+        });
+
+        static::updating(function ($model) {
+            $model->updated_by = auth('coordenador')->id();
+        });
+    }
+
+    public function criador()
+    {
+        return $this->belongsTo(Coordenador::class, 'created_by');
+    }
+
+    public function atualizador()
+    {
+        return $this->belongsTo(Coordenador::class, 'updated_by');
     }
 }
