@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class Pastor extends Model
@@ -32,11 +33,34 @@ class Pastor extends Model
         'foto',
         'sexo',
         'igreja_id',
+        'password'
+    ];
+
+    protected $casts = [
+        'dt_nasc' => 'date',
+        'dt_entrada' => 'date',
+        'dt_saida' => 'date',
+        'sexo' => Sexo::class,
+    ];
+
+    protected $hidden = [
+        'password', 'remember_token',
     ];
 
     //relacionamento com igreja
     public function igreja(){
         return $this->belongsTo(Igreja::class);
+    }
+
+    /**
+     * Set the user's password.
+     *
+     * @param  string  $value
+     * @return void
+    */
+    public function setPasswordAttribute($value)
+    {
+        $this->attributes['password'] = Hash::make($value);
     }
     
     //enum Estado Civil
@@ -45,6 +69,11 @@ class Pastor extends Model
         $estado = EstadoCivil::tryFrom($this->attributes['estado_civil']);
 
         return $estado?->label() ?? 'Não informado';
+    }
+
+    public function getSexoValueAttribute(): ?string
+    {
+        return $this->sexo?->value;
     }
 
     //enum Sexo
