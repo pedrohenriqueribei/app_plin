@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\HasAudit;
 use Illuminate\Database\Eloquent\Model;
 
 class Integrante extends Model
 {
+    use HasAudit;
+    
     //nome da tabela
     protected $table = 'integrantes_equipes';
 
@@ -31,5 +34,29 @@ class Integrante extends Model
     public function integrante()
     {
         return $this->morphTo();
+    }
+
+    /**
+     * Auditoria
+     */
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->created_by = auth('coordenador')->id();
+        });
+
+        static::updating(function ($model) {
+            $model->updated_by = auth('coordenador')->id();
+        });
+    }
+
+    public function criador()
+    {
+        return $this->belongsTo(Coordenador::class, 'created_by');
+    }
+
+    public function atualizador()
+    {
+        return $this->belongsTo(Coordenador::class, 'updated_by');
     }
 }

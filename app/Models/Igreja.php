@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\TipoIgreja;
+use App\Traits\HasAudit;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -10,6 +11,8 @@ use Illuminate\Support\Str;
 
 class Igreja extends Model
 {
+    use HasAudit;
+
     //softdeletes
     use SoftDeletes;
 
@@ -92,5 +95,29 @@ class Igreja extends Model
                 return $nome;
             },
         );
+    }
+
+    /**
+     * Auditoria
+     */
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->created_by = auth('user_admin')->id();
+        });
+
+        static::updating(function ($model) {
+            $model->updated_by = auth('coordenador')->id();
+        });
+    }
+
+    public function criador()
+    {
+        return $this->belongsTo(UserAdmin::class, 'created_by');
+    }
+
+    public function atualizador()
+    {
+        return $this->belongsTo(Coordenador::class, 'updated_by');
     }
 }

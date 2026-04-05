@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\EstadoCivil;
 use App\Enums\Sexo;
+use App\Traits\HasAudit;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,8 @@ use Illuminate\Support\Str;
 
 class Pastor extends Model
 {
+    use HasAudit;
+
     //softdeletes
     use SoftDeletes;
 
@@ -108,5 +111,29 @@ class Pastor extends Model
                 return $nome;
             },
         );
+    }
+
+    /**
+     * Auditoria
+     */
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->created_by = auth('coordenador')->id();
+        });
+
+        static::updating(function ($model) {
+            $model->updated_by = auth('coordenador')->id();
+        });
+    }
+
+    public function criador()
+    {
+        return $this->belongsTo(Coordenador::class, 'created_by');
+    }
+
+    public function atualizador()
+    {
+        return $this->belongsTo(Coordenador::class, 'updated_by');
     }
 }
