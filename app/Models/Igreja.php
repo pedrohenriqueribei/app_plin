@@ -107,7 +107,7 @@ class Igreja extends Model
         });
 
         static::updating(function ($model) {
-            $model->updated_by = auth('coordenador')->id();
+            $model->updated_by = auth('user_admin')->id();
         });
     }
 
@@ -118,6 +118,6 @@ class Igreja extends Model
 
     public function atualizador()
     {
-        return $this->belongsTo(Coordenador::class, 'updated_by');
+        return $this->belongsTo(UserAdmin::class, 'updated_by');
     }
 }
