@@ -8,6 +8,7 @@ use App\Models\Coordenador;
 use App\Models\Igreja;
 use App\Models\Professor;
 use App\Services\ImagemService;
+use App\Services\ProfessorService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -41,20 +42,10 @@ class PerfilCoordenadorProfessorController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(ProfessorRequest $request)
+    public function store(ProfessorRequest $request, ProfessorService $service)
     {
         //salvar professor
-        $professor = new Professor($request->all());
-
-        // Verifica e armazena a foto
-        if ($request->hasFile('foto')) {
-            $professor->foto = ImagemService::saveAsWebp(
-                $request->file('foto'),
-                'fotos_professores'
-            );
-        }
-
-        $professor->save();
+        $professor = $service->criar($request->validated());
 
         //inclui os campos de created_at e updated_ad da tabela pivot relacionamento
         if ($request->has('classe_alunos')) {
@@ -133,7 +124,7 @@ class PerfilCoordenadorProfessorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(ProfessorRequest $request, Coordenador $coordenador, Professor $professor)
+    public function update(ProfessorRequest $request, ProfessorService $service, Coordenador $coordenador, Professor $professor)
     {
         //
         // Garante que o professor pertence à mesma igreja do coordenador
@@ -141,26 +132,7 @@ class PerfilCoordenadorProfessorController extends Controller
             abort(403, 'Acesso não autorizado.');
         }
     
-        $dados = $request->except(['cpf', 'password']);
-    
-        // Se enviou nova senha, atualiza
-        if ($request->filled('password')) {
-            $dados['password'] = $request->input('password');
-        }
-        
-        // Verifica e armazena nova foto (se enviada)
-        if ($request->hasFile('foto')) {
-            ImagemService::delete($professor->foto);
-    
-            $dados['foto'] = ImagemService::saveAsWebp(
-                $request->file('foto'),
-                'fotos_professores'
-            );
-        }
-
-        
-        // Atualiza os dados do professor
-        $professor->update($dados);
+        $professor = $service->atualizar($professor, $request->validated());
         
         //atualiza os campos de created_at e updated_ad da tabela pivot relacionamento
         if ($request->has('classe_alunos')) {

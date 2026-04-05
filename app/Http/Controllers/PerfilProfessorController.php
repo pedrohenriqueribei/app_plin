@@ -9,6 +9,7 @@ use App\Models\Igreja;
 use App\Models\Professor;
 use App\Models\Reuniao;
 use App\Services\ImagemService;
+use App\Services\ProfessorService;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
@@ -83,22 +84,9 @@ class PerfilProfessorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(ProfessorRequest $request, Professor $professor)
+    public function update(ProfessorRequest $request, ProfessorService $service, Professor $professor)
     {
-        //validação
-        $dados = $request->validated();
-
-        if ($request->hasFile('foto') && $request->file('foto')->isValid()) {
-            // Remove foto antiga se existir
-            ImagemService::delete($professor->foto);
-            // Armazena nova foto
-            $dados['foto'] = ImagemService::saveAsWebp(
-                $request->file('foto'),
-                'fotos_professores'
-            );
-        }
-
-        $professor->update($dados);
+        $professor = $service->atualizar($professor, $request->validated());
 
         return redirect()->route('perfil.professor.show', ['professor' => $professor])->with('success', 'Dados atualizados com sucesso!');
     }

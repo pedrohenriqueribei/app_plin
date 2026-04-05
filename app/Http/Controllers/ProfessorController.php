@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Enums\EstadoCivil;
+use App\Http\Requests\ProfessorRequest;
 use App\Models\ClasseAluno;
 use App\Models\Igreja;
 use App\Models\Pai;
 use App\Models\Professor;
 use App\Services\ImagemService;
+use App\Services\ProfessorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -45,25 +47,12 @@ class ProfessorController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(ProfessorRequest $request, ProfessorService $service)
     {
         
-        //validação
-        $request->validate($this->regras(), $this->mensagens() );
+        $professor = $service->criar($request->validated());
 
-        //pega todos os dados do request
-        $dados = $request->all();
-        // Verifica e armazena a foto
-        if ($request->hasFile('foto')) {
-            $dados['foto'] = ImagemService::saveAsWebp(
-                $request->file('foto'),
-                'fotos_professores'
-            );
-        }
-
-        Professor::create($dados);
-
-        return redirect()->route('admin.professor.index');
+        return redirect()->route('admin.professor.index')->with('success', "Perfil para professor ". $professor->primeiro_nome." criado com sucesso!");
     }
 
     public function classesPorIgreja($igrejaId)
@@ -96,30 +85,12 @@ class ProfessorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Professor $professor)
+    public function update(ProfessorRequest $request, ProfessorService $service, Professor $professor)
     {
-        //validação
-        $request->validate($this->regras($professor), $this->mensagens());
-
-        // Pega os dados exceto campos sensíveis ou que exigem tratamento especial
-        $dados = $request->except(['cpf', 'foto']);
-
-        // Verifica e armazena a nova foto (se enviada)
-        if ($request->hasFile('foto')) {
-            // Deleta a foto antiga, se existir
-            ImagemService::delete($professor->foto);
-
-            // Armazena a nova foto
-            $dados['foto'] = ImagemService::saveAsWebp(
-                $request->file('foto'),
-                'fotos_professores'
-            );
-        }
-
-        $professor->update($dados);
+        $professor = $service->atualizar($professor, $request->validated());
 
         //redireciona
-        return redirect()->route('admin.professor.show', ['professor' => $professor]);
+        return redirect()->route('admin.professor.show', ['professor' => $professor])->with('success', "Perfil de ".$professor->primeiro_nome." atualizado com sucesso");
     }
 
     /**
