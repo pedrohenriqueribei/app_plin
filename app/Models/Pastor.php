@@ -148,21 +148,21 @@ class Pastor extends Model
     protected static function booted()
     {
         static::creating(function ($model) {
-            $model->created_by = auth('coordenador')->id();
+            $model->created_by = auth('user_admin')->id();
         });
 
         static::updating(function ($model) {
-            $model->updated_by = auth('coordenador')->id();
+            $model->updated_by = auth('user_admin')->id();
         });
     }
 
     public function criador()
     {
-        return $this->belongsTo(Coordenador::class, 'created_by');
+        return $this->belongsTo(UserAdmin::class, 'created_by');
     }
 
     public function atualizador()
     {
-        return $this->belongsTo(Coordenador::class, 'updated_by');
+        return $this->belongsTo(UserAdmin::class, 'updated_by');
     }
 }
