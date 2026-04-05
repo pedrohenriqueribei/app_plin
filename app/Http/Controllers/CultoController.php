@@ -8,6 +8,7 @@ use App\Models\Crianca;
 use App\Models\Culto;
 use App\Models\Escala;
 use App\Models\Igreja;
+use App\Services\CultoService;
 use App\Services\ImagemService;
 use Carbon\Carbon;
 use Exception;
@@ -37,32 +38,16 @@ class CultoController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(CultoRequest $request, Coordenador $coordenador, Igreja $igreja)
+    public function store(CultoRequest $request, CultoService $service, Coordenador $coordenador, Igreja $igreja)
     {
-        $dados = $request->validated();
-        //$dados = $request->all();
+        $culto = $service->criar($request->validated(), $igreja);
 
-        //criar um culto
-        $culto = new Culto($dados);
-
-        //vincular a igreja
-        $culto['igreja_id'] = $igreja->id;
-
-        //verifica e armazena o banner
-        if($request->hasFile('banner')){
-
-            $culto['banner'] = ImagemService::saveAsWebp(
-                $request->file('banner'),
-                'banners_cultos'
-            );
-            
-        }
-
-        $culto = $culto->save();
-
-        return redirect()->route('perfil.coordenador.igreja.show', [
-            'coordenador' => $coordenador, 'igreja' => $igreja])
-            ->with('success', 'Culto criado com sucesso.');;
+        return redirect()->route('perfil.coordenador.igreja.show', 
+            [
+                'coordenador' => $coordenador, 
+                'igreja' => $igreja
+            ])
+            ->with('success', "Culto $culto->nome atualizado com sucesso!!");
     }
 
     /**
@@ -87,28 +72,16 @@ class CultoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(CultoRequest $request, Coordenador $coordenador, Igreja $igreja, Culto $culto)
+    public function update(CultoRequest $request, CultoService $service, Coordenador $coordenador, Igreja $igreja, Culto $culto)
     {
-        //validação
-        $dados = $request->validated();
-        
-        //verifica e armazena o banner
-        if($request->hasFile('banner')){
-           
-            $dados['banner'] = ImagemService::saveAsWebp(
-                $request->file('banner'),
-                'banners_cultos'
-            );
-            
-        }
-
-        $culto->update($dados);
+        $culto = $service->atualizar($culto, $request->validated());
 
         return redirect()->route('perfil.coordenador.igreja.culto.show', [
             'coordenador' => $coordenador,
             'igreja' => $igreja,
             'culto' => $culto
-        ]);
+        ])
+        ->with('success', "Culto $culto->nome atualizado com sucesso!!");
     }
 
     /**
