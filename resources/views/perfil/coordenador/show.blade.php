@@ -37,7 +37,7 @@
 
                 <div class="flex flex-col items-center p-4 rounded-2xl border border-green-100 bg-green-50">
                     <span class="text-[10px] uppercase font-bold text-green-400 tracking-widest">Equipe</span>
-                    <span class="text-3xl font-black text-green-700">{{ $igreja->professores->count() }}</span>
+                    <span class="text-3xl font-black text-green-700">{{ $igreja->professores()->ativos()->count() }}</span>
                     <span class="text-[10px] text-green-400 font-medium">Professores</span>
                 </div>
             </div>
@@ -163,6 +163,13 @@
                                                 <a href="{{ route('perfil.coordenador.professor.show', ['coordenador' => $coordenador, 'professor' => $professor]) }}" 
                                                    class="text-sm font-bold text-gray-700 group-hover:text-green-600 transition-colors leading-none block">
                                                     {{ $professor->nome }}
+                                                    @if($professor->apoio)
+                                                        <span class=" bottom-0 left-1/2 -translate-x-1/2 
+                                                                    bg-yellow-300 text-yellow-900 text-[10px] font-bold 
+                                                                    px-2 py-0.5 rounded-full shadow-md z-20">
+                                                            Apoio
+                                                        </span>
+                                                    @endif
                                                 </a>
                                                 <span class="text-[10px] text-gray-400">{{ $professor->email }}</span>
                                             </div>

@@ -125,6 +125,80 @@
             window.location.hash = 'search';
         </script>
     @endif
+
+    <!-- COORDENADORES -->
+    <section class="mb-12">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                <span class="w-2 h-6 bg-violet-500 rounded-full"></span> 
+                Coordenadores
+            </h3>
+            <span class="text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                {{ $igreja->coordenadores()->ativos()->count() }} Coordenadores
+            </span>
+        </div>
+
+        <div class="mb-6">
+            <form action="{{ route('perfil.coordenador.igreja.show', [$coordenador, $igreja]) }}" method="GET" class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <ion-icon name="search-outline" class="text-slate-400 text-xl group-focus-within:text-violet-500 transition-colors"></ion-icon>
+                </div>
+                
+                <input type="text" 
+                    name="search_coordenador" 
+                    value="{{ request('search_coordenador') }}" 
+                    placeholder="Buscar coordenador pelo nome..." 
+                    class="block w-full pl-12 pr-4 py-4 bg-white border border-slate-100 rounded-[1.5rem] shadow-sm focus:ring-4 focus:ring-violet-100 focus:border-violet-200 outline-none transition-all text-slate-600 font-medium">
+                
+                @if(request('search_coordenador'))
+                    <a href="{{ route('perfil.coordenador.igreja.show', [$coordenador, $igreja]) }}" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-red-500">
+                        <ion-icon name="close-circle" class="text-xl"></ion-icon>
+                    </a>
+                @endif
+            </form>
+        </div>
+
+        @if($coordenadores && count($coordenadores) > 0)
+            <div id="search-coordenadores" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                @foreach($coordenadores as $coord)
+                    <a href="#" 
+                    class="group bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center">
+                        
+                        <div class="relative w-24 h-24 mb-4">
+                            @if($coord->foto)
+                                <img src="{{ asset('storage/' . $coord->foto) }}" 
+                                    class="w-full h-full object-cover rounded-full border-4 border-white shadow-md relative z-10">
+                            @else
+                                <div class="w-full h-full bg-gray-200 rounded-full flex items-center justify-center text-gray-500 text-xl">
+                                    {{ substr($coord->nome, 0, 1) }}
+                                </div>
+                            @endif
+                        </div>
+                            
+                        <h4 class="font-bold text-gray-800 group-hover:text-violet-600 transition-colors line-clamp-1">
+                            {{ $coord->nome }}
+                        </h4>
+                        
+                        <div class="mt-auto pt-4 w-full border-t border-gray-50 flex justify-center">
+                            <span class="text-xs font-semibold text-gray-400 group-hover:text-violet-600 flex items-center gap-1 transition-colors">
+                                {{ $coord->funcao}}
+                            </span>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        @else
+            <div class="bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl p-10 text-center text-gray-400">
+                <p>Nenhum coordenador cadastrado nesta unidade.</p>
+            </div>
+        @endif
+
+        {{-- LINKS DE PAGINAÇÃO --}}
+        <div class="mt-8">
+            {{ $coordenadores->withQueryString()->links() }}
+        </div>
+    </section>
+
     <!-- PROFESSORES -->
     <section class="mb-12">
         <div class="flex items-center justify-between mb-6">
@@ -133,7 +207,7 @@
                 Professores
             </h3>
             <span class="text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                {{ count($igreja->professores) }} Professores
+                {{ $igreja->professores()->ativos()->count() }} Professores
             </span>
         </div>
 

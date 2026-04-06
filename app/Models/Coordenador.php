@@ -6,6 +6,7 @@ use App\Enums\EstadoCivil;
 use App\Enums\Sexo;
 use App\Traits\HasAudit;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -163,6 +164,14 @@ class Coordenador extends Authenticatable
     public function equipes()
     {
         return $this->morphMany(Integrante::class, 'integrante');
+    }
+
+    public function scopeAtivos(Builder $query): Builder
+    {
+        return $query->where(function ($q) {
+            $q->whereNull('dt_saida')
+            ->orWhere('dt_saida', '>', now());
+        });
     }
 
     /**

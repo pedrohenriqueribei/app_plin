@@ -50,13 +50,20 @@ class PerfilCoordenadorIgrejaController extends Controller
 
         // Pagina o resultado (mantendo o filtro)
         $professores = $query->paginate(12);
+        
+        $coordenadores = Coordenador::ativos()
+            ->where('igreja_id', $igreja->id)
+            ->paginate(10);
+
+        $igreja = Igreja::with(['coordenadores' => fn($q) => $q->ativos()])->findOrFail($igreja->id);
 
         return view('perfil.coordenador.igreja.show', [
             'coordenador' => $coordenador, 
             'igreja' => $igreja, 
             'classes' => $igreja->classeAlunos,
             'professores' => $professores,
-            'hasSearch' => $request->filled('search')
+            'hasSearch' => $request->filled('search'),
+            'coordenadores' => $coordenadores
         ]);
     }
 
