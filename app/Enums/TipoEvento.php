@@ -6,6 +6,7 @@ enum TipoEvento : string
 {
     //tipos de eventos
     case CONGRESSO = 'congresso';
+    case ACAMPAMENTO = 'acampamento';
     case CAMPANHA = 'campanha';
     case FESTA = 'festa';
     case ANIVERSARIO = 'aniversario';
@@ -16,6 +17,7 @@ enum TipoEvento : string
     public function label(): string {
         return match($this) {
             self::CONGRESSO => 'Congresso',
+            self::ACAMPAMENTO => 'Acampamento',
             self::CAMPANHA => 'Campanha',
             self::FESTA => 'Festa',
             self::ANIVERSARIO => 'Aniversário',
