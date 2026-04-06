@@ -26,13 +26,17 @@ class ProfessorAgendaController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | Dias do mês
+        | Dias do calendário (com ajuste de semana)
         |--------------------------------------------------------------------------
         */
+        $inicioCalendario = $inicioMes->copy()->startOfWeek(); // domingo
+        $fimCalendario    = $fimMes->copy()->endOfWeek();     // sábado
+
         $diasDoMes = collect();
 
-        $diaAtual = $inicioMes->copy();
-        while ($diaAtual <= $fimMes) {
+        $diaAtual = $inicioCalendario->copy();
+
+        while ($diaAtual <= $fimCalendario) {
             $diasDoMes->push($diaAtual->copy());
             $diaAtual->addDay();
         }
