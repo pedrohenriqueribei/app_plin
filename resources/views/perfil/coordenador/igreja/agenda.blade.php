@@ -92,7 +92,7 @@
                                         'culto_id' => $item['model']->id
                                     ]);
                                 } elseif ($isEvento) {
-                                    $route = route('perfil.coordenador.igreja.escala.evento.show', [
+                                    $route = route('perfil.coordenador.igreja.evento.show', [
                                         'coordenador' => $coordenador,
                                         'igreja' => $igreja,
                                         'evento' => $item['model']
