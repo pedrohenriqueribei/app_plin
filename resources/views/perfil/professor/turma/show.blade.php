@@ -258,6 +258,9 @@
         @endif
     </div>
 
+    <p class="text-xs text-gray-600">Escala criada por: {{ $escala->criador->nome ?? 'sem registro' }}</p>
+    <p class="text-xs text-gray-600">Escala atualizada por: {{ $escala->atualizador->nome ?? 'sem registro' }}</p>
+
     <div class="mt-12 flex flex-col items-center gap-4">
         <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor ]) }}" 
            class="px-12 py-3 bg-slate-800 text-white font-bold rounded-2xl hover:bg-black transition-all shadow-xl text-xs uppercase tracking-widest">

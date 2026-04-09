@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\EstadoCivil;
 use App\Enums\Sexo;
 use App\Enums\StatusEscala;
+use App\Traits\HasAudit;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -22,6 +23,9 @@ class Professor extends Authenticatable
 
     //serve para login/senha/reset de senha
     use Notifiable;
+
+    //auditoria
+    use HasAudit;
     
     protected $table = 'professores';
 
@@ -294,5 +298,18 @@ class Professor extends Authenticatable
     {
         return $this->morphMany(Integrante::class, 'integrante')
             ->where('realizado', false);
+    }
+
+    /**
+     * Auditoria
+     */
+    public function criador()
+    {
+        return $this->morphTo(null, 'created_by_type', 'created_by');
+    }
+
+    public function atualizador()
+    {
+        return $this->morphTo(null, 'updated_by_type', 'updated_by');
     }
 }

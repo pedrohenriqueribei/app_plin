@@ -86,24 +86,13 @@ class Culto extends Model
     }
 
     //auditoria
-    protected static function booted()
-    {
-        static::creating(function ($model) {
-            $model->created_by = auth('coordenador')->id();
-        });
-
-        static::updating(function ($model) {
-            $model->updated_by = auth('coordenador')->id();
-        });
-    }
-
     public function criador()
     {
-        return $this->belongsTo(Coordenador::class, 'created_by');
+        return $this->morphTo(null, 'created_by_type', 'created_by');
     }
 
     public function atualizador()
     {
-        return $this->belongsTo(Coordenador::class, 'updated_by');
+        return $this->morphTo(null, 'updated_by_type', 'updated_by');
     }
 }

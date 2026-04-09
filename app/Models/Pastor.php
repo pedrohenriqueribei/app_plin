@@ -145,24 +145,13 @@ class Pastor extends Model
     /**
      * Auditoria
      */
-    protected static function booted()
-    {
-        static::creating(function ($model) {
-            $model->created_by = auth('user_admin')->id();
-        });
-
-        static::updating(function ($model) {
-            $model->updated_by = auth('user_admin')->id();
-        });
-    }
-
     public function criador()
     {
-        return $this->belongsTo(UserAdmin::class, 'created_by');
+        return $this->morphTo(null, 'created_by_type', 'created_by');
     }
 
     public function atualizador()
     {
-        return $this->belongsTo(UserAdmin::class, 'updated_by');
+        return $this->morphTo(null, 'updated_by_type', 'updated_by');
     }
 }
