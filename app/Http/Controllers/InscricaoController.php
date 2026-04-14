@@ -8,6 +8,8 @@ use App\Models\Coordenador;
 use App\Models\Igreja;
 use App\Models\Inscricao;
 use App\Services\ImagemService;
+use App\Services\InscricaoService;
+use App\Services\ParcelamentoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -24,18 +26,17 @@ class InscricaoController extends Controller
         return view('perfil.coordenador.igreja.inscricao.create');
     }
 
-    public function store(InscricaoRequest $request)
+    public function store(InscricaoRequest $request, InscricaoService $service, ParcelamentoService $parcelamentoService)
     {
-        $data = $request->validated();
+        
+        $inscricao = $service->salvar($request->validated());
 
-        if ($request->hasFile('comprovante')) {
-            $dada['comprovante'] = ImagemService::saveAsWebp(
-                $request->file('comprovante'),
-                'comprovantes'
-            );
-        }
-
-        Inscricao::create($data);
+        $parcelamentoService->gerar(
+            inscricaoId: $inscricao->id,
+            valorTotal: $request->valor_total,
+            quantidadeParcelas: $request->parcelamento,
+            primeiroVencimento: now()
+        );
 
         return redirect()->route('perfil.coordenador.igreja.inscricao.index')->with('success', 'Inscrição criada com sucesso.');
     }

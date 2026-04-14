@@ -11,8 +11,11 @@ use App\Models\Igreja;
 use App\Models\Inscricao;
 use App\Models\Mae;
 use App\Services\ImagemService;
+use App\Services\InscricaoService;
+use App\Services\ParcelamentoService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
 class MaeInscricaoController extends Controller
@@ -46,37 +49,23 @@ class MaeInscricaoController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreInscricaoRequest $request, Mae $mae, Igreja $igreja, Evento $evento)
+    public function store(StoreInscricaoRequest $request, InscricaoService $service, ParcelamentoService $parcelamentoService, Mae $mae, Igreja $igreja, Evento $evento)
     {
-        $inscricao = new Inscricao();
-        $inscricao->mae()->associate($mae);
-        $inscricao->crianca()->associate($request->input('crianca_id'));
-        $inscricao->igreja()->associate($igreja);
-        $inscricao->evento()->associate($evento);
-        $inscricao->status_pagamento = StatusPagamento::PENDENTE;
-
-        // Encontrar a classe compatível com a idade
-        $classe = ClasseAluno::where('idade_min', '<=', $inscricao->crianca->idade)
-            ->where('idade_max', '>=', $inscricao->crianca->idade)
-            ->where('igreja_id', $igreja->id)
-            ->first();
         
-        if (!$classe) {
-            return redirect()->back()->with('error', "Não há classe definida para a idade da criança.");
-        }
+        $inscricao = $service->salvar(
+            data: $request->validated(),
+            maeId: $mae->id,
+            paiId: null,
+            evento: $evento,
+            igreja: $igreja,
+        );
 
-        //associar classe
-        $inscricao->classe()->associate($classe);
-
-        // Verifica se um comprovante foi enviado
-        if ($request->hasFile('comprovante')) {
-            $inscricao->comprovante = ImagemService::saveAsWebp(
-                $request->file('comprovante'),
-                'comprovantes'
-            );
-        }
-
-        $inscricao->save();
+        $parcelamentoService->gerar(
+            inscricaoId: $inscricao->id,
+            valorTotal: $evento->taxa_inscricao,
+            quantidadeParcelas: $request->parcelamento,
+            primeiroVencimento: now()
+        );
 
         return redirect()->back()->with('success', 'Incrição feita com sucesso!!');
     }

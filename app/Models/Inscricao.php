@@ -23,7 +23,7 @@ class Inscricao extends Model
         'mae_id',
         'pai_id',
         'status_pagamento',
-        'comprovante',
+        'parcelamento',
         'igreja_id',
     ];
 
@@ -67,5 +67,24 @@ class Inscricao extends Model
     //exibir o enum
     public function getStatusPagamentoLabelAttribute(): string {
         return $this->status_pagamento?->label() ?? 'Desconhecido';
+    }
+
+    public function parcelas()
+    {
+        return $this->hasMany(ParcelaInscricao::class, 'inscricao_id');
+    }
+
+    /** ver total que já foi pago */
+    public function getTotalPagoAttribute()
+    {
+        return $this->parcelas()
+            ->where('status', 'pago')
+            ->sum('valor_parcela');
+    }
+
+    /** quitado */
+    public function isQuitado(): bool
+    {
+        return $this->parcelas()->where('status', '!=', 'pago')->count() === 0;
     }
 }

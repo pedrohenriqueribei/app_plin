@@ -43,7 +43,7 @@
                 </a>
 
                 <button type="submit" 
-                        class="w-full md:w-auto px-12 py-3 bg-indigo-600 text-white font-black rounded-2xl hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 active:scale-95 flex items-center justify-center gap-2 text-xs uppercase tracking-widest">
+                        class="w-full md:w-auto px-12 py-3 bg-green-600 text-white font-black rounded-2xl hover:bg-green-700 transition-all shadow-lg shadow-green-100 active:scale-95 flex items-center justify-center gap-2 text-xs uppercase tracking-widest">
                     <ion-icon name="save-outline" class="text-lg"></ion-icon> Salvar Alterações
                 </button>
             </div>

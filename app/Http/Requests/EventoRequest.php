@@ -60,7 +60,10 @@ class EventoRequest extends FormRequest
                 'before_or_equal:dt_inicio', // até o dia do evento
             ],
             'checkin_somente_inscritos' => 'boolean',
-            
+            'parcelamento' => ['nullable', 'integer', 'min:1', 'max:12'],
+            'idade_min'    => ['nullable', 'integer', 'min:0', 'max:11'],
+            'idade_max'    => ['nullable', 'integer', 'gte:idade_min', 'max:11'],
+            'local'        => ['nullable', 'string', 'max:100'],
         ];
     }
 
@@ -89,6 +92,21 @@ class EventoRequest extends FormRequest
 
             'checkin_somente_inscritos.boolean' => 'O campo de check-in somente para inscritos deve ser verdadeiro ou falso.',
             
+            'parcelamento.integer' => 'O parcelamento deve ser um número inteiro.',
+            'parcelamento.min'     => 'O parcelamento deve ter pelo menos 1 parcela.',
+            'parcelamento.max'     => 'O parcelamento não pode ser maior que 12 vezes',
+            
+            'idade_min.integer'    => 'A idade mínima deve ser um número inteiro.',
+            'idade_min.min'        => 'A idade mínima não pode ser negativa.',
+            'idade_min.max'        => 'A idade mínima não pode ser maior que 11 anos.',
+            
+            'idade_max.integer'    => 'A idade máxima deve ser um número inteiro.',
+            'idade_max.gte'        => 'A idade máxima deve ser maior ou igual à idade mínima.',
+            'idade_max.max'        => 'A idade máxima não pode ultrapassar 120 anos.',
+            
+            'local.string'         => 'O local deve ser um texto válido.',
+            'local.max'            => 'O local não pode ultrapassar 100 caracteres.',
+
         ];
     }
 

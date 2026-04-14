@@ -10,6 +10,8 @@ use App\Models\Igreja;
 use App\Models\Inscricao;
 use App\Models\Pai;
 use App\Services\ImagemService;
+use App\Services\InscricaoService;
+use App\Services\ParcelamentoService;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Http\Request;
@@ -48,38 +50,22 @@ class PaiInscricaoController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreInscricaoRequest $request, Pai $pai, Igreja $igreja, Evento $evento)
+    public function store(StoreInscricaoRequest $request, InscricaoService $service, ParcelamentoService $parcelamentoService, Pai $pai, Igreja $igreja, Evento $evento)
     {
-        $inscricao = new Inscricao();
-        $inscricao->pai()->associate($pai);
-        $inscricao->crianca()->associate($request->input('crianca_id'));
-        $inscricao->igreja()->associate($igreja);
-        $inscricao->evento()->associate($evento);
-        $inscricao->status_pagamento = StatusPagamento::PENDENTE;
+        $inscricao = $service->salvar(
+            data: $request->validated(),
+            maeId: null,
+            paiId: $pai->id,
+            evento: $evento,
+            igreja: $igreja,
+        );
 
-        // Encontrar a classe compatível com a idade
-        $classe = ClasseAluno::where('idade_min', '<=', $inscricao->crianca->idade)
-            ->where('idade_max', '>=', $inscricao->crianca->idade)
-            ->where('igreja_id', $igreja->id)
-            ->first();
-
-        if (!$classe) {
-            return redirect()->back()->with('error', "Não há classe definida para a idade da criança.");
-        }
-
-        //associar classe
-        $inscricao->classe()->associate($classe);
-
-        // Verifica se um comprovante foi enviado
-        if ($request->hasFile('comprovante')) {
-            $inscricao->comprovante = ImagemService::saveAsWebp(
-                $request->file('comprovante'),
-                'comprovantes'
-            );
-        }
-
-        //salvar
-        $inscricao->save();
+        $parcelamentoService->gerar(
+            inscricaoId: $inscricao->id,
+            valorTotal: $evento->taxa_inscricao,
+            quantidadeParcelas: $request->parcelamento,
+            primeiroVencimento: now()
+        );
 
         return redirect()->back()->with('success', "Sr. ".$pai->nome.", a Inscrição de seu(a) filho(a) ".$inscricao->crianca->nome.", feita com sucesso!!");
     }

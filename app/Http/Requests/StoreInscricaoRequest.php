@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\StatusPagamento;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -22,6 +23,7 @@ class StoreInscricaoRequest extends FormRequest
      */
     public function rules(): array
     {
+        $evento = $this->route('evento');
         return [
             //regras
             'crianca_id' => [
@@ -32,12 +34,14 @@ class StoreInscricaoRequest extends FormRequest
                                  ->where('crianca_id', $this->crianca_id);
                 }),
             ],
-            'comprovante' => [
-                'nullable',
-                'image',
-                'mimes:jpeg,png,jpg,gif,webp',
-                'max:5120',
-                'dimensions:min_width=100,min_height=100'
+            
+            'parcelamento' => [
+                'required',
+                'integer',
+                'min:1',
+                Rule::when($evento, function () use ($evento) {
+                    return 'max:' . $evento->parcelamento;
+                }),
             ],
         ];
     }
@@ -46,6 +50,13 @@ class StoreInscricaoRequest extends FormRequest
     {
         return [
             'crianca_id.unique' => 'Esta criança já está inscrita neste evento.',
+            'crianca_id.required'  => 'É necessário informar a criança.',
+            'crianca_id.exists'    => 'A criança selecionada não foi encontrada.',
+            // Parcelamento
+            'parcelamento.integer' => 'O parcelamento deve ser um número inteiro.',
+            'parcelamento.required'=> 'É necessário escolher a quantidade de parcelas',
+            'parcelamento.min'     => 'O parcelamento deve ter pelo menos 1 parcela.',
+            'parcelamento.max'     => 'O parcelamento não pode ser maior que o permitido pelo evento.',
         ];
     }
 }

@@ -71,7 +71,21 @@
                         <p class="text-[10px] uppercase font-black text-slate-400">Check-in</p>
                         <p class="text-sm font-bold text-slate-700">{{ $evento->checkin_somente_inscritos_label }}</p>
                     </div>
+
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Idade Mínima</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->idade_min }} anos</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Idade Máxima</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->idade_max }} anos</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Parcelamento em até</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->parcelamento }}x</p>
+                    </div>
                 </div>
+                <p class="text-slate-700 mt-4 leading-relaxed font-medium">Local: {{ $evento->local }}</p>
             </div>
         </div>
     </div>
