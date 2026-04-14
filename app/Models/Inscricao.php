@@ -22,6 +22,7 @@ class Inscricao extends Model
         'crianca_id',
         'mae_id',
         'pai_id',
+        'classe_id',
         'status_pagamento',
         'parcelamento',
         'igreja_id',
