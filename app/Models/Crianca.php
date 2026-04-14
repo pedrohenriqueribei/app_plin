@@ -76,6 +76,18 @@ class Crianca extends Model
         return $this->belongsTo(ClasseAluno::class, 'classe_aluno_id');
     }
 
+    /**
+     * Classe da criança pela idade (na igreja)
+     */
+    public function classeNaIgreja(Igreja $igreja)
+    {
+        return ClasseAluno::where('idade_min', '<=', $this->idade)
+            ->where('idade_max', '>=', $this->idade)
+            ->where('igreja_id', $igreja->id)
+            ->first();
+    }
+
+
     //gerar a idade 
     public function getIdadeAttribute()
     {

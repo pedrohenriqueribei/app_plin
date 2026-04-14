@@ -25,10 +25,7 @@ class InscricaoService
         }
 
         // Encontrar classe compatível
-        $classe = ClasseAluno::where('idade_min', '<=', $crianca->idade)
-            ->where('idade_max', '>=', $crianca->idade)
-            ->where('igreja_id', $igreja->id)
-            ->first();
+        $classe = $crianca->classeNaIgreja($igreja);
 
         if (!$classe) {
             throw ValidationException::withMessages([

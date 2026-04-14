@@ -55,7 +55,6 @@ class MaeCheckInController extends Controller
     public function checkin (CheckInRequest $request, Mae $mae){
 
         $checkIn = new CheckIn($request->validated());
-
         // Buscar a criança
         $crianca = Crianca::findOrFail($checkIn['crianca_id']);
 
@@ -77,12 +76,9 @@ class MaeCheckInController extends Controller
                 $checkIn->evento()->associate($evento);
             }
         }
-
+        
         // Encontrar a classe compatível com a idade
-        $classe = ClasseAluno::where('idade_min', '<=', $crianca->idade)
-            ->where('idade_max', '>=', $crianca->idade)
-            ->where('igreja_id', $request->input('igreja_id'))
-            ->first();
+        $classe = $crianca->classeNaIgreja($checkIn->igreja);
         
         if (!$classe) {
             return redirect()->back()->with('error', "Não há classe definida para a idade da criança.");
@@ -95,11 +91,13 @@ class MaeCheckInController extends Controller
         //associar criança
         $checkIn->crianca()->associate($crianca);
 
+        //associar igreja
+        $checkIn->igreja()->associate($checkIn->igreja);
+
+
         //associar classe
         $checkIn->classe()->associate($classe);
 
-        //associar igreja
-        $checkIn->igreja()->associate($checkIn->igreja);
 
         $checkIn->save();
 

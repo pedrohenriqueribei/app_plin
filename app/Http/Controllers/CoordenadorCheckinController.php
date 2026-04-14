@@ -115,9 +115,7 @@ class CoordenadorCheckinController extends Controller
     //atualizar turma da crianca pela idade
     public function atualizarTurma(Coordenador $coordenador, CheckIn $checkin) {
         // Encontrar a classe adequada pela idade
-        $classe = ClasseAluno::where('idade_min', '<=', $checkin->crianca->idade)
-            ->where('idade_max', '>=', $checkin->crianca->idade)
-            ->first();
+        $classe = $checkin->crianca->classeNaIgreja($checkin->igreja);
 
         if (!$classe) {
             return redirect()->back()->with('error', 'Nenhuma classe encontrada para a idade da criança.');

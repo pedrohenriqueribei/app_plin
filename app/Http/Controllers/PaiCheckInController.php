@@ -80,10 +80,7 @@ class PaiCheckInController extends Controller
         }
 
         // Encontrar a classe compatível com a idade
-        $classe = ClasseAluno::where('idade_min', '<=', $crianca->idade)
-            ->where('idade_max', '>=', $crianca->idade)
-            ->where('igreja_id', $request->input('igreja_id'))
-            ->first();
+        $classe = $crianca->classeNaIgreja($checkIn->igreja);
         
         if (!$classe) {
             return redirect()->back()->with('error', "Não há classe definida para a idade da criança.");
