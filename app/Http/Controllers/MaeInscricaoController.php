@@ -127,37 +127,8 @@ class MaeInscricaoController extends Controller
             'comprovante'     => 'required|file|mimes:jpg,jpeg,png,pdf,webp|max:2048',
         ]);
 
-        $caminhoComprovante = null;
-
-        // ✅ Upload usando seu service
-        if ($request->hasFile('comprovante')) {
-
-            $arquivo = $request->file('comprovante');
-
-            // 👉 Se for imagem → usa o service (WEBP)
-            if (in_array($arquivo->extension(), ['jpg', 'jpeg', 'png'])) {
-                
-                // remove antigo se existir
-                ImagemService::delete($parcela_inscricao->comprovante);
-
-                $caminhoComprovante = ImagemService::saveAsWebp(
-                    $arquivo,
-                    'comprovantes'
-                );
-
-            } else {
-                // 👉 Se for PDF → salva normal
-                $caminhoComprovante = $arquivo->store('comprovantes', 'public');
-            }
-        }
-
-        // ✅ Atualiza a parcela
-        $parcela_inscricao->update([
-            'forma_pagamento' => $request->forma_pagamento,
-            'dt_pagamento'    => now(),
-            'comprovante'     => $caminhoComprovante,
-            'status'          => 'aguardando_confirmacao',
-        ]);
+        //salvar comprovante
+        ParcelamentoService::salvarComprovante($parcela_inscricao, $request->forma_pagamento, $request->file('comprovante'));
 
         return redirect()
             ->route('perfil.mae.inscricao.show', [
