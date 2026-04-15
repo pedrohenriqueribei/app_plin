@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\StatusParcelaInscricao;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -22,6 +23,12 @@ class ParcelaInscricao extends Model
         'forma_pagamento',
         'comprovante',
         'confirmado_por',
+    ];
+
+    protected $casts = [
+        'status' => StatusParcelaInscricao::class,
+        'dt_vencimento' => 'date',
+        'dt_pagamento' => 'date'
     ];
 
     // Relacionamento com inscrição

@@ -1,131 +1,168 @@
 @extends('perfil.layouts.base')
 
-@section('titulo', 'Evento')
+@section('titulo', 'Detalhes da Inscrição')
 
 @section('conteudo')
 
-<!--Main-->
-<main class="max-w-3xl mx-auto mt-24 bg-white p-6 rounded shadow bg-white-300 flex-1 overflow-hidden m-3">
+<main class="max-w-6xl mx-auto px-4 pb-16 mt-2">
 
-    @component('msg_feedback_session')
-    @endcomponent
-    
-    <h1 class="titulo-1">{{ $evento->nome }}</h1>
-
-    <!-- Informações do evento -->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Informações</legend>
-    
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <!-- Banner -->
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+        <div class="flex flex-col md:flex-row">
             @if($evento->banner)
-                <div class="mb-4 md:col-span-2 text-center">
-                    <img src="{{ asset('storage/' . $evento->banner) }}" alt="Banner" class="w-40 h-40 object-cover mx-auto shadow">
+                <div class="md:w-1/3 h-64 md:h-auto overflow-hidden">
+                    <img src="{{ asset('storage/' . $evento->banner) }}" alt="Banner" class="w-full h-full object-cover">
                 </div>
             @endif
-            <div>
-                <strong>Descrição:</strong>
-                <p>{{ $evento->descricao }}</p>
-            </div>
-
-            <div>
-                <strong>Tipo do evento:</strong>
-                <p>{{ $evento->tipo_evento_enum }}</p>
-            </div>
-
-            <div>
-                <strong>Data Início:</strong>
-                <p>{{ $evento->dt_inicio_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Hora disponível para check-in</strong>
-                <p>{{ $evento->hora_inicio_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Data Término:</strong>
-                <p>{{ $evento->dt_fim_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Hora fim para check-in</strong>
-                <p>{{ $evento->hora_fim_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Taxa de Inscrição</strong>
-                <p>{{ $evento->taxa_inscricao_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Data Início das Inscrições</strong>
-                <p>{{ $evento->dt_inicio_inscricoes_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Data Limite das Inscrições</strong>
-                <p>{{ $evento->dt_limite_inscricoes_formatado }}</p>
-            </div>
-
-            <div>
-                <strong>Permite Apenas Check-in de Inscrito</strong>
-                <p>{{ $evento->checkin_somente_inscritos_label }}</p>
+            <div class="p-8 flex-1">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-[10px] font-black uppercase tracking-widest rounded-full">
+                            {{ $evento->tipo_evento_enum }}
+                        </span>
+                        <h1 class="text-4xl font-black text-slate-800 tracking-tight mt-3">{{ $evento->nome }}</h1>
+                    </div>
+                </div>
+                <p class="text-slate-500 mt-4 leading-relaxed font-medium">{{ $evento->descricao }}</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Data Início</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->dt_inicio_formatado }}</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Taxa</p>
+                        <p class="text-sm font-bold text-emerald-600">{{ $evento->taxa_inscricao_formatado }}</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Parcelamento</p>
+                        <p class="text-sm font-bold text-slate-700">Até {{ $evento->parcelamento }}x</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Local</p>
+                        <p class="text-sm font-bold text-slate-700">{{ $evento->local }}</p>
+                    </div>
+                </div>
             </div>
         </div>
-    </fieldset>
+    </div>
 
-    <br><br>
-    <!-- Inscrição em eventos-->
-    <fieldset class="w-full col-span-2 md:col-span-3 p-4 border rounded-md">
-        <legend class="text-lg font-semibold mb-2">Inscrições dos meus filhos </legend>
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+        <div class="flex flex-col md:flex-row">
+            @if($inscricao->crianca->foto)
+                <div class="md:w-1/3 h-64 md:h-auto overflow-hidden border-r border-slate-100">
+                    <img src="{{ asset('storage/' . $inscricao->crianca->foto) }}" alt="Foto da Criança" class="w-full h-full object-cover">
+                </div>
+            @endif
+            <div class="p-8 flex-1">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-6">
+                    <div>
+                        <span class="px-3 py-1 {{ $inscricao->isQuitado() ? 'bg-emerald-100 text-emerald-700' : 'bg-yellow-100 text-yellow-700' }} text-[10px] font-black uppercase tracking-widest rounded-full">
+                            {{ $inscricao->status_pagamento_label }}
+                        </span>
+                        <h2 class="text-3xl font-black text-slate-800 tracking-tight mt-2">{{ $inscricao->crianca->nome }}</h2>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-right">
+                        <p class="text-[10px] uppercase font-black text-slate-400">Total Pago</p>
+                        <p class="text-2xl font-black text-emerald-600">R$ {{ number_format($inscricao->total_pago, 2, ',', '.') }}</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="space-y-4">
+                        <h4 class="text-[11px] font-black text-indigo-500 uppercase tracking-wider">Dados Pessoais</h4>
+                        <div class="bg-slate-50 p-3 rounded-2xl">
+                            <p class="text-[10px] uppercase font-black text-slate-400">Idade</p>
+                            <p class="text-sm font-bold text-slate-700">{{ $inscricao->crianca->idade ?? 'N/A' }} anos</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl">
+                            <p class="text-[10px] uppercase font-black text-slate-400">Sexo</p>
+                            <p class="text-sm font-bold text-slate-700">{{ $inscricao->crianca->sexo == 'M' ? 'Masculino' : 'Feminino' }}</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="text-[11px] font-black text-indigo-500 uppercase tracking-wider">Filiação</h4>
+                        <div class="bg-slate-50 p-3 rounded-2xl border-l-4 border-pink-400">
+                            <p class="text-[10px] uppercase font-black text-slate-400">Mãe</p>
+                            <p class="text-sm font-bold text-slate-700">{{ $inscricao->crianca->mae->nome ?? 'Não informada' }}</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border-l-4 border-blue-400">
+                            <p class="text-[10px] uppercase font-black text-slate-400">Pai</p>
+                            <p class="text-sm font-bold text-slate-700">{{ $inscricao->crianca->pai->nome ?? 'Não informado' }}</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="text-[11px] font-black text-indigo-500 uppercase tracking-wider">Organização</h4>
+                        <div class="bg-slate-50 p-3 rounded-2xl">
+                            <p class="text-[10px] uppercase font-black text-slate-400">Classe</p>
+                            <p class="text-sm font-bold text-slate-700">{{ $inscricao->classe->nome ?? 'Não definida' }}</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl">
+                            <p class="text-[10px] uppercase font-black text-slate-400">Igreja</p>
+                            <p class="text-sm font-bold text-slate-700">{{ $inscricao->igreja->nome ?? 'N/A' }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-8 border-b border-slate-100">
+            <h3 class="text-xl font-black text-slate-800 tracking-tight">Cronograma de Pagamento</h3>
+            <p class="text-slate-500 text-sm font-medium">Detalhes das parcelas e status de confirmação</p>
+        </div>
         <div class="overflow-x-auto">
-            <table class="min-w-full bg-white border border-gray-300 shadow rounded-md">
+            <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-gray-100 text-left">
-                        <th class="py-2 px-4 border-b">Filho(a)</th>
-
-                        <th class="py-2 px-4 border-b">Classe</th>
-                        <th class="py-2 px-4 border-b">Data</th>
-                        <th class="py-2 px-4 border-b">Valor</th>
-                        <th class="py-2 px-4 border-b">Status</th>
-                        <th class="py-2 px-4 border-b">Ações</th>
+                    <tr class="bg-slate-50">
+                        <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Nº Parcela</th>
+                        <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Vencimento</th>
+                        <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Valor</th>
+                        <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Status</th>
+                        <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Confirmação</th>
                     </tr>
                 </thead>
-                <tbody>
-                    @forelse ($inscricoes as $inscricao)
-                        <tr>
-
-                            <td class="py-2 px-4 border-b">{{ $inscricao->crianca->nome }}</td>
-                            
-                            <td class="py-2 px-4 border-b">{{ $inscricao->classe->nome }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->dtInicioFormatado }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->evento->taxa_inscricao_formatado }}</td>
-                            <td class="py-2 px-4 border-b">{{ $inscricao->status_pagamento_label }}</td>
-                            <td class="py-2 px-4 border-b">
-                                <a href="{{ route('perfil.mae.inscricao.show', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento]) }}" class="link">Ver inscrição</a>
-                                <a href="{{ route('perfil.mae.inscricao.anexar.comprovante.form', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao ]) }}" class="link-yellow">Enviar Comprovante</a>
-                                
-                                <form action="{{ route('perfil.mae.inscricao.cancelar', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" method="post" >
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="link-red">Cancelar</button>
-                                </form>
-                                
+                <tbody class="divide-y divide-slate-100">
+                    @foreach($inscricao->parcelas as $parcela)
+                        <tr class="hover:bg-slate-50/50 transition-colors">
+                            <td class="px-8 py-4 font-bold text-slate-700 text-sm">{{ $parcela->numero_parcela }}ª Parcela</td>
+                            <td class="px-8 py-4 text-slate-600 text-sm font-medium">{{ \Carbon\Carbon::parse($parcela->dt_vencimento)->format('d/m/Y') }}</td>
+                            <td class="px-8 py-4 font-black text-slate-800 text-sm">R$ {{ number_format($parcela->valor_parcela, 2, ',', '.') }}</td>
+                            <td class="px-8 py-4">
+                                <span class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider {{ $parcela->status->color() }}">
+                                    {{ $parcela->status->label() }}
+                                </span>
+                            </td>
+                            <td class="px-8 py-4">
+                                @if($parcela->status == 'pago')
+                                    Pago em {{ \Carbon\Carbon::parse($parcela->dt_pagamento)->format('d/m/Y') }} 
+                                    via {{ $parcela->forma_pagamento }}
+                                @else
+                                    <a href="{{ route('perfil.mae.inscricao.anexar.comprovante.form', [$mae, $igreja, $evento, $inscricao, 'parcela_inscricao' => $parcela]) }}" 
+                                        class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-tr from-orange-500 to-amber-400 text-white text-xs font-black uppercase tracking-widest rounded-2xl shadow-lg shadow-orange-200 hover:shadow-orange-300 hover:-translate-y-0.5 transition-all duration-200 group">
+                                        
+                                        <svg class="w-5 h-5 text-white/80 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                        </svg>
+                                        
+                                        <span>Enviar Comprovante</span>
+                                    </a>
+                                @endif
                             </td>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="py-4 text-center text-gray-500">Nenhuma inscrição exibida.</td>
-                        </tr>
-                    @endforelse
+                    @endforeach
                 </tbody>
             </table>
         </div>
-    </fieldset>
+    </div>
 
-    <div class="mt-6 flex justify-center  gap-4">
-        <a href="{{ url()->previous() }}" class="bg-gray-300 text-gray-800 font-medium px-4 py-2 rounded hover:bg-gray-400 duration-200">Voltar</a>
+    <div class="mt-8 flex justify-center gap-4">
+        <a href="{{ url()->previous() }}" class="inline-flex items-center bg-slate-100 text-slate-600 font-black text-xs uppercase tracking-widest px-8 py-4 rounded-2xl hover:bg-slate-200 transition-all duration-200 shadow-sm">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Voltar
+        </a>
     </div>
 </main>
 

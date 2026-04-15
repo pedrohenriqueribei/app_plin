@@ -197,15 +197,15 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
         Route::post('{mae}/crianca/checkin', [MaeCheckInController::class, 'checkin'])->name('crianca.checkin');
 
         //inscrição
-        Route::prefix('{mae}/inscricao/{igreja}')->name('inscricao.')->group(function () {
+        Route::prefix('{mae}/igreja/{igreja}')->name('inscricao.')->group(function () {
             Route::get('/', [MaeInscricaoController::class, 'index'])->name('index');
 
             Route::get('evento/{evento}/create', [MaeInscricaoController::class, 'create'])->name('create');
             Route::post('evento/{evento}/store', [MaeInscricaoController::class, 'store'])->name('store');
-            Route::get('evento/{evento}', [MaeInscricaoController::class, 'show'])->name('show');
+            Route::get('evento/{evento}/inscricao/{inscricao}', [MaeInscricaoController::class, 'show'])->name('show');
 
-            Route::get('evento/{evento}/comprovante/{inscricao}', [MaeInscricaoController::class, 'formAnexarComprovantePagamento'])->name('anexar.comprovante.form');
-            Route::put('evento/{evento}/comprovante/{inscricao}', [MaeInscricaoController::class, 'anexarComprovantePagamento'])->name('anexar.comprovante.store');
+            Route::get('evento/{evento}/inscricao/{inscricao}/parcela/{parcela_inscricao}', [MaeInscricaoController::class, 'formAnexarComprovantePagamento'])->name('anexar.comprovante.form');
+            Route::put('evento/{evento}/inscricao/{inscricao}/parcela/{parcela_inscricao}', [MaeInscricaoController::class, 'anexarComprovanteStore'])->name('anexar.comprovante.store');
             Route::patch('evento/{evento}/cancelar/{inscricao}', [MaeInscricaoController::class, 'cancelar'])->name('cancelar');
         });
 

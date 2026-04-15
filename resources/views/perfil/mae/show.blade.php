@@ -148,8 +148,8 @@
                                         </span>
                                     </td>
                                     <td class="py-4 text-right space-x-1">
-                                        <a href="{{ route('perfil.mae.inscricao.show', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento]) }}" class="text-blue-500 hover:underline font-bold text-xs uppercase tracking-tighter">Ver</a>
-                                        <a href="{{ route('perfil.mae.inscricao.anexar.comprovante.form', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="text-amber-500 hover:underline font-bold text-xs uppercase tracking-tighter">Comprovante</a>
+                                        <a href="{{ route('perfil.mae.inscricao.show', ['mae' => $mae, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="text-blue-500 hover:underline font-bold text-xs uppercase tracking-tighter">Ver</a>
+                                        
                                     </td>
                                 </tr>
                             @empty

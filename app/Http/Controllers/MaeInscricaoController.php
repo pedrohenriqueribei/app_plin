@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\StatusPagamento;
+use App\Enums\StatusParcelaInscricao;
 use App\Http\Requests\StoreInscricaoRequest;
 use App\Models\ClasseAluno;
 use App\Models\Crianca;
@@ -10,6 +11,7 @@ use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Inscricao;
 use App\Models\Mae;
+use App\Models\ParcelaInscricao;
 use App\Services\ImagemService;
 use App\Services\InscricaoService;
 use App\Services\ParcelamentoService;
@@ -73,14 +75,11 @@ class MaeInscricaoController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Mae $mae, Igreja $igreja, Evento $evento)  : View
+    public function show(Mae $mae, Igreja $igreja, Evento $evento, Inscricao $inscricao)  : View
     {
         //
-        $inscricoes = Inscricao::where('mae_id', $mae->id)
-            ->where('evento_id', $evento->id)
-            ->get();
 
-        return view('perfil.mae.crianca.inscricao.show', ['mae' => $mae, 'igreja' => $igreja, 'evento' => $evento, 'inscricoes' => $inscricoes]);
+        return view('perfil.mae.crianca.inscricao.show', ['mae' => $mae, 'igreja' => $igreja, 'evento' => $evento, 'inscricao' => $inscricao]);
     }
 
     /**
@@ -107,34 +106,67 @@ class MaeInscricaoController extends Controller
         //
     }
 
-    //mãe anexar comprovante de pagamento
-    public function formAnexarComprovantePagamento(Mae $mae, Igreja $igreja, Evento $evento, Inscricao $inscricao) : view {
-        return view ('perfil.mae.crianca.inscricao.anexar', ['mae' => $mae, 'igreja' => $igreja, 'evento' => $evento, 'inscricao' => $inscricao]);
+    //mãe anexar comprovante de pagamento de parcela form
+    public function formAnexarComprovantePagamento(Mae $mae, Igreja $igreja, Evento $evento, Inscricao $inscricao, ParcelaInscricao $parcelaInscricao) : view {
+        return view ('perfil.mae.crianca.inscricao.anexar', ['mae' => $mae, 'igreja' => $igreja, 'evento' => $evento, 'inscricao' => $inscricao, 'parcela_inscricao' => $parcelaInscricao]);
     }
 
-    public function anexarComprovantePagamento(Request $request, Mae $mae, Igreja $igreja, Evento $evento, Inscricao $inscricao)  {
-        //validação
-         $validated = $request->validate([
-            'comprovante' => [
-                'required',
-                'image',
-                'mimes:jpeg,png,jpg,gif,webp,pdf',
-                'max:5120',
-                'dimensions:min_width=100,min_height=100'
-            ],
+
+    //atualizar com o comprovante em anexo
+    public function anexarComprovanteStore(
+        Request $request,
+        $mae,
+        $igreja,
+        $evento,
+        $inscricao,
+        ParcelaInscricao $parcela_inscricao
+    ){
+        // ✅ Validação
+        $request->validate([
+            'forma_pagamento' => 'required|in:PIX,Cartão,Boleto,Dinheiro',
+            'comprovante'     => 'required|file|mimes:jpg,jpeg,png,pdf,webp|max:2048',
         ]);
 
-        // Aqui você pode salvar o comprovante, exemplo:
-        if ($request->hasFile('comprovante')) {
-            $inscricao->comprovante = ImagemService::saveAsWebp(
-                $request->file('comprovante'),
-                'comprovantes'
-            );
+        $caminhoComprovante = null;
 
-            $inscricao->update();
+        // ✅ Upload usando seu service
+        if ($request->hasFile('comprovante')) {
+
+            $arquivo = $request->file('comprovante');
+
+            // 👉 Se for imagem → usa o service (WEBP)
+            if (in_array($arquivo->extension(), ['jpg', 'jpeg', 'png'])) {
+                
+                // remove antigo se existir
+                ImagemService::delete($parcela_inscricao->comprovante);
+
+                $caminhoComprovante = ImagemService::saveAsWebp(
+                    $arquivo,
+                    'comprovantes'
+                );
+
+            } else {
+                // 👉 Se for PDF → salva normal
+                $caminhoComprovante = $arquivo->store('comprovantes', 'public');
+            }
         }
 
-        return redirect()->back()->with('success', 'Comprovante enviado com sucesso! Vamos analisar as informações passadas e em breve confirmaremos a inscrição.');
+        // ✅ Atualiza a parcela
+        $parcela_inscricao->update([
+            'forma_pagamento' => $request->forma_pagamento,
+            'dt_pagamento'    => now(),
+            'comprovante'     => $caminhoComprovante,
+            'status'          => 'aguardando_confirmacao',
+        ]);
+
+        return redirect()
+            ->route('perfil.mae.inscricao.show', [
+                'mae'       => $mae,
+                'igreja'    => $igreja,
+                'evento'    => $evento,
+                'inscricao' => $inscricao,
+            ])
+            ->with('success', 'Comprovante enviado com sucesso!');
     }
 
     //mãe cancelar inscrição de filho
