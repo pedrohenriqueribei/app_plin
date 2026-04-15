@@ -100,7 +100,7 @@ Route::get('igreja/{igreja}/eventos', function($igrejaId){
     }
     //para caso login de pai
     if(auth('pai')->check()){
-        return redirect()->route('perfil.pai.inscricao.index', ['igreja' => $igrejaId]);
+        return redirect()->route('perfil.pai.inscricao.index', ['igreja' => $igrejaId, 'pai' => auth('pai')->user() ]);
     }
     // Se não estiver logado ou for outro tipo de usuário
     return redirect()->route('login')->with('error', 'Você precisa estar autenticado como pai ou mãe para acessar o check-in.');
