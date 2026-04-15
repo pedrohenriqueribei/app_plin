@@ -265,10 +265,10 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
 
             Route::get ('evento/{evento}/create', [PaiInscricaoController::class, 'create'])->name('create');
             Route::post('evento/{evento}/store', [PaiInscricaoController::class, 'store'])->name('store');
-            Route::get ('evento/{evento}', [PaiInscricaoController::class, 'show'])->name('show');
+            Route::get ('evento/{evento}/inscricao/{inscricao}', [PaiInscricaoController::class, 'show'])->name('show');
 
-            Route::get  ('evento/{evento}/comprovante/{inscricao}', [PaiInscricaoController::class, 'formAnexarComprovantePagamento'])->name('anexar.comprovante.form');
-            Route::put  ('evento/{evento}/comprovante/{inscricao}', [PaiInscricaoController::class, 'anexarComprovantePagamento'])->name('anexar.comprovante.store');
+            Route::get  ('evento/{evento}/inscricao/{inscricao}/parcela/{parcela_inscricao}', [PaiInscricaoController::class, 'formAnexarComprovantePagamento'])->name('anexar.comprovante.form');
+            Route::put  ('evento/{evento}/inscricao/{inscricao}/parcela/{parcela_inscricao}', [PaiInscricaoController::class, 'anexarComprovanteStore'])->name('anexar.comprovante.store');
             Route::patch('evento/{evento}/cancelar/{inscricao}', [PaiInscricaoController::class, 'cancelar'])->name('cancelar');
         });
     });

@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Models\ParcelaInscricao;
-use App\Models\ParcelamentoInscricao;
+use Illuminate\Http\UploadedFile;
 use Carbon\Carbon;
 
 class ParcelamentoService
@@ -40,4 +40,40 @@ class ParcelamentoService
             ]);
         }
     }
+
+    /** Salvar comprovante de pagamento de parcela */
+    public static function salvarComprovante(
+        ParcelaInscricao $parcela,
+        string $formaPagamento,
+        UploadedFile $arquivo
+    ): ParcelaInscricao {
+        // Remove comprovante antigo se existir
+        if ($parcela->comprovante) {
+            ImagemService::delete($parcela->comprovante);
+        }
+
+        $caminhoComprovante = null;
+
+        // Se for imagem → converte para WEBP
+        if (in_array($arquivo->extension(), ['jpg', 'jpeg', 'png'])) {
+            $caminhoComprovante = ImagemService::saveAsWebp(
+                $arquivo,
+                'comprovantes'
+            );
+        } else {
+            // Se for PDF ou outro permitido → salva normal
+            $caminhoComprovante = $arquivo->store('comprovantes', 'public');
+        }
+
+        // Atualiza a parcela
+        $parcela->update([
+            'forma_pagamento' => $formaPagamento,
+            'dt_pagamento'    => now(),
+            'comprovante'     => $caminhoComprovante,
+            'status'          => 'aguardando_confirmacao',
+        ]);
+
+        return $parcela;
+    }
+
 }

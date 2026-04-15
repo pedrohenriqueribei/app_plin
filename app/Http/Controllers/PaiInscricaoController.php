@@ -9,6 +9,7 @@ use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Inscricao;
 use App\Models\Pai;
+use App\Models\ParcelaInscricao;
 use App\Services\ImagemService;
 use App\Services\InscricaoService;
 use App\Services\ParcelamentoService;
@@ -73,14 +74,9 @@ class PaiInscricaoController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Pai $pai, Igreja $igreja, Evento $evento)
-    {
-        //
-        $inscricoes = Inscricao::where('pai_id', $pai->id)
-            ->where('evento_id', $evento->id)
-            ->get();
-        
-        return view('perfil.pai.crianca.inscricao.show', ['pai' => $pai, 'igreja' => $igreja, 'evento' => $evento, 'inscricoes' => $inscricoes]);
+    public function show(Pai $pai, Igreja $igreja, Evento $evento, Inscricao $inscricao)
+    {     
+        return view('perfil.pai.crianca.inscricao.show', ['pai' => $pai, 'igreja' => $igreja, 'evento' => $evento, 'inscricao' => $inscricao]);
     }
 
     /**
@@ -108,32 +104,30 @@ class PaiInscricaoController extends Controller
     }
 
     //view anexar comprovante de pagamento
-    public function formAnexarComprovantePagamento(Pai $pai, Igreja $igreja, Evento $evento, Inscricao $inscricao) {
-        return view ('perfil.pai.crianca.inscricao.anexar', ['pai' => $pai, 'igreja' => $igreja, 'evento' => $evento, 'inscricao' => $inscricao]);
+    public function formAnexarComprovantePagamento(Pai $pai, Igreja $igreja, Evento $evento, 
+        Inscricao $inscricao, ParcelaInscricao $parcela_inscricao) {
+        
+        return view ('perfil.pai.crianca.inscricao.anexar', [
+            'pai' => $pai, 
+            'igreja' => $igreja, 
+            'evento' => $evento, 
+            'inscricao' => $inscricao,
+            'parcela_inscricao' => $parcela_inscricao
+            ]);
     }
 
     //anexar comprovante de pagamento
-    public function anexarComprovantePagamento(Request $request, Pai $pai, Igreja $igreja, Evento $evento, Inscricao $inscricao) {
-        //validação
-        $validated = $request->validate([
-            'comprovante' => [
-                'required',
-                'image',
-                'mimes:jpeg,png,jpg,gif,webp',
-                'max:5120',
-                'dimensions:min_width=100,min_height=100'
-            ]
+    public function anexarComprovanteStore(Request $request, Pai $pai, Igreja $igreja, Evento $evento, 
+        Inscricao $inscricao, ParcelaInscricao $parcela_inscricao) {
+        
+        // ✅ Validação
+        $request->validate([
+            'forma_pagamento' => 'required|in:PIX,Cartão,Boleto,Dinheiro',
+            'comprovante'     => 'required|file|mimes:jpg,jpeg,png,pdf,webp|max:2048',
         ]);
 
-        //salvar o comprovante
-        if($request->hasFile('comprovante')) {
-            $inscricao->comprovante = ImagemService::saveAsWebp(
-                $request->file('comprovante'),
-                'comprovantes'
-            );
-            
-            $inscricao->update();
-        }
+        //salvar comprovante
+        ParcelamentoService::salvarComprovante($parcela_inscricao, $request->forma_pagamento, $request->file('comprovante'));
 
         return redirect()->back()->with('success', 'Comprovante de pagamento enviado para análise.');
     }

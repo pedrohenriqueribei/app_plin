@@ -150,8 +150,7 @@
                                     </td>
                                     <td class="py-4 text-right">
                                         <div class="flex flex-col gap-1 items-end">
-                                            <a href="{{ route('perfil.pai.inscricao.show', ['pai' => $pai, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento]) }}" class="text-[10px] font-black text-blue-600 hover:underline uppercase tracking-widest">Detalhes</a>
-                                            <a href="{{ route('perfil.pai.inscricao.anexar.comprovante.form', ['pai' => $pai, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="text-[10px] font-black text-amber-600 hover:underline uppercase tracking-widest">Pagar</a>
+                                            <a href="{{ route('perfil.pai.inscricao.show', ['pai' => $pai, 'igreja' => $inscricao->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="text-[10px] font-black text-blue-600 hover:underline uppercase tracking-widest">Detalhes</a>
                                         </div>
                                     </td>
                                 </tr>
