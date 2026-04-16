@@ -3,22 +3,27 @@
 namespace App\Http\Controllers;
 
 use App\Enums\StatusPagamento;
+use App\Enums\StatusParcelaInscricao;
 use App\Http\Requests\InscricaoRequest;
 use App\Models\Coordenador;
+use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Inscricao;
+use App\Models\ParcelaInscricao;
 use App\Services\ImagemService;
 use App\Services\InscricaoService;
 use App\Services\ParcelamentoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
+use function Symfony\Component\Clock\now;
+
 class InscricaoController extends Controller
 {
-    public function index()
+    public function index(Coordenador $coordenador)
     {
         $inscricoes = Inscricao::with(['evento', 'crianca', 'igreja', 'mae', 'pai'])->latest()->paginate(10);
-        return view('perfil.coordenador.igreja.inscricao.index', compact('inscricoes'));
+        return view('perfil.coordenador.igreja.inscricao.index', compact('coordenador','inscricoes'));
     }
 
     public function create()
@@ -26,29 +31,19 @@ class InscricaoController extends Controller
         return view('perfil.coordenador.igreja.inscricao.create');
     }
 
-    public function store(InscricaoRequest $request, InscricaoService $service, ParcelamentoService $parcelamentoService)
+    public function store(InscricaoRequest $request, InscricaoService $service, ParcelamentoService $parcelamentoService, Coordenador $coordenador, Evento $evento, Igreja $igreja)
     {
         
-        $inscricao = $service->salvar($request->validated());
-
-        $parcelamentoService->gerar(
-            inscricaoId: $inscricao->id,
-            valorTotal: $request->valor_total,
-            quantidadeParcelas: $request->parcelamento,
-            primeiroVencimento: now()
-        );
-
-        return redirect()->route('perfil.coordenador.igreja.inscricao.index')->with('success', 'Inscrição criada com sucesso.');
     }
 
-    public function show(Inscricao $inscricao)
+    public function show(Coordenador $coordenador, Evento $evento, Igreja $igreja, Inscricao $inscricao)
     {
-        return view('perfil.coordenador.igreja.inscricao.show', compact('inscricao'));
+        return view('perfil.coordenador.igreja.inscricao.show', compact('coordenador', 'evento','inscricao'));
     }
 
-    public function edit(Inscricao $inscricao)
+    public function edit(Coordenador $coordenador, Inscricao $inscricao)
     {
-        return view('perfil.coordenador.igreja.inscricao.edit', compact('inscricao'));
+        return view('perfil.coordenador.igreja.inscricao.edit', compact('coordenador','inscricao'));
     }
 
     public function update(InscricaoRequest $request, Inscricao $inscricao)
@@ -88,13 +83,22 @@ class InscricaoController extends Controller
         return view ('perfil.coordenador.igreja.inscricao.comprovante', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]);
     }
 
-    //confirmar pagamento
-    public function confirmarPagamento (Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao) {
-        $inscricao->status_pagamento = StatusPagamento::PAGO;
+    //confirmar pagamento da parcela
+    public function confirmarPagamento (Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao, ParcelaInscricao $parcela_inscricao) {
+        $parcela_inscricao->status = StatusParcelaInscricao::PAGO;
+        $parcela_inscricao->confirmado_por = $coordenador->id;
+        $parcela_inscricao->dt_pagamento = now();
 
-        $inscricao->update();
+        $parcela_inscricao->update();
 
-        return redirect()->back()->with('success', 'Pagamento confirmado para inscrição de '. $inscricao->crianca->nome);
+        //verifica se todas as parcelas estão pagas
+        if ($inscricao->isQuitado()) {
+            $inscricao->update([
+                'status_pagamento' => StatusPagamento::PAGO
+            ]);
+        }
+
+        return redirect()->back()->with('success', "Pagamento da parcela nº $parcela_inscricao->numero_parcela confirmado para inscrição de ". $inscricao->crianca->nome);
     }
 
     //cancelar inscrição

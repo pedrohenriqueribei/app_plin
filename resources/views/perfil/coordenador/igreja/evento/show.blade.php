@@ -5,7 +5,7 @@
 @section('conteudo')
 @php use App\Enums\StatusEscala; @endphp
 
-<main class="max-w-6xl mx-auto px-4 pb-16 mt-24">
+<main class="max-w-6xl mx-auto px-4 pb-16 mt-2">
 
     <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
         <div class="flex flex-col md:flex-row">
@@ -260,7 +260,7 @@
         <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-emerald-50/30">
                 <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
-                    <ion-icon name="basketball" class="text-blue-500 w-8 h-8"></ion-icon> Inscrições
+                    <ion-icon name="basketball" class="text-yellow-500 w-8 h-8"></ion-icon> Inscrições
                     
                 </h2>
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $evento->inscricoes->count() }} crianças</span>
@@ -272,19 +272,29 @@
                             <tr class="hover:bg-slate-50 transition-colors">
                                 <td class="px-4 py-3">
                                     <div class="flex items-center justify-between">
-                                        <div class="flex items-center gap-3">
-                                            <img src="{{ $inscricao->crianca->foto ? asset('storage/' . $inscricao->crianca->foto) : asset('images/default_kid.png') }}" class="w-10 h-10 rounded-full object-cover">
-                                            <div>
-                                                <p class="text-xs font-black text-slate-700">{{ $inscricao->crianca->nome }}</p>
-                                                <p class="text-[9px] font-bold {{ $inscricao->status_pagamento_label == 'Pago' ? 'text-emerald-500' : 'text-amber-500' }} uppercase">{{ $inscricao->status_pagamento_label }}</p>
+                                        <a href="{{ route('perfil.coordenador.igreja.inscricao.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao ]) }}" class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded-lg font-bold hover:bg-slate-200 transition-all">
+                                            <div class="flex items-center gap-3">
+                                                <img src="{{ $inscricao->crianca->foto ? asset('storage/' . $inscricao->crianca->foto) : asset('images/default_kid.png') }}" class="w-10 h-10 rounded-full object-cover">
+                                                <div>
+                                                    <p class="text-xs font-black text-slate-700">{{ $inscricao->crianca->nome }}</p>
+                                                    <p class="text-[9px] font-bold {{ $inscricao->status_pagamento_label == 'Pago' ? 'text-emerald-500' : 'text-amber-500' }} uppercase">{{ $inscricao->status_pagamento_label }}</p>
+                                                </div>
                                             </div>
+                                        </a>
+                                        <div class="flex gap-1">
+                                            y
                                         </div>
                                         <div class="flex gap-1">
-                                            <form action="{{ route('perfil.coordenador.igreja.inscricao.confirmar.pagamento', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="POST">
-                                                @csrf @method('PUT')
-                                                <button class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-1 rounded-lg font-bold hover:bg-emerald-200 transition-all">Pagar</button>
-                                            </form>
-                                            <a href="{{ route('perfil.coordenador.igreja.inscricao.comprovante', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao ]) }}" class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded-lg font-bold hover:bg-slate-200 transition-all">Ver</a>
+                                            z
+                                        </div>
+                                        <div class="flex gap-1">
+                                            x
+                                            <!--
+                                                <form action="{{ route('perfil.coordenador.igreja.inscricao.confirmar.pagamento', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="POST">
+                                                    @csrf @method('PUT')
+                                                    <button class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-1 rounded-lg font-bold hover:bg-emerald-200 transition-all">Pagar</button>
+                                                </form>
+                                            -->
                                         </div>
                                     </div>
                                 </td>

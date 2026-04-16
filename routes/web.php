@@ -382,7 +382,8 @@ Route::prefix('perfil/coordenador')
                     Route::put('{inscricao}', [InscricaoController::class, 'update'])->name('update');
                     Route::delete('{inscricao}', [InscricaoController::class, 'destroy'])->name('destroy');
                     Route::get('{inscricao}/comprovantedepagamento', [InscricaoController::class, 'comprovante'])->name('comprovante');
-                    Route::put('{inscricao}/confirmarpagamento', [InscricaoController::class, 'confirmarPagamento'])->name('confirmar.pagamento');
+                    Route::patch('{inscricao}/confirmarpagamento/parcela/{parcela_inscricao}', [InscricaoController::class, 'confirmarPagamento'])->name('confirmar.pagamento');
+                    Route::patch('{inscricao}/rejeitarpagamento/parcela/{parcela_inscricao}', [InscricaoController::class, 'rejeitarPagamento'])->name('rejeitar.pagamento');
                     Route::put('{inscricao}/cancelarinscricao', [InscricaoController::class, 'cancelarInscricao'])->name('cancelar');
                     Route::put('{inscricao}/insentarinscricao', [InscricaoController::class, 'insentarInscricao'])->name('insentar');
                 });
