@@ -265,40 +265,29 @@
                 </h2>
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $evento->inscricoes->count() }} crianças</span>
             </div>
+            
             <div class="max-h-[400px] overflow-y-auto">
-                <table class="w-full text-left">
-                    <tbody class="divide-y divide-slate-100">
-                        @forelse($evento->inscricoes as $inscricao)
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-4 py-3">
-                                    <div class="flex items-center justify-between">
-                                        <a href="{{ route('perfil.coordenador.igreja.inscricao.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao ]) }}" class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded-lg font-bold hover:bg-slate-200 transition-all">
-                                            <div class="flex items-center gap-3">
-                                                <img src="{{ $inscricao->crianca->foto ? asset('storage/' . $inscricao->crianca->foto) : asset('images/default_kid.png') }}" class="w-10 h-10 rounded-full object-cover">
-                                                <div>
-                                                    <p class="text-xs font-black text-slate-700">{{ $inscricao->crianca->nome }}</p>
-                                                    <p class="text-[9px] font-bold {{ $inscricao->status_pagamento_label == 'Pago' ? 'text-emerald-500' : 'text-amber-500' }} uppercase">{{ $inscricao->status_pagamento_label }}</p>
-                                                </div>
-                                            </div>
-                                        </a>
-                                        <div class="flex gap-1">
-                                            y
-                                        </div>
-                                        <div class="flex gap-1">
-                                            z
-                                        </div>
-                                        <div class="flex gap-1">
-                                            x
-                                            
-                                        </div>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr><td class="px-6 py-8 text-center text-slate-400 text-xs">Nenhuma inscrição ainda.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                <div class="grid grid-cols-2 gap-4">
+                    @forelse($evento->inscricoes as $inscricao)
+                        <a href="{{ route('perfil.coordenador.igreja.inscricao.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao ]) }}" 
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                            
+                            <img src="{{ $inscricao->crianca->foto ? asset('storage/' . $inscricao->crianca->foto) : asset('images/default_kid.png') }}" 
+                                class="w-12 h-12 rounded-full object-cover">
+
+                            <div>
+                                <p class="text-sm font-black text-slate-700">{{ $inscricao->crianca->nome }}</p>
+                                <p class="text-xs font-bold 
+                                    {{ $inscricao->status_pagamento_label == 'Pago' ? 'text-emerald-500' : 'text-amber-500' }} 
+                                    uppercase">
+                                    {{ $inscricao->status_pagamento_label }}
+                                </p>
+                            </div>
+                        </a>
+                    @empty
+                        <p class="col-span-2 text-center text-slate-400 text-xs py-8">Nenhuma inscrição ainda.</p>
+                    @endforelse
+                </div>
             </div>
         </div>
     </div>
