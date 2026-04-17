@@ -289,12 +289,7 @@
                                         </div>
                                         <div class="flex gap-1">
                                             x
-                                            <!--
-                                                <form action="{{ route('perfil.coordenador.igreja.inscricao.confirmar.pagamento', ['coordenador' => $coordenador, 'igreja' => $igreja, 'inscricao' => $inscricao]) }}" method="POST">
-                                                    @csrf @method('PUT')
-                                                    <button class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-1 rounded-lg font-bold hover:bg-emerald-200 transition-all">Pagar</button>
-                                                </form>
-                                            -->
+                                            
                                         </div>
                                     </div>
                                 </td>
