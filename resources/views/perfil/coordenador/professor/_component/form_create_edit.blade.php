@@ -108,6 +108,7 @@
         </div>
 
         <label class="relative inline-flex items-center cursor-pointer">
+            <input type="hidden" name="apoio" value="0"> <!-- envia 0 se for desmarcado, ou então sobrescreve no input de baixo -->
             <input type="checkbox" name="apoio" id="apoio" value="1" class="sr-only peer"
                 {{ old('apoio', $professor->apoio ?? false) ? 'checked' : '' }}>
             
