@@ -49,7 +49,9 @@ class IgrejaController extends Controller
      */
     public function show(Igreja $igreja)
     {
-        //
+        //carregar departamento
+        $igreja->load('departamentoInfantil');
+
         return view('admin.igreja.show', ['igreja' => $igreja]);
     }
 

@@ -20,6 +20,7 @@ use App\Http\Controllers\CoordenacaoController;
 use App\Http\Controllers\CoordenadorCheckinController;
 use App\Http\Controllers\CuidadosEmCheckins;
 use App\Http\Controllers\CultoController;
+use App\Http\Controllers\DepartamentoInfantilController;
 use App\Http\Controllers\DepartamentoMidiaController;
 use App\Http\Controllers\EquipeController;
 use App\Http\Controllers\EscalaController;
@@ -159,6 +160,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::resource('coordenador', CoordenadorController::class);
         Route::resource('pastor', PastorController::class);
         Route::resource('igreja', IgrejaController::class);
+        Route::resource('igreja/{igreja}/departamento', DepartamentoInfantilController::class);
 
         Route::get('vincular-filhos', [VincularFilhosController::class, 'index'])->name('vincular-filhos.index');
         Route::get('vincular-filhos/{crianca}', [VincularFilhosController::class, 'showVincularForm'])->name('vincular-filhos.showVincularForm');

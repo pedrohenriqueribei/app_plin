@@ -26,6 +26,11 @@ class Igreja extends Model
         'logo'
     ];
 
+    //departamento infantil
+    public function departamentoInfantil() {
+        return $this->hasOne(DepartamentoInfantil::class);
+    }
+
     //relacionamento com pastores
     public function pastores() {
         return $this->hasMany(Pastor::class);

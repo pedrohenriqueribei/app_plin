@@ -65,6 +65,54 @@
                 </div>
             </div>
 
+            {{-- SEÇÃO: DEPARTAMENTO INFANTIL --}}
+<section class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-200 overflow-hidden relative group">
+    {{-- Detalhe Decorativo sutil no fundo --}}
+    <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-50 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity"></div>
+
+    <div class="relative z-10">
+        <h2 class="text-xxs font-black text-slate-400 uppercase tracking-[0.3em] mb-8 flex items-center gap-2">
+            <ion-icon name="color-palette-outline" class="text-lg text-indigo-500"></ion-icon> 
+            Departamento Infantil
+        </h2>
+
+        @if($igreja->departamentoInfantil)
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                {{-- Logo do Departamento --}}
+                <div class="w-32 h-32 rounded-[2rem] bg-slate-50 border-4 border-white shadow-xl overflow-hidden flex items-center justify-center p-2">
+                    @if($igreja->departamentoInfantil->logo)
+                        <img src="{{ asset('storage/' . $igreja->departamentoInfantil->logo) }}" alt="Logo Departamento" class="w-full h-full object-contain">
+                    @else
+                        <ion-icon name="happy-outline" class="text-slate-200 text-5xl"></ion-icon>
+                    @endif
+                </div>
+
+                {{-- Informações --}}
+                <div class="flex-1 text-center md:text-left space-y-2">
+                    <p class="text-[10px] font-black text-indigo-500 uppercase tracking-[0.2em]">Departamento Infanitil</p>
+                    <h3 class="text-3xl font-black text-slate-800 tracking-tighter">{{ $igreja->departamentoInfantil->nome }}</h3>
+                    <p class="text-sm font-bold text-slate-500">{{ $igreja->departamentoInfantil->nome_completo }}</p>
+                    
+                    <div class="pt-4">
+                        
+                    </div>
+                </div>
+            </div>
+        @else
+            {{-- Estado Vazio: Caso não tenha departamento criado ainda --}}
+            <div class="py-6 text-center border-2 border-dashed border-slate-100 rounded-[2rem]">
+                <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <ion-icon name="add-outline" class="text-2xl text-slate-300"></ion-icon>
+                </div>
+                <p class="text-xxs font-black text-slate-400 uppercase tracking-widest mb-4">Nenhum departamento infantil configurado</p>
+                <a href="{{ route('admin.departamento.create', ['igreja' => $igreja->id]) }}" class="px-6 py-2 bg-indigo-50 text-indigo-600 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-indigo-600 hover:text-white transition-all">
+                    Configurar Agora
+                </a>
+            </div>
+        @endif
+    </div>
+</section>
+
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 
                 <section class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-200">

@@ -71,9 +71,10 @@
         </div>
     </div>
 
+    <!-- Endereço -->
     <fieldset class="md:col-span-2 p-8 bg-sky-50/40 rounded-[2.5rem] border border-sky-100 mt-6 relative overflow-hidden">
         <div class="absolute -right-4 -top-4 text-sky-100/50 text-7xl">
-            <ion-icon name="map-outline"></ion-icon>
+            <ion-icon name="location-outline"></ion-icon>
         </div>
         
         <legend class="px-4 text-xxs font-black text-sky-500 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
