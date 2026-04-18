@@ -293,9 +293,9 @@
     </div>
 
     <div class="mt-12 flex flex-col md:flex-row items-center justify-between gap-4">
-        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+        <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
            class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm">
-            <ion-icon name="arrow-back-outline"></ion-icon> Voltar para Igreja
+            <ion-icon name="arrow-back-outline"></ion-icon> Voltar para Coordenação
         </a>
 
         <form action="{{ route('perfil.coordenador.igreja.evento.destroy', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento ]) }}" 

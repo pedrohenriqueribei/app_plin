@@ -174,7 +174,7 @@
     </section>
 
     <div class="botao_centralizado">
-        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
+        <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
            class="botao_escuro">
             Voltar ao Painel
         </a>

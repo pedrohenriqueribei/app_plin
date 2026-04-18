@@ -82,10 +82,30 @@
             </div>
 
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                <h3 class="text-lg font-bold text-gray-800 mb-4">Igreja Vinculada</h3>
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Área da Coordenação</h3>
+
+                @if($coordenador->igreja->departamentoInfantil)
+                    <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="transition-transform duration-300 hover:scale-105 block" >
+                        <div class="flex items-center gap-4 p-3 bg-pink-50 rounded-xl">
+                            @if(isset($igreja->departamentoInfantil->logo))
+                                <img src="{{ asset('storage/' . $igreja->departamentoInfantil->logo) }}" class="w-12 h-12 rounded-lg object-cover shadow-sm">
+                            @else
+                                <div class="w-12 h-12 bg-green-200 rounded-lg flex items-center justify-center text-green-600 font-bold">
+                                    {{ substr($igreja->departamentoInfantil->nome, 0, 1) }}
+                                </div>
+                            @endif
+                            <div>
+                                <p class="text-sm font-bold text-gray-800">{{ $igreja->departamentoInfantil->nome }} - Coordenação</p>
+                            </div>
+                        </div>
+                    </a>
+                @else
+                    <p class="text-sm text-gray-400 italic text-center py-4">Nenhum Departamento Infantil.</p>
+                @endif
+
                 @if($coordenador->igreja)
-                    <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" >
-                    <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl">
+                    <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="transition-transform duration-300 hover:scale-105 block">
+                    <div class="flex items-center gap-4 p-3 bg-blue-50 rounded-xl">
                         @if(isset($igreja->logo))
                             <img src="{{ asset('storage/' . $igreja->logo) }}" class="w-12 h-12 rounded-lg object-cover shadow-sm">
                         @else

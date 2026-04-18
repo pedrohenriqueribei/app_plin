@@ -89,7 +89,7 @@
     @endif
 
     <div class="botao_centralizado">
-        <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja ]) }}" class="botao_escuro">
+        <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja ]) }}" class="botao_escuro">
             <ion-icon name="arrow-back-outline"></ion-icon> Voltar ao Painel
         </a>
     </div>

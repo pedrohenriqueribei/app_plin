@@ -17,6 +17,7 @@ use App\Http\Controllers\VincularFilhosController;
 use App\Http\Controllers\ClasseAlunoController;
 use App\Http\Controllers\ContratosAdminController;
 use App\Http\Controllers\CoordenacaoController;
+use App\Http\Controllers\CoordenacaoDepartamentoInfantilController;
 use App\Http\Controllers\CoordenadorCheckinController;
 use App\Http\Controllers\CuidadosEmCheckins;
 use App\Http\Controllers\CultoController;
@@ -329,6 +330,11 @@ Route::prefix('perfil/coordenador')
                 Route::get('{igreja}/aniversariantes', [PerfilCoordenadorController::class, 'aniversariantes'])->name('aniversariantes');
                 Route::get('{igreja}/aniversarios', [PerfilCoordenadorController::class, 'aniversariantesMes'])->name('aniversarios');
 
+                //gestão da coordenação
+                    Route::prefix('{igreja}/coordenacao')->name('coordenacao.')->controller(CoordenacaoDepartamentoInfantilController::class)->group(function(){
+                        Route::get('/', 'index')->name('index');
+                    });
+
                 //cultos da igreja
                 Route::prefix('{igreja}/culto')->name('culto.')->group(function () {
                     Route::get('/', [CultoController::class, 'index'])->name('index');
@@ -338,6 +344,7 @@ Route::prefix('perfil/coordenador')
                     Route::get('{culto}/edit', [CultoController::class, 'edit'])->name('edit');
                     Route::put('{culto}', [CultoController::class, 'update'])->name('update');
                     Route::delete('{culto}', [CultoController::class, 'destroy'])->name('destroy');
+
                     //check-ins
                     Route::get('{culto}/checkins', [CultoController::class, 'checkins'])->name('checkins.index');
                     Route::get('{culto}/alergicas', [CuidadosEmCheckins::class, 'alergicas'])->name('cuidados.alergicas');

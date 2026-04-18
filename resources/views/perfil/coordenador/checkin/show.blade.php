@@ -134,9 +134,9 @@
             </div>
 
             <div class="mt-12 pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
-                <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja]) }}" 
+                <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja]) }}" 
                    class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-all font-bold text-xxs uppercase tracking-widest">
-                    <ion-icon name="arrow-back-outline"></ion-icon> Voltar para a Igreja
+                    <ion-icon name="arrow-back-outline"></ion-icon> Voltar para a Coordenação
                 </a>
 
                 <div class="flex flex-col md:flex-row gap-3 w-full md:w-auto">
