@@ -48,6 +48,7 @@ use App\Http\Controllers\PerfilPaiController;
 use App\Http\Controllers\PerfilPaiProleController;
 use App\Http\Controllers\PerfilProfessorController;
 use App\Http\Controllers\ProfessorAgendaController;
+use App\Http\Controllers\ProfessorCheckinController;
 use App\Http\Controllers\ProfessorCultoController;
 use App\Http\Controllers\ProfessorEventoController;
 use App\Http\Controllers\ProfessorReuniaoController;
@@ -88,6 +89,12 @@ Route::get('igreja/{igreja}/checkin', function($igrejaId){
     if(auth('pai')->check()){
         return redirect()->route('perfil.pai.checkin.index', ['igreja' => $igrejaId]);
     }
+
+    //para caso login de professor
+    if(auth('professor')->check()){
+        return redirect()->route('perfil.professor.igreja.checkin.create', ['professor' => auth('professor')->user(), 'igreja' => $igrejaId]);
+    }
+
     // Se não estiver logado ou for outro tipo de usuário
     return redirect()->route('login')->with('error', 'Você precisa estar autenticado como pai ou mãe para acessar o check-in.');
 })->name('igreja.checkin');
@@ -518,20 +525,23 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
 
             //igreja
             Route::prefix('/igreja')->name('igreja.')->group(function(){
+                //check-in
+                Route::get ('/{igreja}/checkin', [ProfessorCheckinController::class, 'create'])->name('checkin.create');
+                Route::post('/{igreja}/checkin', [ProfessorCheckinController::class, 'store'])->name('checkin.store');
                 //agenda
                 Route::prefix('/{igreja}/agenda')->name('agenda.')->group(function(){
                     Route::get('/', [ProfessorAgendaController::class, 'index'])->name('index');
                     Route::get('/dia/{data}', [ProfessorAgendaController::class, 'dia'])->name('dia');
                 });
-
+                //culto
                 Route::prefix('/{igreja}/culto/{culto}/{data}')->name('culto.')->group(function() {
                     Route::get('/', [ProfessorCultoController::class, 'show'])->name('show');
                 });
-
+                //evento
                 Route::prefix('/{igreja}/evento/{evento}')->name('evento.')->group(function(){
                     Route::get('/', [ProfessorEventoController::class, 'show'])->name('show');
                 });
-
+                //reunião
                 Route::prefix('/{igreja}/reuniao/{reuniao}')->name('reuniao.')->group(function(){
                     Route::get('/', [ProfessorReuniaoController::class, 'show'])->name('show');
                     Route::get('/confirmar/presenca', [ProfessorReuniaoController::class, 'confirmarPresenca'])->name('confirmar.presenca');

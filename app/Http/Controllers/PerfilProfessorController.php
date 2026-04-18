@@ -2,19 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\DiaSemana;
 use App\Http\Requests\ProfessorRequest;
-use App\Models\Escala;
 use App\Models\Igreja;
 use App\Models\Professor;
-use App\Models\Reuniao;
-use App\Services\ImagemService;
 use App\Services\ProfessorService;
 use Carbon\Carbon;
-use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Routing\Controller;
 
 class PerfilProfessorController extends Controller
@@ -124,8 +118,4 @@ class PerfilProfessorController extends Controller
 
         return redirect()->route('perfil.professor.login')->with('success', 'Senha alterada sucesso!!');
     }
-
-    
-    
-
 }
