@@ -19,7 +19,7 @@
             <div class="flex flex-wrap justify-center gap-2">
                 <a href="{{ route('perfil.coordenador.igreja.escala.pendente.confirmacao', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="px-4 py-2 bg-amber-50 text-amber-700 border border-amber-200 rounded-xl text-xs font-bold hover:bg-amber-100 transition">Pendentes</a>
                 <a href="{{ route('perfil.coordenador.igreja.escala.nao.confirmadas', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="px-4 py-2 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold hover:bg-rose-100 transition">Não Confirmadas</a>
-                <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-100 transition"><ion-icon name="add-circle"></ion-icon> Escalar Culto</a>
+                <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 shadow-lg shadow-blue-100 transition"><ion-icon name="add-circle"></ion-icon> Escalar Culto</a>
             </div>
         </div>
     </div>
@@ -28,7 +28,7 @@
 
     <div class="flex items-center justify-between mb-8 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
         <a href="{{ route('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'data' => $inicioSemana->copy()->subWeek()->toDateString()]) }}" 
-           class="p-2 hover:bg-gray-50 rounded-full text-indigo-600 transition">
+           class="p-2 hover:bg-gray-50 rounded-full text-blue-600 transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
         </a>
         
@@ -36,18 +36,18 @@
             <span class="text-lg font-extrabold text-gray-800">
                 {{ $inicioSemana->format('d/m') }} — {{ $fimSemana->format('d/m') }}
             </span>
-            <p class="text-[10px] uppercase tracking-widest font-bold text-indigo-500">{{ $inicioSemana->format('Y') }}</p>
+            <p class="text-[10px] uppercase tracking-widest font-bold text-blue-500">{{ $inicioSemana->format('Y') }}</p>
         </div>
 
         <a href="{{ route('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja, 'data' => $inicioSemana->copy()->addWeek()->toDateString()]) }}" 
-           class="p-2 hover:bg-gray-50 rounded-full text-indigo-600 transition">
+           class="p-2 hover:bg-gray-50 rounded-full text-blue-600 transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
     </div>
 
     <section class="mb-12">
         <div class="flex items-center gap-2 mb-4">
-            <span class="w-2 h-6 bg-indigo-600 rounded-full"></span>
+            <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
             <h2 class="text-xl font-bold text-gray-800">Grade de Cultos</h2>
         </div>
 
@@ -59,9 +59,9 @@
                             <th class="p-4 text-xs font-black uppercase text-gray-400 tracking-wider">Classe</th>
                             @for ($i = 0; $i < 7; $i++)
                                 @php $dia = $inicioSemana->copy()->addDays($i); @endphp
-                                <th class="p-4 text-center min-w-[120px] {{ $dia->isToday() ? 'bg-indigo-50/50' : '' }}">
+                                <th class="p-4 text-center min-w-[120px] {{ $dia->isToday() ? 'bg-blue-50/50' : '' }}">
                                     <span class="block text-xs font-black text-gray-400 uppercase leading-none">{{ ucfirst($dia->locale('pt_BR')->shortDayName) }}</span>
-                                    <span class="text-sm font-extrabold {{ $dia->isToday() ? 'text-indigo-600' : 'text-gray-700' }}">{{ $dia->format('d/m') }}</span>
+                                    <span class="text-sm font-extrabold {{ $dia->isToday() ? 'text-blue-600' : 'text-gray-700' }}">{{ $dia->format('d/m') }}</span>
                                 </th>
                             @endfor
                         </tr>
@@ -71,7 +71,7 @@
                         <tr class="group hover:bg-gray-50/50 transition-colors">
                             <td class="p-4 bg-gray-50/30 group-hover:bg-gray-50 transition-colors">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xs uppercase">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xs uppercase">
                                         {{ substr($classe->nome, 0, 2) }}
                                     </div>
                                     <span class="text-sm font-bold text-gray-700">{{ $classe->nome }}</span>
@@ -84,26 +84,20 @@
                                     $escalasDoDia = $escalasCulto->get($diaStr)?->where('classe_id', $classe->id) ?? collect();
                                     $escalasOrdenadas = $escalasDoDia->sortBy(fn($escala) => $escala->culto->hr_inicio);
                                 @endphp
-                                <td class="p-2 vertical-top {{ $diaObj->isToday() ? 'bg-indigo-50/20' : '' }}">
+                                <td class="p-2 vertical-top {{ $diaObj->isToday() ? 'bg-blue-50/20' : '' }}">
                                     <div class="flex flex-col gap-2">
                                         @forelse ($escalasOrdenadas as $escala)
                                             <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador'=> $coordenador, 'igreja' => $igreja, 'escala' => $escala, 'data' => $diaStr, 'culto_id' => $escala->culto->id]) }}"
-                                               class="relative p-2 rounded-xl border border-gray-100 bg-white hover:border-indigo-300 hover:shadow-sm transition-all text-center">
+                                               class="relative p-2 rounded-xl border border-gray-100 bg-white hover:border-blue-300 hover:shadow-sm transition-all text-center">
                                                 {{-- Lógica da Bola Piscante --}}
-                                                @if($escala->status === StatusEscala::ESCALADO)
-                                                    {{-- Amarelo para Pendente (Escalado mas não confirmado) --}}
-                                                    <span class="absolute top-1 right-1 flex h-2 w-2">
-                                                        <span class="absolute -top-2 -right-2 bg-amber-500 w-5 h-5 rounded-full border-2 border-white animate-pulse"></span>
-                                                        
-                                                    </span>
-                                                @elseif($escala->status === StatusEscala::NAO_CONFIRMADO)
-                                                    {{-- Vermelho para Não Confirmado --}}
-                                                    <span class="absolute top-1 right-1 flex h-2 w-2">
-                                                        <span class="absolute -top-2 -right-2 bg-red-500 w-5 h-5 rounded-full border-2 border-white animate-pulse"></span>
-                                                    </span>
-                                                @endif
-                                                <span class="block text-[10px] font-black text-indigo-500 leading-none mb-1 uppercase">{{ $escala->professor->nome ?? 'S/ Prof' }}</span>
-                                                <span class="block text-[8px] font-black text-indigo-400 leading-none mb-1 uppercase">Apoio: {{ $escala->apoio->primeiro_nome ?? 'S/ Apoio' }}</span>
+                                                
+                                                <span class="relative flex size-5">
+                                                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-{{ $escala->status->color() }}-400 opacity-95"></span>
+                                                    <span class="relative inline-flex size-3 rounded-full bg-{{ $escala->status->color() }}-500"></span>
+                                                </span>
+                                                
+                                                <span class="block text-[10px] font-black text-blue-700 leading-none mb-1 uppercase">{{ $escala->professor->nome ?? 'S/ Prof' }}</span>
+                                                <span class="block text-[8px] font-black text-blue-400 leading-none mb-1 uppercase">Apoio: {{ $escala->apoio->primeiro_nome ?? 'S/ Apoio' }}</span>
                                                 <div class="flex items-center justify-center gap-1">
                                                     <span class="text-[9px] font-bold text-gray-400 uppercase">{{ $escala->culto->nome }}</span>
                                                     <span class="text-[9px] font-black text-gray-900">{{ \Carbon\Carbon::parse($escala->culto->hr_inicio)->format('H:i') }}</span>
@@ -111,7 +105,7 @@
                                             </a>
                                         @empty
                                             <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'classe_id' => $classe->id, 'dt_escala' => $diaStr]) }}"
-                                               class="py-2 flex items-center justify-center text-gray-200 hover:text-indigo-400 hover:bg-indigo-50 rounded-xl border border-dashed border-transparent hover:border-indigo-100 transition-all">
+                                               class="py-2 flex items-center justify-center text-gray-200 hover:text-blue-400 hover:bg-blue-50 rounded-xl border border-dashed border-transparent hover:border-blue-100 transition-all">
                                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                                             </a>
                                         @endforelse

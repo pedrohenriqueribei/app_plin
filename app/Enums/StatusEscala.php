@@ -42,6 +42,19 @@ enum StatusEscala : int
         ];
     }
 
+    //valores de controle dos coordenadores
+    public static function controle(): array
+    {
+        return [
+            self::NAO_INICIADO->value,
+            self::ESCALADO->value,
+            self::CONFIRMADO->value,
+            self::PRESENTE->value,
+            self::NAO_CONFIRMADO->value,
+            self::AUSENTE->value,
+        ];
+    }
+
     //valores negativos
     public static function isNegativo(StatusEscala|int $status): bool
     {
@@ -60,10 +73,11 @@ enum StatusEscala : int
      */
     public function color() : string {
         return match($this) {
-            self::ESCALADO => 'blue',
-            self::CONFIRMADO => 'emerald',
-            self::PRESENTE => 'indigo',
-            self::CANCELADO, self::AUSENTE => 'red',
+            self::NAO_INICIADO => 'yellow',
+            self::ESCALADO => 'amber',
+            self::CONFIRMADO => 'green',
+            self::PRESENTE => 'blue',
+            self::NAO_CONFIRMADO => 'rose',
             default => 'gray',
         };
     }
