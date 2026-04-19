@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfessorRequest;
+use App\Models\Escala;
 use App\Models\Igreja;
 use App\Models\Professor;
 use App\Services\ProfessorService;
@@ -62,8 +63,12 @@ class PerfilProfessorController extends Controller
             ->with('equipe.evento') // importante pra exibir contexto
             ->get();
 
+        $pendentes = Escala::where('professor_id', $professor->id)
+            ->escalados()
+            ->get();
+
         //exibir perfil do usuário logado professor
-        return view('perfil.professor.show', compact('professor', 'tarefas'));
+        return view('perfil.professor.show', compact('professor', 'tarefas', 'pendentes'));
     }
 
     /**

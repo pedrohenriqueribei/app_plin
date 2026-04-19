@@ -129,7 +129,7 @@
             @endif
 
             {{-- Botão Minha Turma (Apenas se confirmado) --}}
-            @if (StatusEscala::positivos())
+            @if ($escala->status == StatusEscala::positivos())
                 <a href="{{ route('perfil.professor.escala.turma.show', [$professor, $escala]) }}" 
                    class="flex items-center justify-between p-6 bg-gradient-to-r from-emerald-500 to-teal-400 rounded-[2rem] text-white shadow-lg shadow-emerald-100 hover:scale-[1.02] transition-all">
                     <div class="flex items-center gap-4">

@@ -112,6 +112,12 @@ class Escala extends Model
         return $query->where('status', StatusEscala::NAO_CONFIRMADO);
     }
 
+    //escalas pendentes de confirmação
+    public function scopeEscalados($query)
+    {
+        return $query->where('status', StatusEscala::ESCALADO);
+    }
+
     /**
      * Auditoria
      */
