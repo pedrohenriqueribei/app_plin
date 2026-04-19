@@ -61,7 +61,7 @@ class IgrejaRequest extends FormRequest
 
             'endereco.cep' => 'required|string|size:10',
             'endereco.logradouro' => 'required|string|max:255',
-            'endereco.numero' => 'required|string|max:20',
+            'endereco.numero' => 'required|string|max:200',
             'endereco.complemento' => 'nullable|string|max:255',
             'endereco.bairro' => 'required|string|max:255',
             'endereco.cidade' => 'required|string|max:255',
@@ -108,7 +108,8 @@ class IgrejaRequest extends FormRequest
             'ativo.boolean' => 'O campo Ativo deve ser verdadeiro (1) ou falso (0).',
 
             'endereco.cep.required' => 'O CEP é obrigatório.',
-            'endereco.cep.size' => 'O CEP deve ter exatamente 9 caracteres.',
+            'endereco.cep.size' => 'O CEP deve ter até 10 caracteres.',
+            'endereco.numero.size'=> 'O campo número deve ter até 200 caracteres',
 
             'endereco.logradouro.required' => 'O logradouro é obrigatório.',
             'endereco.logradouro.max' => 'O logradouro não pode ter mais de 255 caracteres.',

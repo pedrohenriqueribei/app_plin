@@ -63,7 +63,7 @@ class PaiUpdateRequest extends FormRequest
             // Endereço
             'endereco.cep' => ['required', 'size:10'],
             'endereco.logradouro' => ['required', 'string', 'max:255'],
-            'endereco.numero' => ['required', 'string', 'max:10'],
+            'endereco.numero' => ['required', 'string', 'max:200'],
             'endereco.bairro' => ['required', 'string', 'max:100'],
             'endereco.cidade' => ['required', 'string', 'max:100'],
             'endereco.estado' => ['required', 'string', 'size:2'],
@@ -113,7 +113,8 @@ class PaiUpdateRequest extends FormRequest
             'password.confirmed' => 'As senhas devem ser iguais.',
 
             'endereco.cep.required' => 'O CEP é obrigatório.',
-            'endereco.cep.size' => 'O CEP deve ter exatamente 10 caracteres.',
+            'endereco.cep.size' => 'O CEP deve ter 10 caracteres.',
+            'endereco.numero.size'=> 'O campo número deve ter até 200 caracteres',
 
             'endereco.logradouro.required' => 'O logradouro é obrigatório.',
             'endereco.numero.required' => 'O número do endereço é obrigatório.',
