@@ -106,6 +106,12 @@ class Escala extends Model
         return $this->status->isEditavel();
     }
 
+    // Escalas não confirmadas
+    public function scopeNaoConfirmadas($query)
+    {
+        return $query->where('status', StatusEscala::NAO_CONFIRMADO);
+    }
+
     /**
      * Auditoria
      */

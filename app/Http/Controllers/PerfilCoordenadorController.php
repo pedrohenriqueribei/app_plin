@@ -12,6 +12,7 @@ use App\Http\Requests\ProfessorRequest;
 use App\Models\CheckIn;
 use App\Models\ClasseAluno;
 use App\Models\Coordenador;
+use App\Models\Escala;
 use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Professor;
@@ -97,23 +98,14 @@ class PerfilCoordenadorController extends Controller
     public function show(Coordenador $coordenador, Request $request): View
     {
         
-        $coordenador->load('igreja');
-
-        // Iniciamos a query dos professores da igreja
-        $query = $coordenador->igreja->professores()->ativos()->orderBy('nome');
-
-        if ($request->has('search') && $request->search != '') {
-            $searchTerm = $request->search;
-            $query->where('nome', 'LIKE', "%{$searchTerm}%");
-        }
-
-        // Pagina o resultado (mantendo o filtro)
-        $professores = $query->paginate(10);
+        $escalas_nao_confirmadas = Escala::where('igreja_id', $coordenador->igreja->id)
+            ->naoConfirmadas()
+            ->get();
 
         return view('perfil.coordenador.show', [
             'coordenador' => $coordenador,
             'igreja'      => $coordenador->igreja,
-            'professores'  => $professores 
+            'nao_confirmadas' => $escalas_nao_confirmadas
         ]);
     }
 

@@ -126,102 +126,42 @@
 
         
         <div class="lg:col-span-2 space-y-6">
-            <div class="mb-6">
-                <form action="{{ route('perfil.coordenador.show', $coordenador) }}" method="GET" class="relative group">
-                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <ion-icon name="search-outline" class="text-slate-400 text-xl group-focus-within:text-violet-500 transition-colors"></ion-icon>
-                    </div>
-                    
-                    <input type="text" 
-                        name="search" 
-                        value="{{ request('search') }}" 
-                        placeholder="Buscar professor pelo nome..." 
-                        class="block w-full pl-12 pr-4 py-4 bg-white border border-slate-100 rounded-[1.5rem] shadow-sm focus:ring-4 focus:ring-violet-100 focus:border-violet-200 outline-none transition-all text-slate-600 font-medium">
-                    
-                    @if(request('search'))
-                        <a href="{{ route('perfil.coordenador.show', $coordenador) }}" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-red-500">
-                            <ion-icon name="close-circle" class="text-xl"></ion-icon>
-                        </a>
-                    @endif
-                </form>
-            </div>
-            
+
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                        <ion-icon name="people-outline" class="text-green-500"></ion-icon>
-                        Professores sob Supervisão
-                    </h3>
-                    <a href="{{ route('perfil.coordenador.professor.create', ['coordenador' => $coordenador]) }}" 
-                       class="text-xs bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg transition-colors flex items-center gap-1">
-                        <ion-icon name="add-outline"></ion-icon> NOVO PROFESSOR
-                    </a>
-                </div>
+                <h2 class="text-lg font-bold mb-4 text-gray-700">
+                    <ion-icon name="close" class="text-red-600"></ion-icon>
+                    Escalas não confirmadas
+                </h2>
 
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-gray-100">
-                        <thead>
-                            <tr class="text-left text-[10px] uppercase tracking-widest text-gray-400">
-                                <th class="pb-3 font-semibold">Professor</th>
-                                <th class="pb-3 font-semibold">Turmas Designadas</th>
-                                <th class="pb-3 text-right font-semibold">Gestão</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-50">
-                            @forelse($professores as $professor)
-                                <tr class="group hover:bg-gray-50/50 transition-colors">
-                                    <td class="py-4">
-                                        <div class="flex items-center gap-3">
-                                            @if($professor->foto)
-                                                <img src="{{ asset('storage/' . $professor->foto) }}" class="w-10 h-10 rounded-full object-cover">
-                                            @else
-                                                <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 text-xs">
-                                                    {{ substr($professor->nome, 0, 1) }}
-                                                </div>
-                                            @endif
-                                            <div>
-                                                <a href="{{ route('perfil.coordenador.professor.show', ['coordenador' => $coordenador, 'professor' => $professor]) }}" 
-                                                   class="text-sm font-bold text-gray-700 group-hover:text-green-600 transition-colors leading-none block">
-                                                    {{ $professor->nome }}
-                                                    @if($professor->apoio)
-                                                        <span class=" bottom-0 left-1/2 -translate-x-1/2 
-                                                                    bg-yellow-300 text-yellow-900 text-[10px] font-bold 
-                                                                    px-2 py-0.5 rounded-full shadow-md z-20">
-                                                            Apoio
-                                                        </span>
-                                                    @endif
-                                                </a>
-                                                <span class="text-[10px] text-gray-400">{{ $professor->email }}</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="py-4 text-xs text-gray-600">
-                                        @forelse($professor->classeAlunos as $classe)
-                                            <span class="inline-block bg-gray-100 rounded px-2 py-0.5 mb-1">{{ $classe->nome }}</span>
-                                        @empty
-                                            <span class="text-gray-300 italic">Sem turmas</span>
-                                        @endforelse
-                                    </td>
-                                    <td class="py-4 text-right">
-                                        <a href="{{ route('perfil.coordenador.professor.edit', ['coordenador' => $coordenador, 'professor' => $professor]) }}" 
-                                           class="inline-flex items-center gap-1 px-3 py-1 bg-amber-50 text-amber-600 rounded-md text-xs font-bold hover:bg-amber-100 transition-colors">
-                                            <ion-icon name="create-outline"></ion-icon> EDITAR
-                                        </a>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="3" class="py-10 text-center text-gray-400 text-sm italic">Nenhum professor cadastrado nesta igreja.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+                @if($nao_confirmadas->isEmpty())
+                    <p class="text-sm text-gray-500">Nenhuma escala não confirmada encontrada.</p>
+                @else
+                    <ul class="space-y-3">
+                        @foreach($nao_confirmadas as $escala)
+                            <li class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                                <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador'=> $coordenador, 'igreja' => $igreja, 'escala' => $escala, 'data' => $escala->dt_escala->format('Y-m-d'), 'culto_id' => $escala->culto->id]) }}"
+                                               class="relative p-2 rounded-xl border border-gray-100 bg-white hover:border-blue-300 hover:shadow-sm transition-all text-center">
+                                    <div>
+                                        <p class="text-sm font-semibold text-gray-800">
+                                            {{ $escala->nome_hora }}
+                                        </p>
+                                        <p class="text-xs text-gray-500">
+                                            Data: {{ $escala->dt_escala_formatado }}
+                                        </p>
+                                    </div>
+                                </a>
 
-            {{-- LINKS DE PAGINAÇÃO --}}
-            <div class="mt-8">
-                {{ $professores->withQueryString()->links() }}
+                                <div>
+                                    <p class="text-sm font-semibold text-gray-800">Prof. {{ $escala->professor->primeiro_nome }}</p>
+                                    <p class="text-xs text-gray-500">{{ $escala->classe->nome }}</p>
+                                </div>
+                                <span class="text-xs px-2 py-1 rounded bg-red-100 text-red-600">
+                                    {{ $escala->status_label }}
+                                </span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-4 p-6 bg-gray-50 rounded-2xl border border-gray-200 border-dashed">
