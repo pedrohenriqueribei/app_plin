@@ -147,17 +147,35 @@ class EscalaProfessorController extends Controller
                 ->with('error', 'Não é possível não confirmar uma escala com data anterior à data atual.');
         }
 
-        // Verifica se o status atual é ESCALADO
-        if (!$escala->podeAlterarStatus()) {
+        // Verifica se o status (titular) atual pode ser alterado
+        if ($professor == $escala->professor && !$escala->podeAlterarStatus()) {
             return redirect()
                 ->route('perfil.professor.escala.show', ['professor' => $professor, 'escala' => $escala])
-                ->with('error', 'O Status da Escala não pode ser alterado!');
+                ->with('error', 'O Status do professor não pode ser alterado!');
         }
 
-        // Atualiza status
-        $escala->update([
-            'status' => StatusEscala::NAO_CONFIRMADO,
-        ]);
+        //verifica se o status (apoio) pode ser alterado
+        if($professor == $escala->apoio && !$escala->podeAlterarStatusApoio()) {
+            return redirect()
+                ->route('perfil.professor.escala.show', ['professor' => $professor, 'escala' => $escala])
+                ->with('error', 'O Status do professor de apoio não pode ser alterado!');
+        }
+
+        //se é professor atualiza o status
+        if ($escala->professor_id == $professor->id) {
+            $escala->update([
+                'status' => StatusEscala::NAO_CONFIRMADO,
+                'dt_checkin' => Carbon::now(),
+            ]);
+        }
+
+        //se é apoio atualiza status_apoio
+        if ($escala->professor_apoio == $professor->id) {
+            $escala->update([
+                'status_apoio' => StatusEscala::NAO_CONFIRMADO,
+                'dt_checkin' => Carbon::now(),
+            ]);
+        }
         
         return redirect()->route('perfil.professor.escala.show', ['professor' => $professor, 'escala' => $escala])
             ->with('adv', "Você marcou como presença não confirmada");

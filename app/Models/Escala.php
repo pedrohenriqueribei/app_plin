@@ -108,6 +108,12 @@ class Escala extends Model
         return $this->status->isEditavel();
     }
 
+    //escalas que o professor APOIO pode alterar
+    public function podeAlterarStatusApoio(): bool
+    {
+        return $this->status_apoio->isEditavel();
+    }
+
     // Escalas não confirmadas
     public function scopeNaoConfirmadas($query)
     {
