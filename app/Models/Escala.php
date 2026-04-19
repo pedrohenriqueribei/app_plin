@@ -19,12 +19,14 @@ class Escala extends Model
         'professor_apoio',
         'dt_escala',
         'status',
+        'status_apoio',
         'igreja_id'
     ];
 
     protected $casts = [
         'dt_escala' => 'date',
         'status' => StatusEscala::class,
+        'status_apoio' => StatusEscala::class,
     ];
 
     //data formatado

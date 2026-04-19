@@ -127,6 +127,14 @@ class EscalaController extends Controller
         $dados['status'] = StatusEscala::ESCALADO;
         $dados['igreja_id'] = $igreja->id;
 
+        //se tiver sido escalado apoio, o status do apoio será escalado, senão iniciado
+        if($dados['professor_apoio']){
+            $dados['status_apoio'] = StatusEscala::ESCALADO;
+        }
+        else {
+            $dados['status_apoio'] = StatusEscala::INICIADO;
+        }
+
         Escala::create($dados);
 
         return redirect()->route('perfil.coordenador.igreja.escala.index', [
@@ -194,7 +202,13 @@ class EscalaController extends Controller
         //validação
         $dados = $request->validated();
 
-        //$dados['presente'] = $request->has('presente') ? true : false; 
+        //se tiver sido escalado apoio, o status do apoio será escalado, senão iniciado
+        if($dados['professor_apoio']){
+            $dados['status_apoio'] = StatusEscala::ESCALADO;
+        }
+        else {
+            $dados['status_apoio'] = StatusEscala::INICIADO;
+        } 
 
         $escala->update($dados);
 

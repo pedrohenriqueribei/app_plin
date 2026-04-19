@@ -99,17 +99,39 @@ class EscalaProfessorController extends Controller
                 ->with('error', 'Não é possível confirmar uma escala com data que já passou.');
         }
 
-        // Verifica se o status atual é ESCALADO
-        if ($escala->status !== StatusEscala::ESCALADO && $escala->status !== StatusEscala::NAO_CONFIRMADO) {
-            return redirect()
-                ->route('perfil.professor.escala.show', ['professor' => $professor, 'escala' => $escala])
-                ->with('error', 'A escala só pode ser confirmada se estiver com o status "Escalado".');
+        // Verifica se o status atual é ESCALADO se for titular
+        if ($escala->professor_id == $professor->id) {
+            if ($escala->status !== StatusEscala::ESCALADO && $escala->status !== StatusEscala::NAO_CONFIRMADO) {
+                return redirect()
+                    ->route('perfil.professor.escala.show', ['professor' => $professor, 'escala' => $escala])
+                    ->with('error', 'A escala só pode ser confirmada se estiver com o status "Escalado".');
+            }
         }
 
-        // Atualiza status
-        $escala->update([
-            'status' => StatusEscala::CONFIRMADO,
-        ]);
+        //verifica se o status_apoio é ESCALADO (se for apoio)
+        if ($escala->professor_apoio == $professor->id) {
+            if ($escala->status_apoio !== StatusEscala::ESCALADO && $escala->status_apoio !== StatusEscala::NAO_CONFIRMADO) {
+                return redirect()
+                    ->route('perfil.professor.escala.show', ['professor' => $professor, 'escala' => $escala])
+                    ->with('error', 'A escala só pode ser confirmada se estiver com o status "Escalado".');
+            }
+        }
+
+        //se é professor atualiza o status
+        if ($escala->professor_id == $professor->id) {
+            $escala->update([
+                'status' => StatusEscala::CONFIRMADO,
+                'dt_checkin' => Carbon::now(),
+            ]);
+        }
+
+        //se é apoio atualiza status_apoio
+        if ($escala->professor_apoio == $professor->id) {
+            $escala->update([
+                'status_apoio' => StatusEscala::CONFIRMADO,
+                'dt_checkin' => Carbon::now(),
+            ]);
+        }
 
         return redirect()
             ->back()

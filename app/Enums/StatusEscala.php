@@ -5,7 +5,7 @@ namespace App\Enums;
 enum StatusEscala : int
 {
     //
-    case NAO_INICIADO = 0;
+    case INICIADO = 0;
     case ESCALADO = 1;
     case CONFIRMADO = 2;
     case PRESENTE = 3;
@@ -16,7 +16,7 @@ enum StatusEscala : int
 
     public function label() : string {
         return match($this) {
-            self::NAO_INICIADO => 'Não iniciado',
+            self::INICIADO => 'Iniciado',
             self::ESCALADO => 'Escalado',
             self::CONFIRMADO => 'Confirmado',
             self::PRESENTE => 'Presente',
@@ -35,7 +35,7 @@ enum StatusEscala : int
     public static function positivos(): array
     {
         return [
-            self::NAO_INICIADO->value,
+            self::INICIADO->value,
             self::ESCALADO->value,
             self::CONFIRMADO->value,
             self::PRESENTE->value,
@@ -46,7 +46,7 @@ enum StatusEscala : int
     public static function controle(): array
     {
         return [
-            self::NAO_INICIADO->value,
+            self::INICIADO->value,
             self::ESCALADO->value,
             self::CONFIRMADO->value,
             self::PRESENTE->value,
@@ -73,7 +73,7 @@ enum StatusEscala : int
      */
     public function color() : string {
         return match($this) {
-            self::NAO_INICIADO => 'yellow',
+            self::INICIADO => 'yellow',
             self::ESCALADO => 'amber',
             self::CONFIRMADO => 'green',
             self::PRESENTE => 'blue',
@@ -88,7 +88,7 @@ enum StatusEscala : int
     public function isEditavel(): bool
     {
         return match($this) {
-            self::NAO_INICIADO, 
+            self::INICIADO, 
             self::CONFIRMADO, 
             self::NAO_CONFIRMADO, 
             self::ESCALADO => true,

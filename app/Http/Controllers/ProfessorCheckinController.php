@@ -39,7 +39,10 @@ class ProfessorCheckinController extends Controller
         $escala = null;
         if ($culto) {
             $escala = $culto->escalas()
-                ->where('professor_id', $professor->id)
+                ->where(function ($query) use ($professor) {
+                    $query->where('professor_id', $professor->id)
+                        ->orWhere('professor_apoio', $professor->id);
+                })
                 ->whereDate('dt_escala', Carbon::today())
                 ->first();
         } elseif ($evento) {
@@ -72,6 +75,7 @@ class ProfessorCheckinController extends Controller
     public function store(Request $request, Professor $professor, Igreja $igreja)
     {
         $professor = auth()->guard('professor')->user()->id == $professor->id ? $professor : null;
+
         if (is_null($professor)) {
             abort(403, 'Acesso não autorizado.');
         }
@@ -84,7 +88,6 @@ class ProfessorCheckinController extends Controller
                 ->with('info', 'Você não possui escala para hoje.');
         }
 
-        // Validar janela de check-in
         $inicio = $context['culto'] ? $context['culto']->hr_inicio : $context['evento']->hr_inicio;
         $fim    = $context['culto'] ? $context['culto']->hr_fim    : $context['evento']->hr_fim;
 
@@ -92,13 +95,26 @@ class ProfessorCheckinController extends Controller
             return redirect()->back()->with('error', 'Check-in fora da janela de horário permitido.');
         }
 
-        // Registrar presença
-        $context['escala']->update([
-            'status' => StatusEscala::PRESENTE,
-            'dt_checkin' => Carbon::now(),
-        ]);
+        $escala = $context['escala'];
 
-        return redirect()->route('perfil.professor.escala.turma.show', [$professor, $context['escala']])
+        //se é professor atualiza o status
+        if ($escala->professor_id == $professor->id) {
+            $escala->update([
+                'status' => StatusEscala::PRESENTE,
+                'dt_checkin' => Carbon::now(),
+            ]);
+        }
+
+        //se é apoio atualiza status_apoio
+        if ($escala->professor_apoio == $professor->id) {
+            $escala->update([
+                'status_apoio' => StatusEscala::PRESENTE,
+                'dt_checkin' => Carbon::now(),
+            ]);
+        }
+
+        return redirect()
+            ->route('perfil.professor.escala.turma.show', [$professor, $escala])
             ->with('success', 'Check-in realizado com sucesso!');
     }
 }
