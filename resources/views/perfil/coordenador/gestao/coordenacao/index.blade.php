@@ -7,31 +7,39 @@
 
     <header class="relative mb-12 animate-in fade-in slide-in-from-top-4 duration-700">
         {{-- Detalhe Decorativo de Fundo (Aura sutil) --}}
-        <div class="absolute -top-16 -left-10 w-64 h-64 bg-indigo-50 rounded-full blur-[100px] opacity-60 pointer-events-none"></div>
+        <div class="absolute -top-24 -left-20 w-96 h-96 bg-indigo-100/50 rounded-full blur-[120px] opacity-60 pointer-events-none"></div>
 
-        <div class="relative flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+        <div class="relative flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8">
             
-            <div class="space-y-1">
-                {{-- Breadcrumb / Badge de Categoria --}}
-                <div class="flex items-center gap-2 mb-3">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-50 text-[10px] font-black uppercase tracking-[0.15em] text-indigo-600 border border-indigo-100">
-                        Administração
-                    </span>
-                    <span class="text-slate-300">/</span>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 italic">Sede Geral</span>
-                </div>
+            <div class="flex flex-col md:flex-row items-center md:items-end gap-6 md:gap-8">
+                {{-- Container da Logo --}}
+                @if($igreja->departamentoInfantil->logo)
+                    <div class="relative shrink-0">
+                        {{-- Efeito de sombra/profundidade atrás da logo --}}
+                        <div class="absolute inset-0 bg-indigo-200/30 blur-2xl rounded-full transform scale-75 translate-y-4"></div>
+                        
+                        <div class="relative w-32 h-32 md:w-40 md:h-40 rounded-[2.5rem] bg-white p-3 shadow-2xl shadow-slate-200/60 border border-slate-100 overflow-hidden group">
+                            <img src="{{ asset('storage/' . $igreja->departamentoInfantil->logo) }}" 
+                                alt="Logo {{ $igreja->departamentoInfantil->nome }}" 
+                                class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                    </div>
+                @endif
 
-                {{-- Título Principal --}}
-                <h1 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter leading-none">
-                    Coordenação <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-sky-500">{{ $igreja->departamentoInfantil->nome }}</span>
-                </h1>
-                
-                {{-- Descritivo com Ícone Sutil --}}
-                <div class="flex items-center gap-2 pt-1">
-                    <div class="w-5 h-[1px] bg-indigo-200"></div>
-                    <p class="text-slate-500 text-sm font-medium tracking-tight">
-                        Gestão estratégica de atividades, equipes e programações ministeriais.
-                    </p>
+                <div class="space-y-2 text-center md:text-left">
+                    {{-- Título Principal --}}
+                    <h1 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter leading-none">
+                        Coordenação <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-sky-500">{{ $igreja->departamentoInfantil->nome }}</span>
+                    </h1>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-sky-500">{{ $igreja->departamentoInfantil->nome_completo }}</span>
+                    
+                    {{-- Descritivo com Ícone Sutil --}}
+                    <div class="flex items-center gap-2 pt-1">
+                        <div class="w-5 h-[1px] bg-indigo-200"></div>
+                        <p class="text-slate-500 text-sm font-medium tracking-tight">
+                            Gestão estratégica de atividades, equipes e programações ministeriais.
+                        </p>
+                    </div>
                 </div>
             </div>
 
