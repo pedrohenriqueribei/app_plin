@@ -15,6 +15,7 @@ use App\Models\Coordenador;
 use App\Models\Escala;
 use App\Models\Evento;
 use App\Models\Igreja;
+use App\Models\ParcelaInscricao;
 use App\Models\Professor;
 use App\Services\CoordenadorService;
 use App\Services\ImagemService;
@@ -102,10 +103,17 @@ class PerfilCoordenadorController extends Controller
             ->naoConfirmadas()
             ->get();
 
+        $parcelas_aguardando = ParcelaInscricao::aguardandoConfirmacao()
+            ->whereHas('inscricao', function ($query) use ($coordenador) {
+                $query->where('igreja_id', $coordenador->igreja->id);
+            })
+            ->get();
+
         return view('perfil.coordenador.show', [
             'coordenador' => $coordenador,
             'igreja'      => $coordenador->igreja,
-            'nao_confirmadas' => $escalas_nao_confirmadas
+            'nao_confirmadas' => $escalas_nao_confirmadas,
+            'aguardando'  => $parcelas_aguardando
         ]);
     }
 

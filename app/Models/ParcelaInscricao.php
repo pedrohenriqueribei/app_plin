@@ -31,6 +31,15 @@ class ParcelaInscricao extends Model
         'dt_pagamento' => 'date'
     ];
 
+    /**
+     *  SCOPES
+     */
+    // Aguardando Confirmação
+    public function scopeAguardandoConfirmacao($query)
+    {
+        return $query->where('status', StatusParcelaInscricao::AGUARDANDO_CONFIRMACAO);
+    }
+
     // Relacionamento com inscrição
     public function inscricao()
     {

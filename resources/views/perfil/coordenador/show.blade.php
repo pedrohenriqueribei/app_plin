@@ -124,9 +124,9 @@
             </div>
         </div>
 
-        
         <div class="lg:col-span-2 space-y-6">
-
+            
+            <!-- Escalas não confirmadas -->
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <h2 class="text-lg font-bold mb-4 text-gray-700">
                     <ion-icon name="close" class="text-red-600"></ion-icon>
@@ -158,6 +158,85 @@
                                 <span class="text-xs px-2 py-1 rounded bg-red-100 text-red-600">
                                     {{ $escala->status_label }}
                                 </span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+
+            <!-- Parcelas aguardando confirmação -->
+            <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-200 overflow-hidden relative">
+                {{-- Header Interno --}}
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-xxs font-black text-slate-400 uppercase tracking-[0.3em] flex items-center gap-2">
+                        <ion-icon name="cash-outline" class="text-lg text-amber-500"></ion-icon>
+                        Parcelas aguardando confirmação
+                    </h2>
+                    <span class="px-4 py-1 bg-slate-50 text-slate-400 text-[10px] font-bold rounded-full border border-slate-100">
+                        Total: {{ $aguardando->count() }}
+                    </span>
+                </div>
+
+                @if($aguardando->isEmpty())
+                    <div class="py-12 text-center">
+                        <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <ion-icon name="checkmark-done-outline" class="text-2xl text-slate-300"></ion-icon>
+                        </div>
+                        <p class="text-xxs font-black text-slate-300 uppercase tracking-widest">Tudo em dia por aqui.</p>
+                    </div>
+                @else
+                    <ul class="space-y-4">
+                        @foreach($aguardando as $parcela)
+                            <li class="group flex flex-col md:flex-row md:items-center justify-between p-4 bg-slate-50/50 border border-transparent hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-slate-200/40 rounded-[1.8rem] transition-all duration-300 gap-4">
+                                
+                                {{-- Coluna: Inscrito & Evento --}}
+                                <div class="flex items-center gap-4 min-w-[280px]">
+                                    {{-- Avatar da Criança --}}
+                                    <div class="relative shrink-0">
+                                        <div class="w-12 h-12 rounded-2xl overflow-hidden shadow-sm ring-2 ring-white">
+                                            <img src="{{ $parcela->inscricao->crianca->foto ? asset('storage/' . $parcela->inscricao->crianca->foto) : 'https://ui-avatars.com/api/?name='.urlencode($parcela->inscricao->crianca->primeiro_nome).'&bg=6366f1&color=fff' }}" 
+                                                class="w-full h-full object-cover">
+                                        </div>
+                                        {{-- Mini Banner do Evento como Badge --}}
+                                        <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg overflow-hidden border-2 border-white shadow-sm">
+                                            <img src="{{ asset('storage/' . $parcela->inscricao->evento->banner) }}" class="w-full h-full object-cover">
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <p class="text-xs font-black text-slate-800 uppercase tracking-tight">
+                                            {{ $parcela->inscricao->crianca->primeiro_nome }}
+                                        </p>
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest truncate max-w-[150px]">
+                                            {{ $parcela->inscricao->evento->nome }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {{-- Coluna: Valores --}}
+                                <div class="flex flex-row md:flex-col items-center md:items-start justify-between md:justify-center gap-1 bg-white md:bg-transparent p-3 md:p-0 rounded-2xl">
+                                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest md:hidden">Vencimento & Valor</p>
+                                    <div class="text-right md:text-left">
+                                        <p class="text-sm font-black text-slate-700">
+                                            R$ {{ number_format($parcela->valor_parcela, 2, ',', '.') }}
+                                        </p>
+                                        <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest">
+                                            Vence {{ $parcela->dt_vencimento ? $parcela->dt_vencimento->format('d/m/Y') : '--/--/----' }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {{-- Coluna: Status e Ação --}}
+                                <div class="flex items-center justify-between md:justify-end gap-4">
+                                    <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-600 border border-amber-100 text-[9px] font-black uppercase tracking-[0.15em]">
+                                        {{ $parcela->status->label() }}
+                                    </span>
+
+                                    <button class="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all">
+                                        <ion-icon name="chevron-forward-outline" class="text-lg"></ion-icon>
+                                    </button>
+                                </div>
+
                             </li>
                         @endforeach
                     </ul>
