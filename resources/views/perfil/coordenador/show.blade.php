@@ -133,6 +133,20 @@
                     Escalas não confirmadas
                 </h2>
 
+                {{-- Ícone de Ajuda com Tooltip --}}
+                <div class="group relative cursor-help">
+                    <ion-icon name="help-circle-outline" class="text-slate-300 text-lg hover:text-indigo-500 transition-colors"></ion-icon>
+                    
+                    {{-- Balão de Explicação --}}
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-4 bg-slate-900 text-white text-[11px] font-medium rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-2xl z-50">
+                        <p class="leading-relaxed">
+                            Estas são escalas onde o professor marcou que <span class="text-rose-400 font-bold">não pode comparecer</span> a escala. Deverá ser substituído.
+                        </p>
+                        {{-- Triângulo do Balão --}}
+                        <div class="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-slate-900"></div>
+                    </div>
+                </div>
+
                 @if($nao_confirmadas->isEmpty())
                     <p class="text-sm text-gray-500">Nenhuma escala não confirmada encontrada.</p>
                 @else
@@ -187,6 +201,7 @@
                 @else
                     <ul class="space-y-4">
                         @foreach($aguardando as $parcela)
+                            <a href="{{ route('perfil.coordenador.igreja.inscricao.show', [$coordenador, $igreja, $parcela->inscricao]) }}">
                             <li class="group flex flex-col md:flex-row md:items-center justify-between p-4 bg-slate-50/50 border border-transparent hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-slate-200/40 rounded-[1.8rem] transition-all duration-300 gap-4">
                                 
                                 {{-- Coluna: Inscrito & Evento --}}
@@ -238,6 +253,7 @@
                                 </div>
 
                             </li>
+                            </a>
                         @endforeach
                     </ul>
                 @endif
