@@ -191,6 +191,20 @@
                     </span>
                 </div>
 
+                {{-- Ícone de Ajuda com Tooltip --}}
+                <div class="group relative cursor-help">
+                    <ion-icon name="help-circle-outline" class="text-slate-300 text-lg hover:text-indigo-500 transition-colors"></ion-icon>
+                    
+                    {{-- Balão de Explicação --}}
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-4 bg-slate-900 text-white text-[11px] font-medium rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-2xl z-50">
+                        <p class="leading-relaxed">
+                            Estas são parcelas onde a mãe ou o pai anexou comprovante de pagamento e deverá ser confirmado ou não o pagamento.
+                        </p>
+                        {{-- Triângulo do Balão --}}
+                        <div class="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-slate-900"></div>
+                    </div>
+                </div>
+
                 @if($aguardando->isEmpty())
                     <div class="py-12 text-center">
                         <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
