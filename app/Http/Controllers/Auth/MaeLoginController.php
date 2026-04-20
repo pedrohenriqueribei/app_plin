@@ -61,7 +61,7 @@ class MaeLoginController extends Controller
 
         $maeService->store($request);
 
-        return redirect()->route('perfil.mae.login');
+        return redirect()->route('boas_vindas');
     }
 
     /**

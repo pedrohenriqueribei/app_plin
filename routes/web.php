@@ -119,6 +119,9 @@ Route::get('igreja/{igreja}/eventos', function($igrejaId){
     rotas gerais
 */
 Route::get('home', [HomeController::class, 'home'])->name('home');
+Route::get('boas_vindas', function(){
+    return view('boas_vindas');
+})->name('boas_vindas');
 Route::get('/igreja/{igreja}/departamentoMidia', [DepartamentoMidiaController::class, 'acionarResponsaveis'])->name('departamento.midia.chamadas');
 Route::get('/igreja/{igreja}/departamentoMidia/checkin/{check_in}/acionamento/{chamada}', [DepartamentoMidiaController::class, 'show'])->name('departamento.midia.chamadas.show');
 
