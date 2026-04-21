@@ -23,7 +23,7 @@
                     </div>
                     <div class="text-right">
                         <p class="text-[10px] font-black text-gray-400 uppercase">Data do Culto</p>
-                        <p class="text-2xl font-black text-blue-600">{{ $culto->checkins->first()->created_at->format('d/m/Y') }}</p>
+                        <p class="text-2xl font-black text-blue-600">{{ $culto->checkins->first()?->created_at?->format('d/m/Y') ?? '' }}</p>
                     </div>
                 </div>
 
