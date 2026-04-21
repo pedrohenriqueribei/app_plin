@@ -115,7 +115,7 @@
         <div class="mb-6">
             <form action="{{ route('perfil.coordenador.igreja.show', [$coordenador, $igreja]) }}" method="GET" class="relative group">
                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <ion-icon name="search-outline" class="text-slate-400 text-xl group-focus-within:text-violet-500 transition-colors"></ion-icon>
+                    <ion-icon name="search" class="text-slate-400 text-xl group-focus-within:text-violet-500 transition-colors"></ion-icon>
                 </div>
                 
                 <input type="text" 
@@ -188,7 +188,7 @@
         <div class="mb-6">
             <form action="{{ route('perfil.coordenador.igreja.show', [$coordenador, $igreja]) }}" method="GET" class="relative group">
                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <ion-icon name="search-outline" class="text-slate-400 text-xl group-focus-within:text-violet-500 transition-colors"></ion-icon>
+                    <ion-icon name="search" class="text-slate-400 text-xl group-focus-within:text-violet-500 transition-colors"></ion-icon>
                 </div>
                 
                 <input type="text" 

@@ -3,7 +3,7 @@
     <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
         <div class="flex items-center gap-3 mb-6 border-b border-gray-50 pb-4">
             <div class="p-2 bg-blue-50 text-blue-600 rounded-lg text-xl">
-                <ion-icon name="person-outline"></ion-icon>
+                <ion-icon name="person"></ion-icon>
             </div>
             <h2 class="text-lg font-bold text-slate-800 font-[Poppins]">Dados Pessoais</h2>
         </div>
@@ -16,7 +16,7 @@
                             <img src="{{ asset('storage/' . $mae->foto) }}" id="preview_mae" class="w-full h-full object-cover">
                         @else
                             <div id="placeholder_mae" class="w-full h-full flex items-center justify-center text-gray-300">
-                                <ion-icon name="person-circle-outline" class="text-6xl"></ion-icon>
+                                <ion-icon name="person-circle" class="text-6xl"></ion-icon>
                             </div>
                         @endif
                         <img id="img_preview_mae" class="hidden w-full h-full object-cover rounded-full">
@@ -74,7 +74,7 @@
     <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
         <div class="flex items-center gap-3 mb-6 border-b border-gray-50 pb-4">
             <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg text-xl">
-                <ion-icon name="location-outline"></ion-icon>
+                <ion-icon name="location"></ion-icon>
             </div>
             <h2 class="text-lg font-bold text-slate-800 font-[Poppins]">Endereço</h2>
         </div>
@@ -139,7 +139,7 @@
     <div class="bg-gray-900 rounded-2xl p-6 shadow-lg shadow-gray-200">
         <div class="flex items-center gap-3 mb-6 border-b border-gray-800 pb-4 text-white">
             <div class="p-2 bg-amber-500/20 text-amber-500 rounded-lg text-xl">
-                <ion-icon name="key-outline"></ion-icon>
+                <ion-icon name="key"></ion-icon>
             </div>
             <div>
                 <h2 class="text-lg font-bold font-[Poppins]">Alterar Senha</h2>

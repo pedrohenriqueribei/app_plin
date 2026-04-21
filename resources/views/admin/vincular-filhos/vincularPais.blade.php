@@ -90,7 +90,7 @@
                                         @endforeach
                                     </select>
                                     <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
-                                        <ion-icon name="chevron-down-outline"></ion-icon>
+                                        <ion-icon name="chevron-down"></ion-icon>
                                     </div>
                                 </div>
                                 @error('pai_id')

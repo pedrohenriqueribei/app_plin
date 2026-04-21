@@ -13,7 +13,7 @@
                 <form action="{{ route('admin.logout') }}" method="GET">
                     @csrf
                     <button type="submit" class="text-slate-500 hover:text-red-600 transition">
-                        <ion-icon name="log-out-outline" class="text-2xl"></ion-icon>
+                        <ion-icon name="log-out" class="text-2xl"></ion-icon>
                     </button>
                 </form>
             </div>

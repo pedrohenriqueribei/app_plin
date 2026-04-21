@@ -105,7 +105,7 @@
                         </div>
                     @empty
                         <div class="col-span-2 text-center py-10 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200">
-                            <ion-icon name="people-outline" class="text-4xl text-gray-300 mb-2"></ion-icon>
+                            <ion-icon name="people" class="text-4xl text-gray-300 mb-2"></ion-icon>
                             <p class="text-gray-400 text-sm font-medium italic">Nenhum dependente vinculado.</p>
                         </div>
                     @endforelse
@@ -118,7 +118,7 @@
                         <input type="hidden" name="pai_id" value="{{ $pai->id }}">
                         <input type="text" name="nome" placeholder="Nome completo da criança" class="flex-1 text-sm rounded-xl border-gray-200 focus:ring-blue-500 focus:border-blue-500">
                         <button type="submit" class="px-6 py-2 bg-slate-800 text-white text-sm font-bold rounded-xl hover:bg-slate-900 transition-colors flex items-center justify-center gap-2">
-                            <ion-icon name="link-outline"></ion-icon> VINCULAR
+                            <ion-icon name="link"></ion-icon> VINCULAR
                         </button>
                     </form>
                     @if($errors->has('nome')) <span class="text-[10px] text-red-500 font-bold mt-1">{{ $errors->first('nome') }}</span> @endif
@@ -128,7 +128,7 @@
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-6 border-b border-gray-50 flex justify-between items-center bg-gray-50/50">
                     <h3 class="text-lg font-bold text-gray-800">Eventos e Inscrições</h3>
-                    <ion-icon name="calendar-number-outline" class="text-2xl text-blue-500"></ion-icon>
+                    <ion-icon name="calendar-number" class="text-2xl text-blue-500"></ion-icon>
                 </div>
                 <div class="overflow-x-auto p-4">
                     <table class="min-w-full text-sm">

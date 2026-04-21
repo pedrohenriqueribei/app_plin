@@ -29,12 +29,12 @@
         <div class="relative z-10 bg-slate-700/50 p-6 rounded-[2rem] backdrop-blur-sm border border-slate-600">
             <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Status de Presença</p>
             <p class="text-xl font-bold {{ $check_in->presenca ? 'text-emerald-400' : 'text-amber-400' }}">
-                <ion-icon name="radio-button-on-outline" class="align-middle mr-1"></ion-icon>
+                <ion-icon name="radio-button-on" class="align-middle mr-1"></ion-icon>
                 {{ $check_in->presenca_formatada ?? 'Aguardando Chamada' }}
             </p>
         </div>
         
-        <ion-icon name="qr-code-outline" class="absolute -right-10 -bottom-10 text-[15rem] text-white/5"></ion-icon>
+        <x-heroicon-s-qr-code class="absolute -right-10 -bottom-10 text-[15rem] text-white/5"></x-heroicon-s-qr-code>
     </div>
 
     @component('msg_feedback_session')
@@ -159,7 +159,7 @@
             <div class="flex justify-center pt-4">
                 <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala]) }}" 
                    class="px-10 py-4 bg-slate-200 text-slate-600 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-slate-300 transition-all flex items-center gap-2">
-                    <ion-icon name="arrow-back-outline"></ion-icon> Voltar para Turma
+                    <ion-icon name="arrow-back"></ion-icon> Voltar para Turma
                 </a>
             </div>
         </div>

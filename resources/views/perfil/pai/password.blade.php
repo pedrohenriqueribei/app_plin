@@ -8,7 +8,7 @@
     
     <div class="flex items-center justify-between">
         <a href="{{ route('perfil.pai.show', ['pai' => $pai]) }}" class="flex items-center gap-2 text-sm font-bold text-slate-400 hover:text-blue-500 transition-colors uppercase tracking-tight">
-            <ion-icon name="arrow-back-outline" class="text-lg"></ion-icon>
+            <ion-icon name="arrow-back" class="text-lg"></ion-icon>
             Voltar ao Perfil
         </a>
     </div>
@@ -18,7 +18,7 @@
         <div class="px-8 py-8 bg-blue-50/50 border-b border-blue-100">
             <div class="flex items-center gap-4">
                 <div class="p-3 bg-white text-blue-500 rounded-2xl shadow-sm">
-                    <ion-icon name="lock-open-outline" class="text-3xl"></ion-icon>
+                    <ion-icon name="lock-open" class="text-3xl"></ion-icon>
                 </div>
                 <div>
                     <h1 class="text-2xl font-bold text-slate-800 font-[Poppins]">Atualizar Senha</h1>
@@ -56,7 +56,7 @@
 
                 <div class="bg-blue-50/30 rounded-2xl p-4 border border-blue-100/50">
                     <h4 class="text-[10px] font-black text-blue-500 uppercase tracking-widest mb-2 flex items-center gap-2">
-                        <ion-icon name="shield-checkmark-outline"></ion-icon>
+                        <x-heroicon-s-shield-check></x-heroicon-s-shield-check>
                         Dicas de Segurança
                     </h4>
                     <ul class="text-[11px] text-slate-500 space-y-1">

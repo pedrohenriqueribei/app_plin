@@ -50,7 +50,7 @@
             
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-                    <ion-icon name="information-circle-outline" class="text-green-500"></ion-icon>
+                    <ion-icon name="information-circle" class="text-green-500"></ion-icon>
                     Informações Pessoais
                 </h3>
                 <div class="space-y-4 text-sm">
@@ -135,7 +135,7 @@
 
                 {{-- Ícone de Ajuda com Tooltip --}}
                 <div class="group relative cursor-help">
-                    <ion-icon name="help-circle-outline" class="text-slate-300 text-lg hover:text-indigo-500 transition-colors"></ion-icon>
+                    <ion-icon name="help-circle" class="text-slate-300 text-lg hover:text-blue-500 transition-colors"></ion-icon>
                     
                     {{-- Balão de Explicação --}}
                     <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-4 bg-slate-900 text-white text-[11px] font-medium rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-2xl z-50">
@@ -183,7 +183,7 @@
                 {{-- Header Interno --}}
                 <div class="flex items-center justify-between mb-8">
                     <h2 class="text-xxs font-black text-slate-400 uppercase tracking-[0.3em] flex items-center gap-2">
-                        <ion-icon name="cash-outline" class="text-lg text-amber-500"></ion-icon>
+                        <ion-icon name="cash" class="text-lg text-amber-500"></ion-icon>
                         Parcelas aguardando confirmação
                     </h2>
                     <span class="px-4 py-1 bg-slate-50 text-slate-400 text-[10px] font-bold rounded-full border border-slate-100">
@@ -193,7 +193,7 @@
 
                 {{-- Ícone de Ajuda com Tooltip --}}
                 <div class="group relative cursor-help">
-                    <ion-icon name="help-circle-outline" class="text-slate-300 text-lg hover:text-indigo-500 transition-colors"></ion-icon>
+                    <ion-icon name="help-circle" class="text-slate-300 text-lg hover:text-blue-500 transition-colors"></ion-icon>
                     
                     {{-- Balão de Explicação --}}
                     <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-4 bg-slate-900 text-white text-[11px] font-medium rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-2xl z-50">
@@ -208,7 +208,7 @@
                 @if($aguardando->isEmpty())
                     <div class="py-12 text-center">
                         <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <ion-icon name="checkmark-done-outline" class="text-2xl text-slate-300"></ion-icon>
+                            <ion-icon name="checkmark-done" class="text-2xl text-slate-300"></ion-icon>
                         </div>
                         <p class="text-xxs font-black text-slate-300 uppercase tracking-widest">Tudo em dia por aqui.</p>
                     </div>
@@ -216,7 +216,7 @@
                     <ul class="space-y-4">
                         @foreach($aguardando as $parcela)
                             <a href="{{ route('perfil.coordenador.igreja.inscricao.show', [$coordenador, $igreja, $parcela->inscricao]) }}">
-                            <li class="group flex flex-col md:flex-row md:items-center justify-between p-4 bg-slate-50/50 border border-transparent hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-slate-200/40 rounded-[1.8rem] transition-all duration-300 gap-4">
+                            <li class="group flex flex-col md:flex-row md:items-center justify-between p-4 bg-slate-50/50 border border-transparent hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-slate-200/40 rounded-[1.8rem] transition-all duration-300 gap-4">
                                 
                                 {{-- Coluna: Inscrito & Evento --}}
                                 <div class="flex items-center gap-4 min-w-[280px]">
@@ -249,7 +249,7 @@
                                         <p class="text-sm font-black text-slate-700">
                                             R$ {{ number_format($parcela->valor_parcela, 2, ',', '.') }}
                                         </p>
-                                        <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest">
+                                        <p class="text-[10px] font-bold text-blue-500 uppercase tracking-widest">
                                             Vence {{ $parcela->dt_vencimento ? $parcela->dt_vencimento->format('d/m/Y') : '--/--/----' }}
                                         </p>
                                     </div>
@@ -261,8 +261,8 @@
                                         {{ $parcela->status->label() }}
                                     </span>
 
-                                    <button class="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all">
-                                        <ion-icon name="chevron-forward-outline" class="text-lg"></ion-icon>
+                                    <button class="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
+                                        <ion-icon name="arrow-forward" class="text-lg"></ion-icon>
                                     </button>
                                 </div>
 
@@ -276,10 +276,10 @@
             <div class="flex flex-wrap items-center justify-between gap-4 p-6 bg-gray-50 rounded-2xl border border-gray-200 border-dashed">
                 <div class="flex items-center gap-6">
                     <a href="{{ route('perfil.coordenador.form.password', ['coordenador' => $coordenador]) }}" class="text-sm font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1">
-                        <ion-icon name="lock-closed-outline"></ion-icon> Alterar Senha
+                        <ion-icon name="lock-closed"></ion-icon> Alterar Senha
                     </a>
                     <a href="{{ route('perfil.coordenador.edit', ['coordenador' => $coordenador]) }}" class="text-sm font-bold text-green-600 hover:text-green-700 flex items-center gap-1">
-                        <ion-icon name="create-outline"></ion-icon> Editar Perfil
+                        <ion-icon name="create"></ion-icon> Editar Perfil
                     </a>
                 </div>
                 

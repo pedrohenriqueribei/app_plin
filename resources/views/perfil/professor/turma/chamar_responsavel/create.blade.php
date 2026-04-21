@@ -12,7 +12,7 @@
             <h1 class="text-3xl font-bold font-[Poppins] mt-1">Acionar Responsável</h1>
             <p class="text-rose-100 text-sm mt-2">Esta solicitação será enviada imediatamente para o Painel da Mídia.</p>
         </div>
-        <ion-icon name="alert-circle-outline" class="absolute -right-8 -bottom-8 text-[12rem] text-white/10"></ion-icon>
+        <ion-icon name="alert-circle" class="absolute -right-8 -bottom-8 text-[12rem] text-white/10"></ion-icon>
     </div>
 
     @component('msg_feedback_session')
@@ -115,7 +115,7 @@
 
             <div class="text-center">
                 <a href="{{ url()->previous() }}" class="text-slate-400 text-[10px] font-black uppercase tracking-widest hover:text-slate-600 transition-colors">
-                   <ion-icon name="arrow-back-outline" class="align-middle"></ion-icon> Cancelar e Voltar
+                   <ion-icon name="arrow-back" class="align-middle"></ion-icon> Cancelar e Voltar
                 </a>
             </div>
         </div>

@@ -87,7 +87,7 @@
                         <span class="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-200 opacity-80">Minha Equipe de Trabalho</span>
                         <h2 class="text-2xl font-black tracking-tight leading-tight">Equipe de Trabalho: {{ $minhaEquipe->equipe->nome }}</h2>
                         <div class="flex items-center gap-2 mt-1">
-                            <ion-icon name="construct-outline" class="text-indigo-300"></ion-icon>
+                            <ion-icon name="construct" class="text-indigo-300"></ion-icon>
                             <p class="text-indigo-100 font-medium text-sm">
                                 Tarefa: {{ $minhaEquipe->tarefa ?? 'Colaborador Geral' }}
                             </p>

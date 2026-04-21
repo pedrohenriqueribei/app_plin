@@ -36,7 +36,7 @@
                 <div>
                     <h1 class="text-3xl font-bold text-slate-800 tracking-tight">{{ $crianca->nome }}</h1>
                     <p class="text-slate-500 flex items-center justify-center md:justify-start gap-1">
-                        <ion-icon name="finger-print-outline"></ion-icon>
+                        <ion-icon name="finger-print"></ion-icon>
                         ID: #{{ str_pad($crianca->id, 5, '0', STR_PAD_LEFT) }}
                     </p>
                 </div>
@@ -77,7 +77,7 @@
     <div class="border border-slate-200 rounded-xl overflow-hidden">
         <div class="bg-slate-50 px-4 py-3 border-b border-slate-200">
             <h3 class="text-lg font-bold text-slate-700 flex items-center gap-2">
-                <ion-icon name="calendar-outline" class="text-orange-500"></ion-icon>
+                <ion-icon name="calendar" class="text-orange-500"></ion-icon>
                 Últimos Check-ins
             </h3>
         </div>
@@ -105,7 +105,7 @@
                                         <img src="{{ asset('storage/' . $banner) }}" class="w-full h-full object-cover">
                                     @else
                                         <div class="w-full h-full flex items-center justify-center text-slate-300">
-                                            <ion-icon name="image-outline"></ion-icon>
+                                            <ion-icon name="image"></ion-icon>
                                         </div>
                                     @endif
                                 </div>
@@ -123,7 +123,7 @@
                             </td>
                             <td class="py-3 px-4">
                                 <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold uppercase">
-                                    <ion-icon name="person-outline"></ion-icon>
+                                    <ion-icon name="person"></ion-icon>
                                     {{ $checkin->mae ? $checkin->mae->nome : $checkin->pai->nome }}
                                 </span>
                             </td>

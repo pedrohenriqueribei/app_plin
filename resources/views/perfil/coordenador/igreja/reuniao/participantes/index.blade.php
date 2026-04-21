@@ -17,14 +17,14 @@
             </nav>
             <h1 class="text-3xl font-black text-gray-900 tracking-tight">{{ $reuniao->titulo }}</h1>
             <p class="text-gray-500 mt-1 flex items-center gap-2">
-                <ion-icon name="location-outline"></ion-icon> {{ $reuniao->igreja->nome }} • <span class="font-bold text-sky-600">{{ $reuniao->tipo }}</span>
+                <ion-icon name="location"></ion-icon> {{ $reuniao->igreja->nome }} • <span class="font-bold text-sky-600">{{ $reuniao->tipo }}</span>
             </p>
         </div>
 
         <div class="flex gap-3 bg-white p-3 rounded-2xl shadow-sm border border-gray-100 text-sm">
             <div class="flex items-center gap-2 pr-4 border-r border-gray-100">
                 <div class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
-                    <ion-icon name="calendar-outline"></ion-icon>
+                    <ion-icon name="calendar"></ion-icon>
                 </div>
                 <div>
                     <p class="text-[10px] text-gray-400 uppercase font-bold leading-none">Data</p>
@@ -33,7 +33,7 @@
             </div>
             <div class="flex items-center gap-2">
                 <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-                    <ion-icon name="time-outline"></ion-icon>
+                    <ion-icon name="time"></ion-icon>
                 </div>
                 <div>
                     <p class="text-[10px] text-gray-400 uppercase font-bold leading-none">Horário</p>
@@ -57,7 +57,7 @@
                 @csrf
                 <div class="relative flex-1 group">
                     <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400 group-focus-within:text-sky-600 transition-colors">
-                        <ion-icon name="search-outline"></ion-icon>
+                        <ion-icon name="search"></ion-icon>
                     </span>
                     <input 
                         list="participantes-list"
@@ -139,7 +139,7 @@
             @empty
                 <div class="p-20 text-center">
                     <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300 text-4xl">
-                        <ion-icon name="people-outline"></ion-icon>
+                        <ion-icon name="people"></ion-icon>
                     </div>
                     <p class="text-gray-400 font-medium">Nenhum participante adicionado ainda.</p>
                 </div>
@@ -149,7 +149,7 @@
 
     <div class="mb-4 text-left">
         <a href="{{ route('perfil.coordenador.igreja.reuniao.show', [$coordenador, $igreja, $reuniao]) }}" class="inline-flex items-center text-sm text-slate-500 hover:text-orange-600 transition-colors">
-            <ion-icon name="arrow-back-outline" class="mr-1"></ion-icon>
+            <ion-icon name="arrow-back" class="mr-1"></ion-icon>
             Voltar
         </a>
     </div>

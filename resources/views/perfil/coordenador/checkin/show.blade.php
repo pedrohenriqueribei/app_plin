@@ -11,8 +11,8 @@
         
         <div class="p-8 border-b border-slate-100 bg-slate-50/50 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-indigo-100">
-                    <ion-icon name="qr-code-outline"></ion-icon>
+                <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-indigo-100">
+                    <x-heroicon-s-qr-code></x-heroicon-s-qr-code>
                 </div>
                 <div>
                     <h1 class="text-2xl font-black text-slate-800 tracking-tight">Check-in Realizado</h1>
@@ -39,7 +39,7 @@
                                 <img src="{{ asset('storage/' . $check_in->crianca->foto) }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-slate-300">
-                                    <ion-icon name="happy-outline" class="text-7xl"></ion-icon>
+                                    <ion-icon name="happy" class="text-7xl"></ion-icon>
                                 </div>
                             @endif
                         </div>
@@ -59,7 +59,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-rose-50/30 p-6 rounded-[2rem] border border-rose-100/50">
                         <div class="sm:col-span-2">
                             <h3 class="text-xxs font-black uppercase text-rose-400 tracking-widest flex items-center gap-2">
-                                <ion-icon name="medical-outline"></ion-icon> Protocolo de Saúde
+                                <ion-icon name="medical"></ion-icon> Protocolo de Saúde
                             </h3>
                         </div>
                         
@@ -116,7 +116,7 @@
             <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100">
                     <h3 class="text-xxs font-black uppercase text-slate-400 tracking-widest mb-3 flex items-center gap-2">
-                        <ion-icon name="chatbubble-ellipses-outline" class="text-indigo-500"></ion-icon> Obs. do Responsável
+                        <ion-icon name="chatbubbles" class="text-blue-500"></ion-icon> Obs. do Responsável
                     </h3>
                     <p class="text-sm text-slate-600 italic leading-relaxed">
                         "{{ $check_in->observacao_responsavel ?: 'Sem observações registradas.' }}"
@@ -125,7 +125,7 @@
 
                 <div class="p-6 bg-amber-50/50 rounded-3xl border border-amber-100">
                     <h3 class="text-xxs font-black uppercase text-amber-500 tracking-widest mb-3 flex items-center gap-2">
-                        <ion-icon name="journal-outline"></ion-icon> Diário do Professor
+                        <ion-icon name="journal"></ion-icon> Diário do Professor
                     </h3>
                     <p class="text-sm text-slate-600  leading-relaxed">
                         {{ $check_in->observacao_professor ?: 'O professor ainda não adicionou notas.' }}
@@ -144,7 +144,7 @@
                         @csrf @method('PATCH')
                         <button type="submit" 
                                 class="w-full md:w-auto px-8 py-3 bg-amber-400 text-white font-black rounded-2xl hover:bg-amber-500 transition-all shadow-lg shadow-amber-100 text-xxs uppercase tracking-widest flex items-center justify-center gap-2">
-                            <ion-icon name="swap-horizontal-outline" class="text-lg"></ion-icon> Atualizar Turma da Criança se estiver errado
+                            <ion-icon name="swap-horizontal" class="text-lg"></ion-icon> Atualizar Turma da Criança se estiver errado
                         </button>
                     </form>
                 </div>

@@ -89,7 +89,7 @@
     <div class="space-y-1 md:col-span-2">
         <label class="block text-sm font-bold text-slate-400 uppercase tracking-widest">Unidade / Igreja</label>
         <div class="flex items-center gap-2 px-4 py-3 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 select-none">
-            <ion-icon name="business-outline" class="text-lg"></ion-icon>
+            <ion-icon name="business" class="text-lg"></ion-icon>
             <span class="font-bold">
                 @foreach ($igrejas as $igreja)
                     @if((old('igreja_id', $coordenador->igreja_id ?? '')) == $igreja->id) {{ $igreja->nome }} @endif

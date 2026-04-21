@@ -53,12 +53,12 @@
 
                         <div class="space-y-3 mb-6">
                             <div class="flex items-center gap-2 text-gray-500">
-                                <ion-icon name="time-outline" class="text-lg text-gray-400"></ion-icon>
+                                <ion-icon name="time" class="text-lg text-gray-400"></ion-icon>
                                 <span class="text-xs font-bold">{{ $escala->dt_escala_formatado }}</span>
                                 <span class="text-[10px] bg-gray-100 px-2 py-0.5 rounded-lg text-gray-400 font-black uppercase">{{ $escala->culto->dia_semana_enum }}</span>
                             </div>
                             <div class="flex items-center gap-2 text-gray-500">
-                                <ion-icon name="person-circle-outline" class="text-lg text-gray-400"></ion-icon>
+                                <ion-icon name="person-circle" class="text-lg text-gray-400"></ion-icon>
                                 <span class="text-xs font-medium">Professor: <strong class="text-gray-700 font-black">{{ $escala->professor->nome }}</strong></span>
                             </div>
                         </div>

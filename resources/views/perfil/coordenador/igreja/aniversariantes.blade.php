@@ -16,22 +16,22 @@
         <div class="relative z-10 flex gap-3 mt-6 md:mt-0">
             <a href="{{ route('perfil.coordenador.igreja.aniversariantes', ['coordenador' => $coordenador, 'igreja'=>$igreja,'mes'=>$mesAnterior]) }}" 
                class="p-3 bg-white/10 hover:bg-white/20 rounded-2xl transition-all border border-white/10 flex items-center gap-2 group">
-                <ion-icon name="chevron-back-outline" class="group-hover:-translate-x-1 transition-transform"></ion-icon>
+                <ion-icon name="arrow-back" class="group-hover:-translate-x-1 transition-transform"></ion-icon>
                 <span class="text-xs font-black uppercase tracking-widest">Anterior</span>
             </a>
             <a href="{{ route('perfil.coordenador.igreja.aniversariantes', ['coordenador' => $coordenador, 'igreja'=>$igreja,'mes'=>$proximoMes]) }}" 
                class="p-3 bg-white/10 hover:bg-white/20 rounded-2xl transition-all border border-white/10 flex items-center gap-2 group">
                 <span class="text-xs font-black uppercase tracking-widest">Próximo</span>
-                <ion-icon name="chevron-forward-outline" class="group-hover:translate-x-1 transition-transform"></ion-icon>
+                <ion-icon name="arrow-forward" class="group-hover:translate-x-1 transition-transform"></ion-icon>
             </a>
         </div>
         
-        <ion-icon name="balloon-outline" class="absolute -right-8 -bottom-8 text-[12rem] text-white/10 rotate-12"></ion-icon>
+        <ion-icon name="balloon" class="absolute -right-8 -bottom-8 text-[12rem] text-white/10 rotate-12"></ion-icon>
     </div>
 
     @if($aniversariantes->isEmpty())
         <div class="bg-white rounded-[2.5rem] p-12 text-center border-2 border-dashed border-slate-200">
-            <ion-icon name="calendar-outline" class="text-6xl text-slate-200 mb-4"></ion-icon>
+            <ion-icon name="calendar" class="text-6xl text-slate-200 mb-4"></ion-icon>
             <p class="text-slate-400 font-medium">Nenhum aniversariante encontrado neste mês.</p>
         </div>
     @else
@@ -75,7 +75,7 @@
 
                     <div class="mt-6 flex items-center justify-between">
                         <div class="flex items-center gap-1 text-slate-400">
-                            <ion-icon name="gift-outline" class="text-lg"></ion-icon>
+                            <ion-icon name="gift" class="text-lg"></ion-icon>
                             <span class="text-[10px] font-bold uppercase tracking-tighter">Preparar Parabéns</span>
                         </div>
                         
@@ -90,7 +90,7 @@
 
     <div class="botao_centralizado">
         <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja ]) }}" class="botao_escuro">
-            <ion-icon name="arrow-back-outline"></ion-icon> Voltar ao Painel
+            <ion-icon name="arrow-back"></ion-icon> Voltar ao Painel
         </a>
     </div>
 </div>

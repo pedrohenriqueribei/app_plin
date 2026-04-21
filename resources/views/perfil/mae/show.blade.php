@@ -86,7 +86,7 @@
                                     <img src="{{ asset('storage/' . $filho->foto) }}" class="w-full h-full rounded-2xl object-cover shadow-sm">
                                 @else
                                     <div class="w-full h-full rounded-2xl bg-gray-100 flex items-center justify-center text-gray-400">
-                                        <ion-icon name="happy-outline" class="text-2xl"></ion-icon>
+                                        <ion-icon name="happy" class="text-2xl"></ion-icon>
                                     </div>
                                 @endif
                             </div>

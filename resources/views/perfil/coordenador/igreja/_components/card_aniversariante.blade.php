@@ -22,7 +22,7 @@
                  alt="Foto de {{ $item->nome }}">
         @else
             <div class="w-full h-full bg-gradient-to-br from-gray-50 to-gray-100 flex flex-col items-center justify-center text-gray-300">
-                <ion-icon name="person-outline" class="text-6xl mb-2"></ion-icon>
+                <ion-icon name="person" class="text-6xl mb-2"></ion-icon>
                 <span class="text-[10px] font-black uppercase tracking-widest opacity-50">Sem Foto</span>
             </div>
         @endif
@@ -69,7 +69,7 @@
         <div class="mt-6 pt-6 border-t border-gray-50 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <div class="w-8 h-8 rounded-full {{ $c['light'] }} flex items-center justify-center">
-                    <ion-icon name="balloon-outline" class="{{ $c['text'] }}"></ion-icon>
+                    <x-heroicon-s-cake class="{{ $c['text'] }}"></x-heroicon-s-cake>
                 </div>
                 <div>
                     <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest leading-none">Aniversário</p>

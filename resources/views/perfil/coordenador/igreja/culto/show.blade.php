@@ -118,7 +118,7 @@
                     @empty
                         <tr>
                             <td colspan="4" class="px-6 py-12 text-center">
-                                <ion-icon name="qr-code-outline" class="text-5xl text-slate-200 mb-2"></ion-icon>
+                                <x-heroicon-s-qr-code class="text-5xl text-slate-200 mb-2"></x-heroicon-s-qr-code>
                                 <p class="text-slate-400 font-medium">Nenhum check-in registrado para este culto.</p>
                             </td>
                         </tr>
@@ -131,7 +131,7 @@
     <div class="mt-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <a href="{{ route('perfil.coordenador.igreja.show', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
            class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm">
-            <ion-icon name="arrow-back-outline"></ion-icon> Voltar para Igreja
+            <ion-icon name="arrow-back"></ion-icon> Voltar para Igreja
         </a>
 
         <form action="{{ route('perfil.coordenador.igreja.culto.destroy', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto ]) }}" 

@@ -25,8 +25,8 @@
         <div class="lg:hidden fixed top-4 left-4 z-50">
             <button @click="sidebarOpen = !sidebarOpen" 
                     class="p-3 bg-amber-400 text-violet-700 rounded-2xl shadow-lg flex items-center justify-center">
-                <ion-icon x-show="!sidebarOpen" name="menu-outline" class="text-2xl"></ion-icon>
-                <ion-icon x-show="sidebarOpen" name="close-outline" class="text-2xl"></ion-icon>
+                <ion-icon x-show="!sidebarOpen" name="menu" class="text-2xl"></ion-icon>
+                <ion-icon x-show="sidebarOpen" name="close" class="text-2xl"></ion-icon>
             </button>
         </div>
 

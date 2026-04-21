@@ -27,7 +27,7 @@
                         
                         <div class="flex gap-2">
                             <a href="{{ route('admin.edit', $user_admin) }}" class="flex items-center gap-2 px-4 py-2 bg-sky-50 text-sky-700 font-semibold rounded-lg hover:bg-sky-100 transition">
-                                <ion-icon name="create-outline"></ion-icon> Editar Perfil
+                                <ion-icon name="create"></ion-icon> Editar Perfil
                             </a>
                         </div>
                     </div>

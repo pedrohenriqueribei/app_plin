@@ -17,7 +17,7 @@
                 <p class="text-slate-500 text-xs font-medium">Configure datas, inscrições e detalhes gerais do evento.</p>
             </div>
             <div class="w-12 h-12 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center text-2xl shadow-inner">
-                <ion-icon name="calendar-outline"></ion-icon>
+                <ion-icon name="calendar"></ion-icon>
             </div>
         </div>
 
@@ -37,12 +37,12 @@
             <div class="mt-10 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
                 <a href="{{ route('perfil.coordenador.show', ['coordenador' => $coordenador]) }}" 
                    class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm">
-                    <ion-icon name="arrow-back-outline"></ion-icon> Cancelar e Voltar
+                    <ion-icon name="arrow-back"></ion-icon> Cancelar e Voltar
                 </a>
 
                 <button type="submit" 
                         class="w-full md:w-auto px-12 py-3 bg-green-600 text-white font-black rounded-2xl hover:bg-green-700 transition-all shadow-lg shadow-green-100 active:scale-95 flex items-center justify-center gap-2 text-xs uppercase tracking-widest">
-                    <ion-icon name="rocket-outline" class="text-lg"></ion-icon> Publicar Evento
+                    <ion-icon name="rocket" class="text-lg"></ion-icon> Publicar Evento
                 </button>
             </div>
         </form>

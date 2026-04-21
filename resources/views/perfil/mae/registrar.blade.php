@@ -15,7 +15,7 @@
             </p>
         </div>
         {{-- Ícone decorativo suave --}}
-        <ion-icon name="flower-outline" class="absolute -right-8 -bottom-8 text-[12rem] text-white/10 rotate-12"></ion-icon>
+        <ion-icon name="flower" class="absolute -right-8 -bottom-8 text-[12rem] text-white/10 rotate-12"></ion-icon>
     </div>
 
     @component('msg_feedback_session')
@@ -53,8 +53,10 @@
                     </button>
                     
                     <div class="flex items-center gap-2 text-slate-400">
-                        <ion-icon name="shield-checkmark-outline" class="text-emerald-500 text-lg"></ion-icon>
-                        <span class="text-[9px] font-bold uppercase tracking-widest">Ambiente 100% Seguro e Criptografado</span>
+                        <x-heroicon-o-shield-check class="text-emerald-500 w-[16px] h-[16px]" />
+                        <span class="text-[9px] font-bold uppercase tracking-widest">
+                            Ambiente 100% Seguro e Criptografado
+                        </span>
                     </div>
                 </div>
             </form>
@@ -63,7 +65,7 @@
 
     <div class="flex justify-center">
         <a href="{{ url()->previous() }}" class="px-6 py-2 text-slate-400 text-[10px] font-black uppercase tracking-widest hover:text-rose-500 transition-colors flex items-center gap-2">
-           <ion-icon name="chevron-back-outline"></ion-icon> Voltar para o início
+           <ion-icon name="arrow-back"></ion-icon> Voltar para o início
         </a>
     </div>
 </div>

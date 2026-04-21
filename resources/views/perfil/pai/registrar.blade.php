@@ -14,7 +14,7 @@
                 Preparamos um ambiente seguro e especial. Complete seu cadastro para que possamos cuidar bem de quem você ama.
             </p>
         </div>
-        <ion-icon name="heart-half-outline" class="absolute -right-8 -bottom-8 text-[12rem] text-white/10"></ion-icon>
+        <ion-icon name="heart" class="absolute -right-8 -bottom-8 text-[12rem] text-white/10"></ion-icon>
     </div>
 
     @component('msg_feedback_session')
@@ -27,7 +27,7 @@
         <div class="relative z-10">
             <div class="flex items-center gap-3 mb-8">
                 <div class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500">
-                    <ion-icon name="person-add-outline" class="text-xl"></ion-icon>
+                    <ion-icon name="person-add" class="text-xl"></ion-icon>
                 </div>
                 <h2 class="text-sm font-black text-slate-400 uppercase tracking-[0.2em]">Informações Pessoais</h2>
             </div>
@@ -44,7 +44,7 @@
                 {{-- Ações --}}
                 <div class="pt-8 flex flex-col items-center space-y-4">
                     <button type="submit" class="w-full md:w-auto px-12 py-5 bg-amber-400 text-slate-900 rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-lg shadow-amber-100 hover:bg-amber-500 hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
-                        <ion-icon name="checkmark-circle-outline" class="text-xl"></ion-icon>
+                        <ion-icon name="checkmark" class="text-xl"></ion-icon>
                         Finalizar meu Registro
                     </button>
                     
@@ -58,7 +58,7 @@
 
     <div class="text-center">
         <a href="{{ url()->previous() }}" class="text-slate-400 text-[10px] font-black uppercase tracking-widest hover:text-slate-600 transition-colors flex items-center justify-center gap-2">
-           <ion-icon name="arrow-back-outline"></ion-icon> Voltar
+           <ion-icon name="arrow-back"></ion-icon> Voltar
         </a>
     </div>
 </div>

@@ -16,7 +16,7 @@
                 <p class="text-sm font-bold text-slate-400 uppercase tracking-widest mt-1">Acompanhe professores que não poderão comparecer a escala.</p>
             </div>
             <div class="flex items-center gap-2 bg-red-50 px-4 py-2 rounded-2xl border border-red-100">
-                <ion-icon name="alert-circle" class="text-red-500 text-xl"></ion-icon>
+                <ion-icon name="alert" class="text-red-500 text-xl"></ion-icon>
                 <span class="text-red-700 font-black text-xs uppercase">{{ count($escalas_culto) + count($escalas_evento) }} negadas</span>
             </div>
         </div>
@@ -38,7 +38,7 @@
                                     <img src="{{ asset('storage/' . $escala->culto->banner) }}" class="w-14 h-14 rounded-2xl object-cover shadow-sm">
                                 @else
                                     <div class="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400">
-                                        <ion-icon name="calendar-outline" class="text-2xl"></ion-icon>
+                                        <ion-icon name="calendar" class="text-2xl"></ion-icon>
                                     </div>
                                 @endif
                                 <div class="absolute -top-1 -right-1 w-4 h-4 bg-amber-500 border-2 border-white rounded-full animate-pulse"></div>
@@ -51,11 +51,11 @@
 
                         <div class="space-y-3 mb-6">
                             <div class="flex items-center gap-3 text-slate-500 text-xs font-bold">
-                                <ion-icon name="time-outline" class="text-lg text-slate-300"></ion-icon>
+                                <ion-icon name="time" class="text-lg text-slate-300"></ion-icon>
                                 <span>{{ $escala->dt_escala_formatado }} <span class="text-slate-300 mx-1">|</span> {{ $escala->culto->dia_semana_enum }}</span>
                             </div>
                             <div class="flex items-center gap-3 text-slate-500 text-xs font-bold">
-                                <ion-icon name="person-outline" class="text-lg text-slate-300"></ion-icon>
+                                <ion-icon name="person" class="text-lg text-slate-300"></ion-icon>
                                 <span>Professor: <span class="text-slate-800 font-black">{{ $escala->professor->nome }}</span></span>
                             </div>
                         </div>
@@ -66,7 +66,7 @@
                             </span>
                             <a href="{{ route('perfil.coordenador.igreja.escala.substituir', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" 
                                class="flex items-center gap-1 text-[10px] font-black text-slate-400 hover:text-amber-600 transition-colors uppercase tracking-widest">
-                                <ion-icon name="swap-horizontal-outline" class="text-sm"></ion-icon>
+                                <ion-icon name="swap" class="text-sm"></ion-icon>
                                 Substituir
                             </a>
                         </div>

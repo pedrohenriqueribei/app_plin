@@ -21,7 +21,7 @@
 
         <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
            class="flex items-center gap-2 px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-2xl font-bold text-xs uppercase tracking-widest transition-all">
-            <ion-icon name="arrow-back-outline"></ion-icon> Voltar ao Evento
+            <ion-icon name="arrow-back"></ion-icon> Voltar ao Evento
         </a>
     </div>
 
@@ -31,7 +31,7 @@
             <div class="absolute -right-4 -top-4 w-20 h-20 bg-emerald-50 rounded-full transition-transform group-hover:scale-110"></div>
             <div class="relative">
                 <div class="flex items-center gap-2 text-emerald-600 mb-4">
-                    <ion-icon name="cash-outline" class="text-xl"></ion-icon>
+                    <ion-icon name="cash" class="text-xl"></ion-icon>
                     <span class="text-[10px] font-black uppercase tracking-widest">Recebido</span>
                 </div>
                 <h3 class="text-2xl font-black text-gray-900">R$ {{ number_format($dadosGrafico['pago'] * $evento->taxa_inscricao, 2, ',', '.') }}</h3>
@@ -43,7 +43,7 @@
             <div class="absolute -right-4 -top-4 w-20 h-20 bg-amber-50 rounded-full transition-transform group-hover:scale-110"></div>
             <div class="relative">
                 <div class="flex items-center gap-2 text-amber-600 mb-4">
-                    <ion-icon name="time-outline" class="text-xl"></ion-icon>
+                    <ion-icon name="time" class="text-xl"></ion-icon>
                     <span class="text-[10px] font-black uppercase tracking-widest">Pendente</span>
                 </div>
                 <h3 class="text-2xl font-black text-gray-900">R$ {{ number_format($dadosGrafico['pendente'] * $evento->taxa_inscricao, 2, ',', '.') }}</h3>
@@ -57,7 +57,7 @@
             </div>
             <div class="relative">
                 <div class="flex items-center gap-2 text-sky-400 mb-4">
-                    <ion-icon name="stats-chart-outline" class="text-xl"></ion-icon>
+                    <ion-icon name="stats-chart" class="text-xl"></ion-icon>
                     <span class="text-[10px] font-black uppercase tracking-widest">Receita Total Projetada</span>
                 </div>
                 <h3 class="text-3xl font-black text-white">R$ {{ number_format(($dadosGrafico['pago'] + $dadosGrafico['pendente']) * $evento->taxa_inscricao, 2, ',', '.') }}</h3>
@@ -69,7 +69,7 @@
     <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
         <div class="p-8 border-b border-gray-50 bg-gray-50/30 flex items-center justify-between">
             <h3 class="text-lg font-black text-gray-800 tracking-tight flex items-center gap-2">
-                <ion-icon name="list-outline" class="text-sky-500"></ion-icon>
+                <ion-icon name="list" class="text-sky-500"></ion-icon>
                 Status das Inscrições
             </h3>
             <span class="px-4 py-1.5 bg-white border border-gray-200 rounded-xl text-[10px] font-black text-gray-400 uppercase tracking-widest">
@@ -111,7 +111,7 @@
 
             <div class="p-8 flex items-center gap-4 group hover:bg-rose-50/30 transition-colors">
                 <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl shadow-sm">
-                    <ion-icon name="close-circle-outline"></ion-icon>
+                    <ion-icon name="close-circle"></ion-icon>
                 </div>
                 <div>
                     <p class="text-2xl font-black text-gray-800">{{ $dadosGrafico['cancelado'] }}</p>

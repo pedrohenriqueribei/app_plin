@@ -26,12 +26,12 @@
                     <div class="flex gap-2">
                         <a href="{{ route('perfil.coordenador.igreja.evento.equipe.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'equipe' => $equipe]) }}" 
                            class="p-2 text-blue-500 hover:bg-blue-50 rounded-full transition" title="Editar">
-                            <ion-icon name="create-outline" class="text-xl"></ion-icon>
+                            <ion-icon name="create" class="text-xl"></ion-icon>
                         </a>
                         <form method="POST" action="{{ route('perfil.coordenador.igreja.evento.equipe.destroy', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'equipe' => $equipe]) }}" onsubmit="return confirm('Excluir esta equipe?')">
                             @csrf @method('DELETE')
                             <button class="p-2 text-red-500 hover:bg-red-50 rounded-full transition" title="Excluir">
-                                <ion-icon name="trash-outline" class="text-xl"></ion-icon>
+                                <ion-icon name="trash" class="text-xl"></ion-icon>
                             </button>
                         </form>
                     </div>

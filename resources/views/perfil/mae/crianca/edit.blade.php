@@ -18,7 +18,7 @@
                 {{ $crianca->nome }}
             </h1>
             <p class="text-gray-500 mt-1 flex items-center gap-2">
-                <ion-icon name="heart-circle-outline" class="text-rose-500"></ion-icon> 
+                <ion-icon name="heart" class="text-rose-500"></ion-icon> 
                 Mantenha as informações de saúde sempre atualizadas.
             </p>
         </div>
@@ -43,7 +43,7 @@
                     Ao clicar em atualizar, as novas informações serão aplicadas imediatamente aos registros da igreja.
                 </p>
                 <button type="submit" class="w-full md:w-auto h-14 px-10 bg-sky-600 text-white font-black rounded-2xl hover:bg-sky-700 transition-all shadow-xl shadow-sky-200 active:scale-95 flex items-center justify-center gap-2 text-xs uppercase tracking-widest">
-                    <ion-icon name="save-outline" class="text-lg"></ion-icon>
+                    <ion-icon name="save" class="text-lg"></ion-icon>
                     Salvar Alterações
                 </button>
             </div>

@@ -80,12 +80,12 @@
                             <form action="{{ route('perfil.coordenador.igreja.escala.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
                                 @csrf @method('PATCH')
                                 <button class="group w-full p-2 bg-emerald-50 text-emerald-600 text-xs font-bold rounded-xl hover:bg-emerald-600 hover:text-white transition-colors" title="Lançar presença para o professor">
-                                    <ion-icon name="checkmark-circle"></ion-icon>Presente
+                                    <ion-icon name="checkmark"></ion-icon>Presente
                                 </button>
                             </form>
                             <form action="{{ route('perfil.coordenador.igreja.escala.lancar.falta', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
                                 @csrf @method('PATCH')
-                                <button class="group w-full p-2 bg-rose-50 text-red-600 font-bold rounded-xl hover:bg-red-600 hover:text-white transition-colors text-xs" title="Lançar falta para o professor"><ion-icon name="close-circle-outline"></ion-icon> Faltou</button>
+                                <button class="group w-full p-2 bg-rose-50 text-red-600 font-bold rounded-xl hover:bg-red-600 hover:text-white transition-colors text-xs" title="Lançar falta para o professor"><ion-icon name="close"></ion-icon> Faltou</button>
                             </form>
                             <a href="{{ route('perfil.coordenador.igreja.escala.substituir', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" 
                                class="group w-full p-2 bg-yellow-50 text-yellow-400 rounded-xl hover:bg-yellow-600 transition-colors text-xs" title="Substituir professor">

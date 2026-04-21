@@ -91,7 +91,7 @@
     <div class="space-y-1">
         <label for="igreja_id" class="block text-sm font-bold text-slate-400 uppercase">Igreja (Sede)</label>
         <div class="flex items-center gap-2 px-4 py-3 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 cursor-not-allowed">
-            <ion-icon name="business-outline"></ion-icon>
+            <ion-icon name="business"></ion-icon>
             <span class="font-medium">{{ $professor->igreja->nome ?? 'Não vinculada' }}</span>
         </div>
     </div>

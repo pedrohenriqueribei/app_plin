@@ -37,7 +37,7 @@
             <div class="mt-10 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
                 <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
                    class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm">
-                    <ion-icon name="arrow-back-outline"></ion-icon> Voltar
+                    <ion-icon name="arrow-back"></ion-icon> Voltar
                 </a>
 
                 <button type="submit" 
@@ -49,7 +49,7 @@
     </div>
 
     <div class="mt-6 flex justify-center items-center gap-2 text-slate-400">
-        <ion-icon name="information-circle-outline"></ion-icon>
+        <ion-icon name="information-circle"></ion-icon>
         <span class="text-[10px] font-bold uppercase tracking-widest">Preencha todos os campos obrigatórios</span>
     </div>
 </main>

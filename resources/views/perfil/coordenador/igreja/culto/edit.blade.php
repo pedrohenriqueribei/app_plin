@@ -39,7 +39,7 @@
             <div class="mt-10 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
                 <a href="{{ route('perfil.coordenador.igreja.culto.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto]) }}" 
                    class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm">
-                    <ion-icon name="arrow-back-outline"></ion-icon> Cancelar e Voltar
+                    <ion-icon name="arrow-back"></ion-icon> Cancelar e Voltar
                 </a>
 
                 <button type="submit" 

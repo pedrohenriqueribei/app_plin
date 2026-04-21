@@ -24,7 +24,7 @@
                 <p class="text-xs text-gray-400 font-medium uppercase tracking-widest">Informações de Identificação</p>
             </div>
             <a href="{{ url()->previous() }}" class="text-gray-400 hover:text-gray-600 transition-colors">
-                <ion-icon name="close-outline" class="text-3xl"></ion-icon>
+                <ion-icon name="close" class="text-3xl"></ion-icon>
             </a>
         </div>
 
@@ -53,7 +53,7 @@
                             Cancelar
                         </a>
                         <button type="submit" class="flex-1 md:flex-none px-8 py-3 rounded-2xl bg-orange-500 text-white font-bold text-sm hover:bg-orange-600 shadow-lg shadow-orange-100 transition-all flex items-center justify-center gap-2">
-                            <ion-icon name="cloud-upload-outline" class="text-lg"></ion-icon>
+                            <ion-icon name="cloud-upload" class="text-lg"></ion-icon>
                             CONCLUIR CADASTRO
                         </button>
                     </div>

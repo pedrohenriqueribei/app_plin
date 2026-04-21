@@ -84,11 +84,11 @@
                     <div>
                         @if($professor->apoio)
                             <span class="flex items-center justify-center gap-2 py-3 bg-amber-50 text-amber-600 rounded-xl text-xs font-black uppercase tracking-tighter border border-amber-100">
-                                <ion-icon name="people-outline" class="text-lg"></ion-icon> Professor de Apoio
+                                <ion-icon name="people" class="text-lg"></ion-icon> Professor de Apoio
                             </span>
                         @else
                             <span class="flex items-center justify-center gap-2 py-3 bg-blue-50 text-blue-600 rounded-xl text-xs font-black uppercase tracking-tighter border border-blue-100">
-                                <ion-icon name="school-outline" class="text-lg"></ion-icon> Professor Titular
+                                <ion-icon name="school" class="text-lg"></ion-icon> Professor Titular
                             </span>
                         @endif
                     </div>
@@ -100,7 +100,7 @@
                 <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor]) }}" 
                    class="flex items-center justify-between w-full p-5 text-white rounded-[1.5rem] shadow-xl shadow-slate-200 @if($professor->sexo == \App\Enums\Sexo::MASCULINO) hover:bg-blue-600 bg-blue-900 @else hover:bg-pink-400 bg-pink-600 @endif transition-all group">
                     <span class="font-black text-xs uppercase tracking-widest">Minhas Escalas</span>
-                    <ion-icon name="list" class="text-xl text-slate-300  @if($professor->sexo == \App\Enums\Sexo::MASCULINO) group-hover:text-blue-600 @endif"></ion-icon>
+                    <ion-icon name="list" class="text-xl text-rose-400  @if($professor->sexo == \App\Enums\Sexo::MASCULINO) group-hover:text-blue-600 @endif"></ion-icon>
                 </a>
 
                 <a href="{{ route('perfil.professor.igreja.agenda.index', ['professor' => $professor, 'igreja' => $professor->igreja->id ]) }}" 
@@ -115,10 +115,10 @@
             <div class="p-6 bg-slate-50 rounded-[1.5rem] border border-dashed border-slate-200">
                 <div class="flex flex-col gap-4">
                     <a href="{{ route('perfil.professor.form.password', ['professor' => $professor]) }}" class="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-blue-600 flex items-center gap-2">
-                        <ion-icon name="key-outline"></ion-icon> Alterar Minha Senha
+                        <ion-icon name="key"></ion-icon> Alterar Minha Senha
                     </a>
                     <a href="{{ route('perfil.professor.edit', ['professor' => $professor]) }}" class="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-blue-600 flex items-center gap-2">
-                        <ion-icon name="create-outline"></ion-icon> Editar Informações
+                        <ion-icon name="create"></ion-icon> Editar Informações
                     </a>
                 </div>
             </div>
@@ -131,7 +131,7 @@
             <section class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-200">
                 <div class="flex items-center justify-between mb-8">
                     <h2 class="text-xl font-black text-slate-400 flex items-center gap-2">
-                        <ion-icon name="calendar-number-outline" class="text-lg text-rose-500"></ion-icon>
+                        <ion-icon name="calendar-number" class="text-lg text-rose-500"></ion-icon>
                         Escalas Aguardando Confirmação
                     </h2>
                     <span class="px-4 py-1 bg-rose-50 text-rose-600 text-[10px] font-black rounded-full border border-rose-100 {{ $pendentes->count() > 0 ? 'animate-pulse' : '' }}">
@@ -182,7 +182,7 @@
             {{-- MINHAS CLASSES --}}
             <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-200">
                 <h3 class="text-xl font-black text-slate-400 mb-8 flex items-center gap-2">
-                    <ion-icon name="school-outline" class="text-lg text-blue-500"></ion-icon>
+                    <ion-icon name="school" class="text-lg text-blue-500"></ion-icon>
                     Suas Turmas Atuais
                 </h3>
                 
@@ -193,7 +193,7 @@
                                 @if($classe->foto)
                                     <img src="{{ asset('storage/' . $classe->foto) }}" class="w-full h-full object-cover">
                                 @else
-                                    <ion-icon name="image-outline" class="text-xl text-slate-200"></ion-icon>
+                                    <ion-icon name="image" class="text-xl text-slate-200"></ion-icon>
                                 @endif
                             </div>
                             <div>
@@ -210,7 +210,7 @@
             {{-- TAREFAS PENDENTES --}}
             <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-200">
                  <h3 class="text-xl font-black text-slate-400 mb-8 flex items-center gap-2">
-                    <ion-icon name="checkbox-outline" class="text-lg text-amber-500"></ion-icon>
+                    <ion-icon name="checkbox" class="text-lg text-amber-500"></ion-icon>
                     Tarefas de Eventos
                 </h3>
 

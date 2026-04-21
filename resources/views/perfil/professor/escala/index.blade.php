@@ -45,7 +45,7 @@
             <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
                 <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor, 'data' => $inicioSemana->copy()->subWeek()->toDateString()]) }}"
                    class="flex items-center gap-1 px-4 py-2 bg-white text-slate-600 hover:text-purple-600 font-bold rounded-lg shadow-sm transition-all border border-slate-200 text-xs uppercase">
-                    <ion-icon name="arrow-back-outline"></ion-icon> 
+                    <ion-icon name="arrow-back"></ion-icon> 
                     <span class="hidden sm:inline">Anterior</span>
                 </a>
 
@@ -57,7 +57,7 @@
                 <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor, 'data' => $inicioSemana->copy()->addWeek()->toDateString()]) }}"
                    class="flex items-center gap-1 px-4 py-2 bg-white text-slate-600 hover:text-purple-600 font-bold rounded-lg shadow-sm transition-all border border-slate-200 text-xs uppercase">
                     <span class="hidden sm:inline">Próxima</span>
-                    <ion-icon name="arrow-forward-outline text-blue-500" color="primary"></ion-icon>
+                    <ion-icon name="arrow-forward text-blue-500" color="primary"></ion-icon>
                 </a>
             </div>
         </div>
@@ -124,7 +124,7 @@
                                 {{ $escalaEvento->classe->nome }}
                              </a>
                              <p class="text-[10px] text-slate-500 font-medium">
-                                <ion-icon name="flash-outline" class="inline text-xs"></ion-icon> {{ $escalaEvento->evento->hora_inicio_formatado }}
+                                <ion-icon name="flash" class="inline text-xs"></ion-icon> {{ $escalaEvento->evento->hora_inicio_formatado }}
                              </p>
                         </div>
                     @endforeach

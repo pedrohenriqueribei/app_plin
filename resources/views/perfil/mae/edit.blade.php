@@ -8,7 +8,7 @@
     
     <div class="flex items-center justify-between">
         <a href="{{ route('perfil.mae.show', ['mae' => $mae]) }}" class="flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-rose-600 transition-colors">
-            <ion-icon name="arrow-back-outline"></ion-icon>
+            <ion-icon name="arrow-back"></ion-icon>
             VOLTAR AO MEU PERFIL
         </a>
     </div>
@@ -18,7 +18,7 @@
         <div class="px-8 py-6 bg-gradient-to-r from-rose-600 to-pink-400 text-white">
             <div class="flex items-center gap-4">
                 <div class="p-3 bg-white/20 rounded-2xl backdrop-blur-sm">
-                    <ion-icon name="woman-outline" class="text-3xl"></ion-icon>
+                    <ion-icon name="woman" class="text-3xl"></ion-icon>
                 </div>
                 <div>
                     <h1 class="text-2xl font-bold font-[Poppins]">Editar Meus Dados</h1>
@@ -43,7 +43,7 @@
 
                 <div class="pt-8 border-t border-slate-50 flex flex-col md:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-2 text-slate-400">
-                        <ion-icon name="heart-half-outline" class="text-lg text-rose-400"></ion-icon>
+                        <ion-icon name="heart-half" class="text-lg text-rose-400"></ion-icon>
                         <span class="text-xs italic tracking-tight font-medium uppercase">Cuidando dos seus dados com carinho.</span>
                     </div>
 
@@ -55,7 +55,7 @@
                         
                         <button type="submit" 
                                 class="flex-1 md:flex-none px-10 py-3 rounded-2xl bg-rose-500 text-white font-bold text-sm hover:bg-rose-600 shadow-lg shadow-rose-100 transition-all flex items-center justify-center gap-2">
-                            <ion-icon name="save-outline" class="text-lg"></ion-icon>
+                            <ion-icon name="save" class="text-lg"></ion-icon>
                             ATUALIZAR CADASTRO
                         </button>
                     </div>
@@ -65,7 +65,7 @@
     </div>
 
     <div class="flex items-center justify-center gap-2 text-slate-300 text-[10px] uppercase tracking-[0.2em] font-black">
-        <ion-icon name="shield-checkmark"></ion-icon>
+        <x-heroicon-s-shield-check></x-heroicon-s-shield-check>
         Conexão Criptografada & Segura
     </div>
 </div>

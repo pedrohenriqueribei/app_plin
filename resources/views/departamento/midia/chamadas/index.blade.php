@@ -48,7 +48,7 @@
 
         </div>
 
-        <ion-icon name="megaphone-outline" class="absolute -right-8 -bottom-8 text-[12rem] text-white/5"></ion-icon>
+        <ion-icon name="megaphone" class="absolute -right-8 -bottom-8 text-[12rem] text-white/5"></ion-icon>
 
     </div>
 
@@ -62,7 +62,7 @@
 
         @if($pendentes->isEmpty())
             <div class="bg-white rounded-[2rem] p-12 text-center border-2 border-dashed border-slate-200">
-                <ion-icon name="notifications-off-outline" class="text-5xl text-slate-200 mb-4"></ion-icon>
+                <ion-icon name="notifications-off" class="text-5xl text-slate-200 mb-4"></ion-icon>
                 <p class="text-slate-400 font-medium italic">Nenhuma chamada pendente.</p>
             </div>
         @else
@@ -104,7 +104,7 @@
 
     <div class="space-y-4 pt-6">
         <div class="flex items-center gap-3 ml-4">
-            <ion-icon name="time-outline" class="text-slate-400 text-xl"></ion-icon>
+            <ion-icon name="time" class="text-slate-400 text-xl"></ion-icon>
             <h2 class="text-sm font-black text-slate-400 uppercase tracking-[0.2em]">Histórico Recente</h2>
         </div>
 

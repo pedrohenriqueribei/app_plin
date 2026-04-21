@@ -63,7 +63,7 @@
                 <button type="submit"
                     class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-purple-400 hover:bg-purple-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all shadow-lg shadow-purple-200">
                     <span class="absolute left-0 inset-y-0 flex items-center pl-3">
-                        <ion-icon name="log-in-outline" class="text-purple-300 group-hover:text-purple-200 transition-colors"></ion-icon>
+                        <ion-icon name="log-in" class="text-7xl text-purple-300 group-hover:text-purple-200 transition-colors"></ion-icon>
                     </span>
                     ENTRAR NA PLATAFORMA
                 </button>

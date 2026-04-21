@@ -17,7 +17,7 @@
                 <p class="text-slate-500 text-xs font-medium">Atualize as informações, datas ou o banner deste evento.</p>
             </div>
             <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl shadow-inner">
-                <ion-icon name="create-outline"></ion-icon>
+                <ion-icon name="create"></ion-icon>
             </div>
         </div>
 
@@ -39,12 +39,12 @@
             <div class="mt-10 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
                 <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
                    class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm">
-                    <ion-icon name="arrow-back-outline"></ion-icon> Cancelar e Voltar
+                    <ion-icon name="arrow-back"></ion-icon> Cancelar e Voltar
                 </a>
 
                 <button type="submit" 
                         class="w-full md:w-auto px-12 py-3 bg-green-600 text-white font-black rounded-2xl hover:bg-green-700 transition-all shadow-lg shadow-green-100 active:scale-95 flex items-center justify-center gap-2 text-xs uppercase tracking-widest">
-                    <ion-icon name="save-outline" class="text-lg"></ion-icon> Salvar Alterações
+                    <ion-icon name="save" class="text-lg"></ion-icon> Salvar Alterações
                 </button>
             </div>
         </form>

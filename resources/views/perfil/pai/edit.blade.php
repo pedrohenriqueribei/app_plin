@@ -8,7 +8,7 @@
     
     <div class="flex items-center justify-between">
         <a href="{{ route('perfil.pai.show', ['pai' => $pai]) }}" class="flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors">
-            <ion-icon name="arrow-back-outline"></ion-icon>
+            <ion-icon name="arrow-back"></ion-icon>
             VOLTAR AO PERFIL
         </a>
     </div>
@@ -18,7 +18,7 @@
         <div class="px-8 py-6 bg-gradient-to-r from-slate-800 to-slate-700 text-white">
             <div class="flex items-center gap-4">
                 <div class="p-3 bg-white/10 rounded-2xl">
-                    <ion-icon name="create-outline" class="text-3xl"></ion-icon>
+                    <ion-icon name="create" class="text-3xl"></ion-icon>
                 </div>
                 <div>
                     <h1 class="text-2xl font-bold font-[Poppins]">Atualizar Cadastro</h1>
@@ -40,7 +40,7 @@
 
                 <div class="pt-8 border-t border-slate-50 flex flex-col md:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-2 text-slate-400">
-                        <ion-icon name="information-circle-outline" class="text-lg"></ion-icon>
+                        <ion-icon name="information-circle" class="text-lg"></ion-icon>
                         <span class="text-xs italic">Campos com * são de preenchimento obrigatório.</span>
                     </div>
 
@@ -52,7 +52,7 @@
                         
                         <button type="submit" 
                                 class="flex-1 md:flex-none px-10 py-3 rounded-2xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 shadow-lg shadow-blue-100 transition-all flex items-center justify-center gap-2">
-                            <ion-icon name="checkmark-circle-outline" class="text-lg"></ion-icon>
+                            <ion-icon name="checkmark" class="text-lg"></ion-icon>
                             SALVAR ATUALIZAÇÕES
                         </button>
                     </div>
@@ -62,7 +62,7 @@
     </div>
 
     <div class="flex items-center justify-center gap-2 text-slate-400 text-[11px] uppercase tracking-tighter font-bold">
-        <ion-icon name="lock-closed-outline"></ion-icon>
+        <ion-icon name="lock-closed"></ion-icon>
         Ambiente Seguro para Proteção de Dados Familiares
     </div>
 </div>

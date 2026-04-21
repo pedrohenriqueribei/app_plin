@@ -147,7 +147,7 @@
                             <tr>
                                 <td class="px-6 py-12 text-center">
                                     <div class="flex flex-col items-center gap-2">
-                                        <ion-icon name="file-tray-outline" class="text-4xl text-slate-200"></ion-icon>
+                                        <ion-icon name="file-tray" class="text-4xl text-slate-200"></ion-icon>
                                         <p class="text-slate-400 font-medium">Nenhuma equipe organizada para este evento.</p>
                                     </div>
                                 </td>
@@ -295,14 +295,14 @@
     <div class="mt-12 flex flex-col md:flex-row items-center justify-between gap-4">
         <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" 
            class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm">
-            <ion-icon name="arrow-back-outline"></ion-icon> Voltar para Coordenação
+            <ion-icon name="arrow-back"></ion-icon> Voltar para Coordenação
         </a>
 
         <form action="{{ route('perfil.coordenador.igreja.evento.destroy', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento ]) }}" 
               method="post" onsubmit="return confirm('Deseja realmente excluir este evento?');">
             @csrf @method('DELETE')
             <button type="submit" class="px-6 py-3 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition-all rounded-2xl font-bold text-xs uppercase tracking-widest flex items-center gap-2">
-                <ion-icon name="trash-outline"></ion-icon> Excluir Evento
+                <ion-icon name="trash"></ion-icon> Excluir Evento
             </button>
         </form>
     </div>

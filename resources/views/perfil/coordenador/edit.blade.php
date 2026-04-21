@@ -13,7 +13,7 @@
         <div class="flex flex-col md:flex-row items-center justify-between mb-10 gap-4">
             <div class="flex items-center gap-4">
                 <div class="w-16 h-16 bg-amber-400 rounded-[1.5rem] flex items-center justify-center shadow-lg shadow-amber-100">
-                    <ion-icon name="person-add-outline" class="text-3xl text-white"></ion-icon>
+                    <ion-icon name="person-add" class="text-3xl text-white"></ion-icon>
                 </div>
                 <div>
                     <h2 class="text-3xl font-black text-slate-800 tracking-tight">Atualizar Cadastro</h2>
@@ -23,7 +23,7 @@
 
             <a href="{{ route('perfil.coordenador.show', ['coordenador' => $coordenador]) }}" 
                class="flex items-center gap-2 px-6 py-3 bg-white text-slate-500 font-bold rounded-2xl border border-slate-200 hover:bg-slate-50 transition-all text-xs uppercase tracking-widest">
-                <ion-icon name="arrow-back-outline"></ion-icon>
+                <ion-icon name="arrow-back"></ion-icon>
                 Voltar
             </a>
         </div>

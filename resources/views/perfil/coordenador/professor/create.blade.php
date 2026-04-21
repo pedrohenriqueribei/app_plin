@@ -9,7 +9,7 @@
     <div class="mb-6 flex items-center justify-between">
         <a href="{{ route('perfil.coordenador.show', ['coordenador' => $coordenador]) }}" 
            class="inline-flex items-center text-sm text-slate-500 hover:text-green-600 transition-colors font-medium">
-            <ion-icon name="arrow-back-outline" class="mr-1"></ion-icon>
+            <ion-icon name="arrow-back" class="mr-1"></ion-icon>
             Voltar ao Painel
         </a>
         @component('msg_feedback_session') @endcomponent
@@ -22,7 +22,7 @@
         <div class="bg-slate-50 border-b border-slate-200 p-8">
             <div class="flex items-center gap-4">
                 <div class="w-16 h-16 bg-green-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-green-100">
-                    <ion-icon name="person-add-outline" class="text-3xl"></ion-icon>
+                    <ion-icon name="person-add" class="text-3xl"></ion-icon>
                 </div>
                 <div>
                     <h1 class="text-2xl font-bold text-slate-800 tracking-tight">Novo Professor</h1>
@@ -58,7 +58,7 @@
 
                 <button type="submit" 
                         class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-12 py-3 bg-green-600 text-white font-bold rounded-xl shadow-lg shadow-green-100 hover:bg-green-700 hover:-translate-y-0.5 transition-all uppercase tracking-wider text-sm">
-                    <ion-icon name="cloud-upload-outline" class="text-xl"></ion-icon>
+                    <ion-icon name="cloud-upload" class="text-xl"></ion-icon>
                     Finalizar Cadastro
                 </button>
             </div>

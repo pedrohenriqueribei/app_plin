@@ -9,7 +9,7 @@
                 <a href="{{ route('admin.dashboard') }}" 
                    class="flex items-center p-3 rounded-xl transition-all duration-200 
                    {{ request()->routeIs('admin.dashboard') ? 'bg-white text-violet-600 shadow-lg' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                    <ion-icon name="grid-outline" class="text-xl"></ion-icon>
+                    <ion-icon name="stats-chart-outline" class="text-xl"></ion-icon>
                     <span class="ml-3 text-sm font-bold uppercase tracking-wider">Dashboard</span>
                 </a>
             </li>

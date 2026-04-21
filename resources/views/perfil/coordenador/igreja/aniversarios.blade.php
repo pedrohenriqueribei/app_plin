@@ -8,7 +8,7 @@
     
     <div class="text-center mb-16">
         <div class="inline-flex items-center justify-center w-20 h-20 bg-rose-100 text-rose-500 rounded-full mb-4 shadow-inner">
-            <ion-icon name="gift-outline" class="text-4xl"></ion-icon>
+            <x-heroicon-s-cake class="text-6xl"></x-heroicon-s-cake>
         </div>
         <h1 class="text-4xl font-black text-gray-900 tracking-tight">
             Aniversariantes de <span class="text-rose-500 capitalize">{{ \Carbon\Carbon::create()->month($mesAtual)->translatedFormat('F') }}</span>
@@ -99,7 +99,7 @@
             <img src="{{ asset('storage/'.$item->foto) }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
         @else
             <div class="w-full h-full bg-gradient-to-br from-gray-50 to-gray-100 flex flex-col items-center justify-center text-gray-300">
-                <ion-icon name="person-outline" class="text-5xl mb-2"></ion-icon>
+                <ion-icon name="person" class="text-5xl mb-2"></ion-icon>
             </div>
         @endif
         
@@ -129,7 +129,7 @@
 
         <div class="mt-6 pt-6 border-t border-gray-50 flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <ion-icon name="calendar-outline" class="text-{{ $cor }}-400"></ion-icon>
+                <ion-icon name="calendar" class="text-{{ $cor }}-400"></ion-icon>
                 <span class="text-xs font-bold text-gray-600">{{ $item->dt_nascimento_formatado }}</span>
             </div>
             @if(isset($item->idade))

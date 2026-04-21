@@ -69,12 +69,12 @@
 
                     @if($professor->apoio)
                         <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-yellow-100 text-yellow-700 rounded-lg">
-                            <ion-icon name="people-outline"></ion-icon>
+                            <ion-icon name="people"></ion-icon>
                             Professor de Apoio
                         </span>
                     @else
                         <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-purple-100 text-purple-700 rounded-lg">
-                            <ion-icon name="school-outline"></ion-icon>
+                            <ion-icon name="school"></ion-icon>
                             Professor Titular
                         </span>
                     @endif

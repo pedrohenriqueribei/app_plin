@@ -29,7 +29,7 @@
                         <img src="{{ asset('storage/' . $evento->banner) }}" alt="Banner" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     @else
                         <div class="w-full h-full bg-slate-100 flex items-center justify-center text-slate-300">
-                            <ion-icon name="image-outline" class="text-5xl"></ion-icon>
+                            <ion-icon name="image" class="text-5xl"></ion-icon>
                         </div>
                     @endif
                     
@@ -108,14 +108,14 @@
                     <a href="{{ route('perfil.mae.inscricao.create', ['mae' => $mae, 'igreja' => $igreja, 'evento' => $evento]) }}" 
                        class="mt-auto w-full py-4 bg-gray-900 group-hover:bg-indigo-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-gray-200 group-hover:shadow-indigo-200">
                         Garantir Vaga
-                        <ion-icon name="arrow-forward-outline" class="text-lg"></ion-icon>
+                        <ion-icon name="arrow-forward" class="text-lg"></ion-icon>
                     </a>
                 </div>
             </div>
         @empty
             <div class="col-span-full py-20 text-center">
                 <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300 text-4xl">
-                    <ion-icon name="calendar-outline"></ion-icon>
+                    <ion-icon name="calendar"></ion-icon>
                 </div>
                 <h3 class="text-gray-400 font-bold uppercase tracking-widest text-sm italic">
                     Nenhum evento com inscrições abertas no momento.

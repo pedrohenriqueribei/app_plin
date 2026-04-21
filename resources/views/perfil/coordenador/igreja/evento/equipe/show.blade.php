@@ -36,7 +36,7 @@
 
             @if($equipe->integrantes->isEmpty())
                 <div class="bg-white border-2 border-dashed border-slate-200 rounded-3xl p-12 text-center">
-                    <ion-icon name="person-add-outline" class="text-5xl text-slate-200 mb-4"></ion-icon>
+                    <ion-icon name="person-add" class="text-5xl text-slate-200 mb-4"></ion-icon>
                     <p class="text-slate-400 font-medium">Nenhum integrante cadastrado nesta equipe.</p>
                 </div>
             @else
@@ -68,7 +68,7 @@
                                         method="POST" onsubmit="return confirm('Remover integrante?')">
                                         @csrf @method('DELETE')
                                         <button class="p-2 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all">
-                                            <ion-icon name="trash-outline" class="text-xl"></ion-icon>
+                                            <ion-icon name="trash" class="text-xl"></ion-icon>
                                         </button>
                                     </form>
                                 </div>
@@ -78,7 +78,7 @@
                                         @csrf @method('PATCH')
                                         <label class="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1 mb-1 block">Atribuição / Tarefa</label>
                                         <div class="relative">
-                                            <ion-icon name="create-outline" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></ion-icon>
+                                            <ion-icon name="create" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></ion-icon>
                                             <input 
                                                 type="text" name="tarefa" value="{{ $integrante->tarefa }}"
                                                 placeholder="Descreva o que este integrante fará..."
@@ -110,7 +110,7 @@
 
                                     @if($integrante->realizado && $integrante->dt_realizado)
                                         <div class="flex items-center gap-2 text-slate-500 bg-white px-3 py-1.5 rounded-lg border border-slate-100 shadow-sm">
-                                            <ion-icon name="calendar-outline" class="text-indigo-400"></ion-icon>
+                                            <ion-icon name="calendar" class="text-indigo-400"></ion-icon>
                                             <span class="text-[11px] font-bold">{{ $integrante->dt_realizado->format('d/m/Y - H:i') }}</span>
                                         </div>
                                     @else
@@ -157,7 +157,7 @@
 
             <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
                 class="flex items-center justify-center gap-2 text-slate-400 hover:text-indigo-600 transition-colors font-bold text-xs uppercase tracking-widest">
-                <ion-icon name="arrow-back-outline"></ion-icon> Painel do Evento
+                <ion-icon name="arrow-back"></ion-icon> Painel do Evento
             </a>
         </div>
     </div>
