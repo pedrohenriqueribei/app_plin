@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\MaeController;
 use App\Http\Requests\MaeStoreRequest;
 use App\Services\MaeService;
 use Illuminate\Http\Request;
@@ -59,9 +58,9 @@ class MaeLoginController extends Controller
     //registrar
     public function store(MaeStoreRequest $request, MaeService $maeService){
 
-        $maeService->store($request);
-
-        return redirect()->route('boas_vindas');
+        $mae = $maeService->store($request);
+        
+        return redirect()->route('boas_vindas', ['user' => $mae, 'route' => 'mae']);
     }
 
     /**

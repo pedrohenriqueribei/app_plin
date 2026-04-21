@@ -20,9 +20,9 @@ class PaiLoginController extends Controller
     //registrar de fato
     public function store(PaiStoreRequest $request, PaiService $service)
     {
-        $service->criar($request->validated());
+        $pai = $service->criar($request->validated());
 
-        return redirect()->route('boas_vindas');
+        return redirect()->route('boas_vindas', ['user' => $pai, 'route' => 'pai']);
     }
 
     //exibi o form de login de pai

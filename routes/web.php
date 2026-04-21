@@ -198,7 +198,7 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
     Route::get('registrar', [MaeLoginController::class, 'registroDeMae'])->name('registrar');
     Route::post('registrar', [MaeLoginController::class, 'store'])->name('store');
     
-    
+    Route::get('boas_vindas_de_mae', [MaeLoginController::class,'boasvindas']);
     //Route::get('index/{mae}', [PerfilMaeController::class, 'index'])->name('index')->middleware('auth:mae');
     
     // Área autenticada

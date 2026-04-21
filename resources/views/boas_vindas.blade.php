@@ -2,6 +2,14 @@
 
 @section('titulo', 'Cadastro realizado com sucesso')
 
+@php
+    $route = request('route');
+    if($route == 'mae')
+        $user = \App\Models\Mae::find(request('user'));
+    elseif($route == 'pai')
+        $user = \App\Models\Pai::find(request('user'));
+@endphp
+
 @section('conteudo')
 <main class="max-w-4xl mx-auto px-4 py-10">
 
@@ -9,19 +17,52 @@
     <section class="bg-white rounded-[2rem] shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
 
         {{-- TOPO --}}
-        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-10 text-center text-white">
-            <div class="mx-auto w-20 h-20 rounded-full bg-white/20 backdrop-blur flex items-center justify-center mb-5">
-                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                </svg>
+        <div class="bg-gradient-to-r @if(isset($user) && $route == 'mae') from-rose-600 to-pink-400 @else  from-blue-600 to-indigo-600 @endif px-8 py-10 text-center text-white">
+            
+            {{-- Foto do Usuário ou Ícone de Sucesso --}}
+            <div class="mx-auto mb-5 relative">
+                @if(isset($user) && $user->foto)
+                    {{-- Exibe a Foto do Usuário --}}
+                    <div class="mx-auto w-24 h-24 rounded-full border-4 border-white/30 shadow-xl overflow-hidden group hover:scale-105 transition-transform">
+                        <img src="{{ asset('storage/' . $user->foto) }}" 
+                            alt="{{ $user->nome }}" 
+                            class="w-full h-full object-cover">
+                    </div>
+                    {{-- Selo de verificação flutuante --}}
+                    <div class="absolute bottom-0 right-1/2 translate-x-12 bg-emerald-500 text-white rounded-full p-1 border-2 border-blue-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                @else
+                    {{-- Ícone Padrão caso não haja usuário/foto --}}
+                    <div class="mx-auto w-20 h-20 rounded-full bg-white/20 backdrop-blur flex items-center justify-center border-2 border-white/30">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                @endif
             </div>
 
             <h1 class="text-3xl md:text-4xl font-black tracking-tight">
                 Cadastro realizado com sucesso!
             </h1>
 
-            <p class="mt-3 text-blue-100 text-sm md:text-base max-w-2xl mx-auto">
-                Seu acesso foi criado. Agora siga os próximos passos para concluir o cadastro e realizar o check-in das crianças com segurança e rapidez.
+            {{-- Nome Personalizado --}}
+            <p class="mt-2 text-white text-xl md:text-2xl font-black tracking-tight">
+                @if(isset($user) && $route == 'mae')
+                    Bem-vinda, {{ $user->primeiro_nome }}!
+                @else 
+                    Bem-vindo, {{ $user->primeiro_nome }}!
+                @endif
+            </p>
+
+            <p class="mt-3 text-blue-50 text-lg md:text-xl font-bold max-w-2xl mx-auto leading-tight">
+                Que alegria ter sua família conosco! Estamos prontos para cuidar da sua maior riqueza.
+            </p>
+
+            <p class="mt-4 text-blue-100/80 text-xs md:text-sm max-w-xl mx-auto font-medium">
+                Seu acesso foi criado. Agora siga os próximos passos para cadastrar seus filhos e realizar o check-in das crianças com segurança e rapidez.
             </p>
         </div>
 
@@ -95,12 +136,21 @@
             </div>
 
             {{-- BOTÃO --}}
-            <div class="mt-10 text-center">
-                <a href="{{ route('login') }}"
-                   class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-xs uppercase tracking-[0.2em] shadow-lg shadow-blue-200 hover:scale-[1.02] transition-all">
-                    Ir para o login
-                </a>
-            </div>
+            @if(isset($user))
+                <div class="mt-10 text-center">
+                    <a href="{{ route("perfil.$route.login") }}"
+                    class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-gradient-to-r @if($route == 'pai') from-blue-600 to-indigo-600 @else from-rose-600 to-pink-400 @endif text-white font-black text-xs uppercase tracking-[0.2em] shadow-lg shadow-blue-200 hover:scale-[1.02] transition-all">
+                        Ir para o login
+                    </a>
+                </div>
+            @else
+                <div class="mt-10 text-center">
+                    <a href="{{ route('home') }}"
+                    class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-xs uppercase tracking-[0.2em] shadow-lg shadow-blue-200 hover:scale-[1.02] transition-all">
+                        Ir para o login
+                    </a>
+                </div>
+            @endif
 
             {{-- RODAPÉ --}}
             <div class="mt-8 text-center">
