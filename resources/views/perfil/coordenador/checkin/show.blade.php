@@ -134,13 +134,13 @@
             </div>
 
             <div class="mt-12 pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
-                <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja]) }}" 
-                   class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-all font-bold text-xxs uppercase tracking-widest">
-                    <ion-icon name="arrow-back-outline"></ion-icon> Voltar para a Coordenação
-                </a>
+                <a href="{{ url()->previous() }}"  
+                    class="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-all font-bold text-xxs uppercase tracking-widest">
+                        <ion-icon name="arrow-back"></ion-icon> Voltar para a página anterior
+                    </a>
 
                 <div class="flex flex-col md:flex-row gap-3 w-full md:w-auto">
-                    <form action="{{ route('perfil.coordenador.check_in.crianca.atualizar.turma', ['coordenador' => $coordenador, 'check_in' => $check_in]) }}" method="POST">
+                    <form action="{{ route('perfil.coordenador.igreja.checkin.crianca.atualizar.turma', ['coordenador' => $coordenador, 'igreja' => $igreja, 'check_in' => $check_in]) }}" method="POST">
                         @csrf @method('PATCH')
                         <button type="submit" 
                                 class="w-full md:w-auto px-8 py-3 bg-amber-400 text-white font-black rounded-2xl hover:bg-amber-500 transition-all shadow-lg shadow-amber-100 text-xxs uppercase tracking-widest flex items-center justify-center gap-2">

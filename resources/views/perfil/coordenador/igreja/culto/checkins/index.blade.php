@@ -23,7 +23,7 @@
                     </div>
                     <div class="text-right">
                         <p class="text-[10px] font-black text-gray-400 uppercase">Data do Culto</p>
-                        <p class="text-2xl font-black text-blue-600">{{ $culto->checkins->first()?->created_at?->format('d/m/Y') ?? '' }}</p>
+                        <p class="text-2xl font-black text-blue-600">{{ \Carbon\Carbon::parse($data)->format('d/m/Y') }}</p>
                     </div>
                 </div>
 
@@ -48,33 +48,28 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
         <a href="{{ route('perfil.coordenador.igreja.culto.cuidados.alergicas', compact('coordenador', 'igreja', 'culto')) }}" title="Crianças com alergias"
            class="flex flex-col items-center p-4 bg-white border border-blue-100 rounded-2xl shadow-sm hover:shadow-md transition-all group">
-            <span class="p-3 bg-blue-50 text-blue-600 rounded-xl mb-2 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.628.285a2 2 0 01-1.963 0l-.628-.285a6 6 0 00-3.86-.517l-2.387.477a2 2 0 00-1.022.547V19a2 2 0 002 2h11a2 2 0 002-2v-3.572z"/></svg>
-            </span>
+            <x-heroicon-s-bug-ant name="bug" class="w-14 p-3 bg-blue-50 text-blue-600 rounded-xl mb-2 group-hover:bg-blue-600 group-hover:text-white transition-colors"/>
             <span class="text-[10px] font-black uppercase text-blue-800">Alergias</span>
         </a>
 
         <a href="{{ route('perfil.coordenador.igreja.culto.cuidados.restricao.alimentar', compact('coordenador', 'igreja', 'culto')) }}" title="Crianças com restrição alimentar"
            class="flex flex-col items-center p-4 bg-white border border-yellow-100 rounded-2xl shadow-sm hover:shadow-md transition-all group">
-            <span class="p-3 bg-yellow-50 text-yellow-600 rounded-xl mb-2 group-hover:bg-yellow-600 group-hover:text-white transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-            </span>
+            
+            <ion-icon name="restaurant" class="w-8 h-8 p-3 bg-yellow-50 text-yellow-600 rounded-xl mb-2 group-hover:bg-yellow-600 group-hover:text-white transition-colors"></ion-icon>
             <span class="text-[10px] font-black uppercase text-yellow-800">Alimentação</span>
         </a>
 
         <a href="{{ route('perfil.coordenador.igreja.culto.cuidados.medicadas', compact('coordenador', 'igreja', 'culto')) }}" title="Crianças aos cuidados "
            class="flex flex-col items-center p-4 bg-white border border-red-100 rounded-2xl shadow-sm hover:shadow-md transition-all group">
-            <span class="p-3 bg-red-50 text-red-600 rounded-xl mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            </span>
+            <ion-icon name="medkit" class="w-8 h-8 p-3 bg-red-50 text-red-600 rounded-xl mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors"></ion-icon>
             <span class="text-[10px] font-black uppercase text-red-800">Medicadas</span>
         </a>
 
         <a href="{{ route('perfil.coordenador.igreja.culto.cuidados.pne', compact('coordenador', 'igreja', 'culto')) }}"  title="Crianças especiais"
            class="flex flex-col items-center p-4 bg-white border border-green-100 rounded-2xl shadow-sm hover:shadow-md transition-all group">
-            <span class="p-3 bg-green-50 text-green-600 rounded-xl mb-2 group-hover:bg-green-600 group-hover:text-white transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-            </span>
+            <svg class="w-14 h-14 p-3 bg-green-50 text-green-600 rounded-xl mb-2 group-hover:bg-green-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14a7 7 0 11-14 0 7 7 0 0114 0zM12 7a2 2 0 100-4 2 2 0 000 4zM9 9h3v4h4" />
+            </svg>
             <span class="text-[10px] font-black uppercase text-green-800">Crianças PNE</span>
         </a>
     </div>

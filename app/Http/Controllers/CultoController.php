@@ -100,26 +100,26 @@ class CultoController extends Controller
     }
 
     //exibir check-ins do culto
-    public function checkins(Coordenador $coordenador, Igreja $igreja, Culto $culto){
+    public function checkins(Request $request, Coordenador $coordenador, Igreja $igreja, Culto $culto){
         
-        $hoje = Carbon::today();
+        $data = $request->data;
 
         $culto->load([
-            'checkins' => function ($query) use ($hoje) {
-                $query->whereDate('created_at', $hoje)
+            'checkins' => function ($query) use ($data) {
+                $query->whereDate('created_at', $data)
                     ->with(['crianca', 'mae', 'pai']);
             }
         ]);
 
         $escalasHoje = Escala::with(['professor', 'apoio'])
-            ->whereDate('dt_escala', $hoje)
+            ->whereDate('dt_escala', $data)
             ->where('igreja_id', $igreja->id)
             ->where('culto_id', $culto->id)
             ->get()
             ->keyBy('classe_id');
         
-        $criancasDisponiveis = Crianca::whereDoesntHave('checkins', function ($query) use ($hoje) {
-                $query->whereDate('created_at', $hoje);
+        $criancasDisponiveis = Crianca::whereDoesntHave('checkins', function ($query) use ($data) {
+                $query->whereDate('created_at', $data);
             })
             ->orderBy('nome')
             ->get();
@@ -129,7 +129,8 @@ class CultoController extends Controller
             'igreja' => $igreja, 
             'culto' => $culto,
             'escalas' => $escalasHoje,
-            'criancasDisponiveis' => $criancasDisponiveis
+            'criancasDisponiveis' => $criancasDisponiveis,
+            'data' => $data
             ]);
     }
 }
