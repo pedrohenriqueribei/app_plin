@@ -114,73 +114,71 @@
             </div>
 
             {{-- Seção de Badges de Autorização --}}
+            <div class="md:col-span-8 mt-3">
+                <div class="bg-slate-50 rounded-[2rem] border border-slate-100 p-6">
+                    
+                    <h3 class="text-xxs font-black uppercase text-slate-400 tracking-widest mb-4 flex items-center gap-2">
+                        <ion-icon name="shield-checkmark" class="text-emerald-500"></ion-icon>
+                        Autorizações e Termos
+                    </h3>
 
-                {{-- Seção de Autorizações --}}
-                <div class="md:col-span-8">
-                    <div class="bg-slate-50 rounded-[2rem] border border-slate-100 p-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         
-                        <h3 class="text-xxs font-black uppercase text-slate-400 tracking-widest mb-4 flex items-center gap-2">
-                            <ion-icon name="shield-checkmark" class="text-emerald-500"></ion-icon>
-                            Autorizações e Termos
-                        </h3>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {{-- Uso de imagem --}}
+                        <div class="flex items-center gap-4 rounded-2xl px-4 py-4 border
+                            {{ $check_in->crianca->autoriza_imagem 
+                                ? 'bg-emerald-50 border-emerald-100' 
+                                : 'bg-amber-50 border-amber-100' }}">
                             
-                            {{-- Uso de imagem --}}
-                            <div class="flex items-center gap-4 rounded-2xl px-4 py-4 border
+                            <div class="w-12 h-12 rounded-xl flex items-center justify-center
                                 {{ $check_in->crianca->autoriza_imagem 
-                                    ? 'bg-emerald-50 border-emerald-100' 
-                                    : 'bg-amber-50 border-amber-100' }}">
-                                
-                                <div class="w-12 h-12 rounded-xl flex items-center justify-center
+                                    ? 'bg-emerald-100 text-emerald-600' 
+                                    : 'bg-amber-100 text-amber-600' }}">
+                                <x-heroicon-o-photo class="w-6 h-6" />
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-black text-slate-700">Uso de Imagem</p>
+                                <p class="text-xs font-bold
                                     {{ $check_in->crianca->autoriza_imagem 
-                                        ? 'bg-emerald-100 text-emerald-600' 
-                                        : 'bg-amber-100 text-amber-600' }}">
-                                    <x-heroicon-o-photo class="w-6 h-6" />
-                                </div>
-
-                                <div>
-                                    <p class="text-sm font-black text-slate-700">Uso de Imagem</p>
-                                    <p class="text-xs font-bold
-                                        {{ $check_in->crianca->autoriza_imagem 
-                                            ? 'text-emerald-600' 
-                                            : 'text-amber-600' }}">
-                                        {{ $check_in->crianca->autoriza_imagem ? 'Permitido' : 'Restrito' }}
-                                    </p>
-                                </div>
+                                        ? 'text-emerald-600' 
+                                        : 'text-amber-600' }}">
+                                    {{ $check_in->crianca->autoriza_imagem ? 'Permitido' : 'Restrito' }}
+                                </p>
                             </div>
-
-                            {{-- Termo de responsabilidade --}}
-                            <div class="flex items-center gap-4 rounded-2xl px-4 py-4 border
-                                {{ $check_in->crianca->termo_responsabilidade 
-                                    ? 'bg-blue-50 border-blue-100' 
-                                    : 'bg-amber-50 border-amber-100' }}">
-                                
-                                <div class="w-12 h-12 rounded-xl flex items-center justify-center
-                                    {{ $check_in->crianca->termo_responsabilidade 
-                                        ? 'bg-blue-100 text-blue-600' 
-                                        : 'bg-amber-100 text-amber-600' }}">
-                                    @if($check_in->crianca->termo_responsabilidade)
-                                        <x-heroicon-o-document-text class="w-6 h-6" />
-                                    @else
-                                        <x-heroicon-o-exclamation-triangle class="w-6 h-6" />
-                                    @endif
-                                </div>
-
-                                <div>
-                                    <p class="text-sm font-black text-slate-700">Termo de Responsabilidade</p>
-                                    <p class="text-xs font-bold
-                                        {{ $check_in->crianca->termo_responsabilidade 
-                                            ? 'text-blue-600' 
-                                            : 'text-amber-600' }}">
-                                        {{ $check_in->crianca->termo_responsabilidade ? 'Aceito' : 'Pendente' }}
-                                    </p>
-                                </div>
-                            </div>
-
                         </div>
+
+                        {{-- Termo de responsabilidade --}}
+                        <div class="flex items-center gap-4 rounded-2xl px-4 py-4 border
+                            {{ $check_in->crianca->termo_responsabilidade 
+                                ? 'bg-blue-50 border-blue-100' 
+                                : 'bg-amber-50 border-amber-100' }}">
+                            
+                            <div class="w-12 h-12 rounded-xl flex items-center justify-center
+                                {{ $check_in->crianca->termo_responsabilidade 
+                                    ? 'bg-blue-100 text-blue-600' 
+                                    : 'bg-amber-100 text-amber-600' }}">
+                                @if($check_in->crianca->termo_responsabilidade)
+                                    <x-heroicon-o-document-text class="w-6 h-6" />
+                                @else
+                                    <x-heroicon-o-exclamation-triangle class="w-6 h-6" />
+                                @endif
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-black text-slate-700">Termo de Responsabilidade</p>
+                                <p class="text-xs font-bold
+                                    {{ $check_in->crianca->termo_responsabilidade 
+                                        ? 'text-blue-600' 
+                                        : 'text-amber-600' }}">
+                                    {{ $check_in->crianca->termo_responsabilidade ? 'Aceito' : 'Pendente' }}
+                                </p>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
+            </div>
 
             <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100">

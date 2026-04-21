@@ -157,10 +157,14 @@
                                             <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm ring-2 ring-gray-50">
                                                 <img src="{{ $checkin->crianca->foto ? asset('storage/' . $checkin->crianca->foto) : asset('img/default-avatar.png') }}" class="w-full h-full object-cover">
                                             </div>
-                                            <div>
-                                                <p class="text-sm font-bold text-gray-800">{{ $checkin->crianca->nome }}</p>
-                                                <p class="text-[10px] text-gray-400 font-medium">Resp: {{ $checkin->mae->nome ?? $checkin->pai->nome ?? 'N/A' }}</p>
-                                            </div>
+
+                                            <a href="{{ route('perfil.coordenador.igreja.checkin.crianca.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'check_in' => $checkin]) }}" 
+                                                       class="text-sm font-bold text-gray-700 hover:text-green-600">
+                                                <div>
+                                                    <p class="text-sm font-bold text-gray-800 hover:text-green-600">{{ $checkin->crianca->nome }}</p>
+                                                    <p class="text-[10px] text-gray-400 font-medium">Resp: {{ $checkin->mae->nome ?? $checkin->pai->nome ?? 'N/A' }}</p>
+                                                </div>
+                                            </a>
                                         </div>
                                         <span class="text-[10px] font-bold px-2 py-0.5 rounded-md {{ $checkin->crianca->sexo_enum == 'Masculino' ? 'bg-blue-50 text-blue-500' : 'bg-pink-50 text-pink-500' }}">
                                             {{ substr($checkin->crianca->sexo_enum, 0, 1) }}
