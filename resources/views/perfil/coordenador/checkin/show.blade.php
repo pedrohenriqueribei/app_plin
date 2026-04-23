@@ -114,7 +114,7 @@
             </div>
 
             {{-- Seção de Badges de Autorização --}}
-            <div class="md:col-span-8 mt-3">
+            <section class="md:col-span-8 mt-3">
                 <div class="bg-slate-50 rounded-[2rem] border border-slate-100 p-6">
                     
                     <h3 class="text-xxs font-black uppercase text-slate-400 tracking-widest mb-4 flex items-center gap-2">
@@ -178,7 +178,7 @@
 
                     </div>
                 </div>
-            </div>
+            </section>
 
             <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100">
@@ -198,6 +198,42 @@
                         {{ $check_in->observacao_professor ?: 'O professor ainda não adicionou notas.' }}
                     </p>
                 </div>
+
+                <section class="md:col-span-8 mt-3">
+                    <div class="bg-slate-50 rounded-[2rem] border border-slate-100 p-6">
+                    <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-6">📢 Histórico de Chamadas (Telão)</h3>
+                    
+                    @if($check_in->acionamentos->isEmpty())
+                        <div class="text-center py-6 text-slate-400 italic text-sm">
+                            Nenhum acionamento registrado para este check-in.
+                        </div>
+                    @else
+                        <div class="space-y-3">
+                            @foreach($check_in->acionamentos as $acionamento)
+                                <div class="flex flex-col md:flex-row items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold text-slate-700">{{ $acionamento->motivo }}</p>
+                                        <p class="text-[10px] text-slate-400 uppercase mt-1 font-medium">
+                                            Solicitado em: {{ $acionamento->created_at->format('H:i') }} • 
+                                            Avisado: <span class="{{ $acionamento->propagada ? 'text-emerald-500' : 'text-slate-400' }}">{{ $acionamento->propagada ? 'SIM' : 'NÃO' }}</span>
+                                        </p>
+                                    </div>
+                                    
+                                    @if($check_in->culto->estaEmAndamento() && !$acionamento->atendida)
+                                        
+                                                Confirmar Presença do Pai
+                                            
+                                    @elseif($acionamento->atendida)
+                                        <span class="px-4 py-2 bg-emerald-100 text-emerald-600 rounded-xl text-[10px] font-black uppercase">
+                                            Atendido
+                                        </span>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                    </div>
+                </section>
             </div>
 
             <div class="mt-12 pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
