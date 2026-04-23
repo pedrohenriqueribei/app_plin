@@ -107,7 +107,7 @@ class CultoController extends Controller
         
         $data = $request->data;
 
-        if (isNull($data)){
+        if (is_null($data)){
             $data = now();
         }
 
