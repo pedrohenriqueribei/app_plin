@@ -15,6 +15,9 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+use function PHPUnit\Framework\isNull;
+use function Symfony\Component\Clock\now;
+
 class CultoController extends Controller
 {
     /**
@@ -103,6 +106,10 @@ class CultoController extends Controller
     public function checkins(Request $request, Coordenador $coordenador, Igreja $igreja, Culto $culto){
         
         $data = $request->data;
+
+        if (isNull($data)){
+            $data = now();
+        }
 
         $culto->load([
             'checkins' => function ($query) use ($data) {
