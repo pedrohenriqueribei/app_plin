@@ -113,7 +113,7 @@
         </div>
 
         <div class="mb-6">
-            <form action="{{ route('perfil.coordenador.igreja.show', [$coordenador, $igreja]) }}" method="GET" class="relative group">
+            <form action="{{ route('perfil.coordenador.igreja.coordenacao.index', [$coordenador, $igreja]) }}" method="GET" class="relative group">
                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <ion-icon name="search" class="text-slate-400 text-xl group-focus-within:text-violet-500 transition-colors"></ion-icon>
                 </div>
@@ -125,7 +125,7 @@
                     class="block w-full pl-12 pr-4 py-4 bg-white border border-slate-100 rounded-[1.5rem] shadow-sm focus:ring-4 focus:ring-violet-100 focus:border-violet-200 outline-none transition-all text-slate-600 font-medium">
                 
                 @if(request('search_coordenador'))
-                    <a href="{{ route('perfil.coordenador.igreja.show', [$coordenador, $igreja]) }}" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-red-500">
+                    <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', [$coordenador, $igreja]) }}" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-red-500">
                         <ion-icon name="close-circle" class="text-xl"></ion-icon>
                     </a>
                 @endif
@@ -186,7 +186,7 @@
         </div>
 
         <div class="mb-6">
-            <form action="{{ route('perfil.coordenador.igreja.show', [$coordenador, $igreja]) }}" method="GET" class="relative group">
+            <form action="{{ route('perfil.coordenador.igreja.coordenacao.index', [$coordenador, $igreja]) }}" method="GET" class="relative group">
                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <ion-icon name="search" class="text-slate-400 text-xl group-focus-within:text-violet-500 transition-colors"></ion-icon>
                 </div>
@@ -198,7 +198,7 @@
                     class="block w-full pl-12 pr-4 py-4 bg-white border border-slate-100 rounded-[1.5rem] shadow-sm focus:ring-4 focus:ring-violet-100 focus:border-violet-200 outline-none transition-all text-slate-600 font-medium">
                 
                 @if(request('search'))
-                    <a href="{{ route('perfil.coordenador.igreja.show', [$coordenador, $igreja]) }}" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-red-500">
+                    <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', [$coordenador, $igreja]) }}" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-red-500">
                         <ion-icon name="close-circle" class="text-xl"></ion-icon>
                     </a>
                 @endif
