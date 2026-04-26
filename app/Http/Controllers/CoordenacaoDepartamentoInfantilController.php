@@ -46,15 +46,12 @@ class CoordenacaoDepartamentoInfantilController extends Controller
      */
     public function criancas(Coordenador $coordenador, Igreja $igreja) {
         $criancas = Crianca::with([
-            'ultimoCheckin' => function ($query) {
-                $query->latest();
-            },
+            'ultimoCheckin',
             'mae',
             'pai'
         ])
         ->orderBy('nome', 'asc')
         ->get();
-
         
         return view('perfil.coordenador.gestao.coordenacao.criancas.index', compact('coordenador', 'igreja', 'criancas'));
     }
