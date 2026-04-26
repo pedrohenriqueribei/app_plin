@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Coordenador;
+use App\Models\Crianca;
 use App\Models\Igreja;
 use Illuminate\Http\Request;
 
@@ -41,50 +42,19 @@ class CoordenacaoDepartamentoInfantilController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Exibir todas crianças
      */
-    public function create()
-    {
-        //
+    public function criancas(Coordenador $coordenador, Igreja $igreja) {
+        $criancas = Crianca::all();
+        
+        return view('perfil.coordenador.gestao.coordenacao.criancas.index', compact('criancas'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
 
     /**
-     * Display the specified resource.
+     * Exibir informações de uma criança
      */
-    public function show(string $id)
-    {
-        //
-    }
+    public function criancaShow (Coordenador $coordenador, Igreja $igreja, Crianca $crianca) {
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
     }
 }

@@ -336,6 +336,8 @@ Route::prefix('perfil/coordenador')
                 //gestão da coordenação
                     Route::prefix('{igreja}/coordenacao')->name('coordenacao.')->controller(CoordenacaoDepartamentoInfantilController::class)->group(function(){
                         Route::get('/', 'index')->name('index');
+                        Route::get('/nossas-criancas', 'criancas')->name('criancas.index');
+                        Route::get('/show/crianca/{crianca}', 'criancaShow')->name('criancas.show');
                     });
 
                 //cultos da igreja
