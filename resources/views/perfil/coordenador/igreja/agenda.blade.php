@@ -89,7 +89,7 @@
                                         'coordenador' => $coordenador,
                                         'igreja' => $igreja,
                                         'data' => $dataKey,
-                                        'culto_id' => $item['model']->id
+                                        'culto' => $item['model']
                                     ]);
                                 } elseif ($isEvento) {
                                     $route = route('perfil.coordenador.igreja.evento.show', [

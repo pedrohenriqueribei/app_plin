@@ -9,7 +9,7 @@
 
     {{-- CABEÇALHO --}}
     <section class="bg-white rounded-[2rem] shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden mb-8">
-        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-8 text-white">
+        <div class="bg-gradient-to-r from-blue-600 to-sky-600 px-8 py-8 text-white">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
 
                 <div>

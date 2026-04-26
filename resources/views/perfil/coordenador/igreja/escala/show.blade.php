@@ -8,106 +8,214 @@
 
     @component('msg_feedback_session') @endcomponent
 
-    <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 mb-8 flex flex-col md:flex-row justify-between items-center gap-6">
-        <div class="flex items-center gap-4 w-full md:w-auto">
-            
-            @if($culto->banner)
-                <div class="w-20 h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden shadow-md flex-shrink-0 border-2 border-white ring-1 ring-gray-100">
-                    <img src="{{ asset('storage/' . $culto->banner) }}" 
-                        alt="Banner do Culto" 
-                        class="w-full h-full object-cover">
+    {{-- CABEÇALHO DO PAINEL DO CULTO --}}
+    <section class="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden mb-8">
+        
+        {{-- ÁREA DO GRADIENTE E INFORMAÇÕES --}}
+        <div class="bg-gradient-to-r from-blue-600 to-sky-600 px-8 py-10 text-white">
+            <div class="flex flex-col lg:flex-row items-center gap-8">
+                
+                {{-- BANNER DO CULTO OU ÍCONE --}}
+                <div class="relative shrink-0">
+                    @if($culto->banner)
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/20 ring-1 ring-white/10">
+                            <img src="{{ asset('storage/' . $culto->banner) }}" 
+                                alt="Banner do Culto" 
+                                class="w-full h-full object-cover">
+                        </div>
+                    @else
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-[2rem] bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-xl">
+                            <ion-icon name="calendar" class="text-6xl opacity-50"></ion-icon>
+                        </div>
+                    @endif
+                    
+                    {{-- SELO DE HORÁRIO FLUTUANTE --}}
+                    <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-amber-400 text-amber-950 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg whitespace-nowrap">
+                        Início: {{ $culto->hr_inicio }}
+                    </div>
                 </div>
-            @else
-                <div class="bg-indigo-100 p-4 rounded-2xl text-indigo-600 flex-shrink-0">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                </div>
-            @endif
 
-            <div>
-                <h1 class="text-2xl font-extrabold text-gray-900 leading-tight">Painel do Culto</h1>
-                <p class="text-gray-500 font-medium">
-                    {{ \Carbon\Carbon::parse($data)->translatedFormat('d \d\e F \d\e Y') }} • 
-                    <span class="text-indigo-600 font-bold">{{ $culto->nome }}</span> • 
-                    {{ $culto->hr_inicio }}
-                </p>
+                {{-- TEXTOS --}}
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 mb-4">
+                        <span class="px-4 py-1 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-[0.2em] backdrop-blur-sm">
+                            {{ \Carbon\Carbon::parse($data)->translatedFormat('d \d\e F, Y') }}
+                        </span>
+                        <span class="px-4 py-1 rounded-full bg-indigo-400/30 text-white text-[10px] font-black uppercase tracking-[0.2em] border border-white/10">
+                            Painel Administrativo
+                        </span>
+                    </div>
+
+                    <h1 class="text-4xl md:text-5xl font-black tracking-tight leading-none mb-3">
+                        {{ $culto->nome }}
+                    </h1>
+
+                    <p class="text-indigo-100/80 font-medium text-lg max-w-xl">
+                        Gestão centralizada de check-ins, escalas e presença ministerial.
+                    </p>
+                </div>
+
+                {{-- AÇÕES DO CABEÇALHO --}}
+                <div class="flex flex-col gap-3 w-full lg:w-auto">
+                    <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto, 'dt_escala' => $data]) }}" 
+                    class="inline-flex items-center justify-center px-8 py-4 bg-white text-blue-600 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl hover:bg-indigo-50 transition-all hover:scale-105 active:scale-95 group">
+                        <ion-icon name="person-add" class="mr-2 text-lg group-hover:rotate-12 transition-transform"></ion-icon>
+                        Escalar Professores
+                    </a>
+                    
+                    <a href="#" class="inline-flex items-center justify-center px-8 py-3 bg-white/10 backdrop-blur rounded-2xl text-[10px] font-black text-white uppercase tracking-widest hover:bg-white/20 transition">
+                        <ion-icon name="chevron-back" class="mr-2"></ion-icon>
+                        Voltar para lista
+                    </a>
+                </div>
             </div>
         </div>
-        
-        <a href="{{ route('perfil.coordenador.igreja.escala.create', ['coordenador' => $coordenador, 'igreja' => $igreja, 'culto' => $culto, 'dt_escala' => $data]) }}" 
-        class="w-full md:w-auto flex items-center justify-center px-6 py-3 bg-indigo-600 text-white font-bold rounded-2xl hover:bg-indigo-700 transition shadow-lg shadow-indigo-100">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
-            </svg>
-            Escalar Professores
-        </a>
-    </div>
+
+        {{-- BARRA DE STATUS RÁPIDA (SUB-CABEÇALHO) --}}
+        <div class="grid grid-cols-2 md:grid-cols-4 border-t border-slate-50 bg-slate-50/50">
+            <div class="p-6 border-r border-slate-100 text-center">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Check-ins</p>
+                <p class="text-2xl font-black text-slate-700">{{ $culto->checkins->count() }}</p>
+            </div>
+            <div class="p-6 border-r border-slate-100 text-center">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Professores</p>
+                <p class="text-2xl font-black text-slate-700">{{ $escalas->count() }}</p>
+            </div>
+            <div class="p-6 border-r border-slate-100 text-center">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Capacidade de crianças</p>
+                <p class="text-2xl font-black text-emerald-600">{{ number_format($capacidade, 2, ',', '.') }}%</p>
+            </div>
+            <div class="p-6 text-center">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Status do Culto</p>
+                @if($culto->estaEmAndamento())
+                    <div class="flex items-center justify-center gap-2 mt-1">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                        <span class="text-sm font-black text-slate-700 uppercase tracking-tighter">Ao Vivo</span>
+                    </div>
+                @else
+                    <span class="text-sm font-black text-slate-700 uppercase tracking-tighter">OFF</span>
+                @endif
+            </div>
+        </div>
+    </section>
 
     <section class="mb-12">
-        <div class="flex items-center gap-2 mb-6">
-            <span class="w-2 h-6 bg-yellow-500 rounded-full"></span>
-            <h2 class="text-xl font-bold text-gray-800">Escala de Professores</h2>
+        {{-- TÍTULO DA SEÇÃO --}}
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center gap-3">
+                <span class="w-2.5 h-8 bg-amber-400 rounded-full shadow-[0_0_15px_rgba(251,191,36,0.4)]"></span>
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800 tracking-tight">Escala Ministerial</h2>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Controle de Presença por Classe</p>
+                </div>
+            </div>
+            
+            <span class="px-4 py-1.5 bg-slate-100 text-slate-500 rounded-2xl text-[10px] font-black uppercase tracking-widest border border-slate-200">
+                {{ $escalas->count() }} Classes Escaladas
+            </span>
         </div>
 
         @if($escalas->count())
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($escalas as $escala)
-                    <div class="bg-white border border-gray-100 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-inner bg-gray-50">
+                    <div class="group bg-white border border-slate-100 rounded-[2.5rem] p-6 shadow-xl shadow-slate-200/40 hover:shadow-indigo-100/50 transition-all duration-500 hover:-translate-y-1">
+                        
+                        {{-- HEADER DO CARD: CLASSE --}}
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-[1.2rem] overflow-hidden shadow-md ring-4 ring-slate-50">
                                 @if($escala->classe->foto)
-                                    <img src="{{ asset('storage/' . $escala->classe->foto) }}" class="w-full h-full object-cover">
+                                    <img src="{{ asset('storage/' . $escala->classe->foto) }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                                 @else
-                                    <div class="w-full h-full flex items-center justify-center text-gray-300"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2 .712V17a1 1 0 001 1z"/></svg></div>
+                                    <div class="w-full h-full bg-gradient-to-br from-indigo-50 to-blue-50 flex items-center justify-center text-indigo-300">
+                                        <ion-icon name="school" class="text-3xl"></ion-icon>
+                                    </div>
                                 @endif
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-gray-800 leading-tight">{{ $escala->professor->nome }}</h4>
-                                <p class="text-xs font-bold text-indigo-500 uppercase tracking-widest">{{ $escala->classe->nome }}</p>
-                                <p class="text-xs font-bold text-gray-500 tracking-widest">Apoio: {{ $escala->apoio->primeiro_ultimo_nome ?? 'Sem apoio' }}</p>
+                                <p class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-0.5">Gestão de Turma</p>
+                                <h4 class="font-black text-blue-800 text-lg leading-tight">{{ $escala->classe->nome }}</h4>
                             </div>
                         </div>
 
-                        <div class="mb-5">
-                            <span class="px-3 py-1 rounded-full text-xs font-black uppercase
-                                {{ $escala->status_label == 'Presente' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-500' }}">
-                                {{ $escala->status_label }}
-                            </span>
-                        </div>
+                        <div class="space-y-4">
+                            {{-- BLOCO: PROFESSOR TITULAR --}}
+                            <div class="relative p-4 rounded-3xl bg-slate-50 border border-slate-100 group/item">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <p class="text-[9px] font-black uppercase text-slate-400 tracking-widest mb-1">Professor Titular</p>
+                                        <p class="font-black text-slate-700 leading-tight">{{ $escala->professor->nome }}</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-tighter shadow-sm
+                                        bg-{{ $escala->status?->color() }}-100 text-{{ $escala->status?->color() }}-700 border border-{{ $escala->status?->color() }}-200">
+                                        {{ $escala->status?->label() ?? 'Pendente' }}
+                                    </span>
+                                </div>
 
-                        <div class="flex items-center gap-2 border-t border-gray-50 pt-4">
-                            <form action="{{ route('perfil.coordenador.igreja.escala.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
-                                @csrf @method('PATCH')
-                                <button class="group w-full p-2 bg-emerald-50 text-emerald-600 text-xs font-bold rounded-xl hover:bg-emerald-600 hover:text-white transition-colors" title="Lançar presença para o professor">
-                                    <ion-icon name="checkmark"></ion-icon>Presente
-                                </button>
-                            </form>
-                            <form action="{{ route('perfil.coordenador.igreja.escala.lancar.falta', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
-                                @csrf @method('PATCH')
-                                <button class="group w-full p-2 bg-rose-50 text-red-600 font-bold rounded-xl hover:bg-red-600 hover:text-white transition-colors text-xs" title="Lançar falta para o professor"><ion-icon name="close"></ion-icon> Faltou</button>
-                            </form>
-                            <a href="{{ route('perfil.coordenador.igreja.escala.substituir', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" 
-                               class="group w-full p-2 bg-yellow-50 text-yellow-400 rounded-xl hover:bg-yellow-600 transition-colors text-xs" title="Substituir professor">
-                                <ion-icon name="repeat"></ion-icon> Substituição
-                            </a>
-                            <a href="{{ route('perfil.coordenador.igreja.escala.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" 
-                               class="group w-full p-2 bg-orange-50 text-orange-400 rounded-xl hover:bg-orange-600 transition-colors" title="Atualizar escalar">
-                                <ion-icon name="create"></ion-icon>
-                            </a>
-                            <form action="{{ route('perfil.coordenador.igreja.escala.destroy', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
-                                @csrf @method('DELETE')
-                                <button class="group w-full p-2 bg-red-50 text-red-600 font-bold rounded-xl hover:bg-red-600 hover:text-white transition-colors" title="EXCLUIR ESCALA">
-                                    <ion-icon name="trash"></ion-icon>
-                                </button>
-                            </form>
+                                {{-- AÇÕES TITULAR --}}
+                                <div class="flex gap-2">
+                                    <form action="{{ route('perfil.coordenador.igreja.escala.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
+                                        @csrf @method('PATCH')
+                                        <button class="w-full py-2.5 bg-white text-emerald-600 text-[10px] font-black uppercase tracking-widest rounded-xl shadow-sm border border-emerald-100 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all active:scale-95">
+                                            Presente
+                                        </button>
+                                    </form>
+                                    <form action="{{ route('perfil.coordenador.igreja.escala.lancar.falta', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
+                                        @csrf @method('PATCH')
+                                        <button class="w-full py-2.5 bg-white text-rose-500 text-[10px] font-black uppercase tracking-widest rounded-xl shadow-sm border border-rose-100 hover:bg-rose-500 hover:text-white hover:border-rose-500 transition-all active:scale-95">
+                                            Faltou
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            {{-- BLOCO: PROFESSOR APOIO --}}
+                            @if($escala->apoio)
+                                <div class="relative p-4 rounded-3xl bg-indigo-50/50 border border-indigo-100/50">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <p class="text-[9px] font-black uppercase text-indigo-400 tracking-widest mb-1">Apoio de Sala</p>
+                                            <p class="font-black text-slate-700 leading-tight">{{ $escala->apoio->nome }}</p>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-tighter shadow-sm
+                                            bg-{{ $escala->status_apoio?->color() }}-100 text-{{ $escala->status_apoio?->color() }}-700 border border-{{ $escala->status_apoio?->color() }}-200">
+                                            {{ $escala->status_apoio?->label() ?? 'Pendente' }}
+                                        </span>
+                                    </div>
+
+                                    <div class="flex gap-2">
+                                        <form action="{{ route('perfil.coordenador.igreja.escala.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->apoio]) }}" method="post" class="flex-1">
+                                            @csrf @method('PATCH')
+                                            <button class="w-full py-2.5 bg-white text-indigo-600 text-[10px] font-black uppercase tracking-widest rounded-xl shadow-sm border border-indigo-100 hover:bg-indigo-500 hover:text-white hover:border-indigo-500 transition-all active:scale-95">
+                                                Presente
+                                            </button>
+                                        </form>
+                                        <form action="{{ route('perfil.coordenador.igreja.escala.lancar.falta', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->apoio]) }}" method="post" class="flex-1">
+                                            @csrf @method('PATCH')
+                                            <button class="w-full py-2.5 bg-white text-rose-500 text-[10px] font-black uppercase tracking-widest rounded-xl shadow-sm border border-rose-100 hover:bg-rose-500 hover:text-white hover:border-rose-500 transition-all active:scale-95">
+                                                Faltou
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            @else
+                                <div class="p-4 rounded-3xl border-2 border-dashed border-slate-100 flex flex-col items-center justify-center text-center">
+                                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Sem Apoio Definido</p>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 @endforeach
             </div>
         @else
-            <div class="bg-gray-50 border-2 border-dashed border-gray-200 rounded-3xl p-8 text-center">
-                <p class="text-gray-400 font-medium">Nenhuma escala definida para este período.</p>
+            <div class="bg-slate-50 border-2 border-dashed border-slate-200 rounded-[3rem] p-16 text-center">
+                <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300 text-4xl">
+                    <ion-icon name="calendar"></ion-icon>
+                </div>
+                <h3 class="text-lg font-black text-slate-800">Nenhuma escala para este culto</h3>
+                <p class="text-slate-500 text-sm max-w-xs mx-auto mt-1">Comece escalando os professores clicando no botão acima.</p>
             </div>
         @endif
     </section>

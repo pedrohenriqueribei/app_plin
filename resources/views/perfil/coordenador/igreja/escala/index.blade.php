@@ -87,7 +87,7 @@
                                 <td class="p-2 vertical-top {{ $diaObj->isToday() ? 'bg-blue-50/20' : '' }}">
                                     <div class="flex flex-col gap-2">
                                         @forelse ($escalasOrdenadas as $escala)
-                                            <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador'=> $coordenador, 'igreja' => $igreja, 'escala' => $escala, 'data' => $diaStr, 'culto_id' => $escala->culto->id]) }}"
+                                            <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador'=> $coordenador, 'igreja' => $igreja, 'escala' => $escala, 'data' => $diaStr, 'culto' => $escala->culto]) }}"
                                                class="relative p-2 rounded-xl border border-gray-100 bg-white hover:border-blue-300 hover:shadow-sm transition-all text-center">
                                                 {{-- Lógica da Bola Piscante --}}
                                                 

@@ -146,13 +146,10 @@ class EscalaController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Request $request, Coordenador $coordenador, Igreja $igreja, Escala $escala)
+    public function show(Request $request, Coordenador $coordenador, Igreja $igreja, Escala $escala, Culto $culto)
     {
         //
         $data = $request->query('data');
-        $cultoId = $request->query('culto_id');
-
-        $culto = Culto::findOrFail($cultoId);
 
         // carrega check-ins da data selecionada
         $culto->load([
@@ -168,7 +165,15 @@ class EscalaController extends Controller
             ->where('igreja_id', $igreja->id)
             ->get();
 
-        return view('perfil.coordenador.igreja.escala.show', compact('coordenador', 'igreja','data', 'culto', 'escalas'));
+        $capacidade=0;
+
+        foreach($escalas as $escala){
+            $capacidade += $escala->classe->capacidade_max;
+        }
+
+        $capacidade = $capacidade / $culto->checkins->count();
+
+        return view('perfil.coordenador.igreja.escala.show', compact('coordenador', 'igreja','data', 'culto', 'escalas', 'capacidade'));
     }
 
     /**
@@ -231,16 +236,31 @@ class EscalaController extends Controller
     }
 
     //lançar presença para o professor
-    public function lancarPresenca(Coordenador $coordenador, Igreja $igreja, Escala $escala, Professor $professor){
-        $escala['status'] = StatusEscala::PRESENTE;
-        $escala->update();
+    public function lancarPresenca(Coordenador $coordenador, Igreja $igreja, Escala $escala, Professor $professor)
+    {
+        if ($escala->professor_id === $professor->id) {
+            $escala->status = StatusEscala::PRESENTE;
+        }
 
-        return redirect()->back()->with('success', "Lançado presença para o professor $professor->nome");
+        if ($escala->professor_apoio === $professor->id) {
+            $escala->status_apoio = StatusEscala::PRESENTE;
+        }
+
+        $escala->save();
+
+        return redirect()->back()->with('success', "Lançado presença para o professor {$professor->nome}");
     }
     
     //lançar falta para o professor
     public function lancarFalta(Coordenador $coordenador, Igreja $igreja, Escala $escala, Professor $professor){
-        $escala['status'] = StatusEscala::AUSENTE;
+        if ($escala->professor_id === $professor->id) {
+            $escala->status = StatusEscala::AUSENTE;
+        }
+
+        if ($escala->professor_apoio === $professor->id) {
+            $escala->status_apoio = StatusEscala::AUSENTE;
+        }
+
         $escala->update();
 
         return redirect()->back()->with('success', "Lançado falta para o professor $professor->nome");
