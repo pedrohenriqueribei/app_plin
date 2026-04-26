@@ -63,26 +63,34 @@ class Culto extends Model
         );
     }
 
-    //verificar se está em horário de culto
-    public function estaEmAndamento()
+    /**
+     * Verifica se está na hora do culto
+     */
+    public function estaEmAndamento(): bool
     {
         $agora = Carbon::now();
 
-        // Verifica se o dia da semana bate
-        // (0 = domingo, 1 = segunda, ..., 6 = sábado)
-        if ($this->dia_da_semana != $agora->dayOfWeek) {
+        // 1. Verifica se hoje é o dia da semana configurado
+        // dayOfWeek no Carbon: 0 (Domingo) até 6 (Sábado)
+        if ((int)$this->dia_da_semana !== $agora->dayOfWeek) {
             return false;
         }
 
-        // Converte os horários do banco para objetos Carbon
-        $inicio = Carbon::createFromTimeString($this->hr_inicio);
-        $fim = Carbon::createFromTimeString($this->hr_fim);
+        // 2. Compara apenas as horas (HH:mm:ss)
+        // format('H:i:s') transforma o tempo atual em string para comparar com as colunas do banco
+        $horaAtual = $agora->format('H:i:s');
 
-        // Ajusta data para hoje (pra comparar corretamente)
-        $inicio->setDate($agora->year, $agora->month, $agora->day);
-        $fim->setDate($agora->year, $agora->month, $agora->day);
+        return $horaAtual >= $this->hr_inicio && $horaAtual <= $this->hr_fim;
+    }
 
-        return $agora->between($inicio, $fim);
+    //verificar se está em horário de culto
+    public function scopeAcontecendoAgora($query)
+    {
+        $agora = Carbon::now();
+        
+        return $query->where('dia_da_semana', $agora->dayOfWeek)
+                    ->where('hr_inicio', '<=', $agora->format('H:i:s'))
+                    ->where('hr_fim', '>=', $agora->format('H:i:s'));
     }
 
     //auditoria
