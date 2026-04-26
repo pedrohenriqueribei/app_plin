@@ -418,7 +418,7 @@ Route::prefix('perfil/coordenador')
                     Route::get('/{escala}/editar', [EscalaController::class, 'edit'])->name('edit');
                     Route::put('/{escala}', [EscalaController::class, 'update'])->name('update');
                     Route::delete('/{escala}', [EscalaController::class, 'destroy'])->name('destroy');
-                    Route::get('/{escala}/culto/{culto}/show', [EscalaController::class, 'show'])->name('show');
+                    Route::get('/culto/{culto}/show', [EscalaController::class, 'show'])->name('show');
                     Route::patch('{escala}/lancarPresenca/{professor}', [EscalaController::class, 'lancarPresenca'])->name('lancar.presenca');
                     Route::patch('{escala}/lancarFalta/{professor}', [EscalaController::class, 'lancarFalta'])->name('lancar.falta');
                     Route::get  ('/nao/confirmadas', [EscalaController::class, 'naoConfirmadas'])->name('nao.confirmadas');
