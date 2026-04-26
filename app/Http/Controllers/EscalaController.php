@@ -166,12 +166,17 @@ class EscalaController extends Controller
             ->get();
 
         $capacidade=0;
+        //dd($culto->checkins->count());
 
         foreach($escalas as $escala){
             $capacidade += $escala->classe->capacidade_max;
         }
-
-        $capacidade = $capacidade / $culto->checkins->count();
+        
+        if ($culto->checkins->count() > 0) {
+            $capacidade = $capacidade / $culto->checkins->count();
+        } else {
+            $capacidade = 0; 
+        }
 
         return view('perfil.coordenador.igreja.escala.show', compact('coordenador', 'igreja','data', 'culto', 'escalas', 'capacidade'));
     }
