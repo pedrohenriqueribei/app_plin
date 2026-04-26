@@ -73,7 +73,7 @@
                 ['route' => 'perfil.coordenador.igreja.agenda.index', 'color' => 'blue', 'icon' => 'calendar', 'title' => 'Agenda', 'desc' => 'Planejamento semanal'],
                 ['route' => 'perfil.coordenador.igreja.escala.index', 'color' => 'red', 'icon' => 'easel', 'title' => 'Escala', 'desc' => 'Gestão de equipe'],
                 ['route' => 'perfil.coordenador.igreja.aniversarios', 'color' => 'purple', 'icon' => 'gift', 'title' => 'Aniversariantes', 'desc' => 'Lista de Aniversariantes do Mês' ],
-                ['route' => 'perfil.coordenador.igreja.coordenacao.criancas.index', 'color' => 'amber', 'icon' => 'body', 'title' => 'Nossas Crianças', 'desc' => 'Todas nossas crianças da plataforma']
+                ['route' => 'perfil.coordenador.igreja.coordenacao.criancas.index', 'color' => 'orange', 'icon' => 'body', 'title' => 'Nossas Crianças', 'desc' => 'Todas nossas crianças da plataforma']
             ];
         @endphp
 
