@@ -179,6 +179,21 @@ class Crianca extends Model
         return Carbon::parse($this->data_nasc)->format('d/m/Y');
     }
 
+    /** Frequência */
+    public function getFrequenciaAttribute()
+    {
+        $totalCheckins = $this->checkIns()->count();
+
+        if ($totalCheckins === 0) {
+            return 0; // evita divisão por zero
+        }
+
+        $presencas = $this->checkIns()->where('presenca', 1)->count();
+
+        // retorna a frequência como porcentagem inteira
+        return round(($presencas / $totalCheckins) * 100);
+    }
+
     /**
      * Formata o nome para "Title Case" mantendo preposições em minúsculo.
      */

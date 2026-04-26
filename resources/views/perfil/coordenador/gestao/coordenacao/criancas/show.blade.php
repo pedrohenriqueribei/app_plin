@@ -61,15 +61,15 @@
         <div class="grid grid-cols-1 md:grid-cols-3 bg-slate-50/50 border-t border-slate-100">
             <div class="p-6 border-b md:border-b-0 md:border-r border-slate-100 text-center">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Frequência Total</p>
-                <p class="text-2xl font-black text-slate-700">85%</p>
+                <p class="text-2xl font-black text-slate-700">{{ $crianca->frequencia }}%</p>
             </div>
             <div class="p-6 border-b md:border-b-0 md:border-r border-slate-100 text-center">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Última Presença</p>
-                <p class="text-xl font-black text-emerald-600">Domingo Passado</p>
+                <p class="text-xl font-black text-emerald-600">{{ optional($crianca->ultimoCheckin)->created_at?->format('d/m/Y \à\s H:i') }}</p>
             </div>
             <div class="p-6 text-center">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Turma Atual</p>
-                <p class="text-xl font-black text-blue-600">Primários II</p>
+                <p class="text-xl font-black text-blue-600">{{ $crianca->classeNaIgreja($igreja)->nome }}</p>
             </div>
         </div>
     </section>
