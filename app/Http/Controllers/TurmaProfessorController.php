@@ -26,6 +26,7 @@ class TurmaProfessorController extends Controller
 
         $checkinCriancas = CheckIn::where('classe_id', $escala->classe_id)
             ->whereDate('created_at', $dateEscala) // certifique-se que a coluna seja "data" ou "dt_checkin"
+            ->where('culto_id', $escala->culto->id)
             ->with('crianca') // carrega os dados da criança
             ->get();
 
