@@ -8,7 +8,7 @@
     {{-- BOTÃO VOLTAR --}}
     <div class="mb-6">
         <a href="{{ route('perfil.coordenador.igreja.coordenacao.criancas.index', [$coordenador, $igreja]) }}" 
-           class="inline-flex items-center text-slate-400 hover:text-indigo-600 font-black text-[10px] uppercase tracking-[0.2em] transition-colors">
+           class="inline-flex items-center text-slate-400 hover:text-blue-600 font-black text-[10px] uppercase tracking-[0.2em] transition-colors">
             <ion-icon name="arrow-back" class="mr-2 text-lg"></ion-icon>
             Voltar para listagem
         </a>
@@ -49,7 +49,7 @@
                 </div>
 
                 <div class="flex flex-col gap-2">
-                    <button class="px-8 py-3 bg-white text-indigo-600 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl hover:bg-indigo-50 transition-transform hover:scale-105 active:scale-95 flex items-center justify-center">
+                    <button class="px-8 py-3 bg-white text-indigo-600 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl hover:bg-blue-50 transition-transform hover:scale-105 active:scale-95 flex items-center justify-center">
                         <ion-icon name="create" class="mr-2 text-lg"></ion-icon>
                         Editar
                     </button>
@@ -106,7 +106,7 @@
                     <div>
                         <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Necessidades Especiais</p>
                         <div class="flex items-center gap-2 text-slate-700">
-                            <ion-icon name="accessibility" class="text-lg"></ion-icon>
+                            <ion-icon name="happy" class="text-lg"></ion-icon>
                             <p class="text-sm font-bold">{{ $crianca->pcd ? 'Sim' : 'Não' }}</p>
                         </div>
                     </div>
@@ -115,39 +115,91 @@
         </div>
 
         {{-- COLUNA DA DIREITA: DADOS FAMILIARES E PESSOAIS --}}
+        {{-- CARD FAMÍLIA --}}
         <div class="lg:col-span-2 space-y-8">
-            {{-- CARD FAMÍLIA --}}
             <div class="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-lg shadow-slate-200/40">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">
-                        <ion-icon name="people"></ion-icon>
+                {{-- Header da Seção --}}
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center text-2xl shadow-inner">
+                            <ion-icon name="people-outline"></ion-icon>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-black text-slate-800 tracking-tighter leading-none">Núcleo Familiar</h2>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Contatos de Emergência</p>
+                        </div>
                     </div>
-                    <h2 class="text-lg font-black text-slate-800 uppercase tracking-tighter">Núcleo Familiar</h2>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100">
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Responsável Principal</p>
-                        <h4 class="font-black text-slate-800 text-lg leading-none mb-1">{{ $crianca->responsavel->nome ?? 'Não vinculado' }}</h4>
-                        <p class="text-xs font-bold text-indigo-600 mb-4">{{ $crianca->parentesco ?? 'Responsável' }}</p>
-                        <div class="flex items-center gap-2 text-slate-500 text-sm">
-                            <ion-icon name="call"></ion-icon>
-                            <span>{{ $crianca->responsavel->telefone ?? 'Sem telefone' }}</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    {{-- MÃE --}}
+                    <div class="relative p-6 rounded-[2rem] {{ $crianca->mae ? 'bg-rose-50/50 border-rose-100' : 'bg-slate-50 border-slate-100 opacity-60' }} border transition-all">
+                        <p class="text-[9px] font-black text-rose-500 uppercase tracking-[0.2em] mb-3">Mãe</p>
+                        @if($crianca->mae)
+                            <h4 class="font-black text-slate-800 text-lg leading-tight mb-2">{{ $crianca->mae->nome }}</h4>
+                            <a href="tel:{{ $crianca->mae->telefone }}" class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-xl shadow-sm border border-rose-100 text-rose-600 hover:bg-rose-600 hover:text-white transition-all active:scale-95">
+                                <ion-icon name="call-outline"></ion-icon>
+                                <span class="text-xs font-black">{{ $crianca->mae->telefone ?? 'Sem tel.' }}</span>
+                            </a>
+                        @else
+                            <p class="text-sm font-bold text-slate-400 italic">Não cadastrada</p>
+                        @endif
+                        <div class="absolute top-4 right-6 text-3xl text-rose-200/50">
+                            <ion-icon name="woman-outline"></ion-icon>
                         </div>
                     </div>
 
-                    <div class="space-y-4">
-                        <div>
-                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Autorizados a retirar</p>
-                            <p class="text-sm font-bold text-slate-700">{{ $crianca->autorizados ?? 'Apenas o responsável' }}</p>
+                    {{-- PAI --}}
+                    <div class="relative p-6 rounded-[2rem] {{ $crianca->pai ? 'bg-blue-50/50 border-blue-100' : 'bg-slate-50 border-slate-100 opacity-60' }} border transition-all">
+                        <p class="text-[9px] font-black text-blue-500 uppercase tracking-[0.2em] mb-3">Pai</p>
+                        @if($crianca->pai)
+                            <h4 class="font-black text-slate-800 text-lg leading-tight mb-2">{{ $crianca->pai->nome }}</h4>
+                            <a href="tel:{{ $crianca->pai->telefone }}" class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-xl shadow-sm border border-blue-100 text-blue-600 hover:bg-blue-600 hover:text-white transition-all active:scale-95">
+                                <ion-icon name="call-outline"></ion-icon>
+                                <span class="text-xs font-black">{{ $crianca->pai->telefone ?? 'Sem tel.' }}</span>
+                            </a>
+                        @else
+                            <p class="text-sm font-bold text-slate-400 italic">Não cadastrado</p>
+                        @endif
+                        <div class="absolute top-4 right-6 text-3xl text-blue-200/50">
+                            <ion-icon name="man-outline"></ion-icon>
                         </div>
-                        <div class="pt-4 border-t border-slate-100">
-                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Endereço</p>
-                            <p class="text-sm font-medium text-slate-600">{{ $crianca->endereco ?? 'Não informado' }}</p>
+                    </div>
+                </div>
+
+                {{-- INFO ADICIONAL (LOGÍSTICA) --}}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-100">
+                    <div class="group">
+                        <div class="flex items-center gap-2 mb-2 text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <ion-icon name="shield-checkmark-outline" class="text-lg"></ion-icon>
+                            <p class="text-[10px] font-black uppercase tracking-widest">Autorizados a retirar</p>
+                        </div>
+                        <p class="text-sm font-bold text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            {{ $crianca->autorizados ?? 'Apenas os pais/responsáveis listados acima.' }}
+                        </p>
+                    </div>
+
+                    <div class="group">
+                        <div class="flex items-center gap-2 mb-2 text-slate-400 group-hover:text-indigo-500 transition-colors">
+                            <ion-icon name="location-outline" class="text-lg"></ion-icon>
+                            <p class="text-[10px] font-black uppercase tracking-widest">Endereço de Residência</p>
+                        </div>
+                        <div class="text-sm font-medium text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <div class="text-sm text-gray-600 space-y-2">
+                                @php
+                                    $endereco = $crianca->mae->endereco ?? $crianca->pai->endereco;
+                                @endphp
+
+                                <p><strong class="text-gray-900">Logradouro:</strong> {{ optional($endereco)->logradouro }}, {{ optional($endereco)->numero }}</p>
+                                <p><strong>Bairro:</strong> {{ optional($endereco)->bairro }}</p>
+                                <p><strong>Cidade/UF:</strong> {{ optional($endereco)->cidade }} - {{ optional($endereco)->estado }}</p>
+                                <p><strong>CEP:</strong> {{ optional($endereco)->cep }}</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+        
 
             {{-- CARD HISTÓRICO RECENTE --}}
             <div class="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-lg shadow-slate-200/40">
@@ -158,7 +210,7 @@
                         </div>
                         <h2 class="text-lg font-black text-slate-800 uppercase tracking-tighter">Histórico de Cultos</h2>
                     </div>
-                    <button class="text-[10px] font-black text-indigo-600 uppercase tracking-widest hover:underline">Ver completo</button>
+                    <button class="text-[10px] font-black text-blue-600 uppercase tracking-widest hover:underline">Ver completo</button>
                 </div>
 
                 <div class="space-y-4">
