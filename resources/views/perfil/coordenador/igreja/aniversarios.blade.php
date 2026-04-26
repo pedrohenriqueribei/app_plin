@@ -30,9 +30,16 @@
         @else
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach($criancas as $crianca)
+                    @php
+                        // Lógica de cor baseada no gênero
+                        // Ajuste 'Masculino' ou 'M' conforme o valor salvo no seu banco
+                        $corDinamica = $crianca->sexo_enum == 'Masculino' ? 'blue' : 'rose';
+                        
+                    @endphp
+                    
                     @include('perfil.coordenador.igreja._components.card_aniversariante', [
                         'item' => $crianca, 
-                        'cor' => 'rose',
+                        'cor' => $corDinamica,
                         'tipo' => 'crianca'
                     ])
                 @endforeach
@@ -80,7 +87,7 @@
                 @foreach($coordenadores as $coordenador)
                     @include('perfil.coordenador.igreja._components.card_aniversariante', [
                         'item' => $coordenador, 
-                        'cor' => 'indigo',
+                        'cor' => 'blue',
                         'tipo' => 'coordenador'
                     ])
                 @endforeach

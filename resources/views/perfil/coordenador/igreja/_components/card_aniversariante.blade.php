@@ -7,7 +7,7 @@
     $colorClasses = [
         'rose' => ['bg' => 'bg-rose-500', 'text' => 'text-rose-500', 'light' => 'bg-rose-50', 'border' => 'border-rose-100', 'hover' => 'hover:shadow-rose-100'],
         'emerald' => ['bg' => 'bg-emerald-500', 'text' => 'text-emerald-500', 'light' => 'bg-emerald-50', 'border' => 'border-emerald-100', 'hover' => 'hover:shadow-emerald-100'],
-        'indigo' => ['bg' => 'bg-indigo-500', 'text' => 'text-indigo-500', 'light' => 'bg-indigo-50', 'border' => 'border-indigo-100', 'hover' => 'hover:shadow-indigo-100'],
+        'blue' => ['bg' => 'bg-blue-500', 'text' => 'text-blue-500', 'light' => 'bg-blue-50', 'border' => 'border-blue-100', 'hover' => 'hover:shadow-blue-100'],
     ];
 
     $c = $colorClasses[$cor ?? 'rose'];
@@ -54,8 +54,19 @@
 
                 @if(isset($item->idade))
                     <span class="px-3 py-1 {{ $c['light'] }} {{ $c['text'] }} rounded-lg text-[9px] font-black uppercase tracking-widest border {{ $c['border'] }}">
-                        {{ $item->idade }} anos
+                        @if($tipo == 'crianca')
+                            {{ $item->idade_label }}
+                        @else
+                            {{ $item->idade }} anos
+                        @endif
                     </span>
+                @endif
+
+                @if($tipo == 'crianca')
+                    <div class="flex items-center gap-3 text-slate-500">
+                        <x-heroicon-s-qr-code class="w-4"/>
+                        <span class="text-xxs font-medium">Último check-in:  <strong class="text-slate-700">{{ optional($crianca->ultimoCheckin)->created_at?->format('d/m/Y \à\s H:i') }}</strong></span>
+                    </div>
                 @endif
 
                 @if(isset($item->funcao))
