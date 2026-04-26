@@ -47,7 +47,7 @@ class CoordenacaoDepartamentoInfantilController extends Controller
     public function criancas(Coordenador $coordenador, Igreja $igreja) {
         $criancas = Crianca::all();
         
-        return view('perfil.coordenador.gestao.coordenacao.criancas.index', compact('criancas'));
+        return view('perfil.coordenador.gestao.coordenacao.criancas.index', compact('coordenador', 'igreja', 'criancas'));
     }
 
 
@@ -55,6 +55,6 @@ class CoordenacaoDepartamentoInfantilController extends Controller
      * Exibir informações de uma criança
      */
     public function criancaShow (Coordenador $coordenador, Igreja $igreja, Crianca $crianca) {
-
+        return view ('perfil.coordenador.gestao.coordenacao.criancas.show', compact('coordenador', 'igreja', 'crianca'));
     }
 }

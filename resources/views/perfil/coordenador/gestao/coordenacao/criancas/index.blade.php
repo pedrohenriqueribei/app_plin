@@ -79,7 +79,7 @@
                     <div class="space-y-3 mb-6">
                         <div class="flex items-center gap-3 text-slate-500">
                             <ion-icon name="people" class="text-lg text-slate-400"></ion-icon>
-                            <span class="text-xs font-medium">Responsável: <strong class="text-slate-700">{{ $crianca->responsavel->nome ?? 'N/D' }}</strong></span>
+                            <span class="text-xs font-medium">Responsável: <strong class="text-slate-700">{{ $crianca->mae->nome ?? $crianca->pai->nome  }}</strong></span>
                         </div>
                         
                         {{-- Alerta de Saúde/Alergia --}}
@@ -98,7 +98,7 @@
 
                     {{-- BOTÕES DE AÇÃO --}}
                     <div class="flex gap-2 border-t border-slate-50 pt-4 mt-4">
-                        <a href="#" class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-black uppercase tracking-widest hover:bg-indigo-600 hover:text-white transition-all text-center">
+                        <a href="{{ route('perfil.coordenador.igreja.coordenacao.criancas.show', ['coordenador' => $coordenador, 'igreja' => $igreja,'crianca' => $crianca]) }}" class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-black uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all text-center">
                             Perfil
                         </a>
                         <button class="w-12 h-10 rounded-xl bg-slate-50 text-slate-400 hover:bg-rose-50 hover:text-rose-600 border border-slate-100 transition-all flex items-center justify-center">

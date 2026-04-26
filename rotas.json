@@ -1,0 +1,3631 @@
+[
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "\/",
+        "name": null,
+        "action": "Closure",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/classe-aluno",
+        "name": "admin.classe-aluno.index",
+        "action": "App\\Http\\Controllers\\ClasseAlunoController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/classe-aluno",
+        "name": "admin.classe-aluno.store",
+        "action": "App\\Http\\Controllers\\ClasseAlunoController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/classe-aluno\/create",
+        "name": "admin.classe-aluno.create",
+        "action": "App\\Http\\Controllers\\ClasseAlunoController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/classe-aluno\/{classe_aluno}",
+        "name": "admin.classe-aluno.show",
+        "action": "App\\Http\\Controllers\\ClasseAlunoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT|PATCH",
+        "uri": "admin\/classe-aluno\/{classe_aluno}",
+        "name": "admin.classe-aluno.update",
+        "action": "App\\Http\\Controllers\\ClasseAlunoController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/classe-aluno\/{classe_aluno}",
+        "name": "admin.classe-aluno.destroy",
+        "action": "App\\Http\\Controllers\\ClasseAlunoController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/classe-aluno\/{classe_aluno}\/edit",
+        "name": "admin.classe-aluno.edit",
+        "action": "App\\Http\\Controllers\\ClasseAlunoController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/classes-igreja\/{igreja}",
+        "name": "admin.",
+        "action": "App\\Http\\Controllers\\ProfessorController@classesPorIgreja",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/contratos",
+        "name": "admin.contratos.index",
+        "action": "App\\Http\\Controllers\\ContratosAdminController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/contratos",
+        "name": "admin.contratos.store",
+        "action": "App\\Http\\Controllers\\ContratosAdminController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/contratos\/create",
+        "name": "admin.contratos.create",
+        "action": "App\\Http\\Controllers\\ContratosAdminController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/contratos\/{contrato}",
+        "name": "admin.contratos.show",
+        "action": "App\\Http\\Controllers\\ContratosAdminController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT|PATCH",
+        "uri": "admin\/contratos\/{contrato}",
+        "name": "admin.contratos.update",
+        "action": "App\\Http\\Controllers\\ContratosAdminController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/contratos\/{contrato}",
+        "name": "admin.contratos.destroy",
+        "action": "App\\Http\\Controllers\\ContratosAdminController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/contratos\/{contrato}\/edit",
+        "name": "admin.contratos.edit",
+        "action": "App\\Http\\Controllers\\ContratosAdminController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/coordenador",
+        "name": "admin.coordenador.index",
+        "action": "App\\Http\\Controllers\\CoordenadorController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/coordenador",
+        "name": "admin.coordenador.store",
+        "action": "App\\Http\\Controllers\\CoordenadorController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/coordenador\/create",
+        "name": "admin.coordenador.create",
+        "action": "App\\Http\\Controllers\\CoordenadorController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/coordenador\/{coordenador}",
+        "name": "admin.coordenador.show",
+        "action": "App\\Http\\Controllers\\CoordenadorController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT|PATCH",
+        "uri": "admin\/coordenador\/{coordenador}",
+        "name": "admin.coordenador.update",
+        "action": "App\\Http\\Controllers\\CoordenadorController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/coordenador\/{coordenador}",
+        "name": "admin.coordenador.destroy",
+        "action": "App\\Http\\Controllers\\CoordenadorController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/coordenador\/{coordenador}\/edit",
+        "name": "admin.coordenador.edit",
+        "action": "App\\Http\\Controllers\\CoordenadorController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/crianca",
+        "name": "admin.crianca.index",
+        "action": "App\\Http\\Controllers\\CriancaController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/crianca",
+        "name": "admin.crianca.store",
+        "action": "App\\Http\\Controllers\\CriancaController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/crianca\/create",
+        "name": "admin.crianca.create",
+        "action": "App\\Http\\Controllers\\CriancaController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/crianca\/{crianca}",
+        "name": "admin.crianca.show",
+        "action": "App\\Http\\Controllers\\CriancaController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT|PATCH",
+        "uri": "admin\/crianca\/{crianca}",
+        "name": "admin.crianca.update",
+        "action": "App\\Http\\Controllers\\CriancaController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/crianca\/{crianca}",
+        "name": "admin.crianca.destroy",
+        "action": "App\\Http\\Controllers\\CriancaController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/crianca\/{crianca}\/edit",
+        "name": "admin.crianca.edit",
+        "action": "App\\Http\\Controllers\\CriancaController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/dashboard",
+        "name": "admin.dashboard",
+        "action": "App\\Http\\Controllers\\GestaoController@painelInicial",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/destroy\/{user_admin}",
+        "name": "admin.destroy",
+        "action": "App\\Http\\Controllers\\UserAdminController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/edit\/{user_admin}",
+        "name": "admin.edit",
+        "action": "App\\Http\\Controllers\\UserAdminController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/igreja",
+        "name": "admin.igreja.index",
+        "action": "App\\Http\\Controllers\\IgrejaController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/igreja",
+        "name": "admin.igreja.store",
+        "action": "App\\Http\\Controllers\\IgrejaController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/igreja\/create",
+        "name": "admin.igreja.create",
+        "action": "App\\Http\\Controllers\\IgrejaController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/igreja\/{igreja}",
+        "name": "admin.igreja.show",
+        "action": "App\\Http\\Controllers\\IgrejaController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT|PATCH",
+        "uri": "admin\/igreja\/{igreja}",
+        "name": "admin.igreja.update",
+        "action": "App\\Http\\Controllers\\IgrejaController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/igreja\/{igreja}",
+        "name": "admin.igreja.destroy",
+        "action": "App\\Http\\Controllers\\IgrejaController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/igreja\/{igreja}\/departamento",
+        "name": "admin.departamento.index",
+        "action": "App\\Http\\Controllers\\DepartamentoInfantilController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/igreja\/{igreja}\/departamento",
+        "name": "admin.departamento.store",
+        "action": "App\\Http\\Controllers\\DepartamentoInfantilController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/igreja\/{igreja}\/departamento\/create",
+        "name": "admin.departamento.create",
+        "action": "App\\Http\\Controllers\\DepartamentoInfantilController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/igreja\/{igreja}\/departamento\/{departamento}",
+        "name": "admin.departamento.show",
+        "action": "App\\Http\\Controllers\\DepartamentoInfantilController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT|PATCH",
+        "uri": "admin\/igreja\/{igreja}\/departamento\/{departamento}",
+        "name": "admin.departamento.update",
+        "action": "App\\Http\\Controllers\\DepartamentoInfantilController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/igreja\/{igreja}\/departamento\/{departamento}",
+        "name": "admin.departamento.destroy",
+        "action": "App\\Http\\Controllers\\DepartamentoInfantilController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/igreja\/{igreja}\/departamento\/{departamento}\/edit",
+        "name": "admin.departamento.edit",
+        "action": "App\\Http\\Controllers\\DepartamentoInfantilController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/igreja\/{igreja}\/edit",
+        "name": "admin.igreja.edit",
+        "action": "App\\Http\\Controllers\\IgrejaController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/login",
+        "name": "admin.login",
+        "action": "App\\Http\\Controllers\\Auth\\UserAdminLoginController@showLoginForm",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/login",
+        "name": "admin.login.submit",
+        "action": "App\\Http\\Controllers\\Auth\\UserAdminLoginController@autenticar",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/logout",
+        "name": "admin.logout",
+        "action": "App\\Http\\Controllers\\Auth\\UserAdminLoginController@logout",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/mae",
+        "name": "admin.mae.index",
+        "action": "App\\Http\\Controllers\\MaeController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/mae",
+        "name": "admin.mae.store",
+        "action": "App\\Http\\Controllers\\MaeController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/mae\/create",
+        "name": "admin.mae.create",
+        "action": "App\\Http\\Controllers\\MaeController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/mae\/{mae}",
+        "name": "admin.mae.show",
+        "action": "App\\Http\\Controllers\\MaeController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT|PATCH",
+        "uri": "admin\/mae\/{mae}",
+        "name": "admin.mae.update",
+        "action": "App\\Http\\Controllers\\MaeController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/mae\/{mae}",
+        "name": "admin.mae.destroy",
+        "action": "App\\Http\\Controllers\\MaeController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/mae\/{mae}\/edit",
+        "name": "admin.mae.edit",
+        "action": "App\\Http\\Controllers\\MaeController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/mensagens",
+        "name": "admin.mensagens.index",
+        "action": "App\\Http\\Controllers\\SuporteController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "admin\/mensagens\/{contato}\/ler",
+        "name": "admin.mensagens.ler",
+        "action": "App\\Http\\Controllers\\SuporteController@marcarComoLido",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/pai",
+        "name": "admin.pai.index",
+        "action": "App\\Http\\Controllers\\PaiController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/pai",
+        "name": "admin.pai.store",
+        "action": "App\\Http\\Controllers\\PaiController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/pai\/create",
+        "name": "admin.pai.create",
+        "action": "App\\Http\\Controllers\\PaiController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/pai\/{pai}",
+        "name": "admin.pai.show",
+        "action": "App\\Http\\Controllers\\PaiController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT|PATCH",
+        "uri": "admin\/pai\/{pai}",
+        "name": "admin.pai.update",
+        "action": "App\\Http\\Controllers\\PaiController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/pai\/{pai}",
+        "name": "admin.pai.destroy",
+        "action": "App\\Http\\Controllers\\PaiController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/pai\/{pai}\/edit",
+        "name": "admin.pai.edit",
+        "action": "App\\Http\\Controllers\\PaiController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "admin\/parcela\/{parcela_contrato}\/pagar",
+        "name": "admin.parcela.pagar",
+        "action": "App\\Http\\Controllers\\ParcelaContratosController@pagar",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/pastor",
+        "name": "admin.pastor.index",
+        "action": "App\\Http\\Controllers\\PastorController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/pastor",
+        "name": "admin.pastor.store",
+        "action": "App\\Http\\Controllers\\PastorController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/pastor\/create",
+        "name": "admin.pastor.create",
+        "action": "App\\Http\\Controllers\\PastorController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/pastor\/{pastor}",
+        "name": "admin.pastor.show",
+        "action": "App\\Http\\Controllers\\PastorController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT|PATCH",
+        "uri": "admin\/pastor\/{pastor}",
+        "name": "admin.pastor.update",
+        "action": "App\\Http\\Controllers\\PastorController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/pastor\/{pastor}",
+        "name": "admin.pastor.destroy",
+        "action": "App\\Http\\Controllers\\PastorController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/pastor\/{pastor}\/edit",
+        "name": "admin.pastor.edit",
+        "action": "App\\Http\\Controllers\\PastorController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/professor",
+        "name": "admin.professor.index",
+        "action": "App\\Http\\Controllers\\ProfessorController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/professor",
+        "name": "admin.professor.store",
+        "action": "App\\Http\\Controllers\\ProfessorController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/professor\/create",
+        "name": "admin.professor.create",
+        "action": "App\\Http\\Controllers\\ProfessorController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/professor\/{professor}",
+        "name": "admin.professor.show",
+        "action": "App\\Http\\Controllers\\ProfessorController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT|PATCH",
+        "uri": "admin\/professor\/{professor}",
+        "name": "admin.professor.update",
+        "action": "App\\Http\\Controllers\\ProfessorController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "admin\/professor\/{professor}",
+        "name": "admin.professor.destroy",
+        "action": "App\\Http\\Controllers\\ProfessorController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/professor\/{professor}\/edit",
+        "name": "admin.professor.edit",
+        "action": "App\\Http\\Controllers\\ProfessorController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/registrar",
+        "name": "admin.registrar",
+        "action": "App\\Http\\Controllers\\Auth\\UserAdminLoginController@registrarUserAdmin",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/show\/{user_admin}",
+        "name": "admin.show",
+        "action": "App\\Http\\Controllers\\UserAdminController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "admin\/store",
+        "name": "admin.store",
+        "action": "App\\Http\\Controllers\\Auth\\UserAdminLoginController@store",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/vincular-filhos",
+        "name": "admin.vincular-filhos.index",
+        "action": "App\\Http\\Controllers\\VincularFilhosController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "admin\/vincular-filhos\/{crianca}",
+        "name": "admin.vincular-filhos.showVincularForm",
+        "action": "App\\Http\\Controllers\\VincularFilhosController@showVincularForm",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "admin\/vincular-filhos\/{crianca}",
+        "name": "admin.vincular-filhos.update",
+        "action": "App\\Http\\Controllers\\VincularFilhosController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:user_admin"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "boas_vindas",
+        "name": "boas_vindas",
+        "action": "Closure",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "dashboard",
+        "name": "dashboard",
+        "action": "Closure",
+        "middleware": [
+            "web",
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "fale-conosco",
+        "name": "fale_conosco",
+        "action": "App\\Http\\Controllers\\SuporteController@faleConosco",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "fale-conosco",
+        "name": "fale_conosco.enviar",
+        "action": "App\\Http\\Controllers\\SuporteController@enviarContato",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "home",
+        "name": "home",
+        "action": "App\\Http\\Controllers\\HomeController@home",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "igreja\/{igreja}\/checkin",
+        "name": "igreja.checkin",
+        "action": "Closure",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "igreja\/{igreja}\/departamentoMidia",
+        "name": "departamento.midia.chamadas",
+        "action": "App\\Http\\Controllers\\DepartamentoMidiaController@acionarResponsaveis",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "igreja\/{igreja}\/departamentoMidia\/checkin\/{check_in}\/acionamento\/{chamada}",
+        "name": "departamento.midia.chamadas.show",
+        "action": "App\\Http\\Controllers\\DepartamentoMidiaController@show",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "igreja\/{igreja}\/eventos",
+        "name": "igreja.eventos",
+        "action": "Closure",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "login",
+        "name": "login",
+        "action": "Closure",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/ajax\/professores-por-classe\/{classeId}",
+        "name": "perfil.coordenador.ajax.professores.por.classe",
+        "action": "App\\Http\\Controllers\\AjaxController@professoresPorClasse",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/login",
+        "name": "perfil.coordenador.login",
+        "action": "App\\Http\\Controllers\\Auth\\CoordenadorLoginController@login",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/login",
+        "name": "perfil.coordenador.login.submit",
+        "action": "App\\Http\\Controllers\\Auth\\CoordenadorLoginController@autenticar",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/logout",
+        "name": "perfil.coordenador.logout",
+        "action": "App\\Http\\Controllers\\Auth\\CoordenadorLoginController@logout",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}",
+        "name": "perfil.coordenador.show",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/alterar\/senha",
+        "name": "perfil.coordenador.form.password",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorController@formPassword",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/alterar\/senha",
+        "name": "perfil.coordenador.update.password",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorController@updatePassword",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/coordenador\/{coordenador}\/destroy",
+        "name": "perfil.coordenador.destroy",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/edit",
+        "name": "perfil.coordenador.edit",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}",
+        "name": "perfil.coordenador.igreja.show",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorIgrejaController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/agenda",
+        "name": "perfil.coordenador.igreja.agenda.index",
+        "action": "App\\Http\\Controllers\\CoordenacaoController@agenda",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/aniversariantes",
+        "name": "perfil.coordenador.igreja.aniversariantes",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorController@aniversariantes",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/aniversarios",
+        "name": "perfil.coordenador.igreja.aniversarios",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorController@aniversariantesMes",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/checkin\/hoje",
+        "name": "perfil.coordenador.igreja.checkin.hoje",
+        "action": "App\\Http\\Controllers\\CoordenadorCheckinController@checkinsHoje",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/checkin\/{check_in}",
+        "name": "perfil.coordenador.igreja.checkin.crianca.show",
+        "action": "App\\Http\\Controllers\\CoordenadorCheckinController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/checkin\/{check_in}",
+        "name": "perfil.coordenador.igreja.checkin.crianca.atualizar.turma",
+        "action": "App\\Http\\Controllers\\CoordenadorCheckinController@atualizarTurma",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/checkin\/{culto}\/checkin-manual-cood",
+        "name": "perfil.coordenador.igreja.checkin.manual",
+        "action": "App\\Http\\Controllers\\CoordenadorCheckinController@checkinManual",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/classe\/{classeAluno}",
+        "name": "perfil.coordenador.igreja.classe.show",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorController@classeShow",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/coordenacao",
+        "name": "perfil.coordenador.igreja.coordenacao.index",
+        "action": "App\\Http\\Controllers\\CoordenacaoDepartamentoInfantilController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/coordenacao\/nossas-criancas",
+        "name": "perfil.coordenador.igreja.coordenacao.criancas.index",
+        "action": "App\\Http\\Controllers\\CoordenacaoDepartamentoInfantilController@criancas",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/coordenacao\/show\/crianca\/{crianca}",
+        "name": "perfil.coordenador.igreja.coordenacao.criancas.show",
+        "action": "App\\Http\\Controllers\\CoordenacaoDepartamentoInfantilController@criancaShow",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto",
+        "name": "perfil.coordenador.igreja.culto.index",
+        "action": "App\\Http\\Controllers\\CultoController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto",
+        "name": "perfil.coordenador.igreja.culto.store",
+        "action": "App\\Http\\Controllers\\CultoController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto\/create",
+        "name": "perfil.coordenador.igreja.culto.create",
+        "action": "App\\Http\\Controllers\\CultoController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto\/{culto}",
+        "name": "perfil.coordenador.igreja.culto.show",
+        "action": "App\\Http\\Controllers\\CultoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto\/{culto}",
+        "name": "perfil.coordenador.igreja.culto.update",
+        "action": "App\\Http\\Controllers\\CultoController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto\/{culto}",
+        "name": "perfil.coordenador.igreja.culto.destroy",
+        "action": "App\\Http\\Controllers\\CultoController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto\/{culto}\/alergicas",
+        "name": "perfil.coordenador.igreja.culto.cuidados.alergicas",
+        "action": "App\\Http\\Controllers\\CuidadosEmCheckins@alergicas",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto\/{culto}\/checkins",
+        "name": "perfil.coordenador.igreja.culto.checkins.index",
+        "action": "App\\Http\\Controllers\\CultoController@checkins",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto\/{culto}\/edit",
+        "name": "perfil.coordenador.igreja.culto.edit",
+        "action": "App\\Http\\Controllers\\CultoController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto\/{culto}\/medicamentos",
+        "name": "perfil.coordenador.igreja.culto.cuidados.medicadas",
+        "action": "App\\Http\\Controllers\\CuidadosEmCheckins@medicadas",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto\/{culto}\/pne",
+        "name": "perfil.coordenador.igreja.culto.cuidados.pne",
+        "action": "App\\Http\\Controllers\\CuidadosEmCheckins@pne",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/culto\/{culto}\/restricao-alimentar",
+        "name": "perfil.coordenador.igreja.culto.cuidados.restricao.alimentar",
+        "action": "App\\Http\\Controllers\\CuidadosEmCheckins@restricaoAlimentar",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala",
+        "name": "perfil.coordenador.igreja.escala.index",
+        "action": "App\\Http\\Controllers\\EscalaController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/create",
+        "name": "perfil.coordenador.igreja.escala.create",
+        "action": "App\\Http\\Controllers\\EscalaController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/culto\/{culto}\/show",
+        "name": "perfil.coordenador.igreja.escala.show",
+        "action": "App\\Http\\Controllers\\EscalaController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/evento\/{evento}\/create",
+        "name": "perfil.coordenador.igreja.escala.evento.create",
+        "action": "App\\Http\\Controllers\\EscalaEventoController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/evento\/{evento}\/edit\/{escala_evento}\/professor\/{professor}",
+        "name": "perfil.coordenador.igreja.escala.evento.edit",
+        "action": "App\\Http\\Controllers\\EscalaEventoController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/evento\/{evento}\/show",
+        "name": "perfil.coordenador.igreja.escala.evento.show",
+        "action": "App\\Http\\Controllers\\EscalaEventoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/evento\/{evento}\/store",
+        "name": "perfil.coordenador.igreja.escala.evento.store",
+        "action": "App\\Http\\Controllers\\EscalaEventoController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/evento\/{evento}\/update\/{escala_evento}\/professor\/{professor}",
+        "name": "perfil.coordenador.igreja.escala.evento.update",
+        "action": "App\\Http\\Controllers\\EscalaEventoController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/evento\/{evento}\/{escala_evento}\/cancelarescala\/{professor}",
+        "name": "perfil.coordenador.igreja.escala.evento.cancelar",
+        "action": "App\\Http\\Controllers\\EscalaEventoController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/evento\/{evento}\/{escala_evento}\/lancarFalta\/{professor}",
+        "name": "perfil.coordenador.igreja.escala.evento.lancar.falta",
+        "action": "App\\Http\\Controllers\\EscalaEventoController@lancarFalta",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/evento\/{evento}\/{escala_evento}\/lancarpresenca\/{professor}",
+        "name": "perfil.coordenador.igreja.escala.evento.lancar.presenca",
+        "action": "App\\Http\\Controllers\\EscalaEventoController@lancarPresenca",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/evento\/{evento}\/{escala_evento}\/substituir\/escala\/evento",
+        "name": "perfil.coordenador.igreja.escala.evento.form.substituir",
+        "action": "App\\Http\\Controllers\\EscalaEventoController@formSubstituir",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/evento\/{evento}\/{escala_evento}\/substituir\/escala\/evento",
+        "name": "perfil.coordenador.igreja.escala.evento.update.substituir",
+        "action": "App\\Http\\Controllers\\EscalaEventoController@updadeSubstituir",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/nao\/confirmadas",
+        "name": "perfil.coordenador.igreja.escala.nao.confirmadas",
+        "action": "App\\Http\\Controllers\\EscalaController@naoConfirmadas",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/pendente\/confirmacao",
+        "name": "perfil.coordenador.igreja.escala.pendente.confirmacao",
+        "action": "App\\Http\\Controllers\\EscalaController@pendenteConfirmacao",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/store",
+        "name": "perfil.coordenador.igreja.escala.store",
+        "action": "App\\Http\\Controllers\\EscalaController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/{escala}",
+        "name": "perfil.coordenador.igreja.escala.update",
+        "action": "App\\Http\\Controllers\\EscalaController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/{escala}",
+        "name": "perfil.coordenador.igreja.escala.destroy",
+        "action": "App\\Http\\Controllers\\EscalaController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/{escala}\/editar",
+        "name": "perfil.coordenador.igreja.escala.edit",
+        "action": "App\\Http\\Controllers\\EscalaController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/{escala}\/lancarFalta\/{professor}",
+        "name": "perfil.coordenador.igreja.escala.lancar.falta",
+        "action": "App\\Http\\Controllers\\EscalaController@lancarFalta",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/{escala}\/lancarPresenca\/{professor}",
+        "name": "perfil.coordenador.igreja.escala.lancar.presenca",
+        "action": "App\\Http\\Controllers\\EscalaController@lancarPresenca",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/{escala}\/substituir",
+        "name": "perfil.coordenador.igreja.escala.substituir",
+        "action": "App\\Http\\Controllers\\EscalaController@substituir",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/escala\/{escala}\/substituir\/escala",
+        "name": "perfil.coordenador.igreja.escala.update.substituir",
+        "action": "App\\Http\\Controllers\\EscalaController@updateSubstituir",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento",
+        "name": "perfil.coordenador.igreja.evento.index",
+        "action": "App\\Http\\Controllers\\EventoController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento",
+        "name": "perfil.coordenador.igreja.evento.store",
+        "action": "App\\Http\\Controllers\\EventoController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/create",
+        "name": "perfil.coordenador.igreja.evento.create",
+        "action": "App\\Http\\Controllers\\EventoController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}",
+        "name": "perfil.coordenador.igreja.evento.show",
+        "action": "App\\Http\\Controllers\\EventoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}",
+        "name": "perfil.coordenador.igreja.evento.update",
+        "action": "App\\Http\\Controllers\\EventoController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}",
+        "name": "perfil.coordenador.igreja.evento.destroy",
+        "action": "App\\Http\\Controllers\\EventoController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/edit",
+        "name": "perfil.coordenador.igreja.evento.edit",
+        "action": "App\\Http\\Controllers\\EventoController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe",
+        "name": "perfil.coordenador.igreja.evento.equipe.index",
+        "action": "App\\Http\\Controllers\\EquipeController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/create",
+        "name": "perfil.coordenador.igreja.evento.equipe.create",
+        "action": "App\\Http\\Controllers\\EquipeController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/store",
+        "name": "perfil.coordenador.igreja.evento.equipe.store",
+        "action": "App\\Http\\Controllers\\EquipeController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}",
+        "name": "perfil.coordenador.igreja.evento.equipe.show",
+        "action": "App\\Http\\Controllers\\EquipeController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}\/destroy",
+        "name": "perfil.coordenador.igreja.evento.equipe.destroy",
+        "action": "App\\Http\\Controllers\\EquipeController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}\/edit",
+        "name": "perfil.coordenador.igreja.evento.equipe.edit",
+        "action": "App\\Http\\Controllers\\EquipeController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}\/integrantes",
+        "name": "perfil.coordenador.igreja.evento.equipe.integrantes.index",
+        "action": "App\\Http\\Controllers\\IntegrantesEquipeController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}\/integrantes\/create",
+        "name": "perfil.coordenador.igreja.evento.equipe.integrantes.create",
+        "action": "App\\Http\\Controllers\\IntegrantesEquipeController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}\/integrantes\/store",
+        "name": "perfil.coordenador.igreja.evento.equipe.integrantes.store",
+        "action": "App\\Http\\Controllers\\IntegrantesEquipeController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}\/integrantes\/{integrante}\/destroy",
+        "name": "perfil.coordenador.igreja.evento.equipe.integrantes.destroy",
+        "action": "App\\Http\\Controllers\\IntegrantesEquipeController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}\/integrantes\/{integrante}\/marcar\/concluido",
+        "name": "perfil.coordenador.igreja.evento.equipe.integrantes.marcar.concluido",
+        "action": "App\\Http\\Controllers\\IntegrantesEquipeController@marcarComoRealizado",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}\/integrantes\/{integrante}\/marcar\/nao\/concluido",
+        "name": "perfil.coordenador.igreja.evento.equipe.integrantes.marcar.nao.concluido",
+        "action": "App\\Http\\Controllers\\IntegrantesEquipeController@desmarcar",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}\/integrantes\/{integrante}\/update",
+        "name": "perfil.coordenador.igreja.evento.equipe.integrantes.update",
+        "action": "App\\Http\\Controllers\\IntegrantesEquipeController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/equipe\/{equipe}\/update",
+        "name": "perfil.coordenador.igreja.evento.equipe.update",
+        "action": "App\\Http\\Controllers\\EquipeController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/evento\/{evento}\/gestao",
+        "name": "perfil.coordenador.igreja.evento.gestao.index",
+        "action": "App\\Http\\Controllers\\EventoGestaoController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao",
+        "name": "perfil.coordenador.igreja.inscricao.index",
+        "action": "App\\Http\\Controllers\\InscricaoController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao",
+        "name": "perfil.coordenador.igreja.inscricao.store",
+        "action": "App\\Http\\Controllers\\InscricaoController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/create",
+        "name": "perfil.coordenador.igreja.inscricao.create",
+        "action": "App\\Http\\Controllers\\InscricaoController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}",
+        "name": "perfil.coordenador.igreja.inscricao.show",
+        "action": "App\\Http\\Controllers\\InscricaoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}",
+        "name": "perfil.coordenador.igreja.inscricao.update",
+        "action": "App\\Http\\Controllers\\InscricaoController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}",
+        "name": "perfil.coordenador.igreja.inscricao.destroy",
+        "action": "App\\Http\\Controllers\\InscricaoController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}\/cancelarinscricao",
+        "name": "perfil.coordenador.igreja.inscricao.cancelar",
+        "action": "App\\Http\\Controllers\\InscricaoController@cancelarInscricao",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}\/comprovantedepagamento",
+        "name": "perfil.coordenador.igreja.inscricao.comprovante",
+        "action": "App\\Http\\Controllers\\InscricaoController@comprovante",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}\/confirmarpagamento\/parcela\/{parcela_inscricao}",
+        "name": "perfil.coordenador.igreja.inscricao.confirmar.pagamento",
+        "action": "App\\Http\\Controllers\\InscricaoController@confirmarPagamento",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}\/edit",
+        "name": "perfil.coordenador.igreja.inscricao.edit",
+        "action": "App\\Http\\Controllers\\InscricaoController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}\/insentarinscricao",
+        "name": "perfil.coordenador.igreja.inscricao.insentar",
+        "action": "App\\Http\\Controllers\\InscricaoController@insentarInscricao",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}\/rejeitarpagamento\/parcela\/{parcela_inscricao}",
+        "name": "perfil.coordenador.igreja.inscricao.rejeitar.pagamento",
+        "action": "App\\Http\\Controllers\\InscricaoController@rejeitarPagamento",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao",
+        "name": "perfil.coordenador.igreja.reuniao.index",
+        "action": "App\\Http\\Controllers\\ReuniaoController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao",
+        "name": "perfil.coordenador.igreja.reuniao.store",
+        "action": "App\\Http\\Controllers\\ReuniaoController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao\/create",
+        "name": "perfil.coordenador.igreja.reuniao.create",
+        "action": "App\\Http\\Controllers\\ReuniaoController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao\/edit\/{reuniao}",
+        "name": "perfil.coordenador.igreja.reuniao.edit",
+        "action": "App\\Http\\Controllers\\ReuniaoController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao\/presente\/{participante}",
+        "name": "perfil.coordenador.igreja.reuniao.presente",
+        "action": "App\\Http\\Controllers\\ReuniaoController@marcarPresente",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao\/update\/{reuniao}",
+        "name": "perfil.coordenador.igreja.reuniao.update",
+        "action": "App\\Http\\Controllers\\ReuniaoController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao\/{reuniao}",
+        "name": "perfil.coordenador.igreja.reuniao.show",
+        "action": "App\\Http\\Controllers\\ReuniaoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao\/{reuniao}",
+        "name": "perfil.coordenador.igreja.reuniao.destroy",
+        "action": "App\\Http\\Controllers\\ReuniaoController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao\/{reuniao}\/add\/participante",
+        "name": "perfil.coordenador.igreja.reuniao.participantes.add",
+        "action": "App\\Http\\Controllers\\ReuniaoController@adicionarParticipante",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao\/{reuniao}\/add\/todos\/professores",
+        "name": "perfil.coordenador.igreja.reuniao.professores.add",
+        "action": "App\\Http\\Controllers\\ReuniaoController@adicionarTodosProfessores",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao\/{reuniao}\/confirmar\/{participante}",
+        "name": "perfil.coordenador.igreja.reuniao.confirmar",
+        "action": "App\\Http\\Controllers\\ReuniaoController@confirmarPresenca",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/reuniao\/{reuniao}\/participantes",
+        "name": "perfil.coordenador.igreja.reuniao.participantes.index",
+        "action": "App\\Http\\Controllers\\ReuniaoController@participantes",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/professor\/create",
+        "name": "perfil.coordenador.professor.create",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorProfessorController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/professor\/edit\/{professor}",
+        "name": "perfil.coordenador.professor.edit",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorProfessorController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/coordenador\/{coordenador}\/professor\/show\/{professor}",
+        "name": "perfil.coordenador.professor.show",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorProfessorController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/coordenador\/{coordenador}\/professor\/store",
+        "name": "perfil.coordenador.professor.store",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorProfessorController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/coordenador\/{coordenador}\/professor\/update\/{professor}",
+        "name": "perfil.coordenador.professor.update",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorProfessorController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/coordenador\/{coordenador}\/update",
+        "name": "perfil.coordenador.update",
+        "action": "App\\Http\\Controllers\\PerfilCoordenadorController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:coordenador",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/boas_vindas_de_mae",
+        "name": "perfil.mae.",
+        "action": "App\\Http\\Controllers\\Auth\\MaeLoginController@boasvindas",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/mae\/destroy\/{mae}",
+        "name": "perfil.mae.destroy",
+        "action": "App\\Http\\Controllers\\PerfilMaeController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/edit\/{mae}",
+        "name": "perfil.mae.edit",
+        "action": "App\\Http\\Controllers\\PerfilMaeController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/igreja\/{igreja}\/checkin",
+        "name": "perfil.mae.checkin.index",
+        "action": "App\\Http\\Controllers\\MaeCheckInController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/login",
+        "name": "perfil.mae.login",
+        "action": "App\\Http\\Controllers\\Auth\\MaeLoginController@showLoginForm",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/mae\/login",
+        "name": "perfil.mae.login.submit",
+        "action": "App\\Http\\Controllers\\Auth\\MaeLoginController@login",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/logout",
+        "name": "perfil.mae.logout",
+        "action": "App\\Http\\Controllers\\Auth\\MaeLoginController@logout",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/registrar",
+        "name": "perfil.mae.registrar",
+        "action": "App\\Http\\Controllers\\Auth\\MaeLoginController@registroDeMae",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/mae\/registrar",
+        "name": "perfil.mae.store",
+        "action": "App\\Http\\Controllers\\Auth\\MaeLoginController@store",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/show\/{mae}",
+        "name": "perfil.mae.show",
+        "action": "App\\Http\\Controllers\\PerfilMaeController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/mae\/update\/{mae}",
+        "name": "perfil.mae.update",
+        "action": "App\\Http\\Controllers\\PerfilMaeController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/{mae}\/alterar\/senha",
+        "name": "perfil.mae.form.password",
+        "action": "App\\Http\\Controllers\\PerfilMaeController@formPassword",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/mae\/{mae}\/alterar\/senha",
+        "name": "perfil.mae.update.password",
+        "action": "App\\Http\\Controllers\\PerfilMaeController@updatePassword",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/mae\/{mae}\/crianca\/checkin",
+        "name": "perfil.mae.crianca.checkin",
+        "action": "App\\Http\\Controllers\\MaeCheckInController@checkin",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/{mae}\/igreja\/{igreja}",
+        "name": "perfil.mae.inscricao.index",
+        "action": "App\\Http\\Controllers\\MaeInscricaoController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/mae\/{mae}\/igreja\/{igreja}\/evento\/{evento}\/cancelar\/{inscricao}",
+        "name": "perfil.mae.inscricao.cancelar",
+        "action": "App\\Http\\Controllers\\MaeInscricaoController@cancelar",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/{mae}\/igreja\/{igreja}\/evento\/{evento}\/create",
+        "name": "perfil.mae.inscricao.create",
+        "action": "App\\Http\\Controllers\\MaeInscricaoController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/{mae}\/igreja\/{igreja}\/evento\/{evento}\/inscricao\/{inscricao}",
+        "name": "perfil.mae.inscricao.show",
+        "action": "App\\Http\\Controllers\\MaeInscricaoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/{mae}\/igreja\/{igreja}\/evento\/{evento}\/inscricao\/{inscricao}\/parcela\/{parcela_inscricao}",
+        "name": "perfil.mae.inscricao.anexar.comprovante.form",
+        "action": "App\\Http\\Controllers\\MaeInscricaoController@formAnexarComprovantePagamento",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/mae\/{mae}\/igreja\/{igreja}\/evento\/{evento}\/inscricao\/{inscricao}\/parcela\/{parcela_inscricao}",
+        "name": "perfil.mae.inscricao.anexar.comprovante.store",
+        "action": "App\\Http\\Controllers\\MaeInscricaoController@anexarComprovanteStore",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/mae\/{mae}\/igreja\/{igreja}\/evento\/{evento}\/store",
+        "name": "perfil.mae.inscricao.store",
+        "action": "App\\Http\\Controllers\\MaeInscricaoController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/{mae}\/prole\/create",
+        "name": "perfil.mae.prole.create",
+        "action": "App\\Http\\Controllers\\PerfilMaeProleController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/{mae}\/prole\/edit\/{crianca}",
+        "name": "perfil.mae.prole.edit",
+        "action": "App\\Http\\Controllers\\PerfilMaeProleController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/mae\/{mae}\/prole\/show\/{crianca}",
+        "name": "perfil.mae.prole.show",
+        "action": "App\\Http\\Controllers\\PerfilMaeProleController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/mae\/{mae}\/prole\/store",
+        "name": "perfil.mae.prole.store",
+        "action": "App\\Http\\Controllers\\PerfilMaeProleController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/mae\/{mae}\/prole\/update\/{crianca}",
+        "name": "perfil.mae.prole.update",
+        "action": "App\\Http\\Controllers\\PerfilMaeProleController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/mae\/{mae}\/prole\/vincular-filho",
+        "name": "perfil.mae.prole.vincular",
+        "action": "App\\Http\\Controllers\\PerfilMaeProleController@vincular",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:mae",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/pai\/destroy\/{pai}",
+        "name": "perfil.pai.destroy",
+        "action": "App\\Http\\Controllers\\PerfilPaiController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/edit\/{pai}",
+        "name": "perfil.pai.edit",
+        "action": "App\\Http\\Controllers\\PerfilPaiController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/igreja\/{igreja}\/checkin",
+        "name": "perfil.pai.checkin.index",
+        "action": "App\\Http\\Controllers\\PaiCheckInController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/login",
+        "name": "perfil.pai.login",
+        "action": "App\\Http\\Controllers\\Auth\\PaiLoginController@showLoginForm",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/pai\/login",
+        "name": "perfil.pai.login.submit",
+        "action": "App\\Http\\Controllers\\Auth\\PaiLoginController@login",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/logout",
+        "name": "perfil.pai.logout",
+        "action": "App\\Http\\Controllers\\Auth\\PaiLoginController@logout",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/registrar",
+        "name": "perfil.pai.registrar",
+        "action": "App\\Http\\Controllers\\Auth\\PaiLoginController@registroDePai",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/pai\/registrar",
+        "name": "perfil.pai.store",
+        "action": "App\\Http\\Controllers\\Auth\\PaiLoginController@store",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/show\/{pai}",
+        "name": "perfil.pai.show",
+        "action": "App\\Http\\Controllers\\PerfilPaiController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/pai\/update\/{pai}",
+        "name": "perfil.pai.update",
+        "action": "App\\Http\\Controllers\\PerfilPaiController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/{pai}\/alterar\/senha",
+        "name": "perfil.pai.form.password",
+        "action": "App\\Http\\Controllers\\PerfilPaiController@formPassword",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/pai\/{pai}\/alterar\/senha",
+        "name": "perfil.pai.update.password",
+        "action": "App\\Http\\Controllers\\PerfilPaiController@updatePassword",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/pai\/{pai}\/crianca\/checkin",
+        "name": "perfil.pai.crianca.checkin",
+        "action": "App\\Http\\Controllers\\PaiCheckInController@checkin",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/{pai}\/inscricao\/{igreja}",
+        "name": "perfil.pai.inscricao.index",
+        "action": "App\\Http\\Controllers\\PaiInscricaoController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/pai\/{pai}\/inscricao\/{igreja}\/evento\/{evento}\/cancelar\/{inscricao}",
+        "name": "perfil.pai.inscricao.cancelar",
+        "action": "App\\Http\\Controllers\\PaiInscricaoController@cancelar",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/{pai}\/inscricao\/{igreja}\/evento\/{evento}\/create",
+        "name": "perfil.pai.inscricao.create",
+        "action": "App\\Http\\Controllers\\PaiInscricaoController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/{pai}\/inscricao\/{igreja}\/evento\/{evento}\/inscricao\/{inscricao}",
+        "name": "perfil.pai.inscricao.show",
+        "action": "App\\Http\\Controllers\\PaiInscricaoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/{pai}\/inscricao\/{igreja}\/evento\/{evento}\/inscricao\/{inscricao}\/parcela\/{parcela_inscricao}",
+        "name": "perfil.pai.inscricao.anexar.comprovante.form",
+        "action": "App\\Http\\Controllers\\PaiInscricaoController@formAnexarComprovantePagamento",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/pai\/{pai}\/inscricao\/{igreja}\/evento\/{evento}\/inscricao\/{inscricao}\/parcela\/{parcela_inscricao}",
+        "name": "perfil.pai.inscricao.anexar.comprovante.store",
+        "action": "App\\Http\\Controllers\\PaiInscricaoController@anexarComprovanteStore",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/pai\/{pai}\/inscricao\/{igreja}\/evento\/{evento}\/store",
+        "name": "perfil.pai.inscricao.store",
+        "action": "App\\Http\\Controllers\\PaiInscricaoController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/{pai}\/prole\/create",
+        "name": "perfil.pai.prole.create",
+        "action": "App\\Http\\Controllers\\PerfilPaiProleController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/{pai}\/prole\/edit\/{crianca}",
+        "name": "perfil.pai.prole.edit",
+        "action": "App\\Http\\Controllers\\PerfilPaiProleController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/pai\/{pai}\/prole\/show\/{crianca}",
+        "name": "perfil.pai.prole.show",
+        "action": "App\\Http\\Controllers\\PerfilPaiProleController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/pai\/{pai}\/prole\/store",
+        "name": "perfil.pai.prole.store",
+        "action": "App\\Http\\Controllers\\PerfilPaiProleController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/pai\/{pai}\/prole\/update\/{crianca}",
+        "name": "perfil.pai.prole.update",
+        "action": "App\\Http\\Controllers\\PerfilPaiProleController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/pai\/{pai}\/prole\/vincular-filho",
+        "name": "perfil.pai.prole.vincular",
+        "action": "App\\Http\\Controllers\\PerfilPaiProleController@vincular",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:pai",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/login",
+        "name": "perfil.professor.login",
+        "action": "App\\Http\\Controllers\\Auth\\ProfessorLoginController@login",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/professor\/login",
+        "name": "perfil.professor.login.submit",
+        "action": "App\\Http\\Controllers\\Auth\\ProfessorLoginController@autenticar",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/logout",
+        "name": "perfil.professor.logout",
+        "action": "App\\Http\\Controllers\\Auth\\ProfessorLoginController@logout",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/registrar",
+        "name": "perfil.professor.registrar",
+        "action": "App\\Http\\Controllers\\Auth\\ProfessorLoginController@registrar",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/professor\/registrar",
+        "name": "perfil.professor.store",
+        "action": "App\\Http\\Controllers\\Auth\\ProfessorLoginController@store",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}",
+        "name": "perfil.professor.show",
+        "action": "App\\Http\\Controllers\\PerfilProfessorController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/alterar\/senha",
+        "name": "perfil.professor.form.password",
+        "action": "App\\Http\\Controllers\\PerfilProfessorController@formPassword",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/alterar\/senha",
+        "name": "perfil.professor.update.password",
+        "action": "App\\Http\\Controllers\\PerfilProfessorController@updatePassword",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "perfil\/professor\/{professor}\/destroy",
+        "name": "perfil.professor.destroy",
+        "action": "App\\Http\\Controllers\\PerfilProfessorController@destroy",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/edit",
+        "name": "perfil.professor.edit",
+        "action": "App\\Http\\Controllers\\PerfilProfessorController@edit",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/escala",
+        "name": "perfil.professor.escala.index",
+        "action": "App\\Http\\Controllers\\EscalaProfessorController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/escala\/quero_me_escalar",
+        "name": "perfil.professor.escala.create",
+        "action": "App\\Http\\Controllers\\EscalaProfessorController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/professor\/{professor}\/escala\/store",
+        "name": "perfil.professor.escala.store",
+        "action": "App\\Http\\Controllers\\EscalaProfessorController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala_evento}\/negativo",
+        "name": "perfil.professor.escala.negativo",
+        "action": "App\\Http\\Controllers\\EscalaProfessorController@negativo",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala_evento}\/positivo",
+        "name": "perfil.professor.escala.positivo",
+        "action": "App\\Http\\Controllers\\EscalaProfessorController@positivo",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala_evento}\/show",
+        "name": "perfil.professor.escala.evento.show",
+        "action": "App\\Http\\Controllers\\EscalaProfessorController@showEscalaEvento",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala_evento}\/turma\/evento",
+        "name": "perfil.professor.escala.turma.evento.show",
+        "action": "App\\Http\\Controllers\\TurmaEventoDeProfessorController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala_evento}\/turma\/evento\/checkins\/{check-in}\/observacao\/atualizar",
+        "name": "perfil.professor.escala.turma.evento.checkin.observacao",
+        "action": "App\\Http\\Controllers\\TurmaEventoDeProfessorController@atualizarObservacaoProfessor",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala_evento}\/turma\/evento\/checkins\/{check_in}",
+        "name": "perfil.professor.escala.turma.evento.checkin.crianca",
+        "action": "App\\Http\\Controllers\\TurmaEventoDeProfessorController@criancaShow",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala_evento}\/turma\/evento\/checkins\/{check_in}\/chamar-responsavel",
+        "name": "perfil.professor.escala.turma.evento.chamar.responsavel.create",
+        "action": "App\\Http\\Controllers\\TurmaEventoDeProfessorController@chamarResponsavel",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala_evento}\/turma\/evento\/fazerchamadaevento\/checkins\/{check_in}\/falta",
+        "name": "perfil.professor.escala.turma.evento.chamada.falta",
+        "action": "App\\Http\\Controllers\\TurmaEventoDeProfessorController@falta",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala_evento}\/turma\/evento\/fazerchamadaevento\/checkins\/{check_in}\/presenca",
+        "name": "perfil.professor.escala.turma.evento.chamada.presenca",
+        "action": "App\\Http\\Controllers\\TurmaEventoDeProfessorController@presenca",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/confirmar",
+        "name": "perfil.professor.escala.confirmar",
+        "action": "App\\Http\\Controllers\\EscalaProfessorController@confirmarEscala",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/definir\/apoio",
+        "name": "perfil.professor.escala.definir.apoio",
+        "action": "App\\Http\\Controllers\\EscalaProfessorController@definirApoio",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/naoconfirmar",
+        "name": "perfil.professor.escala.naoconfirmar",
+        "action": "App\\Http\\Controllers\\EscalaProfessorController@naoConfirmarEscala",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/show",
+        "name": "perfil.professor.escala.show",
+        "action": "App\\Http\\Controllers\\EscalaProfessorController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/turma",
+        "name": "perfil.professor.escala.turma.show",
+        "action": "App\\Http\\Controllers\\TurmaProfessorController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/turma\/checkin-manual",
+        "name": "perfil.professor.escala.turma.checkin.manual",
+        "action": "App\\Http\\Controllers\\TurmaProfessorController@checkinManual",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/turma\/checkins\/{check_in}",
+        "name": "perfil.professor.escala.turma.checkin.crianca",
+        "action": "App\\Http\\Controllers\\TurmaProfessorController@criancaShow",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/turma\/checkins\/{check_in}\/chamar-responsavel",
+        "name": "perfil.professor.escala.turma.chamar.responsavel.create",
+        "action": "App\\Http\\Controllers\\TurmaProfessorController@chamarResponsavel",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/turma\/checkins\/{check_in}\/chamar-responsavel",
+        "name": "perfil.professor.escala.turma.chamar.responsavel.store",
+        "action": "App\\Http\\Controllers\\TurmaProfessorController@registrarChamadaDoResponsavel",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/turma\/checkins\/{check_in}\/confirmar-responsavel\/chamada\/{chamada}",
+        "name": "perfil.professor.escala.turma.chamar.responsavel.confirmar",
+        "action": "App\\Http\\Controllers\\TurmaProfessorController@confirmarChegadaResponsavel",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/turma\/checkins\/{check_in}\/observacao\/atualizar",
+        "name": "perfil.professor.escala.turma.checkin.observacao",
+        "action": "App\\Http\\Controllers\\TurmaProfessorController@atualizarObservacaoProfessor",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/turma\/fazerchamada\/checkins\/{check_in}\/falta",
+        "name": "perfil.professor.escala.turma.chamada.falta",
+        "action": "App\\Http\\Controllers\\TurmaProfessorController@marcarFalta",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "perfil\/professor\/{professor}\/escala\/{escala}\/turma\/fazerchamada\/checkins\/{check_in}\/presenca",
+        "name": "perfil.professor.escala.turma.chamada.presenca",
+        "action": "App\\Http\\Controllers\\TurmaProfessorController@confirmarPresenca",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/igreja\/{igreja}\/agenda",
+        "name": "perfil.professor.igreja.agenda.index",
+        "action": "App\\Http\\Controllers\\ProfessorAgendaController@index",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/igreja\/{igreja}\/agenda\/dia\/{data}",
+        "name": "perfil.professor.igreja.agenda.dia",
+        "action": "App\\Http\\Controllers\\ProfessorAgendaController@dia",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/igreja\/{igreja}\/checkin",
+        "name": "perfil.professor.igreja.checkin.create",
+        "action": "App\\Http\\Controllers\\ProfessorCheckinController@create",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "perfil\/professor\/{professor}\/igreja\/{igreja}\/checkin",
+        "name": "perfil.professor.igreja.checkin.store",
+        "action": "App\\Http\\Controllers\\ProfessorCheckinController@store",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/igreja\/{igreja}\/culto\/{culto}\/{data}",
+        "name": "perfil.professor.igreja.culto.show",
+        "action": "App\\Http\\Controllers\\ProfessorCultoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/igreja\/{igreja}\/evento\/{evento}",
+        "name": "perfil.professor.igreja.evento.show",
+        "action": "App\\Http\\Controllers\\ProfessorEventoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/igreja\/{igreja}\/reuniao\/{reuniao}",
+        "name": "perfil.professor.igreja.reuniao.show",
+        "action": "App\\Http\\Controllers\\ProfessorReuniaoController@show",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "perfil\/professor\/{professor}\/igreja\/{igreja}\/reuniao\/{reuniao}\/confirmar\/presenca",
+        "name": "perfil.professor.igreja.reuniao.confirmar.presenca",
+        "action": "App\\Http\\Controllers\\ProfessorReuniaoController@confirmarPresenca",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "perfil\/professor\/{professor}\/update",
+        "name": "perfil.professor.update",
+        "action": "App\\Http\\Controllers\\PerfilProfessorController@update",
+        "middleware": [
+            "web",
+            "App\\Http\\Middleware\\RedirectOnSessionTimeout",
+            "auth:professor",
+            "Closure"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "registrar",
+        "name": "registrar",
+        "action": "Closure",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "storage\/{path}",
+        "name": "storage.local",
+        "action": "Closure",
+        "middleware": []
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "up",
+        "name": null,
+        "action": "Closure",
+        "middleware": []
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "voltar",
+        "name": "voltar",
+        "action": "Closure",
+        "middleware": [
+            "web"
+        ]
+    }
+]
