@@ -79,7 +79,7 @@
                     <div class="space-y-3 mb-6">
                         <div class="flex items-center gap-3 text-slate-500">
                             <ion-icon name="people" class="text-lg text-slate-400"></ion-icon>
-                            <span class="text-xs font-medium">Responsável: <strong class="text-slate-700">{{ $crianca->mae->nome ?? $crianca->pai->nome ?? 'Não informado' }}</strong></span>
+                            <span class="text-xs font-medium">Responsável: <strong class="text-slate-700">{{ $crianca->mae?->nome ?? $crianca->pai?->nome ?? 'Não informado' }}</strong></span>
                         </div>
                         
                         {{-- Alerta de Saúde/Alergia --}}

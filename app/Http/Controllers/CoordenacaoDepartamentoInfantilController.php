@@ -45,9 +45,13 @@ class CoordenacaoDepartamentoInfantilController extends Controller
      * Exibir todas crianças
      */
     public function criancas(Coordenador $coordenador, Igreja $igreja) {
-        $criancas = Crianca::with(['ultimoCheckin' => function ($query) {
-            $query->latest();
-        }])
+        $criancas = Crianca::with([
+            'ultimoCheckin' => function ($query) {
+                $query->latest();
+            },
+            'mae',
+            'pai'
+        ])
         ->orderBy('nome', 'asc')
         ->get();
 
