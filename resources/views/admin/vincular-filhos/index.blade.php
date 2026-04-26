@@ -59,7 +59,7 @@
                                         </div>
                                     </td>
                                     <td class="px-6 py-4 text-center">
-                                        <span class="text-sm font-medium text-slate-600">{{ $crianca->idade }} anos</span>
+                                        <span class="text-sm font-medium text-slate-600">{{ $crianca->idade_label }}</span>
                                     </td>
                                     <td class="px-6 py-4">
                                         @if($crianca->mae)

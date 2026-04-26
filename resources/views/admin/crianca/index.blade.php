@@ -65,7 +65,7 @@
                                     </td>
                                     <td class="px-6 py-4 text-sm text-slate-600">
                                         <div>{{ $crianca->dt_nascimento_formatado }}</div>
-                                        <div class="font-medium">{{ $crianca->idade }} anos</div>
+                                        <div class="font-medium">{{ $crianca->idade_label }}</div>
                                     </td>
                                     <td class="px-6 py-4">
                                         @if($crianca->membro)

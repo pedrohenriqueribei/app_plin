@@ -194,7 +194,7 @@
 
                 <datalist id="criancas-list">
                     @foreach($criancasDisponiveis as $crianca)
-                        <option value="{{ $crianca->nome }} ({{ $crianca->idade }} anos)" data-id="{{ $crianca->id }}"></option>
+                        <option value="{{ $crianca->nome }} ({{ $crianca->idade_label }} )" data-id="{{ $crianca->id }}"></option>
                     @endforeach
                 </datalist>
 

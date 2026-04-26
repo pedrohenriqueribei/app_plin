@@ -29,7 +29,7 @@
         </div>
         <div>
             <span class="block text-xs font-bold text-slate-400 uppercase">Idade</span>
-            <span class="text-slate-700">{{ $crianca->idade }}</span> anos
+            <span class="text-slate-700">{{ $crianca->idade_label }}</span>
         </div>
         <div>
             <span class="block text-xs font-bold text-slate-400 uppercase">Sexo</span>

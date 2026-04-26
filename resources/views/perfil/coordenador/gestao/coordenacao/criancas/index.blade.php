@@ -73,7 +73,7 @@
                 <div class="pt-12 p-6">
                     <h3 class="text-xl font-black text-slate-800 truncate">{{ $crianca->nome }}</h3>
                     <p class="text-xs font-bold {{ $crianca->sexo?->value === 'M' ? ' text-blue-500' : 'text-pink-400' }} uppercase tracking-widest mb-4">
-                        {{ $crianca->idade ?? '?' }} Anos • {{ $crianca->sexo_enum ?? 'Não inf.' }}
+                        {{ $crianca->idade_label ?? '?' }} • {{ $crianca->sexo_enum ?? 'Não inf.' }}
                     </p>
 
                     <div class="space-y-3 mb-6">

@@ -39,7 +39,7 @@ class CriancaController extends Controller
         // Pega todos os dados do formulário
         $crianca = $service->criar($request->validated());
 
-        return redirect()->route('admin.crianca.index')->with('success', "Criança ".$crianca->primeiro_nome." de ".$crianca->idade()." anos cadastrado com sucesso!");
+        return redirect()->route('admin.crianca.index')->with('success', "Criança ".$crianca->primeiro_nome." de ".$crianca->idade_label."  cadastrado com sucesso!");
     }
 
     /**

@@ -94,6 +94,21 @@ class Crianca extends Model
         return Carbon::parse($this->data_nasc)->age;
     }
 
+    public function getIdadeLabelAttribute(): string
+    {
+        $dataNasc = Carbon::parse($this->data_nasc);
+        $hoje = Carbon::now();
+
+        $anos = (int) $dataNasc->diffInYears($hoje);
+
+        if ($anos < 1) {
+            $meses = (int) $dataNasc->diffInMonths($hoje);
+            return $meses . ' ' . ($meses === 1 ? 'mês' : 'meses');
+        }
+
+        return $anos . ' ' . ($anos === 1 ? 'ano' : 'anos');
+    }
+
     //Enum Sexo
     public function getSexoEnumAttribute(){
         return Sexo::from($this->attributes['sexo'])->label();

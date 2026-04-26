@@ -26,7 +26,7 @@
             
             {{-- Indicador Flutuante de Idade (Opcional) --}}
             <div class="absolute -bottom-2 -right-2 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded-lg shadow-md">
-                {{ $crianca->idade }} anos
+                {{ $crianca->idade_label }} 
             </div>
         </div>
 
