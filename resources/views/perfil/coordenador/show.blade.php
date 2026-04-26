@@ -153,7 +153,7 @@
                     <ul class="space-y-3">
                         @foreach($nao_confirmadas as $escala)
                             <li class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
-                                <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador'=> $coordenador, 'igreja' => $igreja, 'escala' => $escala, 'data' => $escala->dt_escala->format('Y-m-d'), 'culto' => $escala->culto]) }}"
+                                <a href="{{ route('perfil.coordenador.igreja.escala.show', ['coordenador'=> $coordenador, 'igreja' => $igreja, 'data' => $escala->dt_escala->format('Y-m-d'), 'culto' => $escala->culto]) }}"
                                                class="relative p-2 rounded-xl border border-gray-100 bg-white hover:border-blue-300 hover:shadow-sm transition-all text-center">
                                     <div>
                                         <p class="text-sm font-semibold text-gray-800">
