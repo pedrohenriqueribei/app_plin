@@ -206,6 +206,9 @@
                                 </div>
                             @endif
                         </div>
+                        <a href="{{ route('perfil.coordenador.igreja.escala.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}">
+                            <button class="w-full mt-2 py-2.5 bg-white text-amber-500 text-[10px] font-black uppercase tracking-widest rounded-xl shadow-sm border border-amber-100 hover:bg-amber-500 hover:text-white hover:amber-rose-500 transition-all active:scale-95">Modificar Escala</button>
+                        </a>
                     </div>
                 @endforeach
             </div>
