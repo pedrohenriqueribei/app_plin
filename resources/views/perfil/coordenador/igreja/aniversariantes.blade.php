@@ -66,9 +66,8 @@
                                 {{ $pessoa['tipo'] }}
                             </span>
                             @if($pessoa['tipo'] == 'Criança')
-                                <p class="text-xxs text-gray-400">
-                                    Último check-in: {{ $pessoa['ultimo_checkin'] ?? 'Nunca' }}
-                                </p>
+                                
+                                <!-- local do último check-in -->
                             @endif
                         </div>
                     </div>

@@ -63,10 +63,7 @@
                 @endif
 
                 @if($tipo == 'crianca')
-                    <div class="flex items-center gap-3 text-slate-500">
-                        <x-heroicon-s-qr-code class="w-4"/>
-                        <span class="text-xxs font-medium">Último check-in:  <strong class="text-slate-700">{{ optional($crianca->ultimoCheckin)->created_at?->format('d/m/Y \à\s H:i') }}</strong></span>
-                    </div>
+                    <!-- local do check-in -->
                 @endif
 
                 @if(isset($item->funcao))
