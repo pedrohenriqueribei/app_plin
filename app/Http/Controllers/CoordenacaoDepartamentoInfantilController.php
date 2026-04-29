@@ -48,7 +48,7 @@ class CoordenacaoDepartamentoInfantilController extends Controller
         $criancas = Crianca::orderBy('nome', 'asc')
         ->get();
         
-        return view('perfil.coordenador.gestao.coordenacao.criancas.tabela', compact('coordenador', 'igreja', 'criancas'));
+        return view('perfil.coordenador.gestao.coordenacao.criancas.index', compact('coordenador', 'igreja', 'criancas'));
     }
 
 
