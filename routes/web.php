@@ -299,7 +299,7 @@ Route::prefix('perfil/coordenador')
     Route::get('logout', [CoordenadorLoginController::class, 'logout'])->name('logout');
     
     // Área autenticada
-    Route::middleware('web', RedirectOnSessionTimeout::class, 'auth:coordenador')->group(function () {
+    Route::middleware(['web', RedirectOnSessionTimeout::class, 'auth:coordenador'])->group(function () {
         
         //rota do javascript para selecionar professores na escala
         Route::get('/ajax/professores-por-classe/{classeId}', [App\Http\Controllers\AjaxController::class, 'professoresPorClasse'])->name('ajax.professores.por.classe');
