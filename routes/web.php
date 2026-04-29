@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\CoordenadorLoginController;
 use App\Http\Controllers\Auth\MaeLoginController;
 use App\Http\Controllers\Auth\PaiLoginController;
@@ -150,12 +151,12 @@ Route::prefix('admin')->name('admin.')->group(function(){
     Route::post('login', [UserAdminLoginController::class, 'autenticar'])->name('login.submit');
     Route::get('logout', [UserAdminLoginController::class, 'logout'])->name('logout');
     
-    Route::middleware('web', RedirectOnSessionTimeout::class, 'auth:user_admin')->group(function(){
+    Route::middleware(['auth:user_admin'])->group(function () {
         Route::get('show/{user_admin}', [UserAdminController::class, 'show'])->name('show');
         Route::get('edit/{user_admin}', [UserAdminController::class, 'edit'])->name('edit');
         Route::delete('destroy/{user_admin}', [UserAdminController::class, 'destroy'])->name('destroy');
 
-        Route::get('dashboard',[GestaoController::class, 'painelInicial'])->name('dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::resource('crianca', CriancaController::class);
         Route::resource('mae', MaeController::class);

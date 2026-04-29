@@ -1,280 +1,169 @@
 @extends('layouts.admin')
 
-@section('titulo', 'Dashboard - ADMIN')
+@section('titulo', 'Dashboard - Yeled Admin')
 
-@vite(['resources/css/inicial/styles.css', 'resources/css/inicial/all.css', 'resources/js/main.js'])
+@php
+    use Illuminate\Support\Carbon;
+    $serieLabels = $checkinsSerie->pluck('mes')->map(fn($m) => Carbon::createFromFormat('Y-m', $m)->translatedFormat('M/y'))->values();
+    $serieValues = $checkinsSerie->pluck('total')->values();
+    $classeLabels = $criancasPorClasse->pluck('nome');
+    $classeValues = $criancasPorClasse->pluck('total');
+@endphp
 
+<div x-data="{ dark: localStorage.getItem('yeled-dark') === '1' }"
+     x-init="$watch('dark', v => { localStorage.setItem('yeled-dark', v ? '1' : '0'); document.documentElement.classList.toggle('dark', v); }); document.documentElement.classList.toggle('dark', dark)"
+     class="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors">
 
-
-<div class="mx-auto bg-grey-400 mt-24">
-    <!--Screen-->
-    <div class="min-h-screen flex flex-col">
-        
-
-        <div class="flex flex-1">
-        
-            
-            <!--Main-->
-            <main class="bg-white-300 flex-1 p-3 overflow-hidden bg-white m-3 rounded shadow ">
-
-                <div class="flex flex-col">
-                    <!-- Stats Row Starts Here -->
-                    <div class="flex flex-1 flex-col md:flex-row lg:flex-row mx-2">
-                        <div class="shadow-lg bg-red-vibrant border-l-8 hover:bg-red-vibrant-dark border-red-vibrant-dark mb-2 p-2 md:w-1/4 mx-2">
-                            <div class="p-4 flex flex-col">
-                                <a href="#" class="no-underline text-white text-2xl">
-                                    $244
-                                </a>
-                                <a href="#" class="no-underline text-white text-lg">
-                                    Total Sales
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="shadow bg-info border-l-8 hover:bg-info-dark border-info-dark mb-2 p-2 md:w-1/4 mx-2">
-                            <div class="p-4 flex flex-col">
-                                <a href="#" class="no-underline text-white text-2xl">
-                                    $199.4
-                                </a>
-                                <a href="#" class="no-underline text-white text-lg">
-                                    Total Cost
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="shadow bg-warning border-l-8 hover:bg-warning-dark border-warning-dark mb-2 p-2 md:w-1/4 mx-2">
-                            <div class="p-4 flex flex-col">
-                                <a href="#" class="no-underline text-white text-2xl">
-                                    900
-                                </a>
-                                <a href="#" class="no-underline text-white text-lg">
-                                    Total Users
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="shadow bg-success border-l-8 hover:bg-success-dark border-success-dark mb-2 p-2 md:w-1/4 mx-2">
-                            <div class="p-4 flex flex-col">
-                                <a href="#" class="no-underline text-white text-2xl">
-                                    500
-                                </a>
-                                <a href="#" class="no-underline text-white text-lg">
-                                    Total Products
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- /Stats Row Ends Here -->
-
-                    <!-- Card Sextion Starts Here -->
-                    <div class="flex flex-1 flex-col md:flex-row lg:flex-row mx-2">
-
-                        <!-- card -->
-
-                        <div class="rounded overflow-hidden shadow bg-white mx-2 w-full">
-                            <div class="px-6 py-2 border-b border-light-grey">
-                                <div class="font-bold text-xl">Trending Categories</div>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="table text-grey-darkest">
-                                    <thead class="bg-grey-dark text-white text-normal">
-                                    <tr>
-                                        <th scope="col">#</th>
-                                        <th scope="col">Item</th>
-                                        <th scope="col">Last</th>
-                                        <th scope="col">Current</th>
-                                        <th scope="col">Change</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr>
-                                        <th scope="row">1</th>
-                                        <td>
-                                            <button class="bg-blue-500 hover:bg-blue-800 text-white font-light py-1 px-2 rounded-full">
-                                                Twitter
-                                            </button>
-                                        </td>
-                                        <td>4500</td>
-                                        <td>4600</td>
-                                        <td>
-                                            <span class="text-green-500"><i class="fas fa-arrow-up"></i>5%</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">2</th>
-                                        <td>
-                                            <button class="bg-primary hover:bg-primary-dark text-white font-light py-1 px-2 rounded-full">
-                                                Facebook
-                                            </button>
-                                        </td>
-                                        <td>10000</td>
-                                        <td>3000</td>
-                                        <td>
-                                            <span class="text-red-500"><i class="fas fa-arrow-down"></i>65%</span>
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <th scope="row">3</th>
-                                        <td>
-                                            <button class="bg-success hover:bg-success-dark text-white font-light py-1 px-2 rounded-full">
-                                                Amazon
-                                            </button>
-                                        </td>
-                                        <td>10000</td>
-                                        <td>3000</td>
-                                        <td>
-                                            <span class="text-red-500"><i class="fas fa-arrow-down"></i>65%</span>
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <th scope="row">4</th>
-                                        <td>
-                                            <button class="bg-blue-500 hover:bg-blue-800 text-white font-light py-1 px-2 rounded-full">
-                                                Microsoft
-                                            </button>
-                                        </td>
-                                        <td>10000</td>
-                                        <td>3000</td>
-                                        <td>
-                                            <span class="text-green-500"><i class="fas fa-arrow-up"></i>65%</span>
-                                        </td>
-                                    </tr>
-
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <!-- /card -->
-
-                    </div>
-                    <!-- /Cards Section Ends Here -->
-
-                    <!-- Progress Bar -->
-                    <div class="flex flex-1 flex-col md:flex-row lg:flex-row mx-2 mt-2">
-                        <div class="rounded overflow-hidden shadow bg-white mx-2 w-full pt-2">
-                            <div class="px-6 py-2 border-b border-light-grey">
-                                <div class="font-bold text-xl">Progress Among Projects</div>
-                            </div>
-                            <div class="">
-                                <div class="w-full">
-
-                                    <div class="shadow w-full bg-grey-light">
-                                        <div class="bg-blue-500 text-xs leading-none py-1 text-center text-white"
-                                             style="width: 45%">45%
-                                        </div>
-                                    </div>
-
-
-                                    <div class="shadow w-full bg-grey-light mt-2">
-                                        <div class="bg-teal-500 text-xs leading-none py-1 text-center text-white"
-                                             style="width: 55%">55%
-                                        </div>
-                                    </div>
-
-
-                                    <div class="shadow w-full bg-grey-light mt-2">
-                                        <div class="bg-orange-500 text-xs leading-none py-1 text-center text-white"
-                                             style="width: 65%">65%
-                                        </div>
-                                    </div>
-
-
-                                    <div class="shadow w-full bg-grey-300 mt-2">
-                                        <div class="bg-red-800 text-xs leading-none py-1 text-center text-white"
-                                             style="width: 75%">75%
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!--Profile Tabs-->
-                    <div class="flex flex-1 flex-col md:flex-row lg:flex-row p-1 mt-2 mx-auto lg:mx-2 md:mx-2 justify-between">
-                        <!--Top user 1-->
-                        <div class="rounded rounded-t-lg overflow-hidden shadow max-w-xs my-3">
-                            <img src="https://i.imgur.com/w1Bdydo.jpg" alt="" class="w-full"/>
-                            <div class="flex justify-center -mt-8">
-                                <img src="https://i.imgur.com/8Km9tLL.jpg" alt=""
-                                     class="rounded-full border-solid border-white border-2 -mt-3">
-                            </div>
-                            <div class="text-center px-3 pb-6 pt-2">
-                                <h3 class="text-black text-sm bold font-sans">Olivia Dunham</h3>
-                                <p class="mt-2 font-sans font-light text-grey-700">Hello, i'm from another the other
-                                    side!</p>
-                            </div>
-                            <div class="flex justify-center pb-3 text-grey-dark">
-                                <div class="text-center mr-3 border-r pr-3">
-                                    <h2>34</h2>
-                                    <span>Photos</span>
-                                </div>
-                                <div class="text-center">
-                                    <h2>42</h2>
-                                    <span>Friends</span>
-                                </div>
-                            </div>
-                        </div>
-                        <!--Top user 2-->
-                        <div class="rounded rounded-t-lg overflow-hidden shadow max-w-xs my-3">
-                            <img src="https://i.imgur.com/w1Bdydo.jpg" alt="" class="w-full"/>
-                            <div class="flex justify-center -mt-8">
-                                <img src="https://i.imgur.com/8Km9tLL.jpg" alt=""
-                                     class="rounded-full border-solid border-white border-2 -mt-3">
-                            </div>
-                            <div class="text-center px-3 pb-6 pt-2">
-                                <h3 class="text-black text-sm bold font-sans">Olivia Dunham</h3>
-                                <p class="mt-2 font-sans font-light text-grey-dark">Hello, i'm from another the other
-                                    side!</p>
-                            </div>
-                            <div class="flex justify-center pb-3 text-grey-dark">
-                                <div class="text-center mr-3 border-r pr-3">
-                                    <h2>34</h2>
-                                    <span>Photos</span>
-                                </div>
-                                <div class="text-center">
-                                    <h2>42</h2>
-                                    <span>Friends</span>
-                                </div>
-                            </div>
-                        </div>
-                        <!--Top user 3-->
-                        <div class="rounded rounded-t-lg overflow-hidden shadow max-w-xs my-3">
-                            <img src="https://i.imgur.com/w1Bdydo.jpg" alt="" class="w-full"/>
-                            <div class="flex justify-center -mt-8">
-                                <img src="https://i.imgur.com/8Km9tLL.jpg" alt=""
-                                     class="rounded-full border-solid border-white border-2 -mt-3">
-                            </div>
-                            <div class="text-center px-3 pb-6 pt-2">
-                                <h3 class="text-black text-sm bold font-sans">Olivia Dunham</h3>
-                                <p class="mt-2 font-sans font-light text-grey-dark">Hello, i'm from another the other
-                                    side!</p>
-                            </div>
-                            <div class="flex justify-center pb-3 text-grey-dark">
-                                <div class="text-center mr-3 border-r pr-3">
-                                    <h2>34</h2>
-                                    <span>Photos</span>
-                                </div>
-                                <div class="text-center">
-                                    <h2>42</h2>
-                                    <span>Friends</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!--/Profile Tabs-->
-                </div>
-            </main>
-            <!--/Main-->
+    {{-- TopBar do dashboard --}}
+    <div class="px-6 pt-24 pb-6">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800 dark:text-white">Painel Analítico</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Visão geral do departamento infantil</p>
+            </div>
+            <button @click="dark = !dark"
+                class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-sm hover:shadow-md transition border border-slate-200 dark:border-slate-700">
+                <ion-icon x-show="!dark" name="moon-outline" class="text-lg"></ion-icon>
+                <ion-icon x-show="dark" name="sunny-outline" class="text-lg"></ion-icon>
+                <span class="text-sm font-medium" x-text="dark ? 'Modo Claro' : 'Modo Escuro'"></span>
+            </button>
         </div>
-        <!--Footer-->
-        <footer class="bg-grey-darkest text-white p-2">
-            <div class="flex flex-1 mx-auto">&copy; My Design</div>
-            <div class="flex flex-1 mx-auto">Distributed by:  <a href="https://themewagon.com/" target=" _blank">Themewagon</a></div>
-        </footer>
-        <!--/footer-->
 
+        {{-- KPIs --}}
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            @include('admin.dashboard.partials.kpi', ['icon' => 'happy-outline', 'label' => 'Crianças cadastradas', 'value' => $totalCriancas, 'color' => 'indigo', 'hint' => $cadastrosRecentes.' nos últimos 30 dias'])
+            @include('admin.dashboard.partials.kpi', ['icon' => 'log-in-outline', 'label' => 'Check-ins do mês', 'value' => $checkinsMes, 'color' => 'emerald', 'hint' => $checkinsHoje.' hoje'])
+            @include('admin.dashboard.partials.kpi', ['icon' => 'calendar-outline', 'label' => 'Eventos ativos', 'value' => $eventosAtivos, 'color' => 'amber', 'hint' => $totalInscricoes.' inscrições totais'])
+            @include('admin.dashboard.partials.kpi', ['icon' => 'cash-outline', 'label' => 'Receita estimada', 'value' => 'R$ '.number_format((float)$receitaEstimada, 2, ',', '.'), 'color' => 'rose', 'hint' => $inscricoesMes.' inscrições no mês'])
+        </div>
+
+        {{-- Linha 2: Gráficos --}}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-6">
+            <div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-semibold text-slate-800 dark:text-white">Check-ins (últimos 6 meses)</h2>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">Tendência mensal</span>
+                </div>
+                <div id="chart-checkins"></div>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                <h2 class="font-semibold text-slate-800 dark:text-white mb-4">Distribuição por sexo</h2>
+                <div id="chart-sexo"></div>
+                <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
+                    <div class="text-center p-3 rounded-xl bg-blue-50 dark:bg-blue-900/30">
+                        <div class="font-bold text-blue-600 dark:text-blue-300">{{ $criancasPorSexo['M'] ?? 0 }}</div>
+                        <div class="text-slate-500 dark:text-slate-400 text-xs">Meninos</div>
+                    </div>
+                    <div class="text-center p-3 rounded-xl bg-pink-50 dark:bg-pink-900/30">
+                        <div class="font-bold text-pink-600 dark:text-pink-300">{{ $criancasPorSexo['F'] ?? 0 }}</div>
+                        <div class="text-slate-500 dark:text-slate-400 text-xs">Meninas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Linha 3: Classes + Escalas --}}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                <h2 class="font-semibold text-slate-800 dark:text-white mb-4">Crianças por classe</h2>
+                <div id="chart-classes"></div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-semibold text-slate-800 dark:text-white">Equipe</h2>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">{{ $escalasMes }} escalas no mês</span>
+                </div>
+                <div class="grid grid-cols-3 gap-3 mb-4">
+                    <div class="p-4 rounded-xl bg-violet-50 dark:bg-violet-900/30 text-center">
+                        <div class="text-2xl font-bold text-violet-600 dark:text-violet-300">{{ $totalProfessores }}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Professores</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-center">
+                        <div class="text-2xl font-bold text-amber-600 dark:text-amber-300">{{ $totalCoordenadores }}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coordenadores</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-center">
+                        <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-300">{{ $totalIgrejas }}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Igrejas ativas</div>
+                    </div>
+                </div>
+                <h3 class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Status das escalas</h3>
+                <div class="space-y-2">
+                    @forelse($escalasPorStatus as $status => $total)
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-700/50">
+                            <span class="text-sm text-slate-700 dark:text-slate-200 capitalize">{{ $status ?: 'sem status' }}</span>
+                            <span class="font-bold text-slate-800 dark:text-white">{{ $total }}</span>
+                        </div>
+                    @empty
+                        <p class="text-sm text-slate-400">Nenhuma escala neste mês.</p>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+
+        {{-- Linha 4: Tabelas --}}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-6">
+            @include('admin.dashboard.partials.proximos_eventos', ['eventos' => $proximosEventos])
+            @include('admin.dashboard.partials.proximas_escalas', ['escalas' => $proximasEscalas])
+            @include('admin.dashboard.partials.contatos_recentes', ['contatos' => $ultimosContatos, 'naoLidos' => $contatosNaoLidos])
+        </div>
+
+        {{-- Linha 5: Resumo de famílias --}}
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-6">
+            @include('admin.dashboard.partials.kpi', ['icon' => 'woman-outline', 'label' => 'Mães cadastradas', 'value' => $totalMaes, 'color' => 'pink', 'hint' => ''])
+            @include('admin.dashboard.partials.kpi', ['icon' => 'man-outline', 'label' => 'Pais cadastrados', 'value' => $totalPais, 'color' => 'sky', 'hint' => ''])
+            @include('admin.dashboard.partials.kpi', ['icon' => 'school-outline', 'label' => 'Classes ativas', 'value' => $totalClasses, 'color' => 'violet', 'hint' => ''])
+        </div>
     </div>
-
 </div>
+
+{{-- ApexCharts via CDN --}}
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script>
+    (function () {
+        const isDark = () => document.documentElement.classList.contains('dark');
+        const palette = ['#6366F1', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4'];
+
+        function commonOpts() {
+            return {
+                chart: { toolbar: { show: false }, foreColor: isDark() ? '#cbd5e1' : '#475569' },
+                grid: { borderColor: isDark() ? '#334155' : '#e2e8f0', strokeDashArray: 4 },
+                tooltip: { theme: isDark() ? 'dark' : 'light' },
+            };
+        }
+
+        // Linha — check-ins
+        new ApexCharts(document.querySelector('#chart-checkins'), {
+            ...commonOpts(),
+            chart: { ...commonOpts().chart, type: 'area', height: 300 },
+            series: [{ name: 'Check-ins', data: @json($serieValues) }],
+            xaxis: { categories: @json($serieLabels) },
+            colors: ['#6366F1'],
+            stroke: { curve: 'smooth', width: 3 },
+            dataLabels: { enabled: false },
+            fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.4, opacityTo: 0.05 } },
+        }).render();
+
+        // Donut — sexo
+        new ApexCharts(document.querySelector('#chart-sexo'), {
+            ...commonOpts(),
+            chart: { ...commonOpts().chart, type: 'donut', height: 220 },
+            series: [{{ $criancasPorSexo['M'] ?? 0 }}, {{ $criancasPorSexo['F'] ?? 0 }}],
+            labels: ['Meninos', 'Meninas'],
+            colors: ['#3B82F6', '#EC4899'],
+            legend: { position: 'bottom' },
+        }).render();
+
+        // Barras — classes
+        new ApexCharts(document.querySelector('#chart-classes'), {
+            ...commonOpts(),
+            chart: { ...commonOpts().chart, type: 'bar', height: 320 },
+            series: [{ name: 'Crianças', data: @json($classeValues) }],
+            xaxis: { categories: @json($classeLabels) },
+            colors: ['#10B981'],
+            plotOptions: { bar: { borderRadius: 6, horizontal: true } },
+            dataLabels: { enabled: true },
+        }).render();
+    })();
+</script>
