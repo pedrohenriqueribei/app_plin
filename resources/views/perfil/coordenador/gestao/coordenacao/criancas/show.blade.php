@@ -92,7 +92,7 @@
             </div>
             <div class="p-6 text-center">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Turma Atual</p>
-                <p class="text-xl font-black text-blue-600">{{ $crianca->classeNaIgreja($igreja)->nome }}</p>
+                <p class="text-xl font-black text-blue-600">{{ $crianca->classeNaIgreja($igreja)->nome ?? 'Não definida' }}</p>
             </div>
         </div>
     </section>
