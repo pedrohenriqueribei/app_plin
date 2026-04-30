@@ -24,7 +24,10 @@
                     <p class="text-emerald-100 mt-3 text-lg font-medium">
                         Visualize e gerencie as informações de todos os pequenos da sua igreja.
                     </p>
-                    <a href="{{ route('perfil.coordenador.igreja.coordenacao.criancas.imagem.negada',[$coordenador, $igreja]) }}">Uso de Imagem Negada</a>
+                    <a href="{{ route('perfil.coordenador.igreja.coordenacao.criancas.imagem.negada',[$coordenador, $igreja]) }}" 
+                        class="mt-4 inline-flex items-center justify-center px-8 py-2 bg-rose-100 text-rose-500 text-[11px] font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-200 transition-all">
+                        Crianças com Uso de Imagem Negada
+                    </a>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3">
@@ -121,7 +124,12 @@
                 </p>
             </div>
         @endforelse
+
     </div>
+    
+    <a href="{{ url()->previous() }}" class="mt-4 inline-flex items-center justify-center px-8 py-5 bg-slate-100 text-slate-500 text-[11px] font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-200 transition-all">
+        Voltar
+    </a>
 
 </main>
 @endsection
