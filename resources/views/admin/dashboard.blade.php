@@ -108,84 +108,120 @@
     </div>
 @endsection
 
-@push('scripts')
+@push('scripts') 
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
 <script>
 (function () {
     const isDark = () => document.documentElement.classList.contains('dark');
     const charts = {};
 
+    // ✅ DADOS VINDOS DO BACKEND (centralizado)
+    const serieValues = @json($serieValues);
+    const serieLabels = @json($serieLabels);
+
+    const classeValues = @json($classeValues);
+    const classeLabels = @json($classeLabels);
+
+    const sexoSeries = [
+        {{ $criancasPorSexo['M'] ?? 0 }},
+        {{ $criancasPorSexo['F'] ?? 0 }}
+    ];
+
     function commonOpts() {
         return {
-            chart: { toolbar: { show: false }, foreColor: isDark() ? '#cbd5e1' : '#475569', fontFamily: 'Inter, sans-serif' },
-            grid: { borderColor: isDark() ? '#334155' : '#e2e8f0', strokeDashArray: 4 },
+            chart: {
+                toolbar: { show: false },
+                foreColor: isDark() ? '#cbd5e1' : '#475569',
+                fontFamily: 'Inter, sans-serif'
+            },
+            grid: {
+                borderColor: isDark() ? '#334155' : '#e2e8f0',
+                strokeDashArray: 4
+            },
             tooltip: { theme: isDark() ? 'dark' : 'light' },
         };
     }
 
     function buildCharts() {
+
         // Linha — check-ins
         charts.checkins = new ApexCharts(document.querySelector('#chart-checkins'), {
             ...commonOpts(),
             chart: { ...commonOpts().chart, type: 'area', height: 300, width: '100%' },
-            series: [{ name: 'Check-ins', data: @json($serieValues) }],
-            xaxis: { categories: @json($serieLabels) },
+            series: [{ name: 'Check-ins', data: serieValues }],
+            xaxis: { categories: serieLabels },
             colors: ['#6366F1'],
             stroke: { curve: 'smooth', width: 3 },
             dataLabels: { enabled: false },
-            fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.4, opacityTo: 0.05 } },
+            fill: {
+                type: 'gradient',
+                gradient: { shadeIntensity: 1, opacityFrom: 0.4, opacityTo: 0.05 }
+            },
         });
         charts.checkins.render();
+
 
         // Donut — sexo
         charts.sexo = new ApexCharts(document.querySelector('#chart-sexo'), {
             ...commonOpts(),
             chart: { ...commonOpts().chart, type: 'donut', height: 220, width: '100%' },
-            series: [{{ $criancasPorSexo['M'] ?? 0 }}, {{ $criancasPorSexo['F'] ?? 0 }}],
+            series: sexoSeries,
             labels: ['Meninos', 'Meninas'],
             colors: ['#3B82F6', '#EC4899'],
             legend: { position: 'bottom' },
         });
         charts.sexo.render();
 
-        // Barras horizontais — classes  (FIX OVERLAP)
+
+        // Barras horizontais — classes
         charts.classes = new ApexCharts(document.querySelector('#chart-classes'), {
             ...commonOpts(),
             chart: {
                 ...commonOpts().chart,
                 type: 'bar',
                 height: 320,
-                width: '100%',           // largura responsiva travada ao container
+                width: '100%',
                 redrawOnParentResize: true,
                 redrawOnWindowResize: true,
             },
-            series: [{ name: 'Crianças', data: @json($classeValues) }],
-            xaxis: { categories: @json($classeLabels) },
+            series: [{ name: 'Crianças', data: classeValues }],
+            xaxis: { categories: classeLabels },
             colors: ['#10B981'],
-            plotOptions: { bar: { borderRadius: 6, horizontal: true, barHeight: '70%' } },
-            dataLabels: { enabled: true, style: { colors: ['#fff'] } },
+            plotOptions: {
+                bar: {
+                    borderRadius: 6,
+                    horizontal: true,
+                    barHeight: '70%'
+                }
+            },
+            dataLabels: {
+                enabled: true,
+                style: { colors: ['#fff'] }
+            },
         });
         charts.classes.render();
     }
 
-    // Renderiza só após o DOM/layout estar pronto — evita medir 0px de largura
+    // Evita render quebrado (largura 0)
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
         requestAnimationFrame(buildCharts);
     } else {
         document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(buildCharts));
     }
 
-    // Ao alternar dark mode, atualiza tema dos gráficos
+    // Atualiza ao trocar tema
     window.addEventListener('yeled:theme-change', () => {
         Object.values(charts).forEach(c => {
             if (!c) return;
             c.updateOptions({
                 chart: { foreColor: isDark() ? '#cbd5e1' : '#475569' },
-                grid:  { borderColor: isDark() ? '#334155' : '#e2e8f0' },
+                grid: { borderColor: isDark() ? '#334155' : '#e2e8f0' },
                 tooltip: { theme: isDark() ? 'dark' : 'light' },
             }, false, false);
         });
     });
+
 })();
 </script>
 @endpush
