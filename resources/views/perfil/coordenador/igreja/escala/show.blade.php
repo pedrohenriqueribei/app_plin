@@ -206,9 +206,24 @@
                                 </div>
                             @endif
                         </div>
-                        <a href="{{ route('perfil.coordenador.igreja.escala.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}">
-                            <button class="w-full mt-2 py-2.5 bg-white text-amber-500 text-[10px] font-black uppercase tracking-widest rounded-xl shadow-sm border border-amber-100 hover:bg-amber-500 hover:text-white hover:amber-rose-500 transition-all active:scale-95">Modificar Escala</button>
-                        </a>
+                        <div class="flex items-center gap-2 mt-2">
+                            <a href="{{ route('perfil.coordenador.igreja.escala.edit', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" class="flex-1">
+                                <button class="w-full py-2.5 bg-white text-amber-500 text-[10px] font-black uppercase tracking-widest rounded-xl shadow-sm border border-amber-100 hover:bg-amber-500 hover:text-white transition-all active:scale-95">
+                                    Modificar Escala
+                                </button>
+                            </a>
+
+                            <form action="{{ route('perfil.coordenador.igreja.escala.destroy', ['coordenador' => $coordenador, 'igreja' => $igreja, 'escala' => $escala]) }}" 
+                                method="POST" 
+                                onsubmit="return confirm('Excluir permanentemente?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="px-3 py-2.5 text-red-400 hover:text-red-600 transition rounded-xl border border-red-100" title="Excluir esta escala">
+                                    <x-heroicon-s-trash class="w-4 h-4"></x-heroicon-s-trash>
+                                </button>
+                            </form>
+
+                        </div>
                     </div>
                 @endforeach
             </div>
