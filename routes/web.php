@@ -339,6 +339,7 @@ Route::prefix('perfil/coordenador')
                         Route::get('/', 'index')->name('index');
                         Route::get('/nossas-criancas', 'criancas')->name('criancas.index');
                         Route::get('/show/crianca/{crianca}', 'criancaShow')->name('criancas.show');
+                        Route::get('/imagem-negada', 'criancasUsoImagemNegada')->name('criancas.imagem.negada');
                     });
 
                 //cultos da igreja

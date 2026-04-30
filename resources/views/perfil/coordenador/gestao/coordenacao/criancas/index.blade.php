@@ -24,6 +24,7 @@
                     <p class="text-emerald-100 mt-3 text-lg font-medium">
                         Visualize e gerencie as informações de todos os pequenos da sua igreja.
                     </p>
+                    <a href="{{ route('perfil.coordenador.igreja.coordenacao.criancas.imagem.negada',[$coordenador, $igreja]) }}">Uso de Imagem Negada</a>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3">

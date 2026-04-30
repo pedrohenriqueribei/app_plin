@@ -51,6 +51,17 @@ class CoordenacaoDepartamentoInfantilController extends Controller
         return view('perfil.coordenador.gestao.coordenacao.criancas.index', compact('coordenador', 'igreja', 'criancas'));
     }
 
+    /**
+     * Exibir todas crianças que não estão permitidas uso de imagem
+     */
+    public function criancasUsoImagemNegada(Coordenador $coordenador, Igreja $igreja) {
+        $criancas = Crianca::where('autoriza_imagem', 0)
+        ->orderBy('nome', 'asc')
+        ->get();
+        
+        return view('perfil.coordenador.gestao.coordenacao.criancas.index', compact('coordenador', 'igreja', 'criancas'));
+    }
+
 
     /**
      * Exibir informações de uma criança
