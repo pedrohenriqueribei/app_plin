@@ -63,9 +63,9 @@
                         Escalar Professores
                     </a>
                     
-                    <a href="#" class="inline-flex items-center justify-center px-8 py-3 bg-white/10 backdrop-blur rounded-2xl text-[10px] font-black text-white uppercase tracking-widest hover:bg-white/20 transition">
+                    <a href="{{ route('perfil.coordenador.igreja.escala.index', ['coordenador' => $coordenador, 'igreja' => $igreja]) }}" class="inline-flex items-center justify-center px-8 py-3 bg-white/10 backdrop-blur rounded-2xl text-[10px] font-black text-white uppercase tracking-widest hover:bg-white/20 transition">
                         <ion-icon name="chevron-back" class="mr-2"></ion-icon>
-                        Voltar para lista
+                        Voltar para escala
                     </a>
                 </div>
             </div>
