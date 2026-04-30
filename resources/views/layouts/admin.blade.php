@@ -1,64 +1,94 @@
 <!DOCTYPE html>
-<html lang="pt-br" class="h-full">
+<html lang="pt-BR" class="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yeled - @yield('titulo')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('titulo', 'Yeled Admin')</title>
+
+    {{-- Tailwind compilado pelo Vite --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    {{-- Alpine.js + Ionicons (CDN) --}}
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    {{-- Aplica dark mode antes do paint para evitar flash --}}
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('yeled-dark') === '1') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    @stack('head')
 </head>
-<body class="bg-slate-50 font-sans antialiased h-full">
+<body class="font-sans antialiased bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200"
+      x-data="{ sidebarOpen: false, dark: localStorage.getItem('yeled-dark') === '1' }"
+      x-init="$watch('dark', v => {
+                  localStorage.setItem('yeled-dark', v ? '1' : '0');
+                  document.documentElement.classList.toggle('dark', v);
+                  window.dispatchEvent(new CustomEvent('yeled:theme-change', { detail: { dark: v } }));
+              })">
 
-    @include('layouts._menus.topo') 
+    @include('_components.menu')
 
-    <div x-data="{ sidebarOpen: false }" class="min-h-screen bg-slate-50">
-    
-        {{-- Overlay para fechar o menu ao clicar fora (Mobile) --}}
-        <div x-show="sidebarOpen" 
-            x-transition:opacity
-            @click="sidebarOpen = false" 
-            class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 lg:hidden">
-        </div>
+    {{-- Conteúdo principal (deslocado pela sidebar em desktop) --}}
+    <div class="lg:ml-72 min-h-screen flex flex-col">
+        {{-- Topbar --}}
+        <header class="sticky top-0 z-20 bg-white/80 dark:bg-slate-800/80 backdrop-blur border-b border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between px-6 py-3">
+                <div class="flex items-center gap-3">
+                    <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden text-slate-600 dark:text-slate-300">
+                        <ion-icon name="menu-outline" class="text-2xl"></ion-icon>
+                    </button>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-800 dark:text-white leading-tight">
+                            @yield('page-title', 'Painel')
+                        </h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">@yield('page-subtitle', '')</p>
+                    </div>
+                </div>
 
-        {{-- Botão Mobile (Fica no Topo) --}}
-        <div class="lg:hidden fixed top-4 left-4 z-50">
-            <button @click="sidebarOpen = !sidebarOpen" 
-                    class="p-3 bg-amber-400 text-violet-700 rounded-2xl shadow-lg flex items-center justify-center">
-                <ion-icon x-show="!sidebarOpen" name="menu" class="text-2xl"></ion-icon>
-                <ion-icon x-show="sidebarOpen" name="close" class="text-2xl"></ion-icon>
-            </button>
-        </div>
-
-        <div class="pt-24 px-4 sm:px-6 lg:px-8 pb-12">
-            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">
-                
-                {{-- Sidebar Adaptável --}}
-                @if(auth('user_admin')->check())
-                <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-                    class="fixed inset-y-0 left-0 z-50 w-72 transform transition-transform duration-300 ease-in-out 
-                            lg:relative lg:translate-x-0 lg:z-0 flex-shrink-0">
-                    
-                    
-                        <div class="sticky top-24 h-[calc(100vh-120px)] px-4 lg:px-0">
-                            @component('admin._component._menu.barra_lateral') @endcomponent
-                        </div>
-                </aside>
-                @endif
-
-                {{-- Conteúdo Principal --}}
-                <main class="flex-1 min-w-0">
-                    @component('msg_feedback_session') @endcomponent
-                    @yield('conteudo')
-                </main>
+                <div class="flex items-center gap-2">
+                    <button @click="dark = !dark"
+                            class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                        <ion-icon x-show="!dark" name="moon-outline" class="text-lg"></ion-icon>
+                        <ion-icon x-show="dark" name="sunny-outline" class="text-lg"></ion-icon>
+                    </button>
+                </div>
             </div>
-        </div>
+        </header>
+
+        {{-- Flash messages --}}
+        @if(session('success') || session('error'))
+            <div class="px-6 pt-4">
+                @if(session('success'))
+                    <div class="rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 px-4 py-3 text-sm">
+                        {{ session('success') }}
+                    </div>
+                @endif
+                @if(session('error'))
+                    <div class="rounded-xl bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 px-4 py-3 text-sm">
+                        {{ session('error') }}
+                    </div>
+                @endif
+            </div>
+        @endif
+
+        <main class="flex-1 p-6">
+            @yield('conteudo')
+        </main>
+
+        <footer class="px-6 py-4 text-xs text-slate-500 dark:text-slate-500 border-t border-slate-200 dark:border-slate-700">
+            © {{ date('Y') }} Yeled — Gestão do departamento infantil.
+        </footer>
     </div>
 
-    @yield('script')
-    
-    <footer class="py-6 text-center text-slate-400 text-sm italic uppercase tracking-widest text-[10px]">
-        &copy; {{ date('Y') }} Yeled - Gestão Administrativa de Departamento Infantil
-    </footer>
+    @stack('scripts')
 </body>
 </html>
