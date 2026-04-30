@@ -76,8 +76,14 @@
             <h3 class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Status das escalas</h3>
             <div class="space-y-2">
                 @forelse($escalasPorStatus as $status => $total)
+                    @php
+                        $statusEnum = \App\Enums\StatusEscala::fromValue($status);
+                    @endphp
+
                     <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-700/50">
-                        <span class="text-sm text-slate-700 dark:text-slate-200 capitalize">{{ $status ?: 'sem status' }}</span>
+                        <span class="text-sm text-slate-700 dark:text-slate-200 capitalize">
+                            {{ $statusEnum?->label() ?? 'sem status' }}
+                        </span>
                         <span class="font-bold text-slate-800 dark:text-white">{{ $total }}</span>
                     </div>
                 @empty
