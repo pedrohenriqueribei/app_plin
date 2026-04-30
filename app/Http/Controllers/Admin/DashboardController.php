@@ -48,7 +48,7 @@ class DashboardController extends Controller
             ->select('c.nome', DB::raw('(SELECT COUNT(DISTINCT i.crianca_id) FROM inscricoes i WHERE i.classe_id = c.id) as total'))
             ->groupBy('c.id', 'c.nome')
             ->orderByDesc('total')
-            ->limit(8)
+            ->limit(4)
             ->get();
 
         // Check-ins últimos 6 meses (linha temporal)
