@@ -508,6 +508,7 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
                 Route::get('/quero_me_escalar', [EscalaProfessorController::class, 'create'])->name('create');
                 Route::post('/store', [EscalaProfessorController::class, 'store'])->name('store');
                 Route::get('{escala}/show', [EscalaProfessorController::class, 'show'])->name('show');
+                Route::delete('{escala}/destroy', [EscalaProfessorController::class, 'destroy'])->name('destroy');
                 Route::get('{escala_evento}/show', [EscalaProfessorController::class, 'showEscalaEvento'])->name('evento.show');
                 Route::patch('{escala}/confirmar', [EscalaProfessorController::class, 'confirmarEscala'])->name('confirmar');
                 Route::patch('{escala}/naoconfirmar', [EscalaProfessorController::class, 'naoConfirmarEscala'])->name('naoconfirmar');

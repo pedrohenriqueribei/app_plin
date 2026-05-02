@@ -84,6 +84,11 @@ class EscalaProfessorController extends Controller
         return view ('perfil.professor.escala.show', ['professor' => $professor, 'escala' => $escala]);
     }
 
+    //excluir escala
+    public function destroy(Professor $professor, Escala $escala) {
+        
+    }
+
     //exibi escala de evento
     public function showEscalaEvento(Professor $professor, EscalaEvento $escala_evento) {
         return view ('perfil.professor.escala.evento.show', ['professor' => $professor, 'escala_evento' => $escala_evento]);
