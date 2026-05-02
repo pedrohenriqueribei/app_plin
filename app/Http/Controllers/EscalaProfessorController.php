@@ -86,7 +86,9 @@ class EscalaProfessorController extends Controller
 
     //excluir escala
     public function destroy(Professor $professor, Escala $escala) {
-        
+        //tem que verificar se a escala é no futuro e 
+        //se foi o proprio professor que criou a escala (pode excluir)
+        //se a escala foi criada por um coordenador, o professor não pode ter permissão de excluir
     }
 
     //exibi escala de evento
