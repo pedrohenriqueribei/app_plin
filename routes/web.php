@@ -491,7 +491,7 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
     Route::post('registrar', [ProfessorLoginController::class, 'store'])->name('store');
 
     //área autenticada
-    Route::middleware('web', RedirectOnSessionTimeout::class, 'auth:professor')->group(function () {
+    Route::middleware(['web', RedirectOnSessionTimeout::class, 'auth:professor'])->group(function () {
 
         Route::prefix('{professor}')->group(function(){
 
