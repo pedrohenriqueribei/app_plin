@@ -41,7 +41,7 @@ class CoordenadorLoginController extends Controller
                 ]);
             }
 
-            return $this->redirectAfterLogin($coordenador, 'perfil.coordenador.show');
+            return $this->redirectAfterLogin($coordenador, 'perfil.coordenador.show', 'coordenador');
         }
 
         return back()->withErrors([

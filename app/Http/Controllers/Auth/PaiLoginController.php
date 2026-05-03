@@ -48,7 +48,7 @@ class PaiLoginController extends Controller
             $request->session()->regenerate();
             $pai = Auth::guard('pai')->user(); 
             
-            return $this->redirectAfterLogin($pai, 'perfil.pai.show');
+            return $this->redirectAfterLogin($pai, 'perfil.pai.show', 'pai');
         }
 
         return back()->withErrors([

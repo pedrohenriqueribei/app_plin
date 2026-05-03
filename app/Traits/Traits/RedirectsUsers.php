@@ -4,7 +4,7 @@ namespace App\Traits\Traits;
 
 trait RedirectsUsers
 {
-    protected function redirectAfterLogin($user, string $routeName)
+    protected function redirectAfterLogin($user, string $routeName, string $param = 'id')
     {
         $urlPretendida = session()->get('url.intended');
 
@@ -14,14 +14,14 @@ trait RedirectsUsers
 
             if (
                 str_contains($path, 'login') ||
-                $path === '/' // ajuste se sua home for diferente
+                $path === '/'
             ) {
                 session()->forget('url.intended');
             }
         }
 
         return redirect()->intended(
-            route($routeName, ['id' => $user->id])
+            route($routeName, [$param => $user->id])
         )->with('success', 'Usuário logado com sucesso!');
     }
 }

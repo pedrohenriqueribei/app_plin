@@ -35,7 +35,7 @@ class MaeLoginController extends Controller
             $request->session()->regenerate();
             $mae = Auth::guard('mae')->user(); 
             
-            return $this->redirectAfterLogin($mae, 'perfil.mae.show');
+            return $this->redirectAfterLogin($mae, 'perfil.mae.show', 'mae');
         }
 
         return back()->withErrors([

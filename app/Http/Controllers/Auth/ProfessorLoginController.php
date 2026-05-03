@@ -40,7 +40,7 @@ class ProfessorLoginController extends Controller
                 ]);
             }
 
-            return $this->redirectAfterLogin($professor, 'perfil.professor.show');
+            return $this->redirectAfterLogin($professor, 'perfil.professor.show', 'professor');
         }
 
         return back()->withErrors([
