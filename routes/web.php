@@ -84,6 +84,9 @@ Route::get('voltar', function() {
 
 //rota para enviar para página de check-in de uma igreja
 Route::get('igreja/{igreja}/checkin', function($igrejaId){
+    //guardar a rota
+    session(['url.intended' => url()->current()]);
+    
     //para caso login de mãe
     if(auth('mae')->check()){
         return redirect()->route('perfil.mae.checkin.index', ['igreja' => $igrejaId]);
