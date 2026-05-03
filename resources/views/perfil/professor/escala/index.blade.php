@@ -25,7 +25,7 @@
             </div>
             
             <div class="flex gap-3">
-                @if(!$professor->apoio)
+                
                     <a href="{{ route('perfil.professor.escala.create', [
                         'professor' => $professor,
                         
@@ -38,14 +38,14 @@
                         </svg>
                         Escalar-me
                     </a>
-                @endif
+                
             </div>
 
             {{-- BOTÕES DE NAVEGAÇÃO PRINCIPAIS --}}
             <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
                 <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor, 'data' => $inicioSemana->copy()->subWeek()->toDateString()]) }}"
                    class="flex items-center gap-1 px-4 py-2 bg-white text-slate-600 hover:text-purple-600 font-bold rounded-lg shadow-sm transition-all border border-slate-200 text-xs uppercase">
-                    <ion-icon name="arrow-back"></ion-icon> 
+                    <ion-icon name="arrow-back" color="primary"></ion-icon> 
                     <span class="hidden sm:inline">Anterior</span>
                 </a>
 
@@ -57,7 +57,7 @@
                 <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor, 'data' => $inicioSemana->copy()->addWeek()->toDateString()]) }}"
                    class="flex items-center gap-1 px-4 py-2 bg-white text-slate-600 hover:text-purple-600 font-bold rounded-lg shadow-sm transition-all border border-slate-200 text-xs uppercase">
                     <span class="hidden sm:inline">Próxima</span>
-                    <ion-icon name="arrow-forward text-blue-500" color="primary"></ion-icon>
+                    <ion-icon name="arrow-forward" class="text-blue-500" color="primary"></ion-icon>
                 </a>
             </div>
         </div>
@@ -95,7 +95,7 @@
                     @forelse ($cultos as $escala)
                         <div class="p-2 rounded-lg bg-blue-50 border border-blue-100 relative">
                              {{-- Botão de confirmação sutil --}}
-                             @if ($escala->status === StatusEscala::ESCALADO && $escala->professor->id == $professor->id)
+                             @if ($escala->status === StatusEscala::ESCALADO && optional($escala->professor)->id === $professor->id)
                                 <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" title="Confirmar presença na escala">
                                     @csrf @method('PATCH')
                                     <button class="absolute -top-1 -right-1 bg-amber-300 text-amber-700 p-1 rounded-full shadow-md hover:scale-110 transition-transform">
@@ -107,8 +107,8 @@
                              <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala]) }}" class="text-[12px] font-bold text-blue-700 text-center block mb-1">
                                 {{ $escala->classe->nome }}
                              </a>
-                             <p class="text-[12px] text-slate-600 font-bold">Prof. {{ $escala->professor->primeiro_nome }}</p>
-                             <p class="text-[10px] text-gray-500">Apoio: {{ $escala->apoio->primeiro_nome ?? ''}} </p>
+                             <p class="text-[12px] text-slate-600 font-bold">Prof. {{ optional($escala->professor)->primeiro_nome ?? '—' }}</p>
+                             <p class="text-[10px] text-gray-500">Apoio: {{ optional($escala->apoio)->primeiro_nome ?? '—' }} </p>
                              <p class="text-[10px] text-slate-500 font-medium">
                                 <span class="font-bold">{{ $escala->culto->nome }} </span>
                              </p>
@@ -136,6 +136,9 @@
                                 <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $semApoio]) }}" 
                                     title="Clique aqui para se escalar como apoio de sala"
                                     class="text-[12px] font-bold text-orange-700 text-center block mb-1">
+                                    <button class="mt-1 text-[10px] bg-orange-500 text-white px-2 py-1 rounded">
+                                        Me escalar como apoio
+                                    </button>
                                     {{ $semApoio->classe->nome }}
                                 </a>
                                 <p class="text-[12px] text-slate-600 font-bold">Prof. {{ $semApoio->professor->primeiro_nome }}</p>

@@ -43,7 +43,7 @@
             <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100">
                 <p class="text-xs uppercase font-black text-slate-400 mb-2">Professor Titular</p>
                 <div class="flex items-center justify-between">
-                    <p class="font-bold text-slate-700">{{ $escala->professor->nome }}</p>
+                    <p class="font-bold text-slate-700">{{ $escala->professor?->nome }}</p>
                     <span class="px-3 py-1 rounded-xl text-xs font-bold bg-{{ $escala->status->color() }}-100 text-{{ $escala->status->color() }}-700">
                         {{ $escala->status->label() }}
                     </span>
@@ -57,9 +57,13 @@
                 @if($escala->apoio)
                     <div class="flex items-center justify-between">
                         <p class="font-bold text-slate-700">{{ $escala->apoio->nome }}</p>
-                        <span class="px-3 py-1 rounded-xl text-xs font-bold bg-{{ $escala->status_apoio->color() }}-100 text-{{ $escala->status_apoio->color() }}-700">
-                            {{ $escala->status_apoio->label() }}
-                        </span>
+                        @if($escala->apoio && $escala->status_apoio)
+                            <span class="px-3 py-1 rounded-xl text-xs font-bold 
+                                bg-{{ $escala->status_apoio->color() }}-100 
+                                text-{{ $escala->status_apoio->color() }}-700">
+                                {{ $escala->status_apoio->label() }}
+                            </span>
+                        @endif
                     </div>
                 @else
                     <form action="{{ route('perfil.professor.escala.definir.apoio', ['professor' => $professor, 'escala' => $escala]) }}" method="POST">

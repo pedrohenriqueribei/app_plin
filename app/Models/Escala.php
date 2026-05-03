@@ -29,6 +29,12 @@ class Escala extends Model
         'status_apoio' => StatusEscala::class,
     ];
 
+    protected $appends = [
+        'dt_escala_formatado',
+        'status_label',
+        'nome_hora'
+    ];
+
     //data formatado
     public function getDtEscalaFormatadoAttribute()
     {
@@ -50,7 +56,7 @@ class Escala extends Model
         return $this->belongsTo(Professor::class, 'professor_id');
     }
 
-    //apoio de sala
+    //professor apoio de sala
     public function apoio()
     {
         return $this->belongsTo(Professor::class, 'professor_apoio');
@@ -59,10 +65,12 @@ class Escala extends Model
     //verifica se está dentro do horário de culto
     public function estaNoHorarioDoCulto(): bool
     {
-         // Data e hora atuais
+        if (!$this->culto || !$this->dt_escala) {
+            return false;
+        }
+
         $agora = Carbon::now();
 
-        // Combina a data da escala com o horário de início e término do culto
         $inicio = Carbon::parse($this->dt_escala->format('Y-m-d') . ' ' . $this->culto->hr_inicio);
         $fim = Carbon::parse($this->dt_escala->format('Y-m-d') . ' ' . $this->culto->hr_fim);
 
@@ -77,11 +85,11 @@ class Escala extends Model
     //formatar nome e hora
     public function getNomeHoraAttribute()
     {
-        if ($this->culto) {
-            return "{$this->culto->nome} - {$this->culto->hr_inicio}";
+        if (!$this->culto) {
+            return '-';
         }
 
-        return '-';
+        return "{$this->culto->nome} - {$this->culto->hr_inicio}";
     }
 
     // Verifica se a data da escala é anterior ao dia de hoje
@@ -105,25 +113,25 @@ class Escala extends Model
     //escalas que o professor pode alterar
     public function podeAlterarStatus(): bool
     {
-        return $this->status->isEditavel();
+        return $this->status?->isEditavel() ?? false;
     }
 
     //escalas que o professor APOIO pode alterar
     public function podeAlterarStatusApoio(): bool
     {
-        return $this->status_apoio->isEditavel();
+        return $this->status_apoio?->isEditavel() ?? false;
     }
 
     // Escalas não confirmadas
     public function scopeNaoConfirmadas($query)
     {
-        return $query->where('status', StatusEscala::NAO_CONFIRMADO);
+        return $query->where('status', StatusEscala::NAO_CONFIRMADO->value);
     }
 
     //escalas pendentes de confirmação
     public function scopeEscalados($query)
     {
-        return $query->where('status', StatusEscala::ESCALADO);
+        return $query->where('status', StatusEscala::ESCALADO->value);
     }
 
     /**
@@ -137,5 +145,20 @@ class Escala extends Model
     public function atualizador()
     {
         return $this->morphTo(null, 'updated_by_type', 'updated_by');
+    }
+
+    public function temTitular(): bool
+    {
+        return !is_null($this->professor_id);
+    }
+
+    public function temApoio(): bool
+    {
+        return !is_null($this->professor_apoio);
+    }
+
+    public function estaCompleta(): bool
+    {
+        return $this->temTitular() && $this->temApoio();
     }
 }

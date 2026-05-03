@@ -5,10 +5,12 @@ namespace App\Http\Controllers;
 use App\Enums\DiaSemana;
 use App\Enums\StatusEscala;
 use App\Http\Requests\EscalaRequest;
+use App\Models\ClasseAluno;
 use App\Models\Culto;
 use App\Models\Escala;
 use App\Models\EscalaEvento;
 use App\Models\Professor;
+use App\Services\EscalaService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -52,30 +54,26 @@ class EscalaProfessorController extends Controller
     //PROFESSOR SE ESCALAR
     public function create(Professor $professor) {
         $cultos = Culto::where('igreja_id', $professor->igreja->id)->get();
-        
-        return view('perfil.professor.escala.create', ['professor' => $professor, 'cultos' => $cultos]);
+        $classes = ClasseAluno::where('igreja_id', $professor->igreja->id)->get();
+
+        return view('perfil.professor.escala.create', ['professor' => $professor, 'cultos' => $cultos, 'classes' => $classes]);
     }
 
     //SALVAR AUTO ESCALA DE PROFESSOR
-    public function store(EscalaRequest $request, Professor $professor)
+    public function store(EscalaRequest $request, Professor $professor, EscalaService $service)
     {
         try {
-            // Os dados já chegam validados pelo EscalaRequest
-            $data = $request->validated();
-
-            // Criamos a escala
-            // O status 'Pendente' já vem do input hidden do formulário
-            Escala::create($data);
+            $service->criarOuAtualizar($request->validated(), $professor);
 
             return redirect()
                 ->route('perfil.professor.escala.index', ['professor' => $professor])
-                ->with('success', 'Sua solicitação de escala foi enviada com sucesso! Aguarde a confirmação da coordenação.');
+                ->with('success', 'Escala registrada com sucesso!');
 
         } catch (\Exception $e) {
-            return redirect()
-                ->back()
+
+            return back()
                 ->withInput()
-                ->with('error', 'Ops! Ocorreu um erro ao processar sua escala. Tente novamente em instantes.');
+                ->with('error', $e->getMessage() ?: 'Erro ao processar a escala.');
         }
     }
 
@@ -248,7 +246,8 @@ class EscalaProfessorController extends Controller
         }
 
         $escala->update([
-            'professor_apoio' => $professor->id
+            'professor_apoio' => $professor->id,
+            'status_apoio' => StatusEscala::ESCALADO
         ]);
 
         return redirect()

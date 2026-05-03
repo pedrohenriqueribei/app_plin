@@ -35,20 +35,12 @@ class EscalaRequest extends FormRequest
             'professor_id' => [
                 'nullable',
                 'exists:professores,id',
-                'required_without:professor_apoio',
-                Rule::unique('escalas')
-                    ->where(function ($query) {
-                        return $query->where('dt_escala', $this->dt_escala)
-                            ->where('culto_id', $this->culto_id)
-                            ->where('classe_id', $this->classe_id);
-                    })
-                    ->ignore($escalaId),
             ],
 
             'professor_apoio' => [
                 'nullable',
                 'exists:professores,id',
-                'required_without:professor_id',
+                
                 'different:professor_id',            ],
         ];
     }
@@ -67,16 +59,13 @@ class EscalaRequest extends FormRequest
             'classe_id.exists' => 'A classe selecionada não é válida.',
 
             'professor_id.exists' => 'O professor selecionado não é válido.',
-            'professor_id.unique' => 'Já existe uma escala para esta classe neste culto e data.',
+            
 
             'professor_apoio.exists' => 'O professor de apoio selecionado não é válido.',
             'professor_apoio.different' => 'O professor de apoio não pode ser o mesmo que o titular.',
 
             'igreja_id.required' => 'A igreja é obrigatória.',
             'igreja_id.exists' => 'A igreja selecionada é inválida.',
-
-            'professor_id.required_without' => 'Informe um professor titular ou um professor de apoio.',
-            'professor_apoio.required_without' => 'Informe um professor titular ou um professor de apoio.',
         ];
     }
 
@@ -93,7 +82,7 @@ class EscalaRequest extends FormRequest
             $dt_escala = $this->input('dt_escala');
             $cultoId = $this->input('culto_id');
             $classeId = $this->input('classe_id');
-            $professorId = $this->input('professor_id');
+            $professor = $this->route('professor');
 
             // ✅ 1. Validar dia do culto
             if ($dt_escala && $cultoId) {
@@ -112,45 +101,35 @@ class EscalaRequest extends FormRequest
                 } catch (\Exception $e) {}
             }
 
-            // ✅ 2. Professor pertence à classe (SÓ SE tiver professor)
-            if ($classeId && $professorId) {
-                $professor = Professor::with('classeAlunos')->find($professorId);
-
-                if (!$professor || !$professor->classeAlunos->contains('id', $classeId)) {
+            // ✅ 2. Professor pertence à classe (SÓ TITULAR)
+            if ($classeId && $professor && !$professor->apoio) {
+                if (!$professor->classeAlunos->contains('id', $classeId)) {
                     $validator->errors()->add('classe_id', 'Você só pode se escalar em classes das quais faz parte.');
                 }
             }
 
-            // ✅ 3. Garantir apenas UMA escala por classe/culto/data
-            if ($dt_escala && $cultoId && $classeId) {
-                $escala = $this->route('escala');
-                $escalaId = is_object($escala) ? $escala->id : $escala;
+            // ✅ 3. Validar conflito de escala
+            if ($dt_escala && $cultoId && $classeId && $professor) {
 
-                $exists = Escala::where('dt_escala', $dt_escala)
+                $escala = Escala::where('dt_escala', $dt_escala)
                     ->where('culto_id', $cultoId)
                     ->where('classe_id', $classeId)
-                    ->when($escalaId, fn($q) => $q->where('id', '!=', $escalaId))
-                    ->exists();
+                    ->first();
 
-                if ($exists) {
-                    $validator->errors()->add('classe_id', 'Já existe uma escala para essa classe neste horário.');
+                if ($escala) {
+
+                    if ($professor->apoio) {
+                        if ($escala->professor_apoio) {
+                            $validator->errors()->add('classe_id', 'Esta escala já possui um professor de apoio.');
+                        }
+                    } else {
+                        if ($escala->professor_id) {
+                            $validator->errors()->add('classe_id', 'Esta escala já possui um professor titular.');
+                        }
+                    }
                 }
             }
-
-            // ✅ 4. Professor de apoio não pode ser titular
-            if ($this->professor_id && $this->professor_apoio &&
-                $this->professor_id == $this->professor_apoio) {
-                $validator->errors()->add('professor_apoio', 'O professor de apoio não pode ser o mesmo que o titular.');
-            }
-
-            // ✅ 5. Professor de apoio não pode ser titular
-            if ($professorId) {
-                $professor = Professor::find($professorId);
-
-                if ($professor && $professor->apoio) {
-                    $validator->errors()->add('professor_id', 'Professor de apoio não pode ser titular.');
-                }
-            }
+            
         });
     }
 
