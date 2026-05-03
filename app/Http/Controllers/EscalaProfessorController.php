@@ -26,28 +26,16 @@ class EscalaProfessorController extends Controller
 
         $dias = collect(DiaSemana::cases());
 
-        $escalasCulto = Escala::with(['classe', 'culto'])
+        $escalasCulto = Escala::with(['classe', 'culto', 'professor', 'apoio'])
             ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
-            ->where(function ($query) use ($professor) {
-                $query->where('professor_id', $professor->id)
-                    ->orWhere('professor_apoio', $professor->id);
-            })
             ->get();
 
-        $escalasSemApoio = Escala::with(['classe', 'culto'])
-            ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
-            ->whereNull('professor_apoio')
-            ->get();
-
-        $escalasEvento = EscalaEvento::with(['classe', 'evento'])
-            ->where('professor_id', $professor->id)
-            ->where('professor_apoio', $professor->id)
+        $escalasEvento = EscalaEvento::with(['classe', 'evento', 'professor', 'apoio'])
             ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
             ->get();
-        
-        //dd($escalasCulto);
+       
         return view('perfil.professor.escala.index', compact(
-            'professor', 'dias', 'escalasCulto', 'escalasEvento', 'inicioSemana', 'fimSemana', 'escalasSemApoio'
+            'professor', 'dias', 'escalasCulto', 'escalasEvento', 'inicioSemana', 'fimSemana'
         ));
     }
 

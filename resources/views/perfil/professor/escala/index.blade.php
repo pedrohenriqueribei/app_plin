@@ -7,38 +7,29 @@
 @endphp
 
 @section('conteudo')
-<div class="max-w-5xl mx-auto px-4 pb-12 mt-24">
+<div class="max-w-5xl mx-auto px-4 pb-12 mt-4">
 
-    {{-- Header e Controle de Navegação Superior --}}
+    {{-- Header --}}
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6">
         <div class="flex flex-col md:flex-row items-center justify-between gap-6">
             
             <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-xl bg-purple-600 flex items-center justify-center text-white shadow-lg shadow-purple-100">
+                <div class="w-14 h-14 rounded-xl bg-purple-600 flex items-center justify-center text-white">
                     <ion-icon name="calendar" class="text-3xl"></ion-icon>
                 </div>
                 <div>
-                    <h1 class="text-2xl font-bold text-slate-800 tracking-tight">Minhas Escalas</h1>
-                    <p class="text-slate-500 text-sm font-extrabold">@if(!$professor->apoio)Professor: @endif {{ $professor->nome }}</p>
-                    @if($professor->apoio) <p class="text-yellow-600 text-sm font-medium">Apoio</p> @endif
+                    <h1 class="text-2xl font-bold text-slate-800">Minhas Escalas</h1>
+                    <p class="text-slate-500 text-sm font-extrabold">
+                        {{ $professor->nome }}
+                    </p>
                 </div>
             </div>
-            
+
             <div class="flex gap-3">
-                
-                    <a href="{{ route('perfil.professor.escala.create', [
-                        'professor' => $professor,
-                        
-                    ]) }}"
-                    class="inline-flex items-center gap-2 px-5 py-3 bg-orange-600 text-white rounded-xl font-bold hover:bg-orange-700 transition shadow-lg shadow-orange-200">
-                    
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                                d="M12 4v16m8-8H4"/>
-                        </svg>
-                        Escalar-me
-                    </a>
-                
+                <a href="{{ route('perfil.professor.escala.create', ['professor' => $professor]) }}"
+                   class="px-5 py-3 bg-orange-600 text-white rounded-xl font-bold hover:bg-orange-700">
+                    Escalar-me
+                </a>
             </div>
 
             {{-- BOTÕES DE NAVEGAÇÃO PRINCIPAIS --}}
@@ -63,7 +54,7 @@
         </div>
     </div>
 
-    {{-- Período Visual --}}
+    {{-- Período --}}
     <div class="flex items-center justify-center mb-8">
         <div class="h-px bg-slate-200 flex-1"></div>
         <div class="px-6 py-2 bg-slate-50 border border-slate-200 rounded-full text-slate-600 font-bold text-sm shadow-inner">
@@ -74,15 +65,22 @@
         <div class="h-px bg-slate-200 flex-1"></div>
     </div>
 
-    {{-- Grid de Dias (Cards Móveis) --}}
-    <div class="grid grid-cols-1 md:grid-cols-7 gap-4 mb-10">
+    {{-- Grid --}}
+    <div class="grid grid-cols-1 md:grid-cols-7 gap-4">
+
         @foreach ($dias as $i => $diaEnum)
+
             @php
-                $dataObj   = $inicioSemana->copy()->addDays($i);
+                $dataObj = $inicioSemana->copy()->addDays($i);
                 $isToday   = $dataObj->isToday();
-                $cultos    = $escalasCulto->filter(fn($e) => $e->dt_escala->format('Y-m-d') === $dataObj->format('Y-m-d'));
-                $semApoios = $escalasSemApoio->filter(fn($e) => $e->dt_escala->format('Y-m-d') === $dataObj->format('Y-m-d'));
-                $eventos   = $escalasEvento->filter(fn($e) => $e->dt_escala->format('Y-m-d') === $dataObj->format('Y-m-d'));
+
+                $escalasDoDia = $escalasCulto->filter(fn($e) =>
+                    $e->dt_escala->format('Y-m-d') === $dataObj->format('Y-m-d')
+                );
+
+                $eventosDoDia = $escalasEvento->filter(fn($e) =>
+                    $e->dt_escala->format('Y-m-d') === $dataObj->format('Y-m-d')
+                );
             @endphp
 
             <div class="group flex flex-col bg-white rounded-2xl shadow-sm border {{ $isToday ? 'border-purple-500 ring-2 ring-purple-50' : 'border-slate-200 hover:border-slate-300' }} transition-all overflow-hidden min-h-[160px]">
@@ -91,74 +89,91 @@
                     <p class="text-xl font-bold leading-none">{{ $dataObj->format('d/m') }}</p>
                 </div>
 
-                <div class="p-3 space-y-3">
-                    @forelse ($cultos as $escala)
-                        <div class="p-2 rounded-lg bg-blue-50 border border-blue-100 relative">
-                             {{-- Botão de confirmação sutil --}}
-                             @if ($escala->status === StatusEscala::ESCALADO && optional($escala->professor)->id === $professor->id)
-                                <form action="{{ route('perfil.professor.escala.confirmar', ['professor' => $professor, 'escala' => $escala]) }}" method="POST" title="Confirmar presença na escala">
-                                    @csrf @method('PATCH')
-                                    <button class="absolute -top-1 -right-1 bg-amber-300 text-amber-700 p-1 rounded-full shadow-md hover:scale-110 transition-transform">
-                                        <ion-icon name="thumbs-up"></ion-icon>
-                                    </button>
-                                </form>
-                             @endif
-                             
-                             <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala]) }}" class="text-[12px] font-bold text-blue-700 text-center block mb-1">
-                                {{ $escala->classe->nome }}
-                             </a>
-                             <p class="text-[12px] text-slate-600 font-bold">Prof. {{ optional($escala->professor)->primeiro_nome ?? '—' }}</p>
-                             <p class="text-[10px] text-gray-500">Apoio: {{ optional($escala->apoio)->primeiro_nome ?? '—' }} </p>
-                             <p class="text-[10px] text-slate-500 font-medium">
-                                <span class="font-bold">{{ $escala->culto->nome }} </span>
-                             </p>
-                             <p class="text-[10px] text-slate-500 font-medium text-center">{{ $escala->culto->hr_inicio }}</p>
-                        </div>
-                    @empty
-                        {{-- Espaço vazio para manter altura ou eventos --}}
-                    @endforelse
+                <div class="p-1 space-y-3">
+                    {{-- ESCALAS --}}
+                    @foreach ($escalasDoDia as $escala)
+                        @php
+                            $isMeu = $escala->professor_id === $professor->id || $escala->professor_apoio === $professor->id;
+                            $faltando = !$escala->professor_id || !$escala->professor_apoio;
 
-                    @foreach ($eventos as $escalaEvento)
-                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-100">
-                             <a href="{{ route('perfil.professor.escala.evento.show', ['professor' => $professor, 'escala_evento' => $escalaEvento]) }}" class="text-[10px] font-bold text-emerald-700 block mb-1">
-                                {{ $escalaEvento->classe->nome }}
-                             </a>
-                             <p class="text-[10px] text-slate-500 font-medium">
-                                <ion-icon name="flash" class="inline text-xs"></ion-icon> {{ $escalaEvento->evento->hora_inicio_formatado }}
-                             </p>
+                            if ($isMeu) {
+                                $style = 'bg-blue-50 border-blue-200 hover:bg-blue-100 text-blue-900';
+                                $badge = 'bg-blue-200 text-blue-700';
+                            } elseif ($faltando) {
+                                $style = 'bg-amber-50 border-amber-200 hover:bg-amber-100 text-amber-900';
+                                $badge = 'bg-amber-200 text-amber-700';
+                            } else {
+                                $style = 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-500';
+                                $badge = 'bg-slate-200 text-slate-600';
+                            }
+                        @endphp
+
+                        <div class="group relative rounded-xl border p-3 transition-all duration-200 shadow-sm hover:shadow-md hover:scale-105 {{ $style }}">
+                            <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $escala]) }}" class="block">
+                                
+                                {{-- Header: Nome da Classe e Badge de Horário --}}
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-sm uppercase tracking-tight leading-tight">
+                                        {{ $escala->classe->nome }}
+                                    </h4>
+                                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full {{ $badge }}">
+                                        {{ $escala->culto->hr_inicio }}
+                                    </span>
+                                </div>
+
+                                {{-- Corpo: Professores --}}
+                                <div class="space-y-1 border-t border-black/5 pt-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] uppercase font-medium opacity-60 w-8">Prof:</span>
+                                        <span class="text-xs font-semibold">
+                                            {{ optional($escala->professor)->primeiro_nome ?? '—' }}
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] uppercase font-medium opacity-60 w-8">Apoio:</span>
+                                        <span class="text-xs">
+                                            {{ optional($escala->apoio)->primeiro_nome ?? '—' }}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                {{-- Footer: Nome do Culto --}}
+                                <div class="mt-2 pt-1 text-center">
+                                    <p class="text-[10px] opacity-70">
+                                        {{ $escala->culto->nome }}
+                                    </p>
+                                </div>
+                            </a>
                         </div>
                     @endforeach
 
-                    <!-- ESCALA SEM PROFESSOR DE APOIO-->
-                    @foreach ($semApoios as $semApoio)
-                        @if($semApoio->isFuture())
-                            <div class="p-2 rounded-lg bg-orange-100 border border-orange-300">
-                                <a href="{{ route('perfil.professor.escala.turma.show', ['professor' => $professor, 'escala' => $semApoio]) }}" 
-                                    title="Clique aqui para se escalar como apoio de sala"
-                                    class="text-[12px] font-bold text-orange-700 text-center block mb-1">
-                                    <button class="mt-1 text-[10px] bg-orange-500 text-white px-2 py-1 rounded">
-                                        Me escalar como apoio
-                                    </button>
-                                    {{ $semApoio->classe->nome }}
-                                </a>
-                                <p class="text-[12px] text-slate-600 font-bold">Prof. {{ $semApoio->professor->primeiro_nome }}</p>
-                                <p class="text-[12px] text-orange-500 font-bold">Sem Apoio </p>
-                                <p class="text-[10px] text-slate-500 font-medium">
-                                <span class="font-bold">{{ $semApoio->culto->nome }} </span>
+                    {{-- EVENTOS --}}
+                    @foreach ($eventosDoDia as $evento)
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 shadow-sm">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <p class="text-xs font-bold text-emerald-800 uppercase">
+                                    {{ $evento->classe->nome }}
                                 </p>
-                                <p class="text-[10px] text-slate-500 font-medium text-center">{{ $semApoio->culto->hr_inicio }}</p>
                             </div>
-                        @endif
+                            <p class="text-[11px] text-emerald-600 font-medium ml-4">
+                                Evento • {{ $evento->evento->hora_inicio_formatado }}
+                            </p>
+                        </div>
                     @endforeach
 
-                    @if($cultos->isEmpty() && $eventos->isEmpty())
-                        <div class="h-full flex items-center justify-center opacity-10">
-                            <ion-icon name="ellipse" class="text-2xl"></ion-icon>
+                    {{-- VAZIO --}}
+                    @if($escalasDoDia->isEmpty() && $eventosDoDia->isEmpty())
+                        <div class="py-8 text-center">
+                            <p class="text-slate-300 text-sm">Nenhuma atividade agendada</p>
+                            <span class="text-2xl mt-1 block opacity-20">—</span>
                         </div>
                     @endif
                 </div>
             </div>
+
         @endforeach
+
     </div>
 
     {{-- Legenda e Botão Voltar --}}
@@ -174,7 +189,11 @@
             </div>
             <div class="flex items-center gap-2 border-l pl-4 border-gray-100">
                 <span class="w-3 h-3 bg-orange-500 rounded-full"></span>
-                <span class="text-xs font-bold text-gray-600 uppercase">Escalas sem Apoio</span>
+                <span class="text-xs font-bold text-gray-600 uppercase">Escalas sem  professor ou Apoio</span>
+            </div>
+            <div class="flex items-center gap-2 border-l pl-4 border-gray-100">
+                <span class="w-3 h-3 bg-gray-400 rounded-full"></span>
+                <span class="text-xs font-bold text-gray-600 uppercase">Escalas de outros professores</span>
             </div>
         </div>
     </div>
@@ -186,5 +205,6 @@
             Voltar ao Painel
         </a>
     </div>
+
 </div>
 @endsection
