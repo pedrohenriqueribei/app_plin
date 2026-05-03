@@ -41,7 +41,7 @@ class UserAdminRequest extends FormRequest
                 'nullable',
                 'image',
                 'mimes:jpeg,png,jpg,gif,webp',
-                'max:5120',
+                'max:10240',
                 'dimensions:min_width=100,min_height=100'
             ],
             'password' => 'required|string|min:8|confirmed', // Mínimo de 8 caracteres e confirmação do campo password_confirmation

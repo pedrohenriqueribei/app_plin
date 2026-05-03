@@ -42,7 +42,7 @@
             <label for="foto" class="text-xxs font-black uppercase tracking-widest text-slate-400">Foto de Perfil</label>
             <input type="file" name="foto" id="foto" accept="image/*" 
                 class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xxs file:font-black file:uppercase file:tracking-widest file:bg-slate-900 file:text-white hover:file:bg-indigo-600 transition-all cursor-pointer">
-            <p class="text-[10px] text-slate-400 font-medium">Formatos aceitos: JPG, PNG. Tamanho máx: 2MB</p>
+            <p class="text-[10px] text-slate-400 font-medium">Formatos aceitos: JPG, PNG. Tamanho máx: 10MB</p>
             @error('foto') <p class="text-xxs font-bold text-rose-500 uppercase mt-1">{{ $message }}</p> @enderror
         </div>
     </div>

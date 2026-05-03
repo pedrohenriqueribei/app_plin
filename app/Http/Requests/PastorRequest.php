@@ -33,7 +33,7 @@ class PastorRequest extends FormRequest
                 'nullable',
                 'image',
                 'mimes:jpeg,png,jpg,gif,webp',
-                'max:5120',
+                'max:10240',
                 'dimensions:min_width=100,min_height=100'
             ],
             'cpf'          => ['nullable', 'string', 'size:14', Rule::unique('pastores', 'cpf')],
@@ -82,7 +82,7 @@ class PastorRequest extends FormRequest
 
             'foto.image'             => 'A foto deve ser uma imagem válida (jpeg, png, jpg, gif, webp).',
             'foto.mimes'             => 'A foto deve ser do tipo: jpeg, png, jpg, gif ou webp.',
-            'foto.max'               => 'A foto não pode ter mais de 5MB.',
+            'foto.max'               => 'A foto não pode ter mais de 10MB.',
             'foto.dimensions'        => 'A foto deve ter pelo menos 100x100 pixels.',
 
             'cpf.string'             => 'O CPF deve ser um texto.',

@@ -56,7 +56,7 @@ class PaiUpdateRequest extends FormRequest
                 'nullable',
                 'image',
                 'mimes:jpeg,png,jpg,gif,webp',
-                'max:5120',
+                'max:10240',
                 'dimensions:min_width=100,min_height=100'
             ],
 
@@ -107,7 +107,7 @@ class PaiUpdateRequest extends FormRequest
 
             'foto.image' => 'O arquivo deve ser uma imagem.',
             'foto.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
-            'foto.max' => 'A imagem deve ter no máximo 5MB.',
+            'foto.max' => 'A imagem deve ter no máximo 10MB.',
 
             'password.min' => 'A senha deve ter no mínimo 8 caracteres.',
             'password.confirmed' => 'As senhas devem ser iguais.',

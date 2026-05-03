@@ -29,7 +29,7 @@ class ClasseAlunoRequest extends FormRequest
                 'nullable',
                 'image',
                 'mimes:jpeg,png,jpg,gif,webp',
-                'max:5120',
+                'max:10240',
                 'dimensions:min_width=100,min_height=100'
             ],
             
@@ -57,7 +57,7 @@ class ClasseAlunoRequest extends FormRequest
 
             'foto.image'             => 'A foto deve ser uma imagem válida (jpeg, png, jpg, gif).',
             'foto.mimes'             => 'A foto deve ser do tipo: jpeg, png, jpg, webp ou gif.',
-            'foto.max'               => 'A foto não pode ter mais de 5MB.',
+            'foto.max'               => 'A foto não pode ter mais de 10MB.',
 
             'idade_min.required' => 'O campo Idade Mínima é obrigatório.',
             'idade_min.integer' => 'O campo Idade Mínima deve ser um número inteiro.',

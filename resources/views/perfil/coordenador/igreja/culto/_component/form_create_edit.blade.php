@@ -75,7 +75,7 @@
                               file:text-[10px] file:font-black file:uppercase file:tracking-widest
                               file:bg-blue-600 file:text-white 
                               hover:file:bg-blue-700 transition-all cursor-pointer">
-                <p class="mt-2 text-[11px] text-slate-400 font-medium">Arquivos suportados: JPG, PNG. Tamanho máx: 2MB</p>
+                <p class="mt-2 text-[11px] text-slate-400 font-medium">Arquivos suportados: JPG, PNG. Tamanho máx: 10MB</p>
             </div>
         </div>
         @error('banner') <span class="text-rose-500 text-xs font-bold mt-1 ml-1">{{ $message }}</span> @enderror

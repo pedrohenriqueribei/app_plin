@@ -40,7 +40,7 @@ class CultoRequest extends FormRequest
                 'nullable',
                 'image',
                 'mimes:jpeg,png,jpg,gif,webp',
-                'max:5120',
+                'max:10240',
                 'dimensions:min_width=100,min_height=100'
             ],
             'igreja_id'     => 'required|exists:igrejas,id', 

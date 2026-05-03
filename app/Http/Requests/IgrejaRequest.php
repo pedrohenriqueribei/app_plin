@@ -35,7 +35,7 @@ class IgrejaRequest extends FormRequest
                 'nullable',
                 'image',
                 'mimes:jpeg,png,jpg,gif,webp',
-                'max:5120',
+                'max:10240',
                 'dimensions:min_width=100,min_height=100'
             ],
 
@@ -85,7 +85,7 @@ class IgrejaRequest extends FormRequest
 
             'logo.image' => 'O logo deve ser uma imagem.',
             'logo.mimes' => 'O logo deve ser um arquivo do tipo: jpeg, png, jpg ou gif.',
-            'logo.max' => 'O logo não pode ter mais que 2MB.',
+            'logo.max' => 'O logo não pode ter mais que 10MB.',
 
             'cnpj.required' => 'O CNPJ é obrigatório.',
             'cnpj.string' => 'O CNPJ deve ser um texto.',

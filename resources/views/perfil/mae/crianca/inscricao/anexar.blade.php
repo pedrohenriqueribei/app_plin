@@ -59,7 +59,7 @@
                             </svg>
                         </div>
                         <p id="file-name" class="text-sm font-bold text-slate-700">Clique ou arraste o arquivo aqui</p>
-                        <p class="text-[10px] text-slate-400 font-medium mt-1">PNG, JPG ou PDF (Máx. 2MB)</p>
+                        <p class="text-[10px] text-slate-400 font-medium mt-1">PNG, JPG ou PDF (Máx. 10MB)</p>
                     </div>
                 </div>
                 @error('comprovante')

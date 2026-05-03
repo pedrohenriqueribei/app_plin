@@ -37,7 +37,7 @@ class ProfessorRequest extends FormRequest
                 'nullable',
                 'image',
                 'mimes:jpeg,png,jpg,gif,webp',
-                'max:5120',
+                'max:10240',
                 'dimensions:min_width=100,min_height=100'
             ],
             'cpf' => [
@@ -82,7 +82,7 @@ class ProfessorRequest extends FormRequest
 
             'foto.image'             => 'A foto deve ser uma imagem válida (jpeg, png, jpg, gif).',
             'foto.mimes'             => 'A foto deve ser do tipo: jpeg, png, jpg ou gif.',
-            'foto.max'               => 'A foto não pode ter mais de 2MB.',
+            'foto.max'               => 'A foto não pode ter mais de 10MB.',
 
             'cpf.required'           => 'O CPF é obrigatório.',
             'cpf.string'             => 'O CPF deve ser um texto.',

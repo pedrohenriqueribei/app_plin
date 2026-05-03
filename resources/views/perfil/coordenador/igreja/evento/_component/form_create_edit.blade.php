@@ -175,7 +175,7 @@
             <div class="flex-1 w-full text-center md:text-left">
                 <input type="file" name="banner" id="banner" accept="image/*" onchange="previewImage(event)"
                        class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-6 file:rounded-full file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-green-600 file:text-white hover:file:bg-green-700 transition-all cursor-pointer">
-                <p class="mt-2 text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Não carregar para manter o atual • Máx: 2MB</p>
+                <p class="mt-2 text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Não carregar para manter o atual • Máx: 10MB</p>
             </div>
         </div>
     </div>
