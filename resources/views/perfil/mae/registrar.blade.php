@@ -47,7 +47,7 @@
 
                 {{-- Ações de Finalização --}}
                 <div class="pt-8 flex flex-col items-center space-y-5">
-                    <button type="submit" class="w-full md:w-auto px-16 py-5 bg-rose-500 text-white rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-lg shadow-rose-200 hover:bg-rose-600 hover:-translate-y-1 transition-all flex items-center justify-center gap-3 active:scale-95">
+                    <button type="submit" onclick="this.disabled=true; this.form.submit();" class="w-full md:w-auto px-16 py-5 bg-rose-500 text-white rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-lg shadow-rose-200 hover:bg-rose-600 hover:-translate-y-1 transition-all flex items-center justify-center gap-3 active:scale-95">
                         <ion-icon name="heart" class="text-lg"></ion-icon>
                         Concluir meu Cadastro
                     </button>
