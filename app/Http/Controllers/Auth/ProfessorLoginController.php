@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Auth;
 
 use App\Enums\Sexo;
 use App\Http\Controllers\Controller;
+use App\Traits\Traits\RedirectsUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class ProfessorLoginController extends Controller
 {
+    use RedirectsUsers;
+
     //formulário de login
     public function login() : View {
         return view('auth.professor-login');
@@ -37,7 +40,7 @@ class ProfessorLoginController extends Controller
                 ]);
             }
 
-            return $this->redirectAposLoginProfessor($professor);
+            return $this->redirectAfterLogin($professor, 'perfil.professor.show');
         }
 
         return back()->withErrors([
@@ -54,28 +57,5 @@ class ProfessorLoginController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('home');
-    }
-
-    /**
-     * Define para onde redirecionar, evitando loops em rotas de login.
-     */
-    private function redirectAposLoginprofessor($professor)
-    {
-        $urlPretendida = session()->get('url.intended');
-
-        if ($urlPretendida && str_contains($urlPretendida, route('home'))) {
-            session()->forget('url.intended');
-        }
-
-
-        if($professor->sexo === Sexo::MASCULINO) {
-            // O redirecionamento acontece aqui dentro agora
-            return redirect()->intended(route('perfil.professor.show', ['professor' => $professor->id]))
-                            ->with('success', 'Usuário logado com sucesso!');
-        } else {
-            // O redirecionamento acontece aqui dentro agora
-            return redirect()->intended(route('perfil.professor.show', ['professor' => $professor->id]))
-                            ->with('success', 'Usuária logada com sucesso!');
-        }
     }
 }
