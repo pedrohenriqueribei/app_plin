@@ -8,6 +8,7 @@ use App\Services\MaeService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\RateLimiter;
 
 class MaeLoginController extends Controller
 {
@@ -70,12 +71,20 @@ class MaeLoginController extends Controller
     {
         $urlPretendida = session()->get('url.intended');
 
-        if ($urlPretendida && str_contains($urlPretendida, route('home'))) {
-            session()->forget('url.intended');
+        if ($urlPretendida) {
+
+            $path = parse_url($urlPretendida, PHP_URL_PATH);
+
+            if (
+                str_contains($path, 'login') ||
+                $path === '/' // ou ajuste para sua home real
+            ) {
+                session()->forget('url.intended');
+            }
         }
 
-        // O redirecionamento acontece aqui dentro agora
-        return redirect()->intended(route('perfil.mae.show', ['mae' => $mae->id]))
-                        ->with('success', 'Usuária logada com sucesso!');
+        return redirect()->intended(
+            route('perfil.mae.show', ['mae' => $mae->id])
+        )->with('success', 'Usuária logada com sucesso!');
     }
 }

@@ -113,7 +113,7 @@ class MaeService
             |--------------------------------------------------------------------------
             */
             if ($request->filled('password')) {
-                $data['password'] = Hash::make($request->password);
+                $data['password'] = $request->password;
             } else {
                 unset($data['password']);
             }
