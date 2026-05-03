@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\PaiController;
 use App\Http\Requests\PaiStoreRequest;
 use App\Services\PaiService;
 use App\Traits\Traits\RedirectsUsers;

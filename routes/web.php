@@ -148,7 +148,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
     Route::get('registrar',[UserAdminLoginController::class, 'registrarUserAdmin'])->name('registrar');
     Route::post('store',[UserAdminLoginController::class, 'store'])->name('store');
     Route::get('login', [UserAdminLoginController::class, 'showLoginForm'])->name('login');
-    Route::post('login', [UserAdminLoginController::class, 'autenticar'])->name('login.submit');
+    Route::post('login', [UserAdminLoginController::class, 'autenticar'])->name('login.submit')->middleware('throttle:5,1');
     Route::get('logout', [UserAdminLoginController::class, 'logout'])->name('logout');
     
     Route::middleware(['auth:user_admin'])->group(function () {
@@ -197,7 +197,7 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
     Route::post('login', [MaeLoginController::class, 'login'])->name('login.submit');
     Route::get('logout', [MaeLoginController::class, 'logout'])->name('logout');
     Route::get('registrar', [MaeLoginController::class, 'registroDeMae'])->name('registrar');
-    Route::post('registrar', [MaeLoginController::class, 'store'])->name('store');
+    Route::post('registrar', [MaeLoginController::class, 'store'])->name('store')->middleware('throttle:5,1');
     
     Route::get('boas_vindas_de_mae', [MaeLoginController::class,'boasvindas']);
     //Route::get('index/{mae}', [PerfilMaeController::class, 'index'])->name('index')->middleware('auth:mae');
@@ -246,7 +246,7 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
     Route::post('registrar', [PaiLoginController::class, 'store'])->name('store');
 
     Route::get('login', [PaiLoginController::class, 'showLoginForm'])->name('login');
-    Route::post('login', [PaiLoginController::class, 'login'])->name('login.submit');
+    Route::post('login', [PaiLoginController::class, 'login'])->name('login.submit')->middleware('throttle:5,1');
     Route::get('logout', [PaiLoginController::class, 'logout'])->name('logout');
 
     // Área autenticada
@@ -295,7 +295,7 @@ Route::prefix('perfil/coordenador')
         
     // Login e logout
     Route::get('login', [CoordenadorLoginController::class, 'login'])->name('login');
-    Route::post('login', [CoordenadorLoginController::class, 'autenticar'])->name('login.submit');
+    Route::post('login', [CoordenadorLoginController::class, 'autenticar'])->name('login.submit')->middleware('throttle:5,1');
     Route::get('logout', [CoordenadorLoginController::class, 'logout'])->name('logout');
     
     // Área autenticada
