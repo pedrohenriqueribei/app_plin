@@ -126,6 +126,9 @@ Route::get('home', [HomeController::class, 'home'])->name('home');
 Route::get('boas_vindas', function(){
     return view('boas_vindas');
 })->name('boas_vindas');
+Route::get('quero-organizar-meu-ministerio-infantil', function(){
+    return view('landing');
+})->name('landing.page');
 Route::get('/igreja/{igreja}/departamentoMidia', [DepartamentoMidiaController::class, 'acionarResponsaveis'])->name('departamento.midia.chamadas');
 Route::get('/igreja/{igreja}/departamentoMidia/checkin/{check_in}/acionamento/{chamada}', [DepartamentoMidiaController::class, 'show'])->name('departamento.midia.chamadas.show');
 
