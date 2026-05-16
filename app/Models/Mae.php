@@ -58,6 +58,14 @@ class Mae extends Authenticatable
         return $this->hasOne(Endereco::class);
     }
 
+    public function tarefasConcluidas()
+    {
+        return $this->morphMany(
+            DevocionalTarefaConcluida::class,
+            'responsavel'
+        );
+    }
+
     //idade
     public function getIdadeAttribute()
     {

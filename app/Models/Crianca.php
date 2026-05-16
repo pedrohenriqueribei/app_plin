@@ -87,6 +87,14 @@ class Crianca extends Model
             ->first();
     }
 
+    /**
+     * Tarefas concluídas da criança
+     */
+    public function tarefasConcluidas()
+    {
+        return $this->hasMany(DevocionalTarefaConcluida::class);
+    }
+
 
     //gerar a idade 
     public function getIdadeAttribute()

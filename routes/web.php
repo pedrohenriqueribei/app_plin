@@ -24,6 +24,7 @@ use App\Http\Controllers\CuidadosEmCheckins;
 use App\Http\Controllers\CultoController;
 use App\Http\Controllers\DepartamentoInfantilController;
 use App\Http\Controllers\DepartamentoMidiaController;
+use App\Http\Controllers\DevocionalController;
 use App\Http\Controllers\EquipeController;
 use App\Http\Controllers\EscalaController;
 use App\Http\Controllers\EscalaEventoController;
@@ -341,12 +342,22 @@ Route::prefix('perfil/coordenador')
                 Route::get('{igreja}/aniversarios', [PerfilCoordenadorController::class, 'aniversariantesMes'])->name('aniversarios');
 
                 //gestão da coordenação
-                    Route::prefix('{igreja}/coordenacao')->name('coordenacao.')->controller(CoordenacaoDepartamentoInfantilController::class)->group(function(){
+                Route::prefix('{igreja}/coordenacao')->name('coordenacao.')->controller(CoordenacaoDepartamentoInfantilController::class)->group(function(){
+                    Route::get('/', 'index')->name('index');
+                    Route::get('/nossas-criancas', 'criancas')->name('criancas.index');
+                    Route::get('/show/crianca/{crianca}', 'criancaShow')->name('criancas.show');
+                    Route::get('/imagem-negada', 'criancasUsoImagemNegada')->name('criancas.imagem.negada');
+
+                    //devocionais
+                    Route::prefix('/devocional')->name('devocional.')->controller(DevocionalController::class)->group(function(){
                         Route::get('/', 'index')->name('index');
-                        Route::get('/nossas-criancas', 'criancas')->name('criancas.index');
-                        Route::get('/show/crianca/{crianca}', 'criancaShow')->name('criancas.show');
-                        Route::get('/imagem-negada', 'criancasUsoImagemNegada')->name('criancas.imagem.negada');
+                        Route::get('/create', 'create')->name('create');
+                        Route::post('/store', 'store')->name('store');
+                        Route::get('/show/{devocional}', 'show')->name('show');
+                        Route::get('/edit/{devocional}', 'edit')->name('edit');
+                        Route::delete('/excluir/{devocional}', 'destroy')->name('destroy');
                     });
+                });
 
                 //cultos da igreja
                 Route::prefix('{igreja}/culto')->name('culto.')->group(function () {
