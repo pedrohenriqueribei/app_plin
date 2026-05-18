@@ -130,30 +130,30 @@
                                             <td class="py-4 px-2">
                                                 <div class="flex items-center">
                                                     @if($checkin->crianca->foto)
-                                                        <img src="{{ asset('storage/' . $checkin->crianca->foto) }}" class="w-10 h-10 rounded-full object-cover mr-3 ring-2 ring-white shadow-sm group-hover:scale-110 transition-transform">
+                                                        <img src="{{ asset('storage/' . $checkin->crianca?->foto) }}" class="w-10 h-10 rounded-full object-cover mr-3 ring-2 ring-white shadow-sm group-hover:scale-110 transition-transform">
                                                     @else
                                                         <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mr-3 font-black text-gray-400 text-xs">
-                                                            {{ substr($checkin->crianca->nome, 0, 1) }}
+                                                            {{ substr($checkin->crianca?->nome, 0, 1) }}
                                                         </div>
                                                     @endif
                                                     <a href="{{ route('perfil.coordenador.igreja.checkin.crianca.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'check_in' => $checkin]) }}" 
                                                        class="text-sm font-bold text-gray-700 hover:text-green-600">
-                                                        {{ $checkin->crianca->nome }}
+                                                        {{ $checkin->crianca?->nome }}
                                                     </a>
                                                 </div>
                                             </td>
                                             <td class="py-4 text-center">
-                                                <span class="px-2 py-1 bg-gray-100 rounded-lg text-[10px] font-black text-gray-500 uppercase">{{ $checkin->crianca->idade }} anos</span>
+                                                <span class="px-2 py-1 bg-gray-100 rounded-lg text-[10px] font-black text-gray-500 uppercase">{{ $checkin->crianca?->idade }} anos</span>
                                             </td>
                                             <td class="py-4 text-center">
                                                 <span 
                                                     @class([
                                                         'px-2 py-1 rounded-lg text-[10px] font-black uppercase',
-                                                        'bg-blue-100 text-blue-500' => $checkin->crianca->sexo == 'M',
-                                                        'bg-pink-200 text-pink-500' => $checkin->crianca->sexo != 'M',
+                                                        'bg-blue-100 text-blue-500' => $checkin->crianca?->sexo == 'M',
+                                                        'bg-pink-200 text-pink-500' => $checkin->crianca?->sexo != 'M',
                                                     ])
                                                 >
-                                                    {{ $checkin->crianca->sexo_enum }}
+                                                    {{ $checkin->crianca?->sexo_enum }}
                                                 </span>
                                             </td>
                                             <td class="py-4">
@@ -168,7 +168,7 @@
                                                 </div>
                                             </td>
                                             <td class="py-4 text-xs font-medium text-gray-500">
-                                                {{ $checkin->mae->nome ?? $checkin->pai->nome }}
+                                                {{ $checkin->mae?->nome ?? $checkin->pai?->nome }}
                                             </td>
                                             <td class="py-4 text-right">
                                                 <span class="text-[10px] font-black text-blue-500">{{ $checkin->created_at->format('H:i') }}</span>
