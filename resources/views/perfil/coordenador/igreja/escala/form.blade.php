@@ -77,7 +77,7 @@
                 <!-- PROFESSOR TITULAR -->
                 <div class="space-y-2">
                     <label for="professor_id" class="text-[11px] font-black text-gray-500 uppercase tracking-wider ml-1">Professor Principal</label>
-                    <select id="professor_id" name="professor_id" required 
+                    <select id="professor_id" name="professor_id"  
                         class="w-full bg-gray-50 border-none rounded-2xl px-4 py-3 text-gray-700 font-medium focus:ring-2 focus:ring-green-500/20 transition-all border-2 border-transparent focus:border-green-100">
                         <option value="">Selecione um(a) professor(a)</option>
                         @foreach($professores as $professor)
