@@ -169,7 +169,11 @@
                                             Faltou
                                         </button>
                                     </form>
-                                    @endif
+                                    @else
+                                    <div class="p-4 rounded-3xl border-2 border-dashed border-slate-100 flex flex-col items-center justify-center text-center">
+                                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Sem Professor Definido</p>
+                                    </div>
+                                @endif
                                 </div>
                             </div>
 
