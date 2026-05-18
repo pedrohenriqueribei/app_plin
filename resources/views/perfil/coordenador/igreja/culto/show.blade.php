@@ -92,25 +92,25 @@
                     @forelse ($culto->checkins as $checkin)
                         <tr class="hover:bg-blue-50/50 transition-colors">
                             <td class="px-6 py-4">
-                                <span class="font-bold text-slate-700 block">{{ $checkin->crianca->nome }}</span>
+                                <span class="font-bold text-slate-700 block">{{ $checkin->crianca?->nome }}</span>
                             </td>
                             <td class="px-6 py-4 text-center">
                                 <div class="flex flex-col gap-1 items-center">
-                                    <span class="text-xs font-bold text-slate-500">{{ $checkin->crianca->idade }} anos</span>
+                                    <span class="text-xs font-bold text-slate-500">{{ $checkin->crianca?->idade }} anos</span>
                                     <span class="px-2 py-0.5 {{ $checkin->crianca->sexo_enum == 'Feminino' ? 'bg-rose-100 text-rose-600' : 'bg-blue-100 text-blue-600' }} text-[9px] font-black uppercase rounded-full">
-                                        {{ $checkin->crianca->sexo_enum }}
+                                        {{ $checkin->crianca?->sexo_enum }}
                                     </span>
                                 </div>
                             </td>
                             <td class="px-6 py-4">
                                 <span class="text-sm text-slate-600 font-medium">
                                     <ion-icon name="person-circle" class="align-middle mr-1"></ion-icon>
-                                    {{ $checkin->mae->nome ?? $checkin->pai->nome ?? 'Não informado' }}
+                                    {{ $checkin->mae?->nome ?? $checkin->pai?->nome ?? 'Não informado' }}
                                 </span>
                             </td>
                             <td class="px-6 py-4">
                                 <span class="text-xs font-bold text-slate-500 block">
-                                    {{ $checkin->created_at->format('d/m/Y') }}
+                                    {{ optional($checkin->created_at)->format('d/m/Y') }}
                                 </span>
                                 <span class="text-[10px] text-slate-400">{{ $checkin->created_at->format('H:i') }}</span>
                             </td>
