@@ -146,7 +146,7 @@
                                 <div class="flex justify-between items-start mb-4">
                                     <div>
                                         <p class="text-[9px] font-black uppercase text-slate-400 tracking-widest mb-1">Professor Titular</p>
-                                        <p class="font-black text-slate-700 leading-tight">{{ $escala->professor->nome }}</p>
+                                        <p class="font-black text-slate-700 leading-tight">{{ $escala->professor?->nome }}</p>
                                     </div>
                                     <span class="px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-tighter shadow-sm
                                         bg-{{ $escala->status?->color() }}-100 text-{{ $escala->status?->color() }}-700 border border-{{ $escala->status?->color() }}-200">
@@ -156,6 +156,7 @@
 
                                 {{-- AÇÕES TITULAR --}}
                                 <div class="flex gap-2">
+                                    @if($escala->professor)
                                     <form action="{{ route('perfil.coordenador.igreja.escala.lancar.presenca', ['escala' => $escala ,'coordenador' => $coordenador, 'igreja' => $igreja, 'professor' => $escala->professor]) }}" method="post" class="flex-1">
                                         @csrf @method('PATCH')
                                         <button class="w-full py-2.5 bg-white text-emerald-600 text-[10px] font-black uppercase tracking-widest rounded-xl shadow-sm border border-emerald-100 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all active:scale-95">
@@ -168,6 +169,7 @@
                                             Faltou
                                         </button>
                                     </form>
+                                    @endif
                                 </div>
                             </div>
 
