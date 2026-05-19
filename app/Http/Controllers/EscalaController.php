@@ -12,6 +12,7 @@ use App\Models\EscalaEvento;
 use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Professor;
+use App\Services\EscalaCoordenadorService;
 use App\Services\EscalaService;
 use Carbon\Carbon;
 use DragonCode\Contracts\Cashier\Auth\Auth;
@@ -119,7 +120,7 @@ class EscalaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(EscalaRequest $request, Coordenador $coordenador, Igreja $igreja, EscalaService $escalaService)
+    public function store(EscalaRequest $request, Coordenador $coordenador, Igreja $igreja, EscalaCoordenadorService $escalaService)
     {
         //validação
         $dados = $request->validated();
@@ -132,7 +133,7 @@ class EscalaController extends Controller
         }
 
         try {
-            $escalaService->criarOuAtualizar($dados, $professor);
+            $escalaService->criarOuAtualizar($dados);
 
             return redirect()->route('perfil.coordenador.igreja.escala.index', [
                 'coordenador' => $coordenador,
@@ -159,7 +160,7 @@ class EscalaController extends Controller
             }
         ]);
 
-        $escalas = Escala::with(['classe', 'professor'])
+        $escalasDoDia = Escala::with(['classe', 'professor'])
             ->whereDate('dt_escala', $data)
             ->where('culto_id', $culto->id)
             ->where('igreja_id', $igreja->id)
@@ -168,8 +169,8 @@ class EscalaController extends Controller
         $capacidade=0;
         //dd($culto->checkins->count());
 
-        foreach($escalas as $escala){
-            $capacidade += $escala->classe->capacidade_max;
+        foreach($escalasDoDia as $escalaDia){
+            $capacidade += $escalaDia->classe->capacidade_max;
         }
         
         if ($culto->checkins->count() > 0) {
@@ -207,25 +208,29 @@ class EscalaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(EscalaRequest $request, Coordenador $coordenador, Igreja $igreja, Escala $escala)
-    {
-        //validação
-        $dados = $request->validated();
+    public function update(
+        EscalaRequest $request,
+        Coordenador $coordenador,
+        Igreja $igreja,
+        Escala $escala,
+        EscalaCoordenadorService $service
+    ) {
 
-        //se tiver sido escalado apoio, o status do apoio será escalado, senão iniciado
-        if($dados['professor_apoio']){
-            $dados['status_apoio'] = StatusEscala::ESCALADO;
+        try {
+
+            $service->atualizar($escala, $request->validated());
+
+            return redirect()->route('perfil.coordenador.igreja.escala.index', [
+                'coordenador' => $coordenador,
+                'igreja' => $igreja
+            ])->with('success', 'Escala atualizada com sucesso!!');
+
+        } catch (\Exception $e) {
+
+            return back()
+                ->withInput()
+                ->with('error', $e->getMessage());
         }
-        else {
-            $dados['status_apoio'] = StatusEscala::INICIADO;
-        } 
-
-        $escala->update($dados);
-
-        return redirect()->route('perfil.coordenador.igreja.escala.index',[
-            'coordenador' => $coordenador,
-            'igreja' => $igreja
-        ])->with('success','Escala atualizada com sucesso!!');
     }
 
     /**
