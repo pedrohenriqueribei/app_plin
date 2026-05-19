@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\StatusEscala;
+use App\Http\Requests\EscalaCoordenadorRequest;
 use App\Http\Requests\EscalaRequest;
 use App\Models\ClasseAluno;
 use App\Models\Coordenador;
@@ -120,7 +121,7 @@ class EscalaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(EscalaRequest $request, Coordenador $coordenador, Igreja $igreja, EscalaCoordenadorService $escalaService)
+    public function store(EscalaCoordenadorRequest $request, Coordenador $coordenador, Igreja $igreja, EscalaCoordenadorService $escalaService)
     {
         //validação
         $dados = $request->validated();
@@ -179,7 +180,7 @@ class EscalaController extends Controller
             $capacidade = 0; 
         }
 
-        return view('perfil.coordenador.igreja.escala.show', compact('coordenador', 'igreja','data', 'culto', 'escalas', 'capacidade'));
+        return view('perfil.coordenador.igreja.escala.show', compact('coordenador', 'igreja','data', 'culto', 'escalasDoDia', 'capacidade'));
     }
 
     /**
@@ -209,7 +210,7 @@ class EscalaController extends Controller
      * Update the specified resource in storage.
      */
     public function update(
-        EscalaRequest $request,
+        EscalaCoordenadorRequest $request,
         Coordenador $coordenador,
         Igreja $igreja,
         Escala $escala,
@@ -339,7 +340,7 @@ class EscalaController extends Controller
         ]);
     }
     //atualização de substituição de professor
-    public function updateSubstituir (EscalaRequest $request, Coordenador $coordenador, Igreja $igreja, Escala $escala) {
+    public function updateSubstituir (EscalaCoordenadorRequest $request, Coordenador $coordenador, Igreja $igreja, Escala $escala) {
         //não atualizar o status da escala se for igual a ausente para gerenciar as faltas
         if($escala->status != StatusEscala::AUSENTE) {
             $escala->status = StatusEscala::SUBSTITUIDO;

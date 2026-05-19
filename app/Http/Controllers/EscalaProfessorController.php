@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\DiaSemana;
 use App\Enums\StatusEscala;
+use App\Http\Requests\EscalaProfessorRequest;
 use App\Http\Requests\EscalaRequest;
 use App\Models\ClasseAluno;
 use App\Models\Culto;
@@ -49,7 +50,7 @@ class EscalaProfessorController extends Controller
     }
 
     //SALVAR AUTO ESCALA DE PROFESSOR
-    public function store(EscalaRequest $request, Professor $professor, EscalaProfessorService $service)
+    public function store(EscalaProfessorRequest $request, Professor $professor, EscalaProfessorService $service)
     {
         try {
             $service->criarOuAtualizar($request->validated(), $professor);

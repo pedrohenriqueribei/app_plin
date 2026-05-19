@@ -5,13 +5,11 @@ namespace App\Http\Requests;
 use App\Enums\StatusEscala;
 use App\Models\Culto;
 use App\Models\Escala;
-use App\Models\Professor;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
-class EscalaRequest extends FormRequest
+class EscalaProfessorRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -20,9 +18,6 @@ class EscalaRequest extends FormRequest
 
     public function rules(): array
     {
-        $escala = $this->route('escala');
-        $escalaId = is_object($escala) ? $escala->id : $escala;
-
         return [
             'dt_escala' => ['required', 'date', 'date_format:Y-m-d'],
             'culto_id' => ['required', 'exists:cultos,id'],
@@ -30,22 +25,10 @@ class EscalaRequest extends FormRequest
             'igreja_id' => ['required', 'exists:igrejas,id'],
 
             'status' => ['nullable', new Enum(StatusEscala::class)],
-
-            // 🔥 AQUI ESTÁ A CORREÇÃO PRINCIPAL
-            'professor_id' => [
-                'nullable',
-                'exists:professores,id',
-            ],
-
-            'professor_apoio' => [
-                'nullable',
-                'exists:professores,id',
-                
-                'different:professor_id',            ],
         ];
     }
 
-    public function messages()
+    public function messages(): array
     {
         return [
             'dt_escala.required' => 'A data da escala é obrigatória.',
@@ -58,12 +41,6 @@ class EscalaRequest extends FormRequest
             'classe_id.required' => 'Selecione uma classe.',
             'classe_id.exists' => 'A classe selecionada não é válida.',
 
-            'professor_id.exists' => 'O professor selecionado não é válido.',
-            
-
-            'professor_apoio.exists' => 'O professor de apoio selecionado não é válido.',
-            'professor_apoio.different' => 'O professor de apoio não pode ser o mesmo que o titular.',
-
             'igreja_id.required' => 'A igreja é obrigatória.',
             'igreja_id.exists' => 'A igreja selecionada é inválida.',
         ];
@@ -75,6 +52,7 @@ class EscalaRequest extends FormRequest
 
             $status = $this->input('status');
 
+            // Status negativos ignoram validações de escala
             if ($status !== null && StatusEscala::isNegativo((int)$status)) {
                 return;
             }
@@ -82,68 +60,88 @@ class EscalaRequest extends FormRequest
             $dt_escala = $this->input('dt_escala');
             $cultoId = $this->input('culto_id');
             $classeId = $this->input('classe_id');
+
             $professor = $this->route('professor');
 
-            // ✅ 1. Validar dia do culto
+            $escalaRoute = $this->route('escala');
+            $escalaId = is_object($escalaRoute)
+                ? $escalaRoute->id
+                : $escalaRoute;
+
+            // Validar dia do culto
             if ($dt_escala && $cultoId) {
+
                 try {
+
                     $dataCarbon = Carbon::parse($dt_escala);
                     $culto = Culto::find($cultoId);
 
                     if ($culto) {
+
                         $diaSemanaForm = $dataCarbon->dayOfWeek;
                         $diaSemanaCulto = $culto->dia_da_semana->numero();
 
-                        if ($diaSemanaCulto !== -1 && $diaSemanaForm !== $diaSemanaCulto) {
-                            $validator->errors()->add('dt_escala', 'Este culto não acontece neste dia da semana.');
+                        if (
+                            $diaSemanaCulto !== -1 &&
+                            $diaSemanaForm !== $diaSemanaCulto
+                        ) {
+                            $validator->errors()->add(
+                                'dt_escala',
+                                'Este culto não acontece neste dia da semana.'
+                            );
                         }
                     }
+
                 } catch (\Exception $e) {}
             }
 
-            // ✅ 2. Professor pertence à classe (SÓ TITULAR)
+            // Professor pertence à classe
             if ($classeId && $professor && !$professor->apoio) {
+
                 if (!$professor->classeAlunos->contains('id', $classeId)) {
-                    $validator->errors()->add('classe_id', 'Você só pode se escalar em classes das quais faz parte.');
+
+                    $validator->errors()->add(
+                        'classe_id',
+                        'Você só pode se escalar em classes das quais faz parte.'
+                    );
                 }
             }
 
-            // ✅ 3. Validar conflito de escala
+            // Validar conflito de escala
             if ($dt_escala && $cultoId && $classeId && $professor) {
 
                 $escala = Escala::where('dt_escala', $dt_escala)
                     ->where('culto_id', $cultoId)
                     ->where('classe_id', $classeId)
+                    ->when($escalaId, function ($query) use ($escalaId) {
+                        $query->where('id', '!=', $escalaId);
+                    })
                     ->first();
 
                 if ($escala) {
 
                     if ($professor->apoio) {
+
                         if ($escala->professor_apoio) {
-                            $validator->errors()->add('classe_id', 'Esta escala já possui um professor de apoio.');
+
+                            $validator->errors()->add(
+                                'classe_id',
+                                'Esta escala já possui um professor de apoio.'
+                            );
                         }
+
                     } else {
+
                         if ($escala->professor_id) {
-                            $validator->errors()->add('classe_id', 'Esta escala já possui um professor titular.');
+
+                            $validator->errors()->add(
+                                'classe_id',
+                                'Esta escala já possui um professor titular.'
+                            );
                         }
                     }
                 }
             }
-            
         });
-    }
-
-    protected function converterDiaSemana(string $dia): int
-    {
-        return match(strtolower(trim($dia))) {
-            'domingo' => 0,
-            'segunda', 'segunda-feira' => 1,
-            'terça', 'terça-feira', 'terca', 'terca-feira' => 2,
-            'quarta', 'quarta-feira' => 3,
-            'quinta', 'quinta-feira' => 4,
-            'sexta', 'sexta-feira' => 5,
-            'sábado', 'sabado' => 6,
-            default => -1,
-        };
     }
 }

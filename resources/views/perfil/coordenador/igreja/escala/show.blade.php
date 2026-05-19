@@ -79,7 +79,7 @@
             </div>
             <div class="p-6 border-r border-slate-100 text-center">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Professores</p>
-                <p class="text-2xl font-black text-slate-700">{{ $escalas->count() }}</p>
+                <p class="text-2xl font-black text-slate-700">{{ $escalasDoDia->count() }}</p>
             </div>
             <div class="p-6 border-r border-slate-100 text-center">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Capacidade de crianças</p>
@@ -115,13 +115,13 @@
             </div>
             
             <span class="px-4 py-1.5 bg-slate-100 text-slate-500 rounded-2xl text-[10px] font-black uppercase tracking-widest border border-slate-200">
-                {{ $escalas->count() }} Classes Escaladas
+                {{ $escalasDoDia->count() }} Classes Escaladas
             </span>
         </div>
 
-        @if($escalas->count())
+        @if($escalasDoDia->count())
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                @foreach($escalas as $escala)
+                @foreach($escalasDoDia as $escala)
                     <div class="group bg-white border border-slate-100 rounded-[2.5rem] p-6 shadow-xl shadow-slate-200/40 hover:shadow-indigo-100/50 transition-all duration-500 hover:-translate-y-1">
                         
                         {{-- HEADER DO CARD: CLASSE --}}
