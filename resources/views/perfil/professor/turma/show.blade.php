@@ -282,3 +282,24 @@
 
 </main>
 @endsection
+
+@section('scripts')
+
+<script>
+document.getElementById('crianca_input').addEventListener('input', function() {
+    const valor = this.value;
+    const options = document.getElementById('criancas-list').options;
+    let id = '';
+
+    for (let i = 0; i < options.length; i++) {
+        if (options[i].value === valor) {
+            id = options[i].dataset.id;
+            break;
+        }
+    }
+
+    document.getElementById('crianca_id').value = id;
+});
+</script>
+
+@endsection
