@@ -12,6 +12,7 @@ use App\Models\EscalaEvento;
 use App\Models\Evento;
 use App\Models\Igreja;
 use App\Models\Professor;
+use App\Services\EscalaService;
 use Carbon\Carbon;
 use DragonCode\Contracts\Cashier\Auth\Auth;
 use Illuminate\Http\Request;
@@ -118,29 +119,28 @@ class EscalaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(EscalaRequest $request, Coordenador $coordenador, Igreja $igreja)
+    public function store(EscalaRequest $request, Coordenador $coordenador, Igreja $igreja, EscalaService $escalaService)
     {
         //validação
         $dados = $request->validated();
 
-        // Se 'presente' não veio marcado
-        $dados['status'] = StatusEscala::ESCALADO;
-        $dados['igreja_id'] = $igreja->id;
-
-        //se tiver sido escalado apoio, o status do apoio será escalado, senão iniciado
-        if($dados['professor_apoio']){
-            $dados['status_apoio'] = StatusEscala::ESCALADO;
+        if($dados['professor_id']){
+            $professor = Professor::findOrFail($dados['professor_id']);
         }
         else {
-            $dados['status_apoio'] = StatusEscala::INICIADO;
+            $professor = Professor::findOrFail($dados['professor_apoio']);
         }
 
-        Escala::create($dados);
+        try {
+            $escalaService->criarOuAtualizar($dados, $professor);
 
-        return redirect()->route('perfil.coordenador.igreja.escala.index', [
-            'coordenador' => $coordenador,
-            'igreja' => $igreja
-        ])->with('success','Escala criada com sucesso!!');
+            return redirect()->route('perfil.coordenador.igreja.escala.index', [
+                'coordenador' => $coordenador,
+                'igreja' => $igreja
+            ])->with('success','Escala criada com sucesso!!');
+        } catch (\Exception $e) {
+            return back()->withErrors(['escala' => $e->getMessage()]);
+        }
     }
 
     /**

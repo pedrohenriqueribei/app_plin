@@ -7,6 +7,14 @@
 @section('conteudo')
 <main class="max-w-3xl mx-auto mt-12 mb-12 px-4">
 
+    @error('escala')
+        <div class="flex items-center gap-2 mt-3 p-3 rounded-lg bg-red-100 border border-red-400 text-red-700">
+            <x-heroicon-s-exclamation-circle class="w-8"/>
+            <span class="font-semibold">{{ $message }}</span>
+        </div>
+    @enderror
+
+
     <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
         <div class="px-8 py-6 border-b border-gray-50 bg-gray-50/30">
             <h2 class="text-2xl font-black text-gray-800 tracking-tight">
