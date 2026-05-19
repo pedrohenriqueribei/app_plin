@@ -168,7 +168,7 @@
                                                 </div>
                                             </td>
                                             <td class="py-4 text-xs font-medium text-gray-500">
-                                                {{ $checkin->mae?->nome ?? $checkin->pai?->nome }}
+                                                {{ $checkin->mae?->nome ?? $checkin->pai?->nome ?? '' }}
                                             </td>
                                             <td class="py-4 text-right">
                                                 <span class="text-[10px] font-black text-blue-500">{{ $checkin->created_at->format('H:i') }}</span>
