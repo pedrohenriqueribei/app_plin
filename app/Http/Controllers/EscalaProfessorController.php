@@ -10,6 +10,7 @@ use App\Models\Culto;
 use App\Models\Escala;
 use App\Models\EscalaEvento;
 use App\Models\Professor;
+use App\Services\EscalaProfessorService;
 use App\Services\EscalaService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -48,7 +49,7 @@ class EscalaProfessorController extends Controller
     }
 
     //SALVAR AUTO ESCALA DE PROFESSOR
-    public function store(EscalaRequest $request, Professor $professor, EscalaService $service)
+    public function store(EscalaRequest $request, Professor $professor, EscalaProfessorService $service)
     {
         try {
             $service->criarOuAtualizar($request->validated(), $professor);

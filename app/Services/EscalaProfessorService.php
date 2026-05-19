@@ -7,7 +7,7 @@ use App\Models\Escala;
 use App\Models\Professor;
 use Illuminate\Support\Facades\DB;
 
-class EscalaService
+class EscalaProfessorService
 {
     public function criarOuAtualizar(array $data, Professor $professor): Escala
     {
