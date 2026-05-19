@@ -85,9 +85,10 @@
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Capacidade de crianças</p>
                 <p class="text-2xl font-black text-emerald-600">{{ number_format($capacidade, 2, ',', '.') }}%</p>
             </div>
+            
             <div class="p-6 text-center">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Status do Culto</p>
-                @if($culto->estaEmAndamento())
+                @if($culto->estaEmAndamento($data))
                     <div class="flex items-center justify-center gap-2 mt-1">
                         <span class="relative flex h-3 w-3">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>

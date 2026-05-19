@@ -25,4 +25,17 @@ enum DiaSemana : string
             self::SABADO => 'Sábado',
         };
     }
+
+    public function numero(): int
+    {
+        return match($this) {
+            self::DOMINGO => 0,
+            self::SEGUNDA_FEIRA => 1,
+            self::TERCA_FEIRA => 2,
+            self::QUARTA_FEIRA => 3,
+            self::QUINTA_FEIRA => 4,
+            self::SEXTA_FEIRA => 5,
+            self::SABADO => 6,
+        };
+    }
 }
