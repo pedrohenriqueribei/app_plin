@@ -96,20 +96,22 @@
             </div>
 
             {{-- Atalhos Rápidos --}}
-            <div class="space-y-3">
-                <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor]) }}" 
-                   class="flex items-center justify-between w-full p-5 text-white rounded-[1.5rem] shadow-xl shadow-slate-200 @if($professor->sexo == \App\Enums\Sexo::MASCULINO) hover:bg-blue-600 bg-blue-900 @else hover:bg-pink-400 bg-pink-600 @endif transition-all group">
-                    <span class="font-black text-xs uppercase tracking-widest">Minhas Escalas</span>
-                    <ion-icon name="list" class="text-xl text-rose-400  @if($professor->sexo == \App\Enums\Sexo::MASCULINO) group-hover:text-blue-600 @endif"></ion-icon>
-                </a>
+            <a href="{{ route('perfil.professor.escala.index', ['professor' => $professor]) }}"
+            @class([
+                'flex items-center justify-between w-full p-5 text-white rounded-[1.5rem] shadow-xl shadow-slate-200 transition-all group',
+                'hover:bg-blue-600 bg-blue-900' => $professor->sexo == \App\Enums\Sexo::MASCULINO,
+                'hover:bg-pink-400 bg-pink-600' => $professor->sexo == \App\Enums\Sexo::FEMININO,
+            ])>
+                <span class="font-black text-xs uppercase tracking-widest">Minhas Escalas</span>
+                <ion-icon name="list"
+                    @class([
+                        'text-xl',
+                        'text-rose-400' => $professor->sexo == \App\Enums\Sexo::FEMININO,
+                        'group-hover:text-blue-900 text-blue-400' => $professor->sexo == \App\Enums\Sexo::MASCULINO,
+                    ])>
+                </ion-icon>
+            </a>
 
-                <a href="{{ route('perfil.professor.igreja.agenda.index', ['professor' => $professor, 'igreja' => $professor->igreja->id ]) }}" 
-                   class="flex items-center justify-between w-full p-5 bg-white text-slate-700 border border-slate-200 rounded-[1.5rem] shadow-sm @if($professor->sexo == \App\Enums\Sexo::MASCULINO) hover:border-blue-600 @else hover:border-pink-500 @endif transition-all group">
-                    <span class="font-black text-xs uppercase tracking-widest">Agenda Ministerial</span>
-                    <ion-icon name="calendar" class="text-xl opacity-50 group-hover:opacity-100"></ion-icon>
-                </a>
-
-            </div>
 
             {{-- Ações de Conta --}}
             <div class="p-6 bg-slate-50 rounded-[1.5rem] border border-dashed border-slate-200">
