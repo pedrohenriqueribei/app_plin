@@ -134,6 +134,33 @@ class Escala extends Model
         return $query->where('status', StatusEscala::ESCALADO->value);
     }
 
+    //escalas pendentes de confirmação apenas para professores APOIO
+    public function scopeApoioEscalados($query)
+    {
+        return $query->where('status_apoio', StatusEscala::ESCALADO->value);
+    }
+
+    //
+    // Escalas pendentes de confirmação do professor
+    public function scopePendentesProfessor($query, Professor $professor)
+    {
+        return $query->where(function ($query) use ($professor) {
+
+            $query->where(function ($q) use ($professor) {
+
+                $q->where('professor_id', $professor->id)
+                    ->whereIn('status', [StatusEscala::ESCALADO, StatusEscala::INICIADO]);
+
+            })->orWhere(function ($q) use ($professor) {
+
+                $q->where('professor_apoio', $professor->id)
+                    ->whereIn('status_apoio', [StatusEscala::ESCALADO, StatusEscala::INICIADO]);
+
+            });
+
+        });
+    }
+
     /**
      * Auditoria
      */
