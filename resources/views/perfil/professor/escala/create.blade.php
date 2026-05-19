@@ -51,7 +51,7 @@
                     <option value="" disabled selected>Selecione a data primeiro...</option>
                     @foreach($cultos as $culto)
                         {{-- O segredo está na linha abaixo: enviando o dia_semana do banco para o JS --}}
-                        <option value="{{ $culto->id }}" data-dia="{{ strtolower($culto->dia_da_semana) }}">
+                        <option value="{{ $culto->id }}" data-dia="{{ strtolower($culto->dia_da_semana->value) }}">
                             {{ $culto->nome }} - {{ $culto->hr_inicio }}
                         </option>
                     @endforeach

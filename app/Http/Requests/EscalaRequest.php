@@ -92,7 +92,7 @@ class EscalaRequest extends FormRequest
 
                     if ($culto) {
                         $diaSemanaForm = $dataCarbon->dayOfWeek;
-                        $diaSemanaCulto = $this->converterDiaSemana($culto->dia_da_semana);
+                        $diaSemanaCulto = $culto->dia_da_semana->numero();
 
                         if ($diaSemanaCulto !== -1 && $diaSemanaForm !== $diaSemanaCulto) {
                             $validator->errors()->add('dt_escala', 'Este culto não acontece neste dia da semana.');

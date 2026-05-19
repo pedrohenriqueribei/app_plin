@@ -80,7 +80,7 @@ class ProfessorAgendaController extends Controller
 
             //CULTOS
             foreach ($cultos as $culto) {
-                if (strtolower($culto->dia_da_semana) === $nomeDiaSemana) {
+                if (strtolower($culto->dia_da_semana->value) === $nomeDiaSemana) {
                     $itens->push([
                         'tipo' => 'culto',
                         'nome' => $culto->nome,

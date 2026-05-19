@@ -25,7 +25,7 @@
                     class="appearance-none block w-full px-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all outline-none">
                 <option value="" disabled selected>Selecione o dia</option>
                 @foreach(App\Enums\DiaSemana::cases() as $dia_da_semana)
-                    <option value="{{ $dia_da_semana->value }}" {{ old('dia_da_semana', $culto->dia_da_semana ?? '') == $dia_da_semana->value ? 'selected' : '' }}>
+                    <option value="{{ $dia_da_semana->value }}" {{ old('dia_da_semana', $culto->dia_da_semana->value ?? '') == $dia_da_semana->value ? 'selected' : '' }}>
                         {{ $dia_da_semana->label() }}
                     </option>
                 @endforeach

@@ -45,7 +45,7 @@
                             class="w-full rounded-xl border-slate-300 shadow-sm focus:border-cyan-500 focus:ring focus:ring-cyan-200 transition-all">
                         <option value="">Selecione o culto</option>
                         @foreach($cultos as $culto)
-                            <option value="{{ $culto->id }}" data-dia="{{ strtolower($culto->dia_da_semana) }}"
+                            <option value="{{ $culto->id }}" data-dia="{{ strtolower($culto->dia_da_semana->value) }}"
                                 {{ old('culto_id', $escala->culto_id ?? '') == $culto->id ? 'selected' : '' }}>
                                 {{ $culto->nome }} ({{ $culto->dia_semana_enum }})
                             </option>
