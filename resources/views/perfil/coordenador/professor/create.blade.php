@@ -7,7 +7,7 @@
     
     {{-- Navegação e Feedback --}}
     <div class="mb-6 flex items-center justify-between">
-        <a href="{{ route('perfil.coordenador.show', ['coordenador' => $coordenador]) }}" 
+        <a href="{{ route('perfil.coordenador.igreja.coordenacao.index', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja]) }}" 
            class="inline-flex items-center text-sm text-slate-500 hover:text-green-600 transition-colors font-medium">
             <ion-icon name="arrow-back" class="mr-1"></ion-icon>
             Voltar ao Painel

@@ -177,6 +177,17 @@
 
     <!-- PROFESSORES -->
     <section class="mb-12">
+
+        <div class="flex justify-end mb-6">
+            <a href="{{ route('perfil.coordenador.professor.create', $coordenador) }}" 
+            class="inline-flex items-center justify-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg shadow-sm transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+                Cadastrar Professor
+            </a>
+        </div>
+
         <div class="flex items-center justify-between mb-6">
             <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
                 <span class="w-2 h-6 bg-yellow-500 rounded-full"></span> 
