@@ -45,8 +45,11 @@ class CoordenacaoDepartamentoInfantilController extends Controller
      * Exibir todas crianças
      */
     public function criancas(Coordenador $coordenador, Igreja $igreja) {
-        $criancas = Crianca::orderBy('nome', 'asc')
-        ->get();
+        $criancas = Crianca::whereHas('checkIns', function ($query) use ($igreja) {
+                $query->where('igreja_id', $igreja->id);
+            })
+            ->orderBy('nome', 'asc')
+            ->get();
         
         return view('perfil.coordenador.gestao.coordenacao.criancas.index', compact('coordenador', 'igreja', 'criancas'));
     }
@@ -55,7 +58,10 @@ class CoordenacaoDepartamentoInfantilController extends Controller
      * Exibir todas crianças que não estão permitidas uso de imagem
      */
     public function criancasUsoImagemNegada(Coordenador $coordenador, Igreja $igreja) {
-        $criancas = Crianca::where('autoriza_imagem', 0)
+        $criancas = Crianca::whereHas('checkIns', function ($query) use ($igreja) {
+            $query->where('igreja_id', $igreja->id);
+        })
+        ->where('autoriza_imagem', 0)
         ->orderBy('nome', 'asc')
         ->get();
         

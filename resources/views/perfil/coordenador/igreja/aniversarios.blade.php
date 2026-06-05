@@ -95,6 +95,10 @@
         @endif
     </section>
 
+    <a href="{{ route('perfil.coordenador.igreja.coordenacao.index',[$coordenador, $igreja])  }}" class="mt-4 inline-flex items-center justify-center px-8 py-5 bg-slate-100 text-slate-500 text-[11px] font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-200 transition-all">
+        Voltar
+    </a>
+
 </main>
 
 {{-- SUGESTÃO: Crie um componente ou include para o Card para não repetir código --}}

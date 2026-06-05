@@ -7,7 +7,12 @@
 
     {{-- CABEÇALHO --}}
     <section class="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden mb-8">
+        
+        @if(Route::is('perfil.coordenador.igreja.coordenacao.criancas.imagem.negada'))
+        <div class="bg-gradient-to-r from-rose-600 to-red-500 px-8 py-10 text-white">
+        @else
         <div class="bg-gradient-to-r from-emerald-600 to-teal-500 px-8 py-10 text-white">
+        @endif
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                 <div>
                     <div class="flex items-center gap-3 mb-4">
@@ -20,28 +25,44 @@
                     </div>
                     <h1 class="text-4xl md:text-5xl font-black tracking-tight leading-none">
                         Gestão de Crianças
+                        @if(Route::is('perfil.coordenador.igreja.coordenacao.criancas.imagem.negada'))
+                            - Uso de imagem negada pelo Responsável
+                        @endif
                     </h1>
                     <p class="text-emerald-100 mt-3 text-lg font-medium">
                         Visualize e gerencie as informações de todos os pequenos da sua igreja.
                     </p>
-                    <a href="{{ route('perfil.coordenador.igreja.coordenacao.criancas.imagem.negada',[$coordenador, $igreja]) }}" 
-                        class="mt-4 inline-flex items-center justify-center px-8 py-2 bg-rose-100 text-rose-500 text-[11px] font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-200 transition-all">
-                        Crianças com Uso de Imagem Negada
-                    </a>
+
+                    @if(Route::is('perfil.coordenador.igreja.coordenacao.criancas.index'))
+                        <a href="{{ route('perfil.coordenador.igreja.coordenacao.criancas.imagem.negada',[$coordenador, $igreja]) }}" 
+                            class="mt-4 inline-flex items-center justify-center px-8 py-2 bg-rose-100 text-rose-500 text-[11px] font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-200 transition-all">
+                            Crianças com Uso de Imagem Negada
+                        </a>
+                    @elseif(Route::is('perfil.coordenador.igreja.coordenacao.criancas.imagem.negada'))
+                        <a href="{{ route('perfil.coordenador.igreja.coordenacao.criancas.index',[$coordenador, $igreja]) }}" 
+                            class="mt-4 inline-flex items-center justify-center px-8 py-2 bg-green-100 text-green-500 text-[11px] font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-200 transition-all">
+                            Nossas Crianças
+                        </a>
+                    @endif
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3">
                     {{-- Espaço para busca ou filtros futuros --}}
                     <div class="relative">
-                        <input type="text" placeholder="Buscar criança..." 
-                               class="w-full sm:w-64 pl-12 pr-4 py-4 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-emerald-200 focus:bg-white focus:text-slate-800 transition-all outline-none">
+                        <input
+                            type="text"
+                            id="buscarCrianca"
+                            placeholder="Buscar criança..."
+                            class="w-full sm:w-64 pl-12 pr-4 py-4 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-emerald-200 focus:bg-white focus:text-slate-800 transition-all outline-none">
                         <ion-icon name="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-2xl text-emerald-200"></ion-icon>
                     </div>
                     
+                    <!--
                     <a href="#" class="px-8 py-4 bg-white text-emerald-700 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl hover:bg-emerald-50 transition-transform hover:scale-105 active:scale-95 flex items-center justify-center">
                         <ion-icon name="person-add" class="mr-2 text-lg"></ion-icon>
                         Nova Criança
                     </a>
+                    -->
                 </div>
             </div>
         </div>
@@ -50,7 +71,10 @@
     {{-- LISTAGEM DE CRIANÇAS --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         @forelse($criancas as $crianca)
-            <div class="group bg-white rounded-[2rem] border border-slate-100 shadow-lg shadow-slate-200/50 hover:shadow-emerald-100 transition-all duration-500 hover:-translate-y-2 overflow-hidden">
+            <div
+                class="card-crianca group bg-white rounded-[2rem] border border-slate-100 shadow-lg"
+                data-nome="{{ strtolower($crianca->nome) }}"
+            >
                 
                 {{-- TOP CARD (Banner/Fundo) --}}
                 <div class="h-24 bg-slate-50 relative">
@@ -100,6 +124,21 @@
                         @endif
 
                         <!-- local do último check-in -->
+                        
+                        <div class="flex items-center gap-3 text-indigo-600 bg-indigo-50 p-2 rounded-xl border border-indigo-100">
+                            <ion-icon name="location" class="text-lg"></ion-icon>
+
+                            <div class="flex flex-col">
+                                <span class="text-[10px] font-black uppercase tracking-tighter">
+                                    Último Check-in
+                                </span>
+
+                                <span class="text-xs font-medium text-slate-700">
+                                    {{ $crianca->ultimoCheckin?->created_at?->format('d/m/Y H:i') ?? 'Nunca realizou check-in' }}
+                                </span>
+                            </div>
+                        </div>
+        
                     </div>
 
                     {{-- BOTÕES DE AÇÃO --}}
@@ -127,9 +166,39 @@
 
     </div>
     
-    <a href="{{ url()->previous() }}" class="mt-4 inline-flex items-center justify-center px-8 py-5 bg-slate-100 text-slate-500 text-[11px] font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-200 transition-all">
+    <a href="{{ route('perfil.coordenador.igreja.coordenacao.index',[$coordenador, $igreja])  }}" class="mt-4 inline-flex items-center justify-center px-8 py-5 bg-slate-100 text-slate-500 text-[11px] font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-200 transition-all">
         Voltar
     </a>
 
 </main>
+@endsection
+
+
+@section('scripts')
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const busca = document.getElementById('buscarCrianca');
+
+    busca.addEventListener('input', function() {
+
+        const termo = this.value.toLowerCase();
+
+        document.querySelectorAll('.card-crianca').forEach(card => {
+
+            const nome = card.dataset.nome;
+
+            if (nome.includes(termo)) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+
+        });
+
+    });
+
+});
+</script>
 @endsection

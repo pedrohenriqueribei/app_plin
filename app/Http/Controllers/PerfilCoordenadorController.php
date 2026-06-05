@@ -312,13 +312,15 @@ class PerfilCoordenadorController extends Controller
 
         $professores = Professor::whereMonth('dt_nasc', $mesAtual)
             ->orderByRaw('DAY(dt_nasc)')
+            ->where('igreja_id', $igreja->id)
             ->get();
 
         $coordenadores = Coordenador::whereMonth('dt_nasc', $mesAtual)
             ->orderByRaw('DAY(dt_nasc)')
+            ->where('igreja_id', $igreja->id)
             ->get();
 
-        return view('perfil.coordenador.igreja.aniversarios', compact('criancas', 'professores', 'coordenadores', 'mesAtual'));
+        return view('perfil.coordenador.igreja.aniversarios', compact('criancas', 'professores', 'coordenadores', 'coordenador', 'igreja', 'mesAtual'));
 
     }
 }
