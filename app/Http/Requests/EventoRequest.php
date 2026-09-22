@@ -47,7 +47,7 @@ class EventoRequest extends FormRequest
                 'max:10240',
                 'dimensions:min_width=100,min_height=100'
             ],
-            'taxa_inscricao' => 'nullable|numeric|min:0|max:999999.99',
+            'taxa_inscricao' => 'required|numeric|min:0|max:999999.99',
             'dt_inicio_inscricoes' => [
                 'nullable',
                 'date',
@@ -60,7 +60,7 @@ class EventoRequest extends FormRequest
                 'before_or_equal:dt_inicio', // até o dia do evento
             ],
             'checkin_somente_inscritos' => 'boolean',
-            'parcelamento' => ['nullable', 'integer', 'min:1', 'max:12'],
+            'parcelamento' => ['required', 'integer', 'min:0', 'max:12'],
             'idade_min'    => ['nullable', 'integer', 'min:0', 'max:11'],
             'idade_max'    => ['nullable', 'integer', 'gte:idade_min', 'max:11'],
             'local'        => ['nullable', 'string', 'max:100'],

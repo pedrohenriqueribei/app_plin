@@ -36,23 +36,19 @@ class EventoController extends Controller
      */
     public function store(EventoRequest $request, Coordenador $coordenador, Igreja $igreja)
     {
-        $evento = new Evento($request->all());
-        //converter o valor de (,) para (.) 
-        $evento->taxa_inscricao = str_replace(',', '.', $request->taxa_inscricao);
+        $dados = $request->validated();
+        $dados['taxa_inscricao'] = $dados['taxa_inscricao'] ?? null;
 
-        $evento['igreja_id'] = $igreja->id;
+        $evento = new Evento($dados);
+        $evento->igreja_id = $igreja->id;
 
-        //verifica e armazena o banner
-        if($request->hasFile('banner')){
-            $evento->banner = ImagemService::saveAsWebp(
-                $request->file('banner'),
-                'banners_eventos'
-            );
+        if ($request->hasFile('banner')) {
+            $evento->banner = ImagemService::saveAsWebp($request->file('banner'), 'banners_eventos');
         }
 
         $evento->save();
 
-        return view('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento])
+        return view('perfil.coordenador.igreja.evento.show', compact('coordenador', 'igreja', 'evento'))
             ->with('success', 'Evento cadastrado com sucesso!!');
     }
 
@@ -77,27 +73,22 @@ class EventoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Coordenador $coordenador, Igreja $igreja, Evento $evento)
-    {        
-        // Atualiza os campos básicos com os dados do request
-        $evento->fill($request->all());
-
-        //converter o valor de (,) para (.) 
-        $evento->taxa_inscricao = str_replace(',', '.', $request->taxa_inscricao);
+    public function update(EventoRequest $request, Coordenador $coordenador, Igreja $igreja, Evento $evento)
+    {
+        // Atualiza os campos com os dados já validados (sem _token, sem arquivo cru)
+        $evento->fill($request->validated());
 
         // Garante que o evento continua associado à igreja correta
         $evento->igreja_id = $igreja->id;
 
         // Se houver novo banner, exclui o antigo e salva o novo
-
-        if($request->hasFile('banner')){
+        if ($request->hasFile('banner')) {
             ImagemService::delete($evento->banner);
 
             $evento->banner = ImagemService::saveAsWebp(
                 $request->file('banner'),
                 'banners_eventos'
             );
-            
         }
 
         $evento->save();
@@ -107,7 +98,6 @@ class EventoController extends Controller
             'igreja' => $igreja,
             'evento' => $evento
         ])->with('success', 'Evento atualizado com sucesso!');
-
     }
 
     /**

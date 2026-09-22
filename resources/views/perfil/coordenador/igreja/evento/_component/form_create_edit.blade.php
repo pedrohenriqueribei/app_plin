@@ -79,7 +79,7 @@
         <label for="parcelamento" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">
             Aceita parcelamento em: (vezes)
         </label>
-        <input type="number" name="parcelamento" id="parcelamento" min="1" max="12"
+        <input type="number" name="parcelamento" id="parcelamento" min="0" max="12"
             placeholder="Número de parcelas"
             value="{{ old('parcelamento', isset($evento) ? $evento->parcelamento : '') }}"
             class="block w-full pl-12 pr-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-bold focus:bg-white focus:ring-4 focus:ring-green-500/10 focus:border-green-500 transition-all outline-none">
