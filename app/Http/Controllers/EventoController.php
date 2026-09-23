@@ -17,9 +17,18 @@ class EventoController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Coordenador $coordenador, Igreja $igreja) : View
     {
-        //
+        //eventos
+        $hoje = now()->toDateString(); // Retorna no formato 'YYYY-MM-DD'
+
+        $eventos = Evento::where('igreja_id', $igreja->id)
+            ->whereDate('dt_inicio_inscricoes', '<=', $hoje)
+            ->whereDate('dt_limite_inscricoes', '>=', $hoje)
+            ->orderBy('dt_inicio', 'asc')
+            ->get();
+
+        return view('perfil.coordenador.igreja.evento.index', compact('coordenador', 'igreja', 'eventos'));
     }
 
     /**
