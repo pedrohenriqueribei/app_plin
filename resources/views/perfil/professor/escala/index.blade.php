@@ -147,24 +147,40 @@
                         </div>
                     @endforeach
 
-                    {{-- EVENTOS --}}
-                    @foreach ($eventosDoDia as $evento)
-                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 shadow-sm">
-                            <p class="text-xs font-bold text-emerald-800">
-                                >>  Evento <<
-                            </p>
-                            <hr class="my-1 border-emerald-200">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <p class="text-xs font-bold text-emerald-800 uppercase">
+                    {{-- EVENTOS DO DIA --}}
+                    <div class="space-y-2">
+                        @foreach ($eventosDoDia as $evento)
+                            <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 shadow-sm hover:shadow transition-all duration-200">
+                                
+                                {{-- Linha Superior: Badge e Horário lado a lado bem compactos --}}
+                                <div class="flex items-center justify-between gap-1 mb-1.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="relative flex h-1.5 w-1.5 shrink-0">
+                                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                                        </span>
+                                        <span class="text-[9px] font-bold tracking-wider uppercase text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-200/60 leading-none">
+                                            Evento
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                {{-- Nome do Evento --}}
+                                <h4 class="text-xs font-semibold text-emerald-900 leading-tight">
                                     {{ $evento->nome }}
-                                </p>
+                                </h4>
+
+                                {{-- Caso queira exibir o intervalo completo se couber --}}
+                                @if(isset($evento->hora_fim_formatado))
+                                    <p class="text-[10px] text-emerald-600 font-medium mt-1">
+                                        {{ $evento->hora_inicio_formatado }} às {{ $evento->hora_fim_formatado }}
+                                    </p>
+                                @endif
+
                             </div>
-                            <p class="text-[11px] text-emerald-600 font-medium ml-4">
-                                {{ $evento->hora_inicio_formatado }} • {{ $evento->hora_fim_formatado }}
-                            </p>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
 
                     {{-- VAZIO --}}
                     @if($escalasDoDia->isEmpty() && $eventosDoDia->isEmpty())
