@@ -25,8 +25,8 @@ class CriancaStoreRequest extends FormRequest
      */
     public function rules(): array
     {
-        // idade limite de até 11 anos
-        $dataLimite = Carbon::now()->subYears(12)->format('Y-m-d');
+        // idade limite de até 12 anos
+        $dataLimite = Carbon::now()->subYears(13)->format('Y-m-d');
         
         return [
             'nome' => [
