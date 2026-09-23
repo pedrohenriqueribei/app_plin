@@ -572,19 +572,24 @@ Route::prefix('perfil/professor')->name('perfil.professor.')->group(function(){
                 //check-in
                 Route::get ('/{igreja}/checkin', [ProfessorCheckinController::class, 'create'])->name('checkin.create');
                 Route::post('/{igreja}/checkin', [ProfessorCheckinController::class, 'store'])->name('checkin.store');
+                
                 //agenda
                 Route::prefix('/{igreja}/agenda')->name('agenda.')->group(function(){
                     Route::get('/', [ProfessorAgendaController::class, 'index'])->name('index');
                     Route::get('/dia/{data}', [ProfessorAgendaController::class, 'dia'])->name('dia');
                 });
+
                 //culto
                 Route::prefix('/{igreja}/culto/{culto}/{data}')->name('culto.')->group(function() {
                     Route::get('/', [ProfessorCultoController::class, 'show'])->name('show');
                 });
+
                 //evento
-                Route::prefix('/{igreja}/evento/{evento}')->name('evento.')->group(function(){
-                    Route::get('/', [ProfessorEventoController::class, 'show'])->name('show');
+                Route::prefix('/{igreja}/evento')->name('evento.')->group(function(){
+                    Route::get('/{evento}', [ProfessorEventoController::class, 'show'])->name('show');
+                    Route::get('com/inscricoes/abertas', [ProfessorEventoController::class, 'index'])->name('index');
                 });
+
                 //reunião
                 Route::prefix('/{igreja}/reuniao/{reuniao}')->name('reuniao.')->group(function(){
                     Route::get('/', [ProfessorReuniaoController::class, 'show'])->name('show');
