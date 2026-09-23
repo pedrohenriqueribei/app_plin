@@ -27,6 +27,7 @@ class DevocionalService
                 'descricao' => $data['descricao'] ?? null,
                 'data_inicio' => $data['data_inicio'],
                 'data_fim' => $data['data_fim'] ?? null,
+                'status_devocional' => $data['status_devocional'] ?? null,
                 'igreja_id' => $coordenador->igreja_id,
 
                 'created_by_type' => $coordenador::class,

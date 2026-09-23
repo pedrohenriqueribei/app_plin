@@ -75,6 +75,48 @@
                     </div>
                     @error('data_fim') <p class="text-xs text-red-500 mt-2 font-semibold ml-1">{{ $message }}</p> @enderror
                 </div>
+
+                <div class="space-y-2">
+                    <label for="status" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                        Status do Devocional <span class="text-rose-500">*</span>
+                    </label>
+
+                    <div class="relative rounded-2xl shadow-sm">
+                        <!-- Ícone do campo -->
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <ion-icon name="flag-outline" class="text-lg"></ion-icon>
+                        </div>
+
+                        <select name="status" 
+                                id="status" 
+                                class="block w-full rounded-2xl  pl-11 pr-10 py-3 text-sm text-slate-800 bg-white font-medium focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all appearance-none cursor-pointer">
+                            
+                            @php
+                                $statuses = $statuses ?? \App\Enums\StatusDevocional::cases();
+                            @endphp
+
+                            @foreach($statuses as $status)
+                                <option value="{{ $status->value }}" 
+                                    {{ old('status', \App\Enums\StatusDevocional::EM_CRIACAO->value) === $status->value ? 'selected' : '' }}>
+                                    {{ $status->label() }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        <!-- Seta customizada para o Select -->
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400">
+                            <ion-icon name="chevron-down-outline" class="text-sm"></ion-icon>
+                        </div>
+                    </div>
+
+                    <!-- Mensagem de Erro de Validação -->
+                    @error('status')
+                        <p class="text-xs font-semibold text-rose-500 flex items-center gap-1 mt-1">
+                            <ion-icon name="alert-circle-outline"></ion-icon>
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
             </div>
         </div>
 

@@ -61,19 +61,25 @@
         </div>
 
         {{-- BARRA DE STATUS RÁPIDA (SUB-CABEÇALHO) --}}
-        <div class="grid grid-cols-2 md:grid-cols-3 border-t border-slate-50 bg-slate-50/50">
+        <div class="grid grid-cols-2 md:grid-cols-4 border-t border-slate-50 bg-slate-50/50">
             <a href="{{ route('perfil.coordenador.igreja.coordenacao.devocional.publicados', [$coordenador, $igreja]) }}">
-                <div class="p-6 border-r border-slate-100 text-center">
+                <div class="p-6 border-r border-slate-100 text-center hover:bg-purple-300">
                     <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Publicado</p>
                     <p class="text-2xl font-black text-slate-700">{{ $devocionais->count() }}</p>
                 </div>
             </a>
 
-            <div class="p-6 border-r border-slate-100 text-center">
+            <div class="p-6 border-r border-slate-100 text-center hover:bg-purple-300">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Em Criação</p>
+                <p class="text-2xl font-black text-slate-700"> -- </p>
+            </div>
+
+            <div class="p-6 border-r border-slate-100 text-center hover:bg-purple-300">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Leituras Hoje</p>
                 <p class="text-2xl font-black text-slate-700"> -- </p>
             </div>
-            <div class="p-6 text-center">
+            
+            <div class="p-6 text-center hover:bg-purple-300">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Status do Módulo</p>
                 <div class="flex items-center justify-center gap-2 mt-1">
                     <span class="relative flex h-3 w-3">

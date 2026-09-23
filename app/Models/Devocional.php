@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\StatusDevocional;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -17,6 +18,7 @@ class Devocional extends Model
         'descricao',
         'data_inicio',
         'data_fim',
+        'status_devocional',
         'igreja_id',
         'created_by_type',
         'created_by_id',
@@ -27,6 +29,7 @@ class Devocional extends Model
     protected $casts = [
         'data_inicio' => 'date',
         'data_fim' => 'date',
+        'status_devocional' => StatusDevocional::class, 
     ];
 
     /*
