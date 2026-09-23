@@ -48,6 +48,12 @@ class EscalaEvento extends Model
         return $this->belongsTo(Professor::class);
     }
 
+    //professor apoio de sala
+    public function apoio()
+    {
+        return $this->belongsTo(Professor::class, 'professor_apoio');
+    }
+
     //igreja
     public function igreja(): BelongsTo
     {

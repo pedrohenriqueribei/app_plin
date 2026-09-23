@@ -78,8 +78,8 @@
                     $e->dt_escala->format('Y-m-d') === $dataObj->format('Y-m-d')
                 );
 
-                $eventosDoDia = $escalasEvento->filter(fn($e) =>
-                    $e->dt_escala->format('Y-m-d') === $dataObj->format('Y-m-d')
+                $eventosDoDia = $eventos->filter(fn($evento) =>
+                    $dataObj->betweenIncluded($evento->dt_inicio, $evento->dt_fim)
                 );
             @endphp
 
@@ -150,14 +150,18 @@
                     {{-- EVENTOS --}}
                     @foreach ($eventosDoDia as $evento)
                         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 shadow-sm">
+                            <p class="text-xs font-bold text-emerald-800">
+                                >>  Evento <<
+                            </p>
+                            <hr class="my-1 border-emerald-200">
                             <div class="flex items-center gap-2 mb-1">
                                 <span class="flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                 <p class="text-xs font-bold text-emerald-800 uppercase">
-                                    {{ $evento->classe->nome }}
+                                    {{ $evento->nome }}
                                 </p>
                             </div>
                             <p class="text-[11px] text-emerald-600 font-medium ml-4">
-                                Evento • {{ $evento->evento->hora_inicio_formatado }}
+                                {{ $evento->hora_inicio_formatado }} • {{ $evento->hora_fim_formatado }}
                             </p>
                         </div>
                     @endforeach

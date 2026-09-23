@@ -108,14 +108,24 @@ Route::get('igreja/{igreja}/checkin', function($igrejaId){
 
 //rota para enviar para página de eventos de uma igreja
 Route::get('igreja/{igreja}/eventos', function($igrejaId){
+    
     //para caso login de mãe
     if(auth('mae')->check()){
         return redirect()->route('perfil.mae.inscricao.index', ['igreja' => $igrejaId, 'mae' => auth('mae')->user() ]);
     }
+    
     //para caso login de pai
     if(auth('pai')->check()){
         return redirect()->route('perfil.pai.inscricao.index', ['igreja' => $igrejaId, 'pai' => auth('pai')->user() ]);
     }
+
+    //para professor
+    if(auth('professor')->check()){
+        return redirect()->route('perfil.professor.escala.index', ['professor' => auth('professor')->user(), 'igreja' => $igrejaId]);
+    }
+
+    //para coordenador
+
     // Se não estiver logado ou for outro tipo de usuário
     return redirect()->route('login')->with('error', 'Você precisa estar autenticado como pai ou mãe para acessar o check-in.');
 })->name('igreja.eventos');

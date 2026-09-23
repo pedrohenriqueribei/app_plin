@@ -10,6 +10,7 @@ use App\Models\ClasseAluno;
 use App\Models\Culto;
 use App\Models\Escala;
 use App\Models\EscalaEvento;
+use App\Models\Evento;
 use App\Models\Professor;
 use App\Services\EscalaProfessorService;
 use App\Services\EscalaService;
@@ -32,12 +33,11 @@ class EscalaProfessorController extends Controller
             ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
             ->get();
 
-        $escalasEvento = EscalaEvento::with(['classe', 'evento', 'professor', 'apoio'])
-            ->whereBetween('dt_escala', [$inicioSemana, $fimSemana])
+        $eventos = Evento::whereBetween('dt_inicio', [$inicioSemana, $fimSemana])
             ->get();
        
         return view('perfil.professor.escala.index', compact(
-            'professor', 'dias', 'escalasCulto', 'escalasEvento', 'inicioSemana', 'fimSemana'
+            'professor', 'dias', 'escalasCulto', 'eventos', 'inicioSemana', 'fimSemana'
         ));
     }
 
