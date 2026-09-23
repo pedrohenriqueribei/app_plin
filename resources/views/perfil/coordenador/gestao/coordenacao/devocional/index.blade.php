@@ -62,14 +62,16 @@
 
         {{-- BARRA DE STATUS RÁPIDA (SUB-CABEÇALHO) --}}
         <div class="grid grid-cols-2 md:grid-cols-3 border-t border-slate-50 bg-slate-50/50">
-            <div class="p-6 border-r border-slate-100 text-center">
-                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Publicado</p>
-                {{-- Substitua pela contagem real se disponível, ex: $devocionais->count() --}}
-                <p class="text-2xl font-black text-slate-700">--</p> 
-            </div>
+            <a href="{{ route('perfil.coordenador.igreja.coordenacao.devocional.publicados', [$coordenador, $igreja]) }}">
+                <div class="p-6 border-r border-slate-100 text-center">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Publicado</p>
+                    <p class="text-2xl font-black text-slate-700">{{ $devocionais->count() }}</p>
+                </div>
+            </a>
+
             <div class="p-6 border-r border-slate-100 text-center">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Leituras Hoje</p>
-                <p class="text-2xl font-black text-slate-700">--</p>
+                <p class="text-2xl font-black text-slate-700"> -- </p>
             </div>
             <div class="p-6 text-center">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Status do Módulo</p>
@@ -78,7 +80,7 @@
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
                     </span>
-                    <span class="text-sm font-black text-slate-700 uppercase tracking-tighter">Ativo</span>
+                    <span class="text-sm font-black text-slate-700 uppercase tracking-tighter">Ativo ({{ $devocionais_ativos->count() }})</span>
                 </div>
             </div>
         </div>
@@ -96,10 +98,37 @@
         </div>
     @endif
 
-    {{-- LISTAGEM --}}
-    @if($devocionais->count())
+    <div class="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200/80">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shadow-sm shrink-0">
+                <ion-icon name="book" class="text-xl"></ion-icon>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h2 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">
+                        Devocionais ativos
+                    </h2>
+                    <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wider rounded-md border border-emerald-200">
+                        Em andamento
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 font-medium mt-0.5">
+                    Acompanhe e gerencie os devocionais disponíveis
+                </p>
+            </div>
+        </div>
+
+        @if(isset($devocionais_ativos))
+            <span class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200/60 shrink-0">
+                {{ $devocionais_ativos->count() }} {{ Str::plural('item', $devocionais_ativos->count()) }}
+            </span>
+        @endif
+    </div>
+
+    {{-- LISTAGEM ATIVOS--}}
+    @if($devocionais_ativos->count())
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @foreach($devocionais as $devocional)
+            @foreach($devocionais_ativos as $devocional)
                 <div class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] shadow-sm hover:shadow-2xl hover:shadow-indigo-500/10 dark:hover:border-indigo-500/30 transition-all duration-500 flex flex-col overflow-hidden">
                     
                     <div class="p-8 pb-4">
@@ -179,7 +208,7 @@
         </div>
 
         <div class="mt-12">
-            {{ $devocionais->links() }}
+            {{ $devocionais_ativos->links() }}
         </div>
     @else
         {{-- EMPTY STATE MODERNIZADO --}}

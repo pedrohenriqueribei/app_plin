@@ -19,6 +19,21 @@ class DevocionalController extends Controller
     public function index(Coordenador $coordenador, Igreja $igreja)
     {
         //buscar todos os devocionais por igreja
+        $devocionais = Devocional::where('igreja_id', $igreja->id)->get();
+
+        //buscar devocionais publicados e ativos
+        $devocionais_ativos = Devocional::where('igreja_id', $igreja->id)
+            ->whereDate('data_inicio', '<=', now())
+            ->whereDate('data_fim', '>=', now())
+            ->withCount('tarefas')
+            ->paginate(9);
+
+        return view('perfil.coordenador.gestao.coordenacao.devocional.index', compact('coordenador','igreja','devocionais','devocionais_ativos'));
+    }
+
+    public function publicados(Coordenador $coordenador, Igreja $igreja)
+    {
+        //buscar todos os devocionais por igreja
         $devocionais = Devocional::where('igreja_id', $igreja->id)
         ->with([
             'tarefas'
@@ -26,7 +41,12 @@ class DevocionalController extends Controller
         ->withCount('tarefas')
         ->paginate(9);
 
-        return view('perfil.coordenador.gestao.coordenacao.devocional.index', compact('coordenador','igreja','devocionais'));
+        $devocionais_ativos = Devocional::where('igreja_id', $igreja->id)
+            ->whereDate('data_inicio', '<=', now())
+            ->whereDate('data_fim', '>=', now())
+            ->get();
+
+        return view('perfil.coordenador.gestao.coordenacao.devocional.publicados', compact('coordenador','igreja','devocionais', 'devocionais_ativos'));
     }
 
     /**

@@ -364,6 +364,8 @@ Route::prefix('perfil/coordenador')
                     //devocionais
                     Route::prefix('/devocional')->name('devocional.')->controller(DevocionalController::class)->group(function(){
                         Route::get('/', 'index')->name('index');
+                        Route::get('/publicados', 'publicados')->name('publicados');
+                        Route::get('/rascunhos', 'rascunhos')->name('rascunhos');
                         Route::get('/create', 'create')->name('create');
                         Route::post('/store', 'store')->name('store');
                         Route::get('/show/{devocional}', 'show')->name('show');

@@ -137,16 +137,48 @@
                         @endif
 
                         @if($tarefa->video_url)
-                            <div class="flex items-center gap-4 p-4 rounded-2xl border border-dashed border-slate-200">
-                                <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
-                                    <ion-icon name="logo-youtube" class="text-2xl"></ion-icon>
+                            @php
+                                // Extrai o ID do vídeo do YouTube de URLs curtas ou padrão
+                                $pattern = '/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/';
+                                preg_match($pattern, $tarefa->video_url, $matches);
+                                $youtubeId = $matches[1] ?? null;
+                            @endphp
+
+                            <div class="space-y-2">
+                                {{-- Título do Vídeo / Conteúdo --}}
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                                    <p class="text-xs font-black text-slate-500 uppercase tracking-widest">
+                                        {{ $tarefa->video_texto ?: 'Vídeo de Apoio' }}
+                                    </p>
                                 </div>
-                                <div class="flex-1">
-                                    <p class="text-xs font-black text-slate-400 uppercase tracking-widest">Conteúdo em vídeo</p>
-                                    <a href="{{ $tarefa->video_url }}" target="_blank" class="text-sm font-bold text-indigo-600 hover:underline">
-                                        {{ $tarefa->video_texto ?: 'Clique para assistir a aula desta etapa' }}
-                                    </a>
-                                </div>
+
+                                @if($youtubeId)
+                                    {{-- Player do YouTube Responsivo (Aspect Ratio 16:9) --}}
+                                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 bg-black">
+                                        <iframe 
+                                            class="absolute top-0 left-0 w-full h-full"
+                                            src="https://www.youtube.com/embed/{{ $youtubeId }}" 
+                                            title="{{ $tarefa->video_texto ?: 'Vídeo da tarefa' }}" 
+                                            frameborder="0" 
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                            referrerpolicy="strict-origin-when-cross-origin" 
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                @else
+                                    {{-- Fallback em link caso o link não seja um vídeo válido do YouTube --}}
+                                    <div class="flex items-center gap-4 p-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50">
+                                        <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                                            <ion-icon name="logo-youtube" class="text-xl"></ion-icon>
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <a href="{{ $tarefa->video_url }}" target="_blank" class="text-xs font-bold text-indigo-600 hover:underline truncate block">
+                                                {{ $tarefa->video_texto ?: 'Clique para assistir ao vídeo externo' }}
+                                            </a>
+                                        </div>
+                                    </div>
+                                @endif
                             </div>
                         @endif
                     </div>
