@@ -125,6 +125,9 @@ Route::get('igreja/{igreja}/eventos', function($igrejaId){
     }
 
     //para coordenador
+    if(auth('coordenador')->check()){
+        return redirect()->route('perfil.coordenador.igreja.evento.index', ['coordenador' => auth('coordenador')->user(), 'igreja' => $igrejaId]);
+    }
 
     // Se não estiver logado ou for outro tipo de usuário
     return redirect()->route('login')->with('error', 'Você precisa estar autenticado como pai ou mãe para acessar o check-in.');
