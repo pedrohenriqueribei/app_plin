@@ -51,7 +51,7 @@
         <label for="idade_min" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">
             Idade Mínima
         </label>
-        <input type="number" name="idade_min" id="idade_min" min="0" max="11"
+        <input type="number" name="idade_min" id="idade_min" min="0" max="12"
             placeholder="Para participar do evento"
             value="{{ old('idade_min', isset($evento) ? $evento->idade_min : '') }}"
             class="block w-full pl-12 pr-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-bold focus:bg-white focus:ring-4 focus:ring-green-500/10 focus:border-green-500 transition-all outline-none">
@@ -65,7 +65,7 @@
         <label for="idade_max" class="block text-[11px] uppercase font-black text-slate-400 tracking-widest mb-1 ml-1">
             Idade Máxima
         </label>
-        <input type="number" name="idade_max" id="idade_max" min="0" max="11"
+        <input type="number" name="idade_max" id="idade_max" min="0" max="12"
             placeholder="Para participar do evento"
             value="{{ old('idade_max', isset($evento) ? $evento->idade_max : '') }}"
             class="block w-full pl-12 pr-4 py-3 rounded-2xl border-slate-200 bg-slate-50/50 text-slate-700 font-bold focus:bg-white focus:ring-4 focus:ring-green-500/10 focus:border-green-500 transition-all outline-none">
