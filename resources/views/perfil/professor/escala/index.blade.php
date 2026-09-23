@@ -150,8 +150,10 @@
                     {{-- EVENTOS DO DIA --}}
                     <div class="space-y-2">
                         @foreach ($eventosDoDia as $evento)
-                            <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 shadow-sm hover:shadow transition-all duration-200">
-                                
+                            <div class="group relative p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 transition-all duration-200 shadow-sm hover:shadow-md hover:scale-105 ">
+                            
+                                <a href="{{ route('perfil.professor.igreja.evento.show', ['professor' => $professor, 'igreja' => $professor->igreja, 'evento' => $evento]) }}" class="block">
+
                                 {{-- Linha Superior: Badge e Horário lado a lado bem compactos --}}
                                 <div class="flex items-center justify-between gap-1 mb-1.5">
                                     <div class="flex items-center gap-1.5">
@@ -177,10 +179,11 @@
                                         {{ $evento->hora_inicio_formatado }} às {{ $evento->hora_fim_formatado }}
                                     </p>
                                 @endif
-
+                                </a>
                             </div>
                         @endforeach
                     </div>
+                    
 
                     {{-- VAZIO --}}
                     @if($escalasDoDia->isEmpty() && $eventosDoDia->isEmpty())
