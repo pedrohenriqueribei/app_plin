@@ -84,10 +84,10 @@
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Status</p>
                 <div class="flex items-center justify-center gap-2 mt-1">
                     <span class="relative flex h-3 w-3">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full {{ $devocional->status_devocional?->corPing() ?? 'bg-slate-400' }} opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 {{ $devocional->status_devocional?->corDot() ?? 'bg-slate-500' }}"></span>
                     </span>
-                    <span class="text-sm font-black text-slate-700 uppercase tracking-tighter">Publicado</span>
+                    <span class="text-sm font-black text-slate-700 uppercase tracking-tighter"> {{ $devocional->status_devocional->label() }} </span>
                 </div>
             </div>
         </div>

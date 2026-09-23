@@ -2,17 +2,27 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\StatusDevocional;
 use App\Http\Requests\DevocionalStoreRequest;
 use App\Http\Requests\DevocionalStoreRequest as RequestsDevocionalStoreRequest;
+use App\Http\Requests\DevocionalUpdateRequest;
 use App\Models\Coordenador;
 use App\Models\Devocional;
 use App\Models\Igreja;
 use App\Services\DevocionalService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rules\Enum;
 use Throwable;
 
 class DevocionalController extends Controller
 {
+    /**
+     * Constructor
+     */
+    public function __construct(
+        protected DevocionalService $devocionalService
+    ) {}
+
     /**
      * Display a listing of the resource.
      */
@@ -64,14 +74,13 @@ class DevocionalController extends Controller
     public function store(
         DevocionalStoreRequest $request,
         Coordenador $coordenador,
-        Igreja $igreja,
-        DevocionalService $service,
+        Igreja $igreja
 
     ) {
 
         try {
 
-            $service->store(
+            $this->devocionalService->store(
                 data: $request->validated(),
                 coordenador: $coordenador
             );
@@ -113,24 +122,51 @@ class DevocionalController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Coordenador $coordenador, Igreja $igreja, Devocional $devocional)
     {
         //
+        return view('perfil.coordenador.gestao.coordenacao.devocional.edit', compact('coordenador','igreja','devocional'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Atualiza um devocional existente no banco de dados.
      */
-    public function update(Request $request, string $id)
-    {
-        //
+    public function update(
+        DevocionalUpdateRequest $request, 
+        Coordenador $coordenador, 
+        Igreja $igreja, 
+        Devocional $devocional
+    ) {
+        $validated = $request->validated();
+
+        // Mapeia o 'status' para a coluna 'status_devocional'
+        $validated['status_devocional'] = $validated['status'];
+
+        $this->devocionalService->update(
+            devocional: $devocional, 
+            data: $validated, 
+            coordenador: $coordenador
+        );
+
+        return redirect()
+            ->route('perfil.coordenador.igreja.coordenacao.devocional.index', compact('coordenador', 'igreja'))
+            ->with('success', 'Devocional atualizado com sucesso!');
     }
 
+
     /**
-     * Remove the specified resource from storage.
+     * Remove um devocional do banco de dados.
      */
-    public function destroy(string $id)
-    {
-        //
+    public function destroy(
+        Coordenador $coordenador, 
+        Igreja $igreja, 
+        Devocional $devocional
+    ) {
+        // Executa a remoção e limpeza de imagens via Service
+        $this->devocionalService->destroy($devocional);
+
+        return redirect()
+            ->route('perfil.coordenador.igreja.coordenacao.devocional.index', compact('coordenador', 'igreja'))
+            ->with('success', 'Devocional e suas tarefas foram excluídos com sucesso!');
     }
 }

@@ -370,6 +370,7 @@ Route::prefix('perfil/coordenador')
                         Route::post('/store', 'store')->name('store');
                         Route::get('/show/{devocional}', 'show')->name('show');
                         Route::get('/edit/{devocional}', 'edit')->name('edit');
+                        Route::put('/update/{devocional}', 'update')->name('update');
                         Route::delete('/excluir/{devocional}', 'destroy')->name('destroy');
                     });
                 });

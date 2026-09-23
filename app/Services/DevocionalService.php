@@ -16,42 +16,26 @@ class DevocionalService
     {
         return DB::transaction(function () use ($data, $coordenador) {
 
-            /*
-            |--------------------------------------------------------------------------
-            | DEVOCIONAL
-            |--------------------------------------------------------------------------
-            */
-
             $devocional = Devocional::create([
-                'titulo' => $data['titulo'],
-                'descricao' => $data['descricao'] ?? null,
-                'data_inicio' => $data['data_inicio'],
-                'data_fim' => $data['data_fim'] ?? null,
+                'titulo'            => $data['titulo'],
+                'descricao'         => $data['descricao'] ?? null,
+                'data_inicio'       => $data['data_inicio'],
+                'data_fim'          => $data['data_fim'] ?? null,
                 'status_devocional' => $data['status_devocional'] ?? null,
-                'igreja_id' => $coordenador->igreja_id,
+                'igreja_id'         => $coordenador->igreja_id,
 
-                'created_by_type' => $coordenador::class,
-                'created_by_id' => $coordenador->id,
+                'created_by_type'   => $coordenador::class,
+                'created_by_id'     => $coordenador->id,
 
-                'updated_by_type' => $coordenador::class,
-                'updated_by_id' => $coordenador->id,
+                'updated_by_type'   => $coordenador::class,
+                'updated_by_id'     => $coordenador->id,
             ]);
-
-            /*
-            |--------------------------------------------------------------------------
-            | TAREFAS
-            |--------------------------------------------------------------------------
-            */
 
             foreach (($data['tarefas'] ?? []) as $index => $tarefaData) {
 
                 $imagemPath = null;
 
-                if (
-                    isset($tarefaData['imagem']) &&
-                    $tarefaData['imagem'] instanceof UploadedFile
-                ) {
-
+                if (isset($tarefaData['imagem']) && $tarefaData['imagem'] instanceof UploadedFile) {
                     $imagemPath = ImagemService::saveAsWebp(
                         file: $tarefaData['imagem'],
                         folder: 'devocionais/tarefas',
@@ -61,14 +45,13 @@ class DevocionalService
                 }
 
                 $devocional->tarefas()->create([
-                    'titulo' => $tarefaData['titulo'],
-                    'ordem' => $index + 1,
-                    'imagem' => $imagemPath,
-                    'dia_semana' => $tarefaData['dia_semana'] ?? null,
-                    'sugestao_leitura' =>
-                        $tarefaData['sugestao_leitura'] ?? null,
-                    'video_texto' => $tarefaData['video_texto'] ?? null,
-                    'video_url' => $tarefaData['video_url'] ?? null,
+                    'titulo'           => $tarefaData['titulo'],
+                    'ordem'            => $index + 1,
+                    'imagem'           => $imagemPath,
+                    'dia_semana'       => $tarefaData['dia_semana'] ?? null,
+                    'sugestao_leitura' => $tarefaData['sugestao_leitura'] ?? null,
+                    'video_texto'      => $tarefaData['video_texto'] ?? null,
+                    'video_url'        => $tarefaData['video_url'] ?? null,
                 ]);
             }
 
@@ -88,46 +71,37 @@ class DevocionalService
             | DEVOCIONAL
             |--------------------------------------------------------------------------
             */
-
             $devocional->update([
-                'titulo' => $data['titulo'],
-                'descricao' => $data['descricao'] ?? null,
-                'data_inicio' => $data['data_inicio'],
-                'data_fim' => $data['data_fim'] ?? null,
+                'titulo'            => $data['titulo'],
+                'descricao'         => $data['descricao'] ?? null,
+                'data_inicio'       => $data['data_inicio'],
+                'data_fim'          => $data['data_fim'] ?? null,
+                'status_devocional' => $data['status_devocional'] ?? $devocional->status_devocional,
 
-                'updated_by_type' => $coordenador::class,
-                'updated_by_id' => $coordenador->id,
+                'updated_by_type'   => $coordenador::class,
+                'updated_by_id'     => $coordenador->id,
             ]);
 
             /*
             |--------------------------------------------------------------------------
-            | REMOVE TAREFAS ANTIGAS
+            | MANIPULAÇÃO INTELIGENTE DAS TAREFAS
             |--------------------------------------------------------------------------
             */
+            $tarefasRecebidas = $data['tarefas'] ?? [];
+            $idsManter = [];
 
-            foreach ($devocional->tarefas as $tarefa) {
+            foreach ($tarefasRecebidas as $index => $tarefaData) {
+                $tarefaId = $tarefaData['id'] ?? null;
+                $tarefaExistente = $tarefaId ? $devocional->tarefas()->find($tarefaId) : null;
 
-                if ($tarefa->imagem) {
-                    ImagemService::delete($tarefa->imagem);
-                }
-            }
+                $imagemPath = $tarefaExistente?->imagem;
 
-            $devocional->tarefas()->delete();
-
-            /*
-            |--------------------------------------------------------------------------
-            | RECRIA TAREFAS
-            |--------------------------------------------------------------------------
-            */
-
-            foreach (($data['tarefas'] ?? []) as $index => $tarefaData) {
-
-                $imagemPath = null;
-
-                if (
-                    isset($tarefaData['imagem']) &&
-                    $tarefaData['imagem'] instanceof UploadedFile
-                ) {
+                // Se enviou uma nova imagem em upload
+                if (isset($tarefaData['imagem']) && $tarefaData['imagem'] instanceof UploadedFile) {
+                    // Apaga a imagem antiga se existir
+                    if ($tarefaExistente?->imagem) {
+                        ImagemService::delete($tarefaExistente->imagem);
+                    }
 
                     $imagemPath = ImagemService::saveAsWebp(
                         file: $tarefaData['imagem'],
@@ -137,14 +111,33 @@ class DevocionalService
                     );
                 }
 
-                $devocional->tarefas()->create([
-                    'titulo' => $tarefaData['titulo'],
-                    'ordem' => $index + 1,
-                    'imagem' => $imagemPath,
-                    'dia_semana' => $tarefaData['dia_semana'] ?? null,
-                    'sugestao_leitura' =>
-                        $tarefaData['sugestao_leitura'] ?? null,
-                ]);
+                $payloadTarefa = [
+                    'titulo'           => $tarefaData['titulo'],
+                    'ordem'            => $index + 1,
+                    'imagem'           => $imagemPath,
+                    'dia_semana'       => $tarefaData['dia_semana'] ?? null,
+                    'sugestao_leitura' => $tarefaData['sugestao_leitura'] ?? null,
+                    'video_texto'      => $tarefaData['video_texto'] ?? null,
+                    'video_url'        => $tarefaData['video_url'] ?? null,
+                ];
+
+                if ($tarefaExistente) {
+                    $tarefaExistente->update($payloadTarefa);
+                    $idsManter[] = $tarefaExistente->id;
+                } else {
+                    $novaTarefa = $devocional->tarefas()->create($payloadTarefa);
+                    $idsManter[] = $novaTarefa->id;
+                }
+            }
+
+            // Remove apenas as tarefas que foram de fato excluídas no formulário
+            $tarefasParaRemover = $devocional->tarefas()->whereNotIn('id', $idsManter)->get();
+
+            foreach ($tarefasParaRemover as $tarefa) {
+                if ($tarefa->imagem) {
+                    ImagemService::delete($tarefa->imagem);
+                }
+                $tarefa->delete();
             }
 
             return $devocional->load('tarefas');
@@ -159,7 +152,6 @@ class DevocionalService
         DB::transaction(function () use ($devocional) {
 
             foreach ($devocional->tarefas as $tarefa) {
-
                 if ($tarefa->imagem) {
                     ImagemService::delete($tarefa->imagem);
                 }
