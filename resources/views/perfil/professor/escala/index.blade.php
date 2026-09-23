@@ -157,10 +157,16 @@
                                 {{-- Linha Superior: Badge e Horário lado a lado bem compactos --}}
                                 <div class="flex items-center justify-between gap-1 mb-1.5">
                                     <div class="flex items-center gap-1.5">
-                                        <span class="relative flex h-1.5 w-1.5 shrink-0">
-                                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
-                                        </span>
+                                        @foreach($evento->escalaEventos as $escala_evento)
+                                            @if($escala_evento->professor_id === $professor->id)
+                                                <span class="relative flex h-3 w-3 shrink-0">
+                                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-65"></span>
+                                                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-yellow-500"></span>
+                                                </span>
+                                            @endif
+                                        @endforeach
+                                        
+                                        
                                         <span class="text-[9px] font-bold tracking-wider uppercase text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-200/60 leading-none">
                                             Evento
                                         </span>

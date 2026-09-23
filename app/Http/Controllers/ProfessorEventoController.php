@@ -16,6 +16,7 @@ class ProfessorEventoController extends Controller
         $hoje = now()->toDateString(); // Retorna no formato 'YYYY-MM-DD'
 
         $eventos = Evento::where('igreja_id', $igreja->id)
+            ->with(['escalaEventos.professor', 'escalaEventos.classe'])
             ->whereDate('dt_inicio_inscricoes', '<=', $hoje)
             ->whereDate('dt_limite_inscricoes', '>=', $hoje)
             ->orderBy('dt_inicio', 'asc')
