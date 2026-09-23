@@ -121,7 +121,7 @@ Route::get('igreja/{igreja}/eventos', function($igrejaId){
 
     //para professor
     if(auth('professor')->check()){
-        return redirect()->route('perfil.professor.escala.index', ['professor' => auth('professor')->user(), 'igreja' => $igrejaId]);
+        return redirect()->route('perfil.professor.igreja.evento.index', ['professor' => auth('professor')->user(), 'igreja' => $igrejaId]);
     }
 
     //para coordenador
