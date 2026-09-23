@@ -62,7 +62,7 @@ class EventoRequest extends FormRequest
             'checkin_somente_inscritos' => 'boolean',
             'parcelamento' => ['required', 'integer', 'min:0', 'max:12'],
             'idade_min'    => ['nullable', 'integer', 'min:0', 'max:11'],
-            'idade_max'    => ['nullable', 'integer', 'gte:idade_min', 'max:11'],
+            'idade_max'    => ['nullable', 'integer', 'gte:idade_min', 'max:12'],
             'local'        => ['nullable', 'string', 'max:100'],
         ];
     }
@@ -98,11 +98,11 @@ class EventoRequest extends FormRequest
             
             'idade_min.integer'    => 'A idade mínima deve ser um número inteiro.',
             'idade_min.min'        => 'A idade mínima não pode ser negativa.',
-            'idade_min.max'        => 'A idade mínima não pode ser maior que 11 anos.',
+            'idade_min.max'        => 'A idade mínima não pode ser maior que 12 anos.',
             
             'idade_max.integer'    => 'A idade máxima deve ser um número inteiro.',
             'idade_max.gte'        => 'A idade máxima deve ser maior ou igual à idade mínima.',
-            'idade_max.max'        => 'A idade máxima não pode ultrapassar 120 anos.',
+            'idade_max.max'        => 'A idade máxima não pode ultrapassar 12 anos.',
             
             'local.string'         => 'O local deve ser um texto válido.',
             'local.max'            => 'O local não pode ultrapassar 100 caracteres.',
