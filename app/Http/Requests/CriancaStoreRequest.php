@@ -74,7 +74,7 @@ class CriancaStoreRequest extends FormRequest
             'nome.min' => 'Informe o nome completo.',
             'max' => 'Até :max caracteres são permitidos.',
 
-            'data_nasc.after' => 'A criança deve ter no máximo 11 anos.',
+            'data_nasc.after' => 'A criança deve ter no máximo 12 anos.',
             'data_nasc.before' => 'A data de nascimento deve ser anterior à data atual.',
 
             'foto.image' => 'O arquivo deve ser uma imagem.',
