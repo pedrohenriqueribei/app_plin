@@ -52,10 +52,13 @@
                         Novo Devocional
                     </a>
                     
-                    <a href="#" class="inline-flex items-center justify-center px-8 py-3 bg-white/10 backdrop-blur rounded-2xl text-[10px] font-black text-white uppercase tracking-widest hover:bg-white/20 transition">
-                        <ion-icon name="grid" class="mr-2"></ion-icon>
-                        Ver Categorias
-                    </a>
+                    {{-- LINK DE COMPARTILHAMENTO --}}
+                    <button type="button" 
+                            onclick="copiarLinkCompartilhamento(this)"
+                            class="inline-flex items-center justify-center px-8 py-3 bg-white/10 backdrop-blur rounded-2xl text-[10px] font-black text-white uppercase tracking-widest hover:bg-white/20 active:scale-95 transition-all">
+                        <ion-icon name="share-social-outline" class="mr-2 text-sm"></ion-icon>
+                        <span class="btn-texto">Compartilhar</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -78,7 +81,7 @@
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Leituras Hoje</p>
                 <p class="text-2xl font-black text-slate-700"> -- </p>
             </div>
-            
+
             <div class="p-6 text-center hover:bg-purple-300">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Status do Módulo</p>
                 <div class="flex items-center justify-center gap-2 mt-1">
@@ -252,4 +255,36 @@
         100% { opacity: 1; transform: translateY(0); }
     }
 </style>
+
+<script>
+    function copiarLinkCompartilhamento(button) {
+        // Pega a URL atual da página
+        const urlCompartilhamento = "{{ route('') }}";
+
+        // Copia a URL para a área de transferência do usuário
+        navigator.clipboard.writeText(urlCompartilhamento).then(() => {
+            const icon = button.querySelector('ion-icon');
+            const span = button.querySelector('.btn-texto');
+
+            // Armazena os valores originais
+            const iconOriginal = icon.getAttribute('name');
+            const textoOriginal = span.textContent;
+
+            // Altera visualmente para dar feedback ao usuário
+            icon.setAttribute('name', 'checkmark-circle-outline');
+            span.textContent = 'Link Copiado!';
+            button.classList.add('bg-emerald-500/30', 'text-emerald-200');
+
+            // Restaura o estado original após 2.5 segundos
+            setTimeout(() => {
+                icon.setAttribute('name', iconOriginal);
+                span.textContent = textoOriginal;
+                button.classList.remove('bg-emerald-500/30', 'text-emerald-200');
+            }, 2500);
+        }).catch(err => {
+            console.error('Erro ao copiar link: ', err);
+            alert('Não foi possível copiar o link.');
+        });
+    }
+</script>
 @endsection

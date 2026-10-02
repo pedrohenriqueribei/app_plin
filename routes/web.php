@@ -25,6 +25,8 @@ use App\Http\Controllers\CultoController;
 use App\Http\Controllers\DepartamentoInfantilController;
 use App\Http\Controllers\DepartamentoMidiaController;
 use App\Http\Controllers\DevocionalController;
+use App\Http\Controllers\DevocionalMaeController;
+use App\Http\Controllers\DevocionalPaiController;
 use App\Http\Controllers\EquipeController;
 use App\Http\Controllers\EscalaController;
 use App\Http\Controllers\EscalaEventoController;
@@ -63,6 +65,7 @@ use App\Http\Controllers\TurmaProfessorController;
 use App\Http\Controllers\UserAdminController;
 use App\Http\Middleware\RedirectOnSessionTimeout;
 use App\Models\EscalaEvento;
+use App\Models\Igreja;
 use Illuminate\Cache\RedisTagSet;
 use Illuminate\Support\Facades\Route;
 
@@ -106,6 +109,42 @@ Route::get('igreja/{igreja}/checkin', function($igrejaId){
     return redirect()->route('login')->with('error', 'Você precisa estar autenticado como pai ou mãe para acessar o check-in.');
 })->name('igreja.checkin');
 
+Route::get('igreja/{igreja}/devocionais', function (Igreja $igreja) {
+    // Para caso login de mãe
+    if (auth('mae')->check()) {
+        return redirect()->route('perfil.mae.devocional.index', [
+            'igreja' => $igreja, 
+            'mae' => auth('mae')->user()
+        ]);
+    }
+    
+    // Para caso login de pai
+    if (auth('pai')->check()) {
+        return redirect()->route('perfil.pai.devocional.index', [
+            'igreja' => $igreja, 
+            'pai' => auth('pai')->user()
+        ]);
+    }
+
+    // Para professor
+    if (auth('professor')->check()) {
+        return redirect()->route('perfil.professor.igreja.devocional.index', [
+            'professor' => auth('professor')->user(), 
+            'igreja' => $igreja
+        ]);
+    }
+
+    // Para coordenador
+    if (auth('coordenador')->check()) {
+        return redirect()->route('perfil.coordenador.igreja.devocional.index', [
+            'coordenador' => auth('coordenador')->user(), 
+            'igreja' => $igreja
+        ]);
+    }
+
+    return redirect()->route('login')->with('error', 'Você precisa estar autenticado para acessar os devocionais.');
+})->name('igreja.devocionais');
+
 //rota para enviar para página de eventos de uma igreja
 Route::get('igreja/{igreja}/eventos', function($igrejaId){
     
@@ -130,7 +169,7 @@ Route::get('igreja/{igreja}/eventos', function($igrejaId){
     }
 
     // Se não estiver logado ou for outro tipo de usuário
-    return redirect()->route('login')->with('error', 'Você precisa estar autenticado como pai ou mãe para acessar o check-in.');
+    return redirect()->route('login')->with('error', 'Você precisa estar autenticado para acessar o check-in.');
 })->name('igreja.eventos');
 
 /*
@@ -257,6 +296,12 @@ Route::prefix('perfil/mae')->name('perfil.mae.')->group(function() {
             Route::patch('evento/{evento}/cancelar/{inscricao}', [MaeInscricaoController::class, 'cancelar'])->name('cancelar');
         });
 
+        //devocionais
+        Route::prefix('/igreja/{igreja}')->name('devocional.')->group(function () {
+            Route::get('/', [DevocionalMaeController::class, 'index'])->name('index');
+            Route::get('devocional/{devocional}', [DevocionalMaeController::class, 'show'])->name('show');
+        });
+
     });
 });
 
@@ -304,6 +349,11 @@ Route::prefix('perfil/pai')->name('perfil.pai.')->group(function() {
             Route::get  ('evento/{evento}/inscricao/{inscricao}/parcela/{parcela_inscricao}', [PaiInscricaoController::class, 'formAnexarComprovantePagamento'])->name('anexar.comprovante.form');
             Route::put  ('evento/{evento}/inscricao/{inscricao}/parcela/{parcela_inscricao}', [PaiInscricaoController::class, 'anexarComprovanteStore'])->name('anexar.comprovante.store');
             Route::patch('evento/{evento}/cancelar/{inscricao}', [PaiInscricaoController::class, 'cancelar'])->name('cancelar');
+        });
+
+        Route::prefix('{pai}/devocional/{igreja}')->name('devocional.')->group(function () {
+            Route::get('/', [DevocionalPaiController::class, 'index'])->name('index');
+            Route::get('devocional/{devocional}', [DevocionalPaiController::class, 'show'])->name('show');
         });
     });
 });
