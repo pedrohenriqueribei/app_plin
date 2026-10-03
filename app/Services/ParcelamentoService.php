@@ -14,19 +14,27 @@ class ParcelamentoService
         int $quantidadeParcelas,
         ?Carbon $primeiroVencimento = null
     ): void {
+        // Evento gratuito: não existem parcelas para gerar
+        if ($quantidadeParcelas <= 0) {
+            return;
+        }
+
         $primeiroVencimento = $primeiroVencimento ?? now();
 
         // Divide o valor
         $valorBase = floor(($valorTotal / $quantidadeParcelas) * 100) / 100;
 
         // Ajuste de centavos
-        $restante = round($valorTotal - ($valorBase * $quantidadeParcelas), 2);
+        $restante = round(
+            $valorTotal - ($valorBase * $quantidadeParcelas),
+            2
+        );
 
         for ($i = 1; $i <= $quantidadeParcelas; $i++) {
 
             $valorParcela = $valorBase;
 
-            // adiciona diferença na última parcela
+            // Adiciona diferença na última parcela
             if ($i === $quantidadeParcelas) {
                 $valorParcela += $restante;
             }

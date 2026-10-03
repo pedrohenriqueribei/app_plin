@@ -120,24 +120,61 @@
                         @error('crianca_id') <p class="text-[10px] text-red-500 font-bold ml-2 uppercase tracking-wide">{{ $message }}</p> @enderror
                     </div>
 
-                   <!-- SELECIONAR QUANTIDADE DE PARCELAMENTO -->
+                    <!-- SELECIONAR QUANTIDADE DE PARCELAMENTO -->
                     <div class="space-y-2">
-                        <label for="parcelamento" class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-2">Parcelamento</label>
+                        <label for="parcelamento"
+                            class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-2">
+                            Parcelamento
+                        </label>
+
                         <div class="relative group">
-                            <select name="parcelamento" id="parcelamento"
-                                class="w-full bg-gray-50 border-2 @error('parcelamento') border-red-100 @else border-transparent @enderror 
-                                    group-hover:bg-white group-hover:border-blue-100 focus:bg-white focus:border-blue-500 
-                                    rounded-2xl p-4 text-sm font-bold text-gray-700 transition-all outline-none appearance-none shadow-inner">
-                                <option value="" disabled selected>Selecione nº de parcelas</option>
-                                @for ($i = 1; $i <= $evento->parcelamento; $i++)
-                                    <option value="{{ $i }}" {{ old('parcelamento') == $i ? 'selected' : '' }}>{{ $i }}x (de R$ {{ number_format($evento->taxa_inscricao / $i, 2, ',', '.') }} cada parcela)</option>
-                                @endfor
-                            </select>
+
+                            @if ((float) $evento->taxa_inscricao === 0.0)
+
+                                {{-- Evento gratuito: parcelamento = 0 --}}
+                                <select name="parcelamento" id="parcelamento"
+                                    class="w-full bg-gray-100 border-2 border-transparent rounded-2xl p-4 text-sm font-bold text-gray-400 outline-none appearance-none shadow-inner cursor-not-allowed"
+                                    disabled>
+                                    <option value="0" selected>Sem parcelamento</option>
+                                </select>
+
+                                {{-- Como select disabled não é enviado pelo formulário --}}
+                                <input type="hidden" name="parcelamento" value="0">
+
+                            @else
+
+                                {{-- Evento pago: usuário precisa escolher --}}
+                                <select name="parcelamento" id="parcelamento"
+                                    class="w-full bg-gray-50 border-2 @error('parcelamento') border-red-100 @else border-transparent @enderror 
+                                        group-hover:bg-white group-hover:border-indigo-100 focus:bg-white focus:border-indigo-500 
+                                        rounded-2xl p-4 text-sm font-bold text-gray-700 transition-all outline-none appearance-none shadow-inner">
+
+                                    <option value="" disabled {{ old('parcelamento') === null ? 'selected' : '' }}>
+                                        Selecione nº de parcelas
+                                    </option>
+
+                                    @for ($i = 1; $i <= $evento->parcelamento; $i++)
+                                        <option value="{{ $i }}"
+                                            {{ old('parcelamento') == $i ? 'selected' : '' }}>
+                                            {{ $i }}x
+                                            (de R$ {{ number_format($evento->taxa_inscricao / $i, 2, ',', '.') }} cada parcela)
+                                        </option>
+                                    @endfor
+
+                                </select>
+
+                            @endif
+
                             <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-gray-400">
                                 <ion-icon name="chevron-down"></ion-icon>
                             </div>
                         </div>
-                        @error('parcelamento') <p class="text-[10px] text-red-500 font-bold ml-2 uppercase tracking-wide">{{ $message }}</p> @enderror
+
+                        @error('parcelamento')
+                            <p class="text-[10px] text-red-500 font-bold ml-2 uppercase tracking-wide">
+                                {{ $message }}
+                            </p>
+                        @enderror
                     </div>
 
                     <div class="pt-6">
