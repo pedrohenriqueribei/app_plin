@@ -17,6 +17,18 @@ class InscricaoService
     {
         $crianca  = Crianca::findOrFail($data['crianca_id']);
 
+        //verificar filiação da criança com a mãe e o pai, se fornecidos
+        if ($maeId !== null && (int) $crianca->mae_id !== $maeId) {
+            throw ValidationException::withMessages([
+                'crianca_id' => 'A criança selecionada não pertence a esta mãe.',
+            ]);
+        }
+        if ($paiId !== null && (int) $crianca->pai_id !== $paiId) {
+            throw ValidationException::withMessages([
+                'crianca_id' => 'A criança selecionada não pertence a este pai.',
+            ]);
+        }
+
         // Validação de idade
         if ($crianca->idade < $evento->idade_min || $crianca->idade > $evento->idade_max) {
             throw ValidationException::withMessages([
