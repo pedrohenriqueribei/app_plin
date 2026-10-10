@@ -17,6 +17,7 @@ use App\Services\InscricaoService;
 use App\Services\ParcelamentoService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
@@ -44,7 +45,8 @@ class MaeInscricaoController extends Controller
      */
     public function create(Mae $mae, Igreja $igreja, Evento $evento) : View
     {
-        //view
+        $mae = Auth::guard('mae')->user();
+
         return view('perfil.mae.crianca.inscricao.create', ['mae' => $mae, 'igreja' => $igreja, 'evento' => $evento]);
     }
 
