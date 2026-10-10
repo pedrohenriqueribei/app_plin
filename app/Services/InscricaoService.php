@@ -15,17 +15,31 @@ class InscricaoService
 {
     public function salvar(array $data, ?int $maeId = null, ?int $paiId = null, Evento $evento, Igreja $igreja): Inscricao
     {
-        $crianca  = Crianca::findOrFail($data['crianca_id']);
+        // Identifica a criança que será inscrita.
+        $crianca = Crianca::findOrFail($data['crianca_id']);
 
-        //verificar filiação da criança com a mãe e o pai, se fornecidos
-        if ($maeId !== null && (int) $crianca->mae_id !== $maeId) {
+        // Identifica o responsável autenticado.
+        $mae = auth('mae')->user();
+        $pai = auth('pai')->user();
+
+        // Garante que exista um responsável autenticado.
+        if (!$mae && !$pai) {
             throw ValidationException::withMessages([
-                'crianca_id' => 'A criança selecionada não pertence a esta mãe.',
+                'crianca_id' => 'Você precisa estar autenticado como responsável para realizar a inscrição.',
             ]);
         }
-        if ($paiId !== null && (int) $crianca->pai_id !== $paiId) {
+
+        // Se a mãe estiver autenticada, verifica a filiação.
+        if ($mae && (int) $crianca->mae_id !== (int) $mae->id) {
             throw ValidationException::withMessages([
-                'crianca_id' => 'A criança selecionada não pertence a este pai.',
+                'crianca_id' => 'Você não tem permissão para inscrever esta criança.',
+            ]);
+        }
+
+        // Se o pai estiver autenticado, verifica a filiação.
+        if ($pai && (int) $crianca->pai_id !== (int) $pai->id) {
+            throw ValidationException::withMessages([
+                'crianca_id' => 'Você não tem permissão para inscrever esta criança.',
             ]);
         }
 
