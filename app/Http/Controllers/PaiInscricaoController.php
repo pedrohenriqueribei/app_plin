@@ -15,6 +15,7 @@ use App\Services\InscricaoService;
 use App\Services\ParcelamentoService;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Event;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class PaiInscricaoController extends Controller
@@ -44,6 +45,8 @@ class PaiInscricaoController extends Controller
      */
     public function create(Pai $pai, Igreja $igreja, Evento $evento)
     {
+        $pai = Auth::guard('pai')->user();
+
         //view
         return view('perfil.pai.crianca.inscricao.create', ['pai' => $pai, 'igreja' => $igreja, 'evento' => $evento]);
     }
