@@ -38,7 +38,12 @@ class InscricaoService
         $inscricao->evento()->associate($evento);
         $inscricao->crianca()->associate($crianca);
         $inscricao->igreja()->associate($igreja);
-        $inscricao->status_pagamento = $data['status_pagamento'] ?? StatusPagamento::PENDENTE;
+        
+        if ($evento->taxa_inscricao > 0) {
+            $inscricao->status_pagamento = $data['status_pagamento'] ?? StatusPagamento::PENDENTE;
+        } else {
+            $inscricao->status_pagamento = StatusPagamento::CONCLUIDO;
+        }
 
         if ($maeId) {
             $inscricao->mae_id = $maeId;

@@ -34,8 +34,8 @@
                     <ion-icon name="cash" class="text-xl"></ion-icon>
                     <span class="text-[10px] font-black uppercase tracking-widest">Recebido</span>
                 </div>
-                <h3 class="text-2xl font-black text-gray-900">R$ {{ number_format($dadosGrafico['pago'] * $evento->taxa_inscricao, 2, ',', '.') }}</h3>
-                <p class="text-[10px] text-gray-400 font-bold mt-1 uppercase tracking-tighter">{{ $dadosGrafico['pago'] }} Inscrições Pagas</p>
+                <h3 class="text-2xl font-black text-gray-900">R$ {{ number_format($dadosGrafico['concluido'] * $evento->taxa_inscricao, 2, ',', '.') }}</h3>
+                <p class="text-[10px] text-gray-400 font-bold mt-1 uppercase tracking-tighter">{{ $dadosGrafico['concluido'] }} Inscrições Pagas</p>
             </div>
         </div>
 
@@ -60,7 +60,7 @@
                     <ion-icon name="stats-chart" class="text-xl"></ion-icon>
                     <span class="text-[10px] font-black uppercase tracking-widest">Receita Total Projetada</span>
                 </div>
-                <h3 class="text-3xl font-black text-white">R$ {{ number_format(($dadosGrafico['pago'] + $dadosGrafico['pendente']) * $evento->taxa_inscricao, 2, ',', '.') }}</h3>
+                <h3 class="text-3xl font-black text-white">R$ {{ number_format(($dadosGrafico['concluido'] + $dadosGrafico['pendente']) * $evento->taxa_inscricao, 2, ',', '.') }}</h3>
                 <p class="text-xs text-gray-400 mt-2 font-medium">Soma de valores confirmados e intenções de pagamento.</p>
             </div>
         </div>
@@ -84,7 +84,7 @@
                     <ion-icon name="checkmark-circle"></ion-icon>
                 </div>
                 <div>
-                    <p class="text-2xl font-black text-gray-800">{{ $dadosGrafico['pago'] }}</p>
+                    <p class="text-2xl font-black text-gray-800">{{ $dadosGrafico['concluido'] }}</p>
                     <p class="text-[10px] font-black text-emerald-600 uppercase tracking-widest">Confirmadas</p>
                 </div>
             </div>

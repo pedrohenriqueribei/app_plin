@@ -67,7 +67,7 @@ class PaiCheckInController extends Controller
             if ($evento->checkin_somente_inscritos) {
                 $inscricao = Inscricao::where('evento_id', $evento->id)
                     ->where('crianca_id', $crianca->id)
-                    ->whereIn('status_pagamento', [StatusPagamento::PAGO, StatusPagamento::ISENTO])
+                    ->whereIn('status_pagamento', [StatusPagamento::CONCLUIDO, StatusPagamento::ISENTO, StatusPagamento::GRATUITO])
                     ->first();
 
                 if (!$inscricao) {

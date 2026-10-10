@@ -6,17 +6,19 @@ enum StatusPagamento : int
 {
     //
     case PENDENTE = 0;
-    case PAGO = 1;
+    case CONCLUIDO = 1;
     case CANCELADO = -1;
     case ISENTO = 2;
+    case GRATUITO = 3;
 
     public function label(): string
     {
         return match ($this) {
             self::PENDENTE => 'Pendente',
-            self::PAGO => 'Pago',
+            self::CONCLUIDO => 'Concluído',
             self::CANCELADO => 'Cancelado',
             self::ISENTO => 'Isento',
+            self::GRATUITO => 'Gratuito',
         };
     }
 

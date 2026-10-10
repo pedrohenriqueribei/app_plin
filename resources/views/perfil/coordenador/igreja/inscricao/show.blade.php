@@ -221,6 +221,14 @@
                         <span class="text-lg font-black">R$ {{ number_format($inscricao->total_pago, 2, ',', '.') }}</span>
                     </div>
                 </div>
+
+                @if($inscricao->status_pagamento === App\Enums\StatusPagamento::PENDENTE && $inscricao->evento->taxa_inscricao == 0)
+                    <div class="flex justify-center mt-8">
+                        <a href="{{ route('perfil.coordenador.igreja.evento.gestao.confirmar.pendente', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja, 'evento' => $inscricao->evento, 'inscricao' => $inscricao]) }}" class="inline-block px-4 py-4 bg-green-400 hover:bg-green-500 active:scale-95 text-white text-[10px] font-black rounded-lg uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-sm hover:shadow">
+                            Confirmar inscrição
+                        </a>
+                    </div>
+                @endif
             </div>
 
             <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-200">

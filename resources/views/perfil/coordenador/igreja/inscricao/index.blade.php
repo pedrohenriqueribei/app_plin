@@ -37,10 +37,11 @@
                                 <td class="px-4 py-2">{{ $inscricao->evento->nome ?? '-' }}</td>
                                 <td class="px-4 py-2">
                                     <span class="inline-flex items-center px-2 py-1 text-sm font-medium rounded {{ match($inscricao->status_pagamento) {
-                                        \App\Enums\StatusPagamento::PAGO => 'bg-green-100 text-green-800',
+                                        \App\Enums\StatusPagamento::CONCLUIDO => 'bg-green-100 text-green-800',
                                         \App\Enums\StatusPagamento::PENDENTE => 'bg-yellow-100 text-yellow-800',
                                         \App\Enums\StatusPagamento::CANCELADO => 'bg-red-100 text-red-800',
                                         \App\Enums\StatusPagamento::ISENTO => 'bg-blue-100 text-blue-800',
+                                        \App\Enums\StatusPagamento::GRATUITO => 'bg-purple-100 text-purple-800',
                                     } }}">
                                         {{ $inscricao->status_pagamento->label() }}
                                     </span>

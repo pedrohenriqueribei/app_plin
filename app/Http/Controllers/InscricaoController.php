@@ -94,7 +94,7 @@ class InscricaoController extends Controller
         //verifica se todas as parcelas estão pagas
         if ($inscricao->isQuitado()) {
             $inscricao->update([
-                'status_pagamento' => StatusPagamento::PAGO
+                'status_pagamento' => StatusPagamento::CONCLUIDO
             ]);
         }
 

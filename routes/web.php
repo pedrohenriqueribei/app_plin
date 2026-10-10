@@ -455,6 +455,7 @@ Route::prefix('perfil/coordenador')
 
                     Route::prefix('{evento}/gestao')->name('gestao.')->group(function () {
                         Route::get('/', [EventoGestaoController::class, 'index'])->name('index');
+                        Route::get('/{inscricao}/confirmarInscricaoPendente', [EventoGestaoController::class, 'confirmarInscricaoPendente'])->name('confirmar.pendente');
                     });
 
                     Route::prefix('{evento}/equipe')->name('equipe.')->group(function () {
