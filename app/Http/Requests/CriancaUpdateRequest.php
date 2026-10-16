@@ -16,7 +16,7 @@ class CriancaUpdateRequest extends FormRequest
 
     public function rules(): array
     {
-        $dataLimite = Carbon::now()->subYears(12)->format('Y-m-d');
+        $dataLimite = Carbon::now()->subYears(13)->format('Y-m-d');
 
         return [
             'nome' => ['nullable'],
