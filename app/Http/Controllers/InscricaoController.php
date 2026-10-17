@@ -110,8 +110,8 @@ class InscricaoController extends Controller
         return redirect()->back()->with('success', 'Inscrição de '. $inscricao->crianca->nome .' cancelado com sucesso!!');
     }
 
-    //insentar inscrição da taxa de pagamento
-    public function insentarInscricao (Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao) {
+    //isentar inscrição da taxa de pagamento
+    public function isentarInscricao (Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao) {
         $inscricao->status_pagamento = StatusPagamento::ISENTO;
 
         $inscricao->update();

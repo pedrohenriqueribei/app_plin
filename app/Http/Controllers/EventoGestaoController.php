@@ -64,51 +64,34 @@ class EventoGestaoController extends Controller
             'inscricao' => $inscricao,
         ])->with('success', 'Inscrição confirmada com sucesso.');
     }
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
 
     /**
-     * Store a newly created resource in storage.
+     * Rejeitar inscrição de um participante no evento.
      */
-    public function store(Request $request)
-    {
-        //
+    public function rejeitarInscricaoPendente(Coordenador $coordenador, Igreja $igreja, Evento $evento, Inscricao $inscricao)
+    {   
+        // Verifica se a inscrição pertence ao evento
+        if ($inscricao->evento_id !== $evento->id) {
+            abort(404, 'Inscrição não encontrada para este evento.');
+        }
+
+        // Verifica se o status do pagamento é PENDENTE
+        if ($inscricao->status_pagamento !== StatusPagamento::PENDENTE) {
+            abort(400, 'A inscrição não está pendente e não pode ser rejeitada.');
+        }
+
+        // Atualiza o status do pagamento para CANCELADO
+        $inscricao->status_pagamento = StatusPagamento::CANCELADO;
+        $inscricao->save();
+
+        return redirect()->route('perfil.coordenador.igreja.inscricao.show', [
+            'coordenador' => $coordenador,
+            'igreja' => $igreja,
+            'evento' => $evento,
+            'inscricao' => $inscricao,
+        ])->with('success', 'Inscrição rejeitada com sucesso.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
+    
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
 }

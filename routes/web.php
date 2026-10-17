@@ -492,7 +492,7 @@ Route::prefix('perfil/coordenador')
                     Route::patch('{inscricao}/confirmarpagamento/parcela/{parcela_inscricao}', [InscricaoController::class, 'confirmarPagamento'])->name('confirmar.pagamento');
                     Route::patch('{inscricao}/rejeitarpagamento/parcela/{parcela_inscricao}', [InscricaoController::class, 'rejeitarPagamento'])->name('rejeitar.pagamento');
                     Route::put('{inscricao}/cancelarinscricao', [InscricaoController::class, 'cancelarInscricao'])->name('cancelar');
-                    Route::put('{inscricao}/insentarinscricao', [InscricaoController::class, 'insentarInscricao'])->name('insentar');
+                    Route::put('{inscricao}/isentarinscricao', [InscricaoController::class, 'isentarInscricao'])->name('isentar');
                 });
 
                 //coordenação de ensino

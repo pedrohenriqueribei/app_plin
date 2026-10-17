@@ -2192,9 +2192,9 @@
     {
         "domain": null,
         "method": "PUT",
-        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}\/insentarinscricao",
-        "name": "perfil.coordenador.igreja.inscricao.insentar",
-        "action": "App\\Http\\Controllers\\InscricaoController@insentarInscricao",
+        "uri": "perfil\/coordenador\/{coordenador}\/igreja\/{igreja}\/inscricao\/{inscricao}\/isentarinscricao",
+        "name": "perfil.coordenador.igreja.inscricao.isentar",
+        "action": "App\\Http\\Controllers\\InscricaoController@isentarInscricao",
         "middleware": [
             "web",
             "App\\Http\\Middleware\\RedirectOnSessionTimeout",
