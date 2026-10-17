@@ -20,7 +20,8 @@ enum StatusParcelaInscricao : string
             self::PAGO => 'Pago',
             self::CANCELADO => 'Cancelado',
             self::REEMBOLSADO => 'Reembolsado',
-            self::RECUSADO => 'Recusado'
+            self::RECUSADO => 'Recusado',
+            self::ISENTO => 'Isento',
         };
     }
 

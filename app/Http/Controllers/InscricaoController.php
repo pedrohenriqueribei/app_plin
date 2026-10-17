@@ -38,7 +38,7 @@ class InscricaoController extends Controller
 
     public function show(Coordenador $coordenador, Evento $evento, Igreja $igreja, Inscricao $inscricao)
     {
-        return view('perfil.coordenador.igreja.inscricao.show', compact('coordenador', 'evento','inscricao'));
+        return view('perfil.coordenador.igreja.inscricao.show', compact('coordenador', 'evento','inscricao', 'igreja'));
     }
 
     public function edit(Coordenador $coordenador, Inscricao $inscricao)
@@ -103,19 +103,35 @@ class InscricaoController extends Controller
 
     //cancelar inscrição
     public function cancelarInscricao (Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao) {
-        $inscricao->status_pagamento = StatusPagamento::CANCELADO;
+        
+        $inscricao->update([
+            'status_pagamento' => StatusPagamento::CANCELADO
+        ]);
 
-        $inscricao->update();
+        $inscricao->parcelas()->update([
+            'status' => StatusParcelaInscricao::CANCELADO
+        ]);
 
-        return redirect()->back()->with('success', 'Inscrição de '. $inscricao->crianca->nome .' cancelado com sucesso!!');
+        return redirect()->back()->with(
+            'success',
+            'Inscrição de ' . $inscricao->crianca->nome . ' foi atualizada para cancelada.'
+        );
     }
 
     //isentar inscrição da taxa de pagamento
-    public function isentarInscricao (Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao) {
-        $inscricao->status_pagamento = StatusPagamento::ISENTO;
+    public function isentarInscricao(Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao)
+    {
+        $inscricao->update([
+            'status_pagamento' => StatusPagamento::ISENTO
+        ]);
 
-        $inscricao->update();
+        $inscricao->parcelas()->update([
+            'status' => StatusParcelaInscricao::ISENTO
+        ]);
 
-        return redirect()->back()->with('success', 'Inscrição de '. $inscricao->crianca->nome.' foi atualizado para insento.');
+        return redirect()->back()->with(
+            'success',
+            'Inscrição de ' . $inscricao->crianca->nome . ' foi atualizada para isento.'
+        );
     }
 }

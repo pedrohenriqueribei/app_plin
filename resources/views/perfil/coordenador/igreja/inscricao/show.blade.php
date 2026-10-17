@@ -27,7 +27,7 @@
                 Imprimir Ficha
             </button>
             -->
-            <a href="{{ url()->previous() }}" class="inline-flex items-center px-5 py-2.5 bg-slate-800 text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-slate-900 transition-all shadow-lg shadow-slate-200">
+            <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja, 'evento' => $inscricao->evento]) }}" class="inline-flex items-center px-5 py-2.5 bg-slate-800 text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-slate-900 transition-all shadow-lg shadow-slate-200">
                 Voltar
             </a>
         </div>
@@ -257,13 +257,21 @@
                 </div>
             </div>
 
-            <a href="{{ route('perfil.coordenador.igreja.inscricao.isentar', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja, 'evento' => $evento, 'inscricao' => $inscricao]) }}" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
-                Isentar Inscrição
-            </a>
+            <form action="{{ route('perfil.coordenador.igreja.inscricao.isentar', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja, 'evento' => $evento, 'inscricao' => $inscricao]) }}" method="POST" class="inline">
+                @csrf
+                @method('PUT')
+                <button type="submit" class="inline-flex items-center px-5 py-4 bg-blue-500 text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-blue-600 transition-all shadow-lg shadow-slate-200 mt-6">
+                    Isentar Inscrição
+                </button>
+            </form>
 
-            <a href="{{ route('perfil.coordenador.igreja.inscricao.cancelar', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja, 'evento' => $evento, 'inscricao' => $inscricao]) }}" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">
-                Cancelar Inscrição
-            </a>
+            <form action="{{ route('perfil.coordenador.igreja.inscricao.cancelar', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja, 'evento' => $evento, 'inscricao' => $inscricao]) }}" method="POST" class="inline">
+                @csrf
+                @method('PUT')
+                <button type="submit" class="inline-flex items-center px-5 py-4 bg-red-500 text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-red-600 transition-all shadow-lg shadow-slate-200">
+                    Cancelar Inscrição
+                </button>
+            </form>
         </div>
     </div>
 </main>
