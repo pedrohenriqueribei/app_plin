@@ -272,6 +272,16 @@
                     Cancelar Inscrição
                 </button>
             </form>
+
+            @if($inscricao->status_pagamento === App\Enums\StatusPagamento::ISENTO || $inscricao->status_pagamento === App\Enums\StatusPagamento::CANCELADO )
+            <form action="{{ route('perfil.coordenador.igreja.inscricao.retornar.pendente', ['coordenador' => $coordenador, 'igreja' => $coordenador->igreja, 'evento' => $evento, 'inscricao' => $inscricao]) }}" method="POST" class="inline">
+                @csrf
+                @method('PUT')
+                <button type="submit" class="inline-flex items-center px-5 py-4 bg-yellow-500 text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-yellow-600 transition-all shadow-lg shadow-slate-200 mt-6">
+                    Retornar para Pendente
+                </button>
+            </form>
+            @endif
         </div>
     </div>
 </main>

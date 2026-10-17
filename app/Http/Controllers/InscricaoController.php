@@ -134,4 +134,21 @@ class InscricaoController extends Controller
             'Inscrição de ' . $inscricao->crianca->nome . ' foi atualizada para isento.'
         );
     }
+
+    //retornar inscrição para pendente
+    public function retornarPendente(Coordenador $coordenador, Igreja $igreja, Inscricao $inscricao)
+    {
+        $inscricao->update([
+            'status_pagamento' => StatusPagamento::PENDENTE
+        ]);
+
+        $inscricao->parcelas()->update([
+            'status' => StatusParcelaInscricao::PENDENTE
+        ]);
+
+        return redirect()->back()->with(
+            'success',
+            'Inscrição de ' . $inscricao->crianca->nome . ' foi atualizada para pendente.'
+        );
+    }
 }
