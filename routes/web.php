@@ -453,11 +453,16 @@ Route::prefix('perfil/coordenador')
                     Route::put('{evento}', [EventoController::class, 'update'])->name('update');
                     Route::delete('{evento}', [EventoController::class, 'destroy'])->name('destroy');
 
+                    //GESTÃO DE EVENTOS
                     Route::prefix('{evento}/gestao')->name('gestao.')->group(function () {
                         Route::get('/', [EventoGestaoController::class, 'index'])->name('index');
                         Route::get('/{inscricao}/confirmarInscricaoPendente', [EventoGestaoController::class, 'confirmarInscricaoPendente'])->name('confirmar.pendente');
                     });
 
+                    //INSCRITOS DE EVENTOS
+                    Route::get('{evento}/inscritos', [EventoController::class, 'inscritos'])->name('inscritos');
+
+                    //EQUIPE DE EVENTOS
                     Route::prefix('{evento}/equipe')->name('equipe.')->group(function () {
                         Route::get('/', [EquipeController::class, 'index'])->name('index');
                         Route::get('create', [EquipeController::class, 'create'])->name('create');

@@ -122,4 +122,25 @@ class EventoController extends Controller
             return redirect()->back()->with('erro', 'Erro ao excluir culto: ' . $e->getMessage());
         }
     }
+
+    /**
+     * Display a listing of the registered children for the event.
+     */
+    public function inscritos(Coordenador $coordenador, Igreja $igreja, Evento $evento): View
+    {
+        // Carrega o evento com as inscrições, crianças, responsáveis, classes e check-ins associados
+        $evento->load([
+            'inscricoes.crianca',
+            'inscricoes.mae',
+            'inscricoes.pai',
+            'inscricoes.classe',
+            'checkIns'
+        ]);
+
+        return view('perfil.coordenador.igreja.evento.inscritos', [
+            'coordenador' => $coordenador,
+            'igreja' => $igreja,
+            'evento' => $evento
+        ]);
+    }
 }

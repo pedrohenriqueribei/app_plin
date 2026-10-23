@@ -261,8 +261,14 @@
             <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-emerald-50/30">
                 <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
                     <ion-icon name="basketball" class="text-yellow-500 w-8 h-8"></ion-icon> Inscrições
-                    
                 </h2>
+
+                <!-- Botão Adicionado para a Página Completa de Inscritos -->
+                <a href="{{ route('perfil.coordenador.igreja.evento.inscritos', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
+                class="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 text-white text-xs font-black uppercase tracking-wider rounded-2xl shadow-sm hover:bg-emerald-700 hover:-translate-y-0.5 transition-all" hover:scale-105>
+                    <ion-icon name="list" class="text-base"></ion-icon> Ver Todos ({{ $evento->inscricoes->count() }})
+                </a>
+
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $evento->inscricoes->count() }} crianças</span>
             </div>
             
