@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\EventoRequest;
+use App\Models\CheckIn;
 use App\Models\Coordenador;
 use App\Models\Evento;
 use App\Models\Igreja;
+use App\Models\Inscricao;
 use App\Services\ImagemService;
 use Exception;
 use Illuminate\Http\Request;
@@ -142,5 +144,34 @@ class EventoController extends Controller
             'igreja' => $igreja,
             'evento' => $evento
         ]);
+    }
+
+    /**
+     * Store a newly created check-in in storage.
+     */
+    public function storeCheckIn(Request $request, Coordenador $coordenador, Igreja $igreja, Evento $evento, Inscricao $inscricao)
+    {
+        try {
+            // Verifica se a criança já possui check-in neste evento para evitar duplicidade
+            $checkinExistente = CheckIn::where('evento_id', $evento->id)
+                ->where('crianca_id', $inscricao->crianca_id)
+                ->first();
+
+            if ($checkinExistente) {
+                return redirect()->back()->with('erro', 'Esta criança já realizou check-in neste evento.');
+            }
+
+            // Cria o registro do check-in
+            \App\Models\CheckIn::create([
+                'evento_id' => $evento->id,
+                'crianca_id' => $inscricao->crianca_id,
+                'classe_id' => $inscricao->classe_id,
+                // Adicione outros campos necessários da sua model CheckIn, se houver
+            ]);
+
+            return redirect()->back()->with('success', 'Check-in realizado com sucesso!');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('erro', 'Erro ao realizar check-in: ' . $e->getMessage());
+        }
     }
 }

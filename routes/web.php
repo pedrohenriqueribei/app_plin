@@ -461,6 +461,7 @@ Route::prefix('perfil/coordenador')
 
                     //INSCRITOS DE EVENTOS
                     Route::get('{evento}/inscritos', [EventoController::class, 'inscritos'])->name('inscritos');
+                    Route::post('eventos/{evento}/inscricoes/{inscricao}/checkin', [EventoController::class, 'storeCheckIn'])->name('checkin.store');
 
                     //EQUIPE DE EVENTOS
                     Route::prefix('{evento}/equipe')->name('equipe.')->group(function () {

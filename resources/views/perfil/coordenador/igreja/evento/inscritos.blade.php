@@ -31,7 +31,7 @@
             class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-800 text-white text-xs font-black uppercase tracking-wider rounded-2xl shadow-sm hover:bg-slate-900 hover:scale-105 transition-all">
                 <ion-icon name="print" class="text-base"></ion-icon> Imprimir Lista
             </button>
-            
+
             <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
                class="px-4 py-2 bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200 transition-all font-bold text-xs uppercase tracking-wider flex items-center gap-2">
                 <ion-icon name="arrow-back" class="text-base"></ion-icon>
@@ -233,7 +233,31 @@
 
                             <!-- Ações -->
                             <td class="px-6 py-4 text-right">
-                                
+                                <div class="flex items-center justify-end gap-2">
+                                    @php
+                                        // Verifica se esta criança já realizou check-in neste evento
+                                        $checkinFeito = $evento->checkIns->where('crianca_id', $inscricao->crianca_id)->first();
+                                    @endphp
+
+                                    @if(!$checkinFeito)
+                                        <!-- Botão para Realizar o Check-in -->
+                                        <form action="{{ route('perfil.coordenador.igreja.evento.checkin.store', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento, 'inscricao' => $inscricao]) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" 
+                                                    class="inline-flex items-center gap-1.5 px-3 py-2 bg-blue-50 text-blue-600 text-[10px] font-black uppercase tracking-wider rounded-xl hover:bg-blue-600 hover:text-white transition-all shadow-sm hover:scale-125"
+                                                    title="Realizar Check-in">
+                                                <ion-icon name="checkmark-circle-outline" class="text-base"></ion-icon> Check-in
+                                            </button>
+                                        </form>
+                                    @else
+                                        <!-- Indicador caso já tenha feito check-in -->
+                                        <span class="inline-flex items-center gap-1 px-3 py-2 bg-emerald-50 text-emerald-600 text-[10px] font-black uppercase tracking-wider rounded-xl">
+                                            <ion-icon name="checkmark" class="text-base"></ion-icon> Feito
+                                        </span>
+                                    @endif
+
+                                    
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -265,13 +289,13 @@
 @section('scripts')
 <script>
     function filterTable() {
-        const input = document.getElementById('searchInput');
+        const input = document.getElementById('filtroInscritos'); // Ajustado para o ID do input
         const filter = input.value.toLowerCase();
-        const table = document.getElementById('inscritosTable');
+        const table = document.getElementById('inscritosTable'); // Certifique-se de colocar id="inscritosTable" na sua <table>
         const rows = table.getElementsByTagName('tr');
 
         for (let i = 1; i < rows.length; i++) {
-            const nameCell = rows[i].querySelector('.kid-name');
+            const nameCell = rows[i].querySelector('.nome-crianca'); // Ajustado para a classe do nome
             if (nameCell) {
                 const textValue = nameCell.textContent || nameCell.innerText;
                 if (textValue.toLowerCase().indexOf(filter) > -1) {
@@ -282,6 +306,11 @@
             }
         }
     }
-</script>
-@endsection
 
+    // Vinculando a função ao evento de digitação do input
+    document.getElementById('filtroInscritos').addEventListener('keyup', filterTable);
+</script>
+
+
+
+@endsection
