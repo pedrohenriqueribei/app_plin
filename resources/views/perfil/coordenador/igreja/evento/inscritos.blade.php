@@ -25,6 +25,13 @@
         </div>
 
         <div class="flex items-center gap-3">
+
+            <!-- Botão Imprimir -->
+            <button onclick="window.print()" 
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-800 text-white text-xs font-black uppercase tracking-wider rounded-2xl shadow-sm hover:bg-slate-900 hover:scale-105 transition-all">
+                <ion-icon name="print" class="text-base"></ion-icon> Imprimir Lista
+            </button>
+            
             <a href="{{ route('perfil.coordenador.igreja.evento.show', ['coordenador' => $coordenador, 'igreja' => $igreja, 'evento' => $evento]) }}" 
                class="px-4 py-2 bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200 transition-all font-bold text-xs uppercase tracking-wider flex items-center gap-2">
                 <ion-icon name="arrow-back" class="text-base"></ion-icon>
