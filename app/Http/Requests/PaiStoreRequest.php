@@ -27,7 +27,7 @@ class PaiStoreRequest extends FormRequest
             //regras
             'nome' => ['required', 'string', 'min:3', 'max:100'],
             'telefone' => ['required', 'string', 'regex:/^\(\d{2}\)\s\d{5}-\d{4}$/'],
-            'email' => ['required', 'email', 'max:100'],
+            'email' => ['required', 'email', 'max:100', 'unique:pais,email'],
             'data_nasc' => ['required', 'date', 'before:today'],
             'estado_civil' => ['nullable', new Enum(EstadoCivil::class)],
             'membro' => ['nullable', 'boolean'],
@@ -65,6 +65,7 @@ class PaiStoreRequest extends FormRequest
             'max' => 'Até :max caracteres são permitidos.',
             'email.email' => 'Informe um e-mail válido.',
             'email.unique' => 'Este e-mail já está em uso.',
+            'email.required' => 'O e-mail é obrigatório.',
             'cpf.size' => 'O CPF deve conter 14 caracteres (com pontuação).',
             'cpf.unique' => 'Este CPF já está cadastrado.',
             'telefone.regex' => 'O formato do telefone deve ser (99) 99999-9999.',
