@@ -39,7 +39,11 @@ class EventoRequest extends FormRequest
             'dt_inicio' => 'required|date',
             'dt_fim' => 'required|date|after_or_equal:dt_inicio',
             'hr_inicio' => 'required|date_format:H:i',
-            'hr_fim' => 'required|date_format:H:i|after:hr_inicio',
+            'hr_fim' => [
+                'required',
+                'date_format:H:i',
+                Rule::when($this->input('dt_fim') === $this->input('dt_inicio'), ['after:hr_inicio']),
+            ],
             'banner' => [
                 'nullable',
                 'image',
